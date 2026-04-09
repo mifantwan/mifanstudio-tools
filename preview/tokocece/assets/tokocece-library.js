@@ -11,13 +11,24 @@ var MifanStudio;
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "./sources/mifan-api/js/framework.js":
-/*!*******************************************!*\
-  !*** ./sources/mifan-api/js/framework.js ***!
-  \*******************************************/
+/***/ "./sources/tokocece/sass/library.sass":
+/*!********************************************!*\
+  !*** ./sources/tokocece/sass/library.sass ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+eval("{__webpack_require__.r(__webpack_exports__);\n// extracted by mini-css-extract-plugin\n//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiLi9zb3VyY2VzL3Rva29jZWNlL3Nhc3MvbGlicmFyeS5zYXNzIiwibWFwcGluZ3MiOiI7QUFBQSIsInNvdXJjZXMiOlsid2VicGFjazovL01pZmFuU3R1ZGlvLy4vc291cmNlcy90b2tvY2VjZS9zYXNzL2xpYnJhcnkuc2Fzcz9kOTE4Il0sInNvdXJjZXNDb250ZW50IjpbIi8vIGV4dHJhY3RlZCBieSBtaW5pLWNzcy1leHRyYWN0LXBsdWdpblxuZXhwb3J0IHt9OyJdLCJuYW1lcyI6W10sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///./sources/tokocece/sass/library.sass\n\n}");
+
+/***/ }),
+
+/***/ "./sources/tokocece/js/library.js":
+/*!****************************************!*\
+  !*** ./sources/tokocece/js/library.js ***!
+  \****************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _sass_library_sass__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../sass/library.sass */ "./sources/tokocece/sass/library.sass");
 
 
 /***/ })
@@ -42,6 +53,12 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 		};
 /******/ 	
 /******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			var e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
 /******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
 /******/ 	
 /******/ 		// Return the exports of the module
@@ -110,7 +127,7 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 	
 /******/ 	/* webpack/runtime/getFullHash */
 /******/ 	(() => {
-/******/ 		__webpack_require__.h = () => ("5e54bc7e4fc5e3e4b140")
+/******/ 		__webpack_require__.h = () => ("121f286cdb7f3122e9ab")
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
@@ -137,7 +154,7 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
 /******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
 /******/ 		var installedChunks = {
-/******/ 			"mifan-api-frameworks": 0
+/******/ 			"tokocece-library": 0
 /******/ 		};
 /******/ 		
 /******/ 		// no chunk on demand loading
@@ -188,7 +205,7 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
 /******/ 	__webpack_require__.O(undefined, ["vendors"], () => (__webpack_require__("./node_modules/webpack-dev-server/client/index.js?protocol=ws%3A&hostname=localhost&port=8080&pathname=%2Fws&logging=info&overlay=true&reconnect=10&hot=false&live-reload=true")))
-/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["vendors"], () => (__webpack_require__("./sources/mifan-api/js/framework.js")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["vendors"], () => (__webpack_require__("./sources/tokocece/js/library.js")))
 /******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
 /******/ 	MifanStudio = __webpack_exports__;
 /******/ 	

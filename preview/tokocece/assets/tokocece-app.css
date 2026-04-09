@@ -1,0 +1,197 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].oneOf[1].use[2]!./node_modules/resolve-url-loader/index.js??ruleSet[1].rules[4].oneOf[1].use[3]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].oneOf[1].use[4]!./sources/tokocece/sass/app.sass ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/* Nunito : Title fonts */
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-Medium.c6bbfa93.eot);
+  src: local("Nunito Medium"), local("Nunito-Medium"), url(http://localhost:8080/assets/fonts/Nunito-Medium.c6bbfa93.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-Medium.0810eb1c.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-Medium.d672534a.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-Medium.6b43d8da.ttf) format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-ExtraBold.80d1baa7.eot);
+  src: local("Nunito ExtraBold"), local("Nunito-ExtraBold"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBold.80d1baa7.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBold.dd12e71d.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBold.7835dd11.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBold.15491e21.ttf) format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-ExtraBoldItalic.a286c9a0.eot);
+  src: local("Nunito ExtraBold Italic"), local("Nunito-ExtraBoldItalic"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBoldItalic.a286c9a0.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBoldItalic.45cf0889.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBoldItalic.50016bcd.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-ExtraBoldItalic.ccb00d3c.ttf) format("truetype");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-SemiBold.5bc609ab.eot);
+  src: local("Nunito SemiBold"), local("Nunito-SemiBold"), url(http://localhost:8080/assets/fonts/Nunito-SemiBold.5bc609ab.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-SemiBold.53044dca.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-SemiBold.6b3e3fbb.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-SemiBold.e8f89d64.ttf) format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-Light.797f3e04.eot);
+  src: local("Nunito Light"), local("Nunito-Light"), url(http://localhost:8080/assets/fonts/Nunito-Light.797f3e04.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-Light.8bda0987.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-Light.4bf92e51.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-Light.2eec6107.ttf) format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-BoldItalic.d361ee67.eot);
+  src: local("Nunito Bold Italic"), local("Nunito-BoldItalic"), url(http://localhost:8080/assets/fonts/Nunito-BoldItalic.d361ee67.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-BoldItalic.aeb79f55.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-BoldItalic.84b8911e.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-BoldItalic.55692bd8.ttf) format("truetype");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-ExtraLightItalic.ea728342.eot);
+  src: local("Nunito ExtraLight Italic"), local("Nunito-ExtraLightItalic"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLightItalic.ea728342.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLightItalic.a0967606.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLightItalic.0dd5e29a.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLightItalic.6b3d8094.ttf) format("truetype");
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-LightItalic.36003c0b.eot);
+  src: local("Nunito Light Italic"), local("Nunito-LightItalic"), url(http://localhost:8080/assets/fonts/Nunito-LightItalic.36003c0b.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-LightItalic.1929cdfa.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-LightItalic.ce9f6a38.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-LightItalic.449737b9.ttf) format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-SemiBoldItalic.f41e0dee.eot);
+  src: local("Nunito SemiBold Italic"), local("Nunito-SemiBoldItalic"), url(http://localhost:8080/assets/fonts/Nunito-SemiBoldItalic.f41e0dee.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-SemiBoldItalic.ece494dc.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-SemiBoldItalic.3c6ebf27.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-SemiBoldItalic.9812201f.ttf) format("truetype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-MediumItalic.758badcf.eot);
+  src: local("Nunito Medium Italic"), local("Nunito-MediumItalic"), url(http://localhost:8080/assets/fonts/Nunito-MediumItalic.758badcf.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-MediumItalic.3b7dd834.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-MediumItalic.091548f0.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-MediumItalic.42428283.ttf) format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-BlackItalic.00d5d26a.eot);
+  src: local("Nunito Black Italic"), local("Nunito-BlackItalic"), url(http://localhost:8080/assets/fonts/Nunito-BlackItalic.00d5d26a.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-BlackItalic.ebe3d823.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-BlackItalic.db3cec9e.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-BlackItalic.a3130174.ttf) format("truetype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-Black.0375f1f4.eot);
+  src: local("Nunito Black"), local("Nunito-Black"), url(http://localhost:8080/assets/fonts/Nunito-Black.0375f1f4.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-Black.2bbffb63.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-Black.844ae0f4.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-Black.0aec7ef7.ttf) format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-Bold.6102858d.eot);
+  src: local("Nunito Bold"), local("Nunito-Bold"), url(http://localhost:8080/assets/fonts/Nunito-Bold.6102858d.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-Bold.58beaeb7.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-Bold.6a95726d.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-Bold.7bcef952.ttf) format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-Italic.2df045eb.eot);
+  src: local("Nunito Italic"), local("Nunito-Italic"), url(http://localhost:8080/assets/fonts/Nunito-Italic.2df045eb.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-Italic.bae2de5c.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-Italic.c96c54de.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-Italic.10d6212a.ttf) format("truetype");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-Regular.a7a7b3cc.eot);
+  src: local("Nunito Regular"), local("Nunito-Regular"), url(http://localhost:8080/assets/fonts/Nunito-Regular.a7a7b3cc.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-Regular.6fd3e361.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-Regular.cc6719dc.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-Regular.9c44e32c.ttf) format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url(http://localhost:8080/assets/fonts/Nunito-ExtraLight.e75267e7.eot);
+  src: local("Nunito ExtraLight"), local("Nunito-ExtraLight"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLight.e75267e7.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLight.8153e7e2.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLight.4be83262.woff) format("woff"), url(http://localhost:8080/assets/fonts/Nunito-ExtraLight.0641e5ee.ttf) format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+/* Mifan : Body fonts */
+@font-face {
+  font-family: "Mifan";
+  src: url(http://localhost:8080/assets/fonts/MifanRegular.584b0c9a.eot);
+  src: local("Mifan Regular"), local("MifanRegular"), url(http://localhost:8080/assets/fonts/MifanRegular.584b0c9a.eot?#iefix) format("embedded-opentype"), url(http://localhost:8080/assets/fonts/MifanRegular.0b002bcd.woff2) format("woff2"), url(http://localhost:8080/assets/fonts/MifanRegular.bae0b4c1.woff) format("woff"), url(http://localhost:8080/assets/fonts/MifanRegular.d1eab118.ttf) format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-text: rgba(40, 40, 40, 0.8);
+  --color-text-bold: rgba(40, 40, 40, 1);
+  --color-bg: rgba(251, 250, 245, 1);
+  --color-primary: #696FC7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: rgba(251, 250, 245, 0.8);
+    --color-bg: rgba(40, 40, 40, 1);
+  }
+}
+:root {
+  --font-body: 'Mifan', sans-serif;
+  --font-title: 'Nunito', sans-serif;
+  --font-body-lineheight: 1.6;
+  --font-title-lineheight: 1.15;
+}
+
+:root {
+  --base-size: 18px;
+  --base-small: 14px;
+}
+
+:root {
+  --space-desktop: 1366;
+  --space-desktop-u: 1366px;
+  --space-tablet: 1024;
+  --space-tablet-u: 1024px;
+  --space-phone: 390;
+  --space-phone-u: 390px;
+  --space-full: 100dvw;
+  --space-full-height: 100dvh;
+}
+
+:root {
+  --minor-second: 1.067;
+  --major-second: 1.125;
+  --minor-third: 1.2;
+  --major-third: 1.25;
+  --perfect-fourth: 1.333;
+  --augmented-fourth: 1.414;
+  --perfect-fifth: 1.5;
+  --minor-sixth: 1.6;
+  --golder-ratio: 1.618;
+  --major-sixth: 1.667;
+  --minor-seventh: 1.778;
+  --font-scale: var(--minor-third);
+  --base-scale: 1rem;
+}

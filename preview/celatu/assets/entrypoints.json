@@ -1,0 +1,43 @@
+{
+  "entrypoints": {
+    "celatu-preloader": {
+      "js": [
+        "http://localhost:8080/assets/vendors.js",
+        "http://localhost:8080/assets/celatu-preloader.js"
+      ]
+    },
+    "celatu-app": {
+      "js": [
+        "http://localhost:8080/assets/vendors.js",
+        "http://localhost:8080/assets/celatu-app.js"
+      ],
+      "css": [
+        "http://localhost:8080/assets/celatu-app.css"
+      ]
+    },
+    "celatu-framework": {
+      "js": [
+        "http://localhost:8080/assets/vendors.js",
+        "http://localhost:8080/assets/celatu-framework.js"
+      ],
+      "css": [
+        "http://localhost:8080/assets/celatu-framework.css"
+      ]
+    },
+    "celatu-library": {
+      "js": [
+        "http://localhost:8080/assets/vendors.js",
+        "http://localhost:8080/assets/celatu-library.js"
+      ],
+      "css": [
+        "http://localhost:8080/assets/celatu-library.css"
+      ]
+    },
+    "celatu-home": {
+      "js": [
+        "http://localhost:8080/assets/vendors.js",
+        "http://localhost:8080/assets/celatu-home.js"
+      ]
+    }
+  }
+}

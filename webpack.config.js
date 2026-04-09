@@ -10,31 +10,44 @@ const ENV = process.env.NODE_ENV;
 const isDevServer = process.argv.includes('dev-server');
 const isProduction = Encore.isProduction();
 
+/**
+ * Environment Configuration
+ * Loads environment variables from appropriate .env file
+ */
 function configureEnvironment() {
     if (!Encore.isRuntimeEnvironmentConfigured()) {
         Encore.configureRuntimeEnvironment(process.env.PROJECT_DOMAIN);
     } else {
-        dotenv.config({ 
-            path: new URL(`./env/${!ENV || ENV === 'undefined' ? '.local.env' : `.${ENV}.env`}`, import.meta.url).pathname,
-        });
+        const envPath = new URL(
+            `./env/${!ENV || ENV === 'undefined' ? '.local.env' : `.${ENV}.env`}`,
+            import.meta.url
+        ).pathname;
+        dotenv.config({ path: envPath });
     }
 }
 
+/**
+ * Platform Entry Points Configuration
+ * Dynamically adds entry points based on the platform (shopify, wordpress, custom)
+ */
 function configurePlatformEntries() {
     const platform = process.env.PROJECT_PLATFORM;
     const domain = process.env.PROJECT_DOMAIN;
     const source = process.env.PROJECT_SOURCE;
 
-    Encore
-        .addEntry(`${domain}-preloader`, `./${source}/${domain}/js/preloader.js`)
-        .addEntry(`${domain}-apps`, `./${source}/${domain}/js/app.js`)
-        .addEntry(`${domain}-frameworks`, `./${source}/${domain}/js/framework.js`)
-        .addEntry(`${domain}-library`, `./${source}/${domain}/js/library.js`);
+    // Core entries
+    const coreEntries = ['preloader', 'app', 'framework', 'library'];
+    coreEntries.forEach(entry => {
+        Encore.addEntry(`${domain}-${entry}`, `./${source}/${domain}/js/${entry === 'preloader' ? 'preloader' : entry === 'app' ? 'app' : entry === 'framework' ? 'framework' : 'library'}.js`);
+    });
 
+    // Platform-specific entries
     const platformEntries = {
         shopify: ['products', 'collections', 'collection-list', 'single-post', 'blogs', 'pages', 'search', 'lost', 'giftcard', 'cart', 'account', 'password'],
         wordpress: ['singlepost', 'blogs', 'pages', 'store', 'singleproduct', 'cart', 'checkout', 'account', 'lost'],
-        custom: ['pages']
+        custom: ['pages'],
+        storefront: ['home'],
+        aichannels: ['home', 'catalog', 'product', 'contact'],
     };
 
     if (platformEntries[platform]) {
@@ -44,67 +57,50 @@ function configurePlatformEntries() {
     }
 }
 
-function configureEncore() {
-    const domain = process.env.PROJECT_DOMAIN;
-    
-    Encore
-        .setOutputPath(`${process.env.PROJECT_DEST}/${domain}/assets`)
-        .copyFiles(
-            {
-                from: `./${process.env.PROJECT_SOURCE}/${domain}/images`,
-                pattern: /\.(png|jpg|jpeg|svg|JPG)$/,
-                to: 'images/[path][name].[ext]'
-            },
-            {
-                from: `./${process.env.PROJECT_SOURCE}/${domain}/fonts`,
-                pattern: /\.(ttf|eot|woff|svg|woff2)$/,
-                to: 'fonts/[path][name].[ext]'
-            }
-        )
-        .setPublicPath('/assets')
-        .enableSassLoader(options => { options.api = 'modern-compiler'; })
-        .enablePostCssLoader(options => {
-            options.postcssOptions = { config: new URL('./postcss.config.js', import.meta.url).pathname };
-        })
-        .disableSingleRuntimeChunk()
-        .configureBabel(configureBabel)
-        .configureBabelPresetEnv(configureBabelPresetEnv)
-        .enableBuildNotifications()
-        .enableSourceMaps(!isProduction);
-
-    configurePlatformEntries();
-}
-
+/**
+ * Babel Configuration
+ * Optimized for modern browsers - no unnecessary transforms
+ */
 function configureBabel(config) {
-    // Only include plugins for features not supported by target browsers
-    // Removed Baseline features: optional-chaining, nullish-coalescing, logical-assignment, class-properties
-    config.plugins.push(
-        '@babel/plugin-transform-runtime'
-    );
+    // Only essential plugin for runtime helpers
+    config.plugins.push('@babel/plugin-transform-runtime');
 }
 
+/**
+ * Babel Preset Environment Configuration
+ * Targets modern browsers with ES2025 support
+ */
 function configureBabelPresetEnv(config) {
     Object.assign(config, {
-        // Disable polyfills for modern browsers - they support ES6+ natively
-        // preset-env will automatically exclude Baseline features based on targets
-        useBuiltIns: false,
-        // Enable bugfix transforms for better compatibility
-        bugfixes: true,
-        // Include shipped proposals (features already in browsers)
-        shippedProposals: true,
+        useBuiltIns: false,      // Modern browsers don't need polyfills
+        bugfixes: true,          // Enable bugfix transforms
+        shippedProposals: true,  // Include shipped proposals
+        modules: 'auto',
         targets: {
-            browsers: ['last 2 versions', 'Chrome >= 120', 'Firefox >= 121', 'Safari >= 17', 'Edge >= 120']
-        },
-        modules: 'auto'
+            browsers: [
+                'last 2 versions',
+                'Chrome >= 120',
+                'Firefox >= 121',
+                'Safari >= 17',
+                'Edge >= 120',
+                'iOS >= 17',
+                'Android >= 14',
+                'not dead'
+            ]
+        }
     });
 }
 
+/**
+ * Clean Output Directory
+ * Removes all contents from the build directory
+ */
 function cleanOutputDirectory() {
     const outputPath = `${process.env.PROJECT_DEST}/${process.env.PROJECT_DOMAIN}/assets`;
     
     if (!fs.existsSync(outputPath)) return;
     
-    function removeDirectoryContents(dirPath) {
+    const removeDirectoryContents = (dirPath) => {
         const files = fs.readdirSync(dirPath);
         for (const file of files) {
             const filePath = path.join(dirPath, file);
@@ -117,19 +113,72 @@ function cleanOutputDirectory() {
                 fs.unlinkSync(filePath);
             }
         }
-    }
+    };
     
     removeDirectoryContents(outputPath);
 }
 
+/**
+ * Configure Encore Base Settings
+ */
+function configureEncore() {
+    const domain = process.env.PROJECT_DOMAIN;
+    const source = process.env.PROJECT_SOURCE;
+    const dest = process.env.PROJECT_DEST;
+
+    Encore
+        .setOutputPath(`${dest}/${domain}/assets`)
+        .setPublicPath('/assets')
+        .enableSassLoader(options => { 
+            options.api = 'modern-compiler'; 
+        })
+        .enablePostCssLoader(options => {
+            options.postcssOptions = { 
+                config: new URL('./postcss.config.js', import.meta.url).pathname 
+            };
+        })
+        .disableSingleRuntimeChunk()
+        .configureBabel(configureBabel)
+        .configureBabelPresetEnv(configureBabelPresetEnv);
+
+    // Copy static assets
+    Encore.copyFiles(
+        {
+            from: `./${source}/${domain}/images`,
+            pattern: /\.(png|jpg|jpeg|svg|JPG)$/,
+            to: 'images/[path][name].[ext]'
+        },
+        {
+            from: `./${source}/${domain}/fonts`,
+            pattern: /\.(ttf|eot|woff|svg|woff2)$/,
+            to: 'fonts/[path][name].[ext]'
+        }
+    );
+
+    // Development-only features
+    if (!isProduction) {
+        Encore
+            .enableSourceMaps(true)
+            .enableBuildNotifications();
+    }
+
+    configurePlatformEntries();
+}
+
+// Initialize configuration
 configureEnvironment();
 configureEncore();
 
-if (!isDevServer) cleanOutputDirectory();
+// Clean output directory before build (not in dev-server mode)
+if (!isDevServer) {
+    cleanOutputDirectory();
+}
 
+// Get webpack config
 const webpackConfig = Encore.getWebpackConfig();
 const domain = process.env.PROJECT_DOMAIN || 'local';
 
+// Output configuration
 webpackConfig.output = {
     ...webpackConfig.output,
     filename: '[name].js',
@@ -148,20 +197,25 @@ webpackConfig.output = {
     }
 };
 
+// Enable modern JS features
 webpackConfig.experiments = {
     ...webpackConfig.experiments,
     topLevelAwait: true,
     outputModule: false
 };
 
+// Remove unnecessary plugins
 webpackConfig.plugins = webpackConfig.plugins.filter(
     plugin => plugin.constructor.name !== 'WebpackManifestPlugin'
 );
 
+// Optimization settings
 webpackConfig.optimization = {
     ...webpackConfig.optimization,
     minimize: isProduction,
     
+    // Production: no code splitting for simpler deployment
+    // Development: enable code splitting for faster rebuilds
     splitChunks: isProduction ? false : {
         chunks: 'all',
         cacheGroups: {
@@ -169,7 +223,8 @@ webpackConfig.optimization = {
                 test: /[\\/]node_modules[\\/]/,
                 name: 'vendors',
                 chunks: 'all',
-                priority: 10
+                priority: 10,
+                reuseExistingChunk: true
             },
             common: {
                 name: 'common',
@@ -179,16 +234,27 @@ webpackConfig.optimization = {
                 reuseExistingChunk: true
             }
         }
-    }
+    },
+    
+    // Remove unused exports
+    usedExports: isProduction,
+    
+    // Side effects optimization
+    sideEffects: isProduction
 };
 
+// Development server configuration
 if (!isProduction) {
     webpackConfig.devtool = 'eval-source-map';
     webpackConfig.mode = 'development';
     
     webpackConfig.devServer = {
         ...webpackConfig.devServer,
-        static: [{ directory: path.join(__dirname, 'preview', domain), publicPath: '/', watch: true }],
+        static: [{ 
+            directory: path.join(__dirname, 'preview', domain), 
+            publicPath: '/', 
+            watch: true 
+        }],
         hot: false,
         liveReload: true,
         watchFiles: [`preview/${domain}/**/*`],
@@ -196,10 +262,25 @@ if (!isProduction) {
         compress: true,
         port: 8080,
         headers: { 'Access-Control-Allow-Origin': '*' },
-        devMiddleware: { writeToDisk: true, publicPath: '/assets/' }
+        devMiddleware: { 
+            writeToDisk: true, 
+            publicPath: '/assets/' 
+        }
+    };
+} else {
+    // Production-specific settings
+    webpackConfig.mode = 'production';
+    webpackConfig.devtool = false;  // No source maps in production
+    
+    // Performance hints for production builds
+    webpackConfig.performance = {
+        hints: 'warning',
+        maxEntrypointSize: 250000,    // 250KB
+        maxAssetSize: 250000          // 250KB
     };
 }
 
+// Resolve fallbacks for browser compatibility
 webpackConfig.resolve = {
     ...webpackConfig.resolve,
     fallback: {
@@ -213,9 +294,12 @@ webpackConfig.resolve = {
     }
 };
 
+// Clean output plugin for non-dev-server builds
 if (!isDevServer) {
     webpackConfig.plugins.push({
-        apply: (compiler) => compiler.hooks.beforeRun.tap('CleanOutputPlugin', cleanOutputDirectory)
+        apply: (compiler) => {
+            compiler.hooks.beforeRun.tap('CleanOutputPlugin', cleanOutputDirectory);
+        }
     });
 }
 

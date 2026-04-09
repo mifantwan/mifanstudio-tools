@@ -6,16 +6,19 @@
         "http://localhost:8080/assets/mifan-api-preloader.js"
       ]
     },
-    "mifan-api-apps": {
+    "mifan-api-app": {
       "js": [
         "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/mifan-api-apps.js"
+        "http://localhost:8080/assets/mifan-api-app.js"
+      ],
+      "css": [
+        "http://localhost:8080/assets/mifan-api-app.css"
       ]
     },
-    "mifan-api-frameworks": {
+    "mifan-api-framework": {
       "js": [
         "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/mifan-api-frameworks.js"
+        "http://localhost:8080/assets/mifan-api-framework.js"
       ]
     },
     "mifan-api-library": {
