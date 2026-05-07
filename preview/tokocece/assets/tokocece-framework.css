@@ -6,7 +6,7 @@ html, body {
   color: var(--color-text);
 }
 html p strong, html p b, html h1 strong, html h1 b, html h2 strong, html h2 b, html h3 strong, html h3 b, html h4 strong, html h4 b, html h5 strong, html h5 b, html h6 strong, html h6 b, body p strong, body p b, body h1 strong, body h1 b, body h2 strong, body h2 b, body h3 strong, body h3 b, body h4 strong, body h4 b, body h5 strong, body h5 b, body h6 strong, body h6 b {
-  color: var(--color-text-bold);
+  color: var(--color-text);
 }
 
 html, body {
@@ -63,7 +63,38 @@ html p strong, html p b, html h1 strong, html h1 b, html h2 strong, html h2 b, h
     font-size: var(--base-small);
   }
 }
-#tokocece-apps {
-  min-height: 100dvh;
-  width: 100dvw;
+.container {
+  max-width: calc(var(--space-full) - var(--space-section) * 2);
+}
+
+.container-desktop {
+  max-width: calc(var(--space-desktop-u) - var(--space-section) * 2);
+}
+
+.container-tablet {
+  max-width: calc(var(--space-tablet-u) - var(--space-section) * 2);
+}
+
+.container-phone {
+  max-width: calc(var(--space-phone-u) - var(--space-section) * 2);
+}
+
+.container,
+.container-desktop,
+.container-tablet,
+.container-phone {
+  margin-inline: auto;
+  padding-inline: var(--space-section);
+}
+
+section {
+  padding-block: var(--space-section);
+}
+
+section.small {
+  padding-block: calc(var(--space-section) * 0.5);
+}
+
+section.large {
+  padding-block: calc(var(--space-section) * var(--font-body-lineheight));
 }
