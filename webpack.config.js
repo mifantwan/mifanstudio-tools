@@ -53,9 +53,12 @@ Encore.setOutputPath(path.join(output, 'assets'))
     .enablePostCssLoader()
     .configureBabel(config => { config.plugins.push('@babel/plugin-transform-runtime'); });
 
+const wireframePreview = output === path.join(root, 'preview', 'tokocece');
 const layered = domain === 'mifan-my' && platform === 'default';
 const layers = ['tokens', 'elements', 'components', 'sections', 'pages'];
-if (layered) {
+if (wireframePreview) {
+    Encore.addStyleEntry('tokocece-home', path.join(output, 'docs/pages/home.css'));
+} else if (layered) {
     for (const layer of layers) {
         const name = domain + '-' + layer;
         const style = path.join(input, 'sass', layer + '.sass');
@@ -110,7 +113,29 @@ if (layered) {
 } else if (config.entry[tokenEntry]) {
     config.entry = { [tokenEntry]: config.entry[tokenEntry], ...config.entry };
 }
-if (path.dirname(output) === path.join(root, 'preview')) {
+if (wireframePreview) {
+    if (production) config.output.publicPath = 'auto';
+    // Keep the root preview in sync with the editable docs sample.
+    const source = path.join(output, 'docs/pages/index.html');
+    const target = path.join(output, 'index.html');
+    config.plugins.push({
+        apply(compiler) {
+            compiler.hooks.afterCompile.tap('TokocecePreview', compilation => {
+                compilation.fileDependencies.add(source);
+            });
+            compiler.hooks.afterEmit.tap('TokocecePreview', compilation => {
+                if (compilation.errors.length) return;
+                const html = fs.readFileSync(source, 'utf8')
+                    .replace('href="home.css"', 'href="assets/tokocece-home.css"')
+                    .replaceAll('href="../pages/', 'href="docs/pages/')
+                    .replaceAll('src="../', 'src="docs/');
+                if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== html) {
+                    fs.writeFileSync(target, html);
+                }
+            });
+        }
+    });
+} else if (path.dirname(output) === path.join(root, 'preview')) {
     config.plugins.push(previewIndex(output, domain));
 }
 config.cache = {

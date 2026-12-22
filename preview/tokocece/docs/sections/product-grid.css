@@ -1,0 +1,13 @@
+.tc-product-grid {
+  font-family: var(--tc-font);
+  border-radius: var(--tc-radius);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--tc-md);
+  max-width: var(--tc-width);
+}
+.tc-product-grid > h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--tc-heading);
+}

@@ -1,281 +1,514 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tokocece | home</title>
-    <!-- Development -->
-    <!-- Preloader -->
-    <link rel="stylesheet" href="assets/tokocece-preloader.css">
-    <script src="assets/tokocece-preloader.js"></script>
-    <!-- Global Assets -->
-    <link rel="stylesheet" href="assets/tokocece-app.css">
-    <link rel="stylesheet" href="assets/tokocece-framework.css">
-    <link rel="stylesheet" href="assets/tokocece-library.css">
-    <script src="assets/tokocece-app.js"></script>
-    <script src="assets/tokocece-framework.js"></script>
-    <script src="assets/tokocece-library.js"></script>
-    <!-- Specific Assets -->
-    <script src="assets/tokocece-home.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Toko Cece berkantor pusat di Malang dan melayani semua kota di Indonesia. Belanja laptop, komponen PC, elektronik, dan aksesori atau gunakan layanan cek COD, titip cari, dan rakit PC.">
+  <title>Toko Cece Indonesia | Komputer, Komponen PC, Elektronik &amp; Aksesori</title>
+  <link rel="stylesheet" href="assets/tokocece-home.css">
+  <script defer src="docs/pages/home.js"></script>
+  <script defer src="docs/components/announcement.js"></script>
+  <script defer src="docs/components/cart-drawer.js"></script>
+  <script defer src="docs/components/mega-menu.js"></script>
+  <script defer src="docs/sections/brands.js"></script>
+  <script defer src="docs/sections/footer.js"></script>
 </head>
 <body>
-    <div id="tokocece-preloader"></div>
-    <div id="tokocece-announcements"></div>
-    <div id="tokocece-navs"></div>
-    <div id="tokocece-side-left" ></div>
-    <div id="tokocece-side-right"></div>
-    <div id="tokocece-apps">
-        <header>
-            
-        </header>
-        <main>
-            <div class="container-desktop">
-                <section class="products-grid">
-                    <div class="single-product">
-                        <div class="title">
-                            <p>Macbook Pro M1 16"</p>
-                            <p><small>16GB RAM, 256GB Storage</small></p>
-                        </div>
-                        <div class="image">
-                            <div class="price">
-                                <p><small><s>Rp.11.500.000,-</s></small></p>
-                                <p><strong>Rp.11.000.000,-</strong></p>
-                            </div>
-                            <div>
-                                <img
-                                    src="https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png"
-                                    srcset="
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_360/v1776842702/tokocece/macbook-pro.png 360w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png 720w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_1080/v1776842702/tokocece/macbook-pro.png 1080w
-                                    "
-                                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                                    width="720"
-                                    height="720"
-                                    loading="lazy"
-                                    decoding="async"
-                                    fetchpriority="low"
-                                    alt="Macbook Pro M1 16"
-                                >
-                            </div>
-                        </div>
-                        <div class="actions">
-                            <a href="#">
-                                <svg width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 12V15M12 9H12.01M21.0039 12C21.0039 16.9706 16.9745 21 12.0039 21C9.9675 21 3.00463 21 3.00463 21C3.00463 21 4.56382 17.2561 3.93982 16.0008C3.34076 14.7956 3.00391 13.4372 3.00391 12C3.00391 7.02944 7.03334 3 12.0039 3C16.9745 3 21.0039 7.02944 21.0039 12Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <p>info</p>
-                            </a>
-                            <button>
-                                <p>
-                                    <strong>pesan</strong>
-                                </p>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="single-product">
-                        <div class="title">
-                            <p>Macbook Pro M1 16"</p>
-                            <p><small>16GB RAM, 256GB Storage</small></p>
-                        </div>
-                        <div class="image">
-                            <div class="price">
-                                <p><small><s>Rp.11.500.000,-</s></small></p>
-                                <p><strong>Rp.11.000.000,-</strong></p>
-                            </div>
-                            <div>
-                                <img
-                                    src="https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png"
-                                    srcset="
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_360/v1776842702/tokocece/macbook-pro.png 360w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png 720w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_1080/v1776842702/tokocece/macbook-pro.png 1080w
-                                    "
-                                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                                    width="720"
-                                    height="720"
-                                    loading="lazy"
-                                    decoding="async"
-                                    fetchpriority="low"
-                                    alt="Macbook Pro M1 16"
-                                >
-                            </div>
-                        </div>
-                        <div class="actions">
-                            <a href="#">
-                                <svg width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 12V15M12 9H12.01M21.0039 12C21.0039 16.9706 16.9745 21 12.0039 21C9.9675 21 3.00463 21 3.00463 21C3.00463 21 4.56382 17.2561 3.93982 16.0008C3.34076 14.7956 3.00391 13.4372 3.00391 12C3.00391 7.02944 7.03334 3 12.0039 3C16.9745 3 21.0039 7.02944 21.0039 12Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <p>info</p>
-                            </a>
-                            <button>
-                                <p>
-                                    <strong>pesan</strong>
-                                </p>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="single-product">
-                        <div class="title">
-                            <p>Macbook Pro M1 16"</p>
-                            <p><small>16GB RAM, 256GB Storage</small></p>
-                        </div>
-                        <div class="image">
-                            <div class="price">
-                                <p><small><s>Rp.11.500.000,-</s></small></p>
-                                <p><strong>Rp.11.000.000,-</strong></p>
-                            </div>
-                            <div>
-                                <img
-                                    src="https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png"
-                                    srcset="
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_360/v1776842702/tokocece/macbook-pro.png 360w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png 720w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_1080/v1776842702/tokocece/macbook-pro.png 1080w
-                                    "
-                                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                                    width="720"
-                                    height="720"
-                                    loading="lazy"
-                                    decoding="async"
-                                    fetchpriority="low"
-                                    alt="Macbook Pro M1 16"
-                                >
-                            </div>
-                        </div>
-                        <div class="actions">
-                            <a href="#">
-                                <svg width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 12V15M12 9H12.01M21.0039 12C21.0039 16.9706 16.9745 21 12.0039 21C9.9675 21 3.00463 21 3.00463 21C3.00463 21 4.56382 17.2561 3.93982 16.0008C3.34076 14.7956 3.00391 13.4372 3.00391 12C3.00391 7.02944 7.03334 3 12.0039 3C16.9745 3 21.0039 7.02944 21.0039 12Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <p>info</p>
-                            </a>
-                            <button>
-                                <p>
-                                    <strong>pesan</strong>
-                                </p>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="single-product">
-                        <div class="title">
-                            <p>Macbook Pro M1 16"</p>
-                            <p><small>16GB RAM, 256GB Storage</small></p>
-                        </div>
-                        <div class="image">
-                            <div class="price">
-                                <p><small><s>Rp.11.500.000,-</s></small></p>
-                                <p><strong>Rp.11.000.000,-</strong></p>
-                            </div>
-                            <div>
-                                <img
-                                    src="https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png"
-                                    srcset="
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_360/v1776842702/tokocece/macbook-pro.png 360w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png 720w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_1080/v1776842702/tokocece/macbook-pro.png 1080w
-                                    "
-                                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                                    width="720"
-                                    height="720"
-                                    loading="lazy"
-                                    decoding="async"
-                                    fetchpriority="low"
-                                    alt="Macbook Pro M1 16"
-                                >
-                            </div>
-                        </div>
-                        <div class="actions">
-                            <a href="#">
-                                <svg width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 12V15M12 9H12.01M21.0039 12C21.0039 16.9706 16.9745 21 12.0039 21C9.9675 21 3.00463 21 3.00463 21C3.00463 21 4.56382 17.2561 3.93982 16.0008C3.34076 14.7956 3.00391 13.4372 3.00391 12C3.00391 7.02944 7.03334 3 12.0039 3C16.9745 3 21.0039 7.02944 21.0039 12Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <p>info</p>
-                            </a>
-                            <button>
-                                <p>
-                                    <strong>pesan</strong>
-                                </p>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="single-product">
-                        <div class="title">
-                            <p>Macbook Pro M1 16"</p>
-                            <p><small>16GB RAM, 256GB Storage</small></p>
-                        </div>
-                        <div class="image">
-                            <div class="price">
-                                <p><small><s>Rp.11.500.000,-</s></small></p>
-                                <p><strong>Rp.11.000.000,-</strong></p>
-                            </div>
-                            <div>
-                                <img
-                                    src="https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png"
-                                    srcset="
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_360/v1776842702/tokocece/macbook-pro.png 360w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_720/v1776842702/tokocece/macbook-pro.png 720w,
-                                        https://res.cloudinary.com/mifan-studio/image/upload/f_auto,q_auto,dpr_auto,c_fill,g_auto,ar_1:1,w_1080/v1776842702/tokocece/macbook-pro.png 1080w
-                                    "
-                                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                                    width="720"
-                                    height="720"
-                                    loading="lazy"
-                                    decoding="async"
-                                    fetchpriority="low"
-                                    alt="SKU-001"
-                                >
-                            </div>
-                        </div>
-                        <div class="actions">
-                            <a href="#">
-                                <svg width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 12V15M12 9H12.01M21.0039 12C21.0039 16.9706 16.9745 21 12.0039 21C9.9675 21 3.00463 21 3.00463 21C3.00463 21 4.56382 17.2561 3.93982 16.0008C3.34076 14.7956 3.00391 13.4372 3.00391 12C3.00391 7.02944 7.03334 3 12.0039 3C16.9745 3 21.0039 7.02944 21.0039 12Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <p>info</p>
-                            </a>
-                            <button
-                                type="button"
-                                class="wa-order"
-                                onclick="
-                                    const product = this.closest('.single-product');
-                                    const img = product ? product.querySelector('.image img') : null;
-                                    const sku = img ? img.alt : '';
-                                    const productTitle = product ? product.querySelector('.title p')?.innerText || '' : '';
-                                    const imageSource = img ? (img.currentSrc || img.getAttribute('src') || '') : '';
-                                    const imgUrl = imageSource
-                                        ? (/^https?:\/\//i.test(imageSource)
-                                            ? imageSource
-                                            : window.location.origin + (imageSource.startsWith('/') ? imageSource : '/' + imageSource))
-                                        : '';
-                                    const text = encodeURIComponent(
-                                        `Halo, saya ingin pesan:\n\nProduk: ${productTitle}\nSKU: ${sku}${imgUrl ? `\n\nGambar:\n${imgUrl}` : ''}\n\nApakah masih tersedia?`
-                                    );
-                                    window.open('https://wa.me/6281372441985?text=' + text, '_blank', 'noopener');
-                                "
-                            >
-                                <p>
-                                    <strong>pesan</strong>
-                                </p>
-                            </button>
-                  
-                        </div>
-                    </div>
-
-                </section>
-            </div>
-        </main>
-        <footer>
-            <div class="container-desktop">
-                <section class="small">
-                    <small>Dikelola oleh <a href="https://www.linkedin.com/in/mifantwan" target="_blank">Mifan Studio. 2026</a></small>
-                </section>
-            </div>
-        </footer>
+  <div class="tc-announcement tc-container" role="region" aria-label="Pengumuman">
+    <div class="tc-announcement-track">
+      <span>Kami melayani semua kota di Indonesia · Cek COD di kotamu · Garansi 7 hari untuk stok Toko Cece</span>
     </div>
+  </div>
+  <header class="tc-container">
+    <div class="brand"><img src="docs/brand/tokocece.jpg" width="44" height="44" alt="">Toko Cece</div>
+    <nav aria-label="Utama" class="tc-mega">
+      <button type="button" class="tc-mega-trigger" aria-expanded="false" aria-controls="menu-belanja">Belanja<img class="tc-icon" src="docs/icons/down.svg" width="24" height="24" alt=""></button>
+      <button type="button" class="tc-mega-trigger" aria-expanded="false" aria-controls="menu-kategori">Kategori<img class="tc-icon" src="docs/icons/down.svg" width="24" height="24" alt=""></button>
+      <button type="button" class="tc-mega-trigger" aria-expanded="false" aria-controls="menu-layanan">Layanan<img class="tc-icon" src="docs/icons/down.svg" width="24" height="24" alt=""></button>
+      <span>Artikel</span><span>Rakit PC</span>
+      <section class="tc-mega-panel" id="menu-belanja" aria-labelledby="title-rekomendasi" hidden>
+        <div class="tc-mega-top">
+          <div><small>Pilihan untukmu</small><h2 id="title-rekomendasi">Belanja</h2></div>
+          <button type="button" class="tc-mega-close" aria-label="Tutup menu Belanja">×</button>
+        </div>
+        <div class="tc-mega-columns">
+          <section>
+            <h3>Laptop & komputer</h3>
+            <ul><li>Laptop bekas</li><li>MacBook</li><li>Mini PC</li><li>Laptop layar sentuh</li></ul>
+          </section>
+          <section>
+            <h3>Merek dan seri</h3>
+            <ul><li>Apple</li><li>Lenovo ThinkPad</li><li>Dell Latitude</li><li>Dell Precision</li></ul>
+          </section>
+          <section>
+            <h3>Pilih sesuai kebutuhan</h3>
+            <ul><li>Kerja dan kuliah</li><li>Desain dan konten</li><li>Upgrade komputer</li><li>Rakit PC</li></ul>
+          </section>
+          <div class="tc-mega-feature">
+            <h3>Laptop dan Mini PC pilihan</h3>
+            <a href="#rekomendasi">Lihat rekomendasi →</a>
+          </div>
+        </div>
+      </section>
+      <section class="tc-mega-panel" id="menu-kategori" aria-labelledby="title-komponen" hidden>
+        <div class="tc-mega-top">
+          <div><small>Jelajahi katalog</small><h2 id="title-komponen">Kategori</h2></div>
+          <button type="button" class="tc-mega-close" aria-label="Tutup menu Kategori">×</button>
+        </div>
+        <div class="tc-mega-columns">
+          <section>
+            <h3>Komputer</h3>
+            <ul><li>Laptop</li><li>PC desktop</li><li>Mini PC</li><li>Monitor</li></ul>
+          </section>
+          <section>
+            <h3>Komponen PC</h3>
+            <ul><li>Prosesor</li><li>Motherboard</li><li>Kartu grafis</li><li>RAM</li><li>SSD & HDD</li><li>Pendingin dan casing</li></ul>
+          </section>
+          <section>
+            <h3>Elektronik & aksesori</h3>
+            <ul><li>Audio</li><li>Headphone</li><li>Keyboard</li><li>Mouse</li><li>Kabel dan adaptor</li></ul>
+          </section>
+          <div class="tc-mega-feature">
+            <h3>Pilih komponen PC</h3>
+            <a href="#komponen">Lihat komponen →</a>
+          </div>
+        </div>
+      </section>
+      <section class="tc-mega-panel" id="menu-layanan" aria-labelledby="title-panduan" hidden>
+        <div class="tc-mega-top">
+          <div><small>Layanan di seluruh Indonesia</small><h2 id="title-panduan">Layanan</h2></div>
+          <button type="button" class="tc-mega-close" aria-label="Tutup menu Layanan">×</button>
+        </div>
+        <div class="tc-mega-columns">
+          <section>
+            <h3>Bantuan memilih</h3>
+            <ul><li>Konsultasi gratis</li><li>Titip cari perangkat</li><li>Rakit PC</li></ul>
+          </section>
+          <section>
+            <h3>Pemeriksaan perangkat</h3>
+            <ul><li>Cek COD di kotamu</li><li>Standar pemeriksaan</li><li>Laporan pemeriksaan</li></ul>
+          </section>
+          <section>
+            <h3>Setelah belanja</h3>
+            <ul><li>Pengiriman ke seluruh Indonesia</li><li>Garansi toko</li><li>Pertanyaan umum</li></ul>
+          </section>
+          <div class="tc-mega-feature">
+            <h3>Panduan belanja</h3>
+            <a href="#panduan">Baca panduan →</a>
+          </div>
+        </div>
+      </section>
+    </nav>
+    <div class="actions">
+      <span class="location"><img class="tc-icon" src="docs/icons/pin.svg" width="24" height="24" alt="">Seluruh Indonesia</span>
+      <button class="account" disabled aria-label="Akun"><img class="tc-icon" src="docs/icons/user.svg" width="24" height="24" alt=""><span>Akun</span></button>
+      <button class="cart" type="button" aria-label="Keranjang belanja" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false">
+        <img class="tc-icon" src="docs/icons/cart.svg" width="24" height="24" alt="">
+        <span>Keranjang</span>
+      </button>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><img class="tc-icon" src="docs/icons/menu.svg" width="24" height="24" alt=""></button>
+    </div>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="Jelajahi beranda" hidden>
+      <a href="#rekomendasi">Rekomendasi</a>
+      <a href="#komponen">Komponen PC</a>
+      <a href="#layanan">Layanan di kotamu</a>
+      <a href="#panduan">Panduan belanja</a>
+    </nav>
+  </header>
+  <main class="tc-container">
+    <aside class="rail">
+      <section class="panel categories">
+        <h2 class="eyebrow">Belanja</h2>
+        <ul>
+        <li><img class="tc-icon" src="docs/icons/grid.svg" width="24" height="24" alt="">Semua kategori<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/laptop.svg" width="24" height="24" alt="">Laptop<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/desktop.svg" width="24" height="24" alt="">Komputer & PC<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/chip.svg" width="24" height="24" alt="">Prosesor<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/gpu.svg" width="24" height="24" alt="">Kartu grafis<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/motherboard.svg" width="24" height="24" alt="">Motherboard<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/ram.svg" width="24" height="24" alt="">RAM<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/disk.svg" width="24" height="24" alt="">SSD & HDD<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/monitor.svg" width="24" height="24" alt="">Monitor<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/phone.svg" width="24" height="24" alt="">Elektronik<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/headphones.svg" width="24" height="24" alt="">Audio<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/keyboard.svg" width="24" height="24" alt="">Aksesori<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        </ul>
+      </section>
+      <section class="consult">
+        <div class="service-title">
+          <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+          <h2>Konsultasi gratis</h2>
+        </div>
+        <p>Ceritakan kebutuhan dan anggaranmu. Kami bantu pilih perangkat yang cocok.</p>
+        <button disabled>Tanya tim kami</button>
+      </section>
+    </aside>
+    <section class="hero panel">
+      <small class="eyebrow">Untuk seluruh Indonesia</small>
+      <h1>Cari laptop atau<br><em>komponen PC?</em></h1>
+      <div class="search">
+        <img class="tc-icon" src="docs/icons/search.svg" width="24" height="24" alt=""><input disabled aria-label="Cari produk" placeholder="Cari perangkat…">
+        <span>Semua kategori <img class="tc-icon" src="docs/icons/down.svg" width="24" height="24" alt=""></span>
+        <button class="primary" disabled>Cari <img class="tc-icon" src="docs/icons/arrow.svg" width="24" height="24" alt=""></button>
+      </div>
+      <div class="popular"><b>Populer</b><span>ThinkPad</span><span>MacBook</span><span>Mini PC</span><span>RAM</span><span>SSD</span></div>
+    </section>
+    <section class="quick panel" id="layanan">
+      <h2 class="eyebrow">Layanan di kotamu</h2>
+      <ul>
+        <li><img class="tc-icon" src="docs/icons/shield.svg" width="24" height="24" alt="">Cek COD<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/search.svg" width="24" height="24" alt="">Titip cari<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/document.svg" width="24" height="24" alt="">Cek laporan<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+        <li><img class="tc-icon" src="docs/icons/box.svg" width="24" height="24" alt="">Pengiriman<img class="tc-icon" src="docs/icons/right.svg" width="24" height="24" alt=""></li>
+      </ul>
+    </section>
+    <section class="featured" id="rekomendasi">
+      <div class="section-head">
+        <h2>Rekomendasi</h2>
+        <a class="view-all" href="docs/pages/collection/index.html" aria-label="Lihat semua produk rekomendasi">Lihat semua <img class="tc-icon" src="docs/icons/arrow.svg" width="24" height="24" alt=""></a>
+        <button type="button" class="more" aria-controls="daftar-rekomendasi" aria-expanded="false">Lihat semua</button>
+      </div>
+      <div class="products swipe-row" id="daftar-rekomendasi" role="region" aria-label="Rekomendasi" tabindex="0">
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Garansi 7 hari</span>
+          <div class="tc-product-info">
+            <h3>MacBook Air M1</h3>
+            <small>8 GB RAM · 256 GB</small>
+            <strong class="tc-price">Rp 9.500.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,9</b> <span>(128 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Garansi 7 hari</span>
+          <div class="tc-product-info">
+            <h3>ThinkPad T14s Touch</h3>
+            <small>32 GB RAM · 256 GB</small>
+            <strong class="tc-price">Rp 8.500.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,8</b> <span>(86 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Garansi 7 hari</span>
+          <div class="tc-product-info">
+            <h3>Dell Latitude 7320</h3>
+            <small>16 GB RAM · 512 GB</small>
+            <strong class="tc-price">Rp 7.500.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,7</b> <span>(42 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Garansi 7 hari</span>
+          <div class="tc-product-info">
+            <h3>Mac mini M4</h3>
+            <small>16 GB RAM · 256 GB</small>
+            <strong class="tc-price">Rp 13.500.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,9</b> <span>(65 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <aside class="inspection">
+      <div class="service-title">
+        <img class="tc-icon" src="docs/icons/shield.svg" width="24" height="24" alt="">
+        <h2>Cek COD di kotamu</h2>
+      </div>
+      <p>Sebutkan kota dan jadwal COD. Kami bantu periksa laptop sebelum kamu bayar.</p>
+      <button disabled>Pilih jadwal <img class="tc-icon" src="docs/icons/arrow.svg" width="24" height="24" alt=""></button>
+    </aside>
+    <section class="parts" id="komponen">
+      <div class="section-head"><h2>Komponen PC</h2><a class="view-all" href="docs/pages/collection/category/index.html" aria-label="Lihat semua komponen PC">Lihat semua <img class="tc-icon" src="docs/icons/arrow.svg" width="24" height="24" alt=""></a>
+        <button type="button" class="more" aria-controls="daftar-komponen" aria-expanded="false">Lihat semua</button></div>
+      <div class="products swipe-row" id="daftar-komponen" role="region" aria-label="Komponen PC" tabindex="0">
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Harga acuan</span>
+          <div class="tc-product-info">
+            <h3>AMD Ryzen 5 5600G</h3>
+            <small>AM4 · Grafis terintegrasi</small>
+            <strong class="tc-price">Rp 2.000.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,8</b> <span>(94 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Harga acuan</span>
+          <div class="tc-product-info">
+            <h3>Intel Core i5-12400</h3>
+            <small>FCLGA1700 · iGPU</small>
+            <strong class="tc-price">Rp 3.000.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,9</b> <span>(72 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Prapesan</span>
+          <div class="tc-product-info">
+            <h3>Intel Core i9-10900X</h3>
+            <small>FCLGA2066 · HEDT</small>
+            <strong class="tc-price">Rp 5.000.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,7</b> <span>(18 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="tc-product-card" lang="id">
+          <div class="placeholder" aria-hidden="true"></div>
+          <span class="status">Prapesan</span>
+          <div class="tc-product-info">
+            <h3>Intel Core i9-10920X</h3>
+            <small>FCLGA2066 · HEDT</small>
+            <strong class="tc-price">Rp 6.000.000</strong>
+            <div class="tc-rating">
+              <img src="docs/icons/star.svg" width="16" height="16" alt="Nilai">
+              <b>4,8</b> <span>(24 ulasan)</span>
+            </div>
+            <div class="tc-product-actions">
+              <button type="button" class="tc-purchase" disabled>Beli</button>
+              <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
+                <img class="tc-icon" src="docs/icons/chat.svg" width="24" height="24" alt="">
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <aside class="builder">
+      <small class="eyebrow">Rakit PC</small>
+      <h2>Rakit PC sesuai anggaran</h2>
+      <p>Pilih komponen dan lihat perkiraan total biaya rakitanmu.</p>
+      <button disabled>Mulai rakit <img class="tc-icon" src="docs/icons/arrow.svg" width="24" height="24" alt=""></button>
+    </aside>
+    <section class="guides" id="panduan">
+      <div class="section-head"><h2>Panduan belanja</h2><a class="view-all" href="docs/pages/blogs/index.html" aria-label="Lihat semua panduan belanja">Lihat semua <img class="tc-icon" src="docs/icons/arrow.svg" width="24" height="24" alt=""></a>
+        <button type="button" class="more" aria-controls="daftar-panduan" aria-expanded="false">Lihat semua</button></div>
+      <div class="stories swipe-row" id="daftar-panduan" role="region" aria-label="Panduan belanja" tabindex="0">
+        <article class="panel">
+          <div class="placeholder" aria-hidden="true"></div>
+          <small>Perangkat keras · 5 menit baca</small>
+          <h3>Apa yang perlu kamu tahu sebelum memilih laptop RTX 3050 untuk Blender?</h3>
+        </article>
+        <article class="panel">
+          <div class="placeholder" aria-hidden="true"></div>
+          <small>Perangkat keras · 4 menit baca</small>
+          <h3>Cara membandingkan harga dan kondisi laptop bekas di Toko Cece</h3>
+        </article>
+        <article class="panel">
+          <div class="placeholder" aria-hidden="true"></div>
+          <small>Perangkat keras · 4 menit baca</small>
+          <h3>Kenapa hasil pemeriksaan penting saat membeli perangkat bekas?</h3>
+        </article>
+      </div>
+    </section>
+  </main>
+<section class="tc-brands tc-container" lang="id" aria-label="Merek pilihan">
+  <div class="tc-brands-head">
+    <h2>Merek pilihan</h2>
+    <button type="button" hidden>Jeda</button>
+  </div>
+  <div class="tc-brands-window">
+    <div class="tc-brands-track">
+      <ul>
+        <li><img class="word" src="docs/brand/logos/asus.svg" alt="ASUS" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/apple.svg" alt="Apple" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/lenovo.svg" alt="Lenovo" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/dell.svg" alt="Dell" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/acer.svg" alt="Acer" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/hp.svg" alt="HP" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/intel.svg" alt="Intel" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/amd.svg" alt="AMD" width="64" height="64"></li>
+        <li><img class="compact" src="docs/brand/logos/nvidia.svg" alt="NVIDIA" width="64" height="64"></li>
+        <li><img class="compact" src="docs/brand/logos/msi.svg" alt="MSI" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/samsung.svg" alt="Samsung" width="64" height="64"></li>
+        <li><img class="compact" src="docs/brand/logos/logitech.svg" alt="Logitech" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/alienware.svg" alt="Alienware" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/corsair.svg" alt="Corsair" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/kingstontechnology.svg" alt="Kingston Technology" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/sandisk.svg" alt="SanDisk" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/seagate.svg" alt="Seagate" width="64" height="64"></li>
+        <li><img class="compact" src="docs/brand/logos/westerndigital.svg" alt="Western Digital" width="64" height="64"></li>
+        <li><img class="compact" src="docs/brand/logos/coolermaster.svg" alt="Cooler Master" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/hyperx.svg" alt="HyperX" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/razer.svg" alt="Razer" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/steelseries.svg" alt="Steelseries" width="64" height="64"></li>
+        <li><img class="compact" src="docs/brand/logos/lg.svg" alt="LG" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/sony.svg" alt="Sony" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/epson.svg" alt="Epson" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/tplink.svg" alt="TP-Link" width="64" height="64"></li>
+        <li><img class="word" src="docs/brand/logos/mikrotik.svg" alt="MikroTik" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/ubiquiti.svg" alt="Ubiquiti" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/xiaomi.svg" alt="Xiaomi" width="64" height="64"></li>
+        <li><img class="symbol" src="docs/brand/logos/jbl.svg" alt="JBL" width="64" height="64"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer class="tc-footer tc-container" lang="id">
+  <div class="tc-footer-layout">
+    <div class="tc-footer-profile">
+      <div class="tc-footer-brand">
+        <img src="docs/brand/tokocece.jpg" alt="" width="48" height="48">
+        <div>Toko Cece<p>Melayani semua kota di Indonesia.</p></div>
+      </div>
+      <address>
+        <strong>Kantor pusat</strong>
+        Perum Graha Mulia Blok I No. 5,
+        Malang, Jawa Timur
+      </address>
+    </div>
+    <section>
+      <h2>
+        <span>Belanja</span>
+        <button type="button" aria-controls="footer-shop" aria-expanded="false">Belanja</button>
+      </h2>
+      <ul id="footer-shop">
+        <li>Laptop &amp; PC</li>
+        <li>Komponen PC</li>
+        <li>Elektronik</li>
+        <li>Aksesori</li>
+      </ul>
+    </section>
+    <section>
+      <h2>
+        <span>Layanan</span>
+        <button type="button" aria-controls="footer-services" aria-expanded="false">Layanan</button>
+      </h2>
+      <ul id="footer-services">
+        <li>Konsultasi gratis</li>
+        <li>Titip cari</li>
+        <li>Cek COD</li>
+        <li>Rakit PC</li>
+      </ul>
+    </section>
+    <section>
+      <h2>
+        <span>Bantuan</span>
+        <button type="button" aria-controls="footer-help" aria-expanded="false">Bantuan</button>
+      </h2>
+      <ul id="footer-help">
+        <li>Pertanyaan umum</li>
+        <li>Cek laporan</li>
+        <li>Garansi toko</li>
+        <li>Pengiriman</li>
+      </ul>
+    </section>
+    <section>
+      <h2>
+        <span>Tentang kami</span>
+        <button type="button" aria-controls="footer-about" aria-expanded="false">Tentang kami</button>
+      </h2>
+      <ul id="footer-about">
+        <li>Profil Toko Cece</li>
+        <li>Kemitraan</li>
+        <li>Standar pemeriksaan</li>
+        <li>Panduan belanja</li>
+      </ul>
+    </section>
+  </div>
+  <div class="tc-footer-legal">
+    <span>© 2026 Toko Cece</span>
+    <span>Syarat dan ketentuan</span>
+    <span>Kebijakan privasi</span>
+  </div>
+</footer>
+<dialog id="cart-drawer" class="tc-cart" aria-labelledby="cart-title" lang="id">
+  <div class="tc-cart-top">
+    <h2 id="cart-title">
+      <img class="tc-icon" src="docs/icons/cart.svg" width="24" height="24" alt="">
+      Keranjang <span>2 produk</span>
+    </h2>
+    <button type="button" data-cart-close aria-label="Tutup keranjang" autofocus>×</button>
+  </div>
+  <div class="tc-cart-items" role="region" aria-label="Daftar produk" tabindex="0">
+    <article>
+      <div class="tc-cart-image" aria-hidden="true"></div>
+      <div>
+        <h3>MacBook Air M1</h3>
+        <small>8 GB RAM · 256 GB</small>
+        <div class="tc-cart-row"><strong>Rp 9.500.000</strong><span>1 unit</span></div>
+      </div>
+    </article>
+    <article>
+      <div class="tc-cart-image" aria-hidden="true"></div>
+      <div>
+        <h3>AMD Ryzen 5 5600G</h3>
+        <small>AM4 · Grafis terintegrasi</small>
+        <div class="tc-cart-row"><strong>Rp 2.000.000</strong><span>1 unit</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="tc-cart-summary">
+    <div class="tc-cart-row"><span>Subtotal</span><strong>Rp 11.500.000</strong></div>
+    <small>Belum termasuk ongkir.</small>
+    <div class="tc-cart-actions">
+      <button type="button" data-cart-close>Lanjut belanja</button>
+      <button type="button" class="tc-purchase" disabled>Checkout</button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

@@ -1,63 +1,8 @@
 {
   "entrypoints": {
-    "tokocece-preloader": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-preloader.js"
-      ],
-      "css": [
-        "http://localhost:8080/assets/tokocece-preloader.css"
-      ]
-    },
-    "tokocece-app": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-app.js"
-      ],
-      "css": [
-        "http://localhost:8080/assets/tokocece-app.css"
-      ]
-    },
-    "tokocece-framework": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-framework.js"
-      ],
-      "css": [
-        "http://localhost:8080/assets/tokocece-framework.css"
-      ]
-    },
-    "tokocece-library": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-library.js"
-      ],
-      "css": [
-        "http://localhost:8080/assets/tokocece-library.css"
-      ]
-    },
     "tokocece-home": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-home.js"
-      ]
-    },
-    "tokocece-catalog": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-catalog.js"
-      ]
-    },
-    "tokocece-product": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-product.js"
-      ]
-    },
-    "tokocece-contact": {
-      "js": [
-        "http://localhost:8080/assets/vendors.js",
-        "http://localhost:8080/assets/tokocece-contact.js"
+      "css": [
+        "/assets/tokocece-home.css"
       ]
     }
   }

@@ -1,0 +1,17 @@
+.tc-button {
+  font-family: var(--tc-font);
+  border-radius: var(--tc-radius);
+  background: var(--tc-action);
+  color: var(--tc-on-action);
+  padding: var(--tc-sm) var(--tc-md);
+  min-height: var(--tc-control);
+  border: 0;
+  cursor: pointer;
+}
+
+.primary, .tc-purchase {
+  background: var(--tc-cta);
+  color: var(--tc-on-cta);
+  font-weight: 800;
+}
+.primary .tc-icon { filter: brightness(0) invert(1); }

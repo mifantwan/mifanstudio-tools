@@ -1,0 +1,17 @@
+:root {
+  --tc-radius: 8px;
+  /* Fluid from the smallest supported viewport (320px), with no desktop cap. */
+  --tc-width: 100%;
+  --tc-gutter: clamp(16px, 2vw, 32px);
+  --tc-control: 44px;
+}
+
+body {
+  margin: 0;
+}
+
+.tc-container {
+  box-sizing: border-box;
+  width: var(--tc-width);
+  padding-inline: var(--tc-gutter);
+}

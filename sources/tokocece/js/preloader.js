@@ -1,1 +1,1 @@
-import "../sass/preloader.sass"
+import '../sass/preloader.sass'
