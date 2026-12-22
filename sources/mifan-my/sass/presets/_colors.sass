@@ -1,0 +1,40 @@
+\:root
+    // Screen approximations only. Bright White is a textile reference.
+    --pantone-black-3-c: #212721
+    --pantone-11-0601-tcx: #f4f5f0
+    --pantone-3935-c: #f3ea5d
+
+    --color-dark: var(--pantone-black-3-c)
+    --color-light: var(--pantone-11-0601-tcx)
+    --color-primary: var(--pantone-3935-c)
+    color-scheme: light dark
+    --color-brand: var(--color-primary)
+    --color-theme-primary: var(--color-primary)
+    --color-on-primary: var(--color-dark)
+    --color-background: var(--color-light)
+    --color-text: var(--color-dark)
+    --color-primary-ink: var(--color-dark)
+    @media (prefers-color-scheme: dark)
+        --color-background: var(--color-dark)
+        --color-text: var(--color-light)
+        --color-primary-ink: var(--color-primary)
+
+    --color-text-bold: var(--color-text)
+    --color-theme-secondary: rgba(46, 196, 182, 1)
+    --color-theme-tertiary: var(--color-text)
+    --color-accent-tertiary: var(--color-text)
+    --color-accent-primary: color-mix(in srgb, var(--color-primary) 25%, transparent)
+    --color-accent-secondary: color-mix(in srgb, var(--color-theme-secondary) 25%, transparent)
+    // Status Colors
+    --color-error: rgba(255, 182, 178, 1)
+    --color-info: rgba(179, 197, 245, 1)
+    --color-success: rgba(183, 229, 187, 1)
+    --color-warning: rgba(255, 246, 197, 1)
+    --color-muted: color-mix(in srgb, var(--color-text) 25%, transparent)
+    // Float Widget Colors
+    --widget-background: color-mix(in srgb, var(--color-background) 75%, transparent)
+    --widget-filter: blur(0.5rem)
+    --box-shadow: 0 4px 12px color-mix(in srgb, var(--color-muted) 25%, transparent)
+    // Button Control Colors
+    --control-main-background: color-mix(in srgb, var(--color-muted) 25%, transparent)
+    --control-widget-background: color-mix(in srgb, var(--color-muted) 0%, transparent)

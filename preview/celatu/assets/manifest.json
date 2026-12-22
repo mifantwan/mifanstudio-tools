@@ -1,0 +1,10 @@
+{
+  "assets/celatu-preloader.js": "http://localhost:8080/assets/celatu-preloader.js",
+  "assets/celatu-app.css": "http://localhost:8080/assets/celatu-app.css",
+  "assets/celatu-app.js": "http://localhost:8080/assets/celatu-app.js",
+  "assets/celatu-framework.css": "http://localhost:8080/assets/celatu-framework.css",
+  "assets/celatu-framework.js": "http://localhost:8080/assets/celatu-framework.js",
+  "assets/celatu-library.css": "http://localhost:8080/assets/celatu-library.css",
+  "assets/celatu-library.js": "http://localhost:8080/assets/celatu-library.js",
+  "assets/celatu-home.js": "http://localhost:8080/assets/celatu-home.js"
+}

@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+workspace=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$workspace"
+
+# Neovim needs writable data and state directories even with a local init file.
+data_home=${XDG_DATA_HOME:-$HOME/.local/share}
+state_home=${XDG_STATE_HOME:-$HOME/.local/state}
+if mkdir -p "$data_home/nvim" "$state_home/nvim" 2>/dev/null \
+  && [ -w "$data_home/nvim" ] && [ -w "$state_home/nvim" ]; then
+  exec nvim -u "$workspace/.nvim/init.lua" "$@"
+fi
+
+runtime=$(mktemp -d "${TMPDIR:-/tmp}/workspace-nvim.XXXXXXXX")
+trap 'rm -r -- "$runtime"' EXIT
+XDG_DATA_HOME="$runtime/data" XDG_STATE_HOME="$runtime/state" \
+  nvim -u "$workspace/.nvim/init.lua" "$@"

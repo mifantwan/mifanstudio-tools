@@ -1,0 +1,343 @@
+
+
+#local-navigation
+    container-type: scroll-state
+    container-name: main-navigation
+    position: sticky
+    top: calc(( var(--font-caption) * var(--font-scale) ) + ( var(--space-small) * 2))
+
+    section
+        .navigation-container
+            display: flex
+            justify-content: space-between
+            align-items: center
+            column-gap: var(--space-normal)
+            nav
+                padding-block: var(--space-normal)
+                ul
+                    display: flex
+                    justify-content: flex-start
+                    align-items: center
+                    column-gap: var(--space-normal)
+                    
+                    li
+                        position: relative
+
+            nav:first-child,
+            nav:last-child,
+            div:first-child,
+            div:last-child
+                flex: 1
+
+            div:last-child,
+            nav:last-child
+                display: flex
+                justify-content: flex-end
+
+            nav:not(:first-child):not(:last-child),
+            div:not(:first-child):not(:last-child)
+                display: flex
+                justify-content: center
+                
+
+            .navigation-menu,
+            .navigation-actions
+                svg
+                    vertical-align: middle
+                    path:nth-child(2)
+                        fill: var(--color-text)
+                span
+                    font-size: var(--font-caption)
+
+                button
+                    position: relative
+                    span
+                        position: absolute
+                        top: calc(var(--space-small) * 0.5)
+                        right: calc(var(--space-small) * 0.5)
+
+                button:hover 
+                    background-color: color-mix(in srgb, var(--color-muted) 50%, transparent)
+
+                button
+                    span
+                        color: var(--color-primary-ink)
+
+
+    // JavaScript-based sticky state detection
+    &.is-stuck
+        section
+            background-color: var(--widget-background)
+            box-shadow: var(--box-shadow)                    
+
+    span
+        svg 
+            vertical-align: middle
+            transition: transform 0.3s ease
+            
+    // Prevent rotation on click
+    a:active span svg,
+    a:focus span svg
+        transform: rotate(180deg) !important
+
+
+@container main-navigation scroll-state(stuck: top)
+    #local-navigation
+        section
+            backdrop-filter: var(--widget-filter)
+
+// Drop Down Styles
+ul.navigation-sub
+    position: absolute
+    top: calc(100% + var(--space-large))
+    left: 50%
+    transform: translateX(-50%) translateY(-0.625rem)
+    background-color: var(--color-background)
+    box-shadow: var(--box-shadow)
+    border: 1px solid var(--color-muted)
+    border-radius: var(--radius-default)
+    padding: var(--space-small)
+    min-width: 12.5rem
+    opacity: 0
+    visibility: hidden
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease
+    z-index: 10
+    list-style: none
+    margin: 0
+    display: flex
+    flex-direction: column
+    gap: calc(var(--space-small) * 0.5)
+    
+    li
+        margin: 0
+        width: 100%
+        position: relative
+        
+        a
+            display: flex
+            flex-direction: row
+            justify-content: space-between
+            align-items: center
+            padding: var(--space-small) var(--space-normal)
+            color: var(--color-text)
+            text-decoration: none
+            border-radius: var(--radius-default)
+            transition: all 0.2s ease
+            
+            &:hover
+                background-color: color-mix(in srgb, var(--color-muted) 50%, transparent)
+
+            span
+                svg
+                    vertical-align: middle
+                    transition: transform 0.2s ease
+                    
+        // Nested submenus
+        ul
+            position: fixed
+            top: 0
+            background-color: var(--color-background)
+            backdrop-filter: var(--widget-filter)
+            box-shadow: var(--box-shadow)
+            border: 1px solid var(--color-muted)
+            border-radius: var(--radius-default)
+            padding: var(--space-small)
+            list-style: none
+            margin: 0
+            flex-direction: column
+            gap: calc(var(--space-small) * 0.5)
+            min-width: 12.5rem
+            opacity: 0
+            visibility: hidden
+            transform: translateX(-0.625rem)
+            z-index: 3
+            
+            // Ensure nested dropdowns are accessible
+            li
+                position: relative
+                
+                a
+                    display: flex
+                    flex-direction: row
+                    justify-content: space-between
+                    align-items: center
+                    padding: var(--space-small) var(--space-normal)
+                    color: var(--color-text)
+                    text-decoration: none
+                    border-radius: var(--radius-default)
+                    transition: all 0.2s ease
+                    
+                    &:hover
+                        background-color: color-mix(in srgb, var(--color-muted) 50%, transparent)
+                        
+                    span
+                        svg
+                            vertical-align: middle
+                            transition: transform 0.2s ease
+                            
+
+// Show dropdown on hover (desktop)
+li:hover ul.navigation-sub
+    opacity: 1
+    visibility: visible
+    transform: translateX(-50%) translateY(0)
+
+// Show nested dropdowns on hover
+li:hover ul
+    opacity: 1
+    visibility: visible
+    transform: translateX(0)
+
+// Show dropdown on click/touch (JavaScript controlled)
+li.dropdown-open ul.navigation-sub
+    opacity: 1
+    visibility: visible
+    transform: translateX(-50%) translateY(0)
+
+// Show nested dropdowns on click
+li.dropdown-open ul
+    opacity: 1
+    visibility: visible
+    transform: translateX(0)
+
+    
+    span svg
+        transform: rotate(180deg)
+
+// Enhanced dropdown link styling
+a.has-dropdown
+    cursor: pointer
+    position: relative
+    
+
+// Improve nested dropdown accessibility
+ul.navigation-sub
+    // Add hover delay to prevent accidental closing
+    li:hover ul
+        transition-delay: 0.1s
+        
+    // Ensure proper spacing for nested dropdowns
+    li
+        margin: 0
+        
+        // Add visual indicator for nested items
+        a.has-dropdown
+            position: relative
+            
+
+// Enhanced hover behavior for better accessibility
+#local-navigation
+    // Add hover delay for main navigation items
+    li
+        &:hover
+            ul.navigation-sub
+                transition-delay: 0.1s
+                
+        // Ensure nested dropdowns stay open when hovering over them
+        ul.navigation-sub
+                
+            li
+                // Add hover delay for nested items
+                &:hover ul
+                    transition-delay: 0.1s
+                    
+                // Ensure smooth transitions
+                ul
+                    transition: opacity 0.3s ease 0.1s, visibility 0.3s ease 0.1s, transform 0.3s ease 0.1s
+                    
+
+// Add bridge between parent and child dropdowns for easier navigation
+ul.navigation-sub li
+    position: relative
+
+    
+
+
+@media (max-width: 1024px)
+    #local-navigation
+        section
+            .navigation-main
+                display: none !important
+
+    #local-side-navs
+        ul
+            display: flex
+            flex-direction: column
+            gap: calc(var(--space-small) * 0.5)
+            li
+                padding-block: var(--space-small)
+                position: relative
+                ul
+                    visibility: hidden
+                    max-height: 0
+                    opacity: 0
+                    overflow: hidden
+                    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.15s
+                    padding: 0
+                    transform: translateY(-0.625rem)
+
+                    li
+                        ul
+                            visibility: hidden
+                            max-height: 0
+                            opacity: 0
+                            overflow: hidden
+                            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.15s
+                            padding: 0
+                            transform: translateY(-0.625rem)
+
+                svg
+                    vertical-align: middle
+
+                a
+                    display: flex
+                    width: 100%
+                    flex-direction: row
+                    justify-content: space-between
+
+            li:last-child
+                padding-block-end: 0
+
+        // Show nested ul elements when parent a has show class
+        a.show + ul
+            visibility: visible
+            max-height: 125rem
+            opacity: 1
+            padding-block: var(--space-small) 0
+            transform: translateY(0)
+            
+        // Show deeper nested ul elements when their parent a has show class
+        a.show + ul a.show + ul
+            visibility: visible 
+            max-height: 125rem
+            opacity: 1
+            padding-block: var(--space-small) 0
+            transform: translateY(0)
+            
+        // Show even deeper nested ul elements
+        a.show + ul a.show + ul a.show + ul
+            visibility: visible
+            max-height: 125rem
+            opacity: 1
+            padding-block: var(--space-small) 0
+            transform: translateY(0)
+            
+        // Mobile dropdown states
+        li.dropdown-open ul
+            visibility: visible
+            max-height: 125rem
+            opacity: 1
+            padding-block: var(--space-small) 0
+            transform: translateY(0)
+
+    section.mobile-header
+        aspect-ratio: 3 / 1
+        width: 100%
+        height: auto
+        background-color: var(--control-main-background)
+
+@media (min-width: 1025px)
+    #local-navigation
+        section
+            .navigation-main-mobile
+                display: none !important    

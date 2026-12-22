@@ -1,290 +1,163 @@
+import { previewIndex } from './scripts/preview-index.js';
 import Encore from '@symfony/webpack-encore';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ENV = process.env.NODE_ENV;
-const isDevServer = process.argv.includes('dev-server');
-const isProduction = Encore.isProduction();
+const root = fileURLToPath(new URL('.', import.meta.url));
+const legacyTheme = !['development', 'production', 'test', 'undefined'].includes(process.env.NODE_ENV)
+    && process.env.NODE_ENV;
+const theme = process.env.THEME || legacyTheme || 'local';
+const profiles = fs.readdirSync(path.join(root, 'env'))
+    .filter(name => /^\.[\w-]+\.env$/.test(name))
+    .map(name => name.slice(1, -4));
+if (!profiles.includes(theme)) {
+    throw new Error(`Unknown theme "${theme}". Choose from ${profiles.join(', ')}`);
+}
+const profile = path.join(root, 'env', `.${theme}.env`);
+const { error } = dotenv.config({ path: profile, quiet: true });
+if (error) throw error;
 
-/**
- * Environment Configuration
- * Loads environment variables from appropriate .env file
- */
-function configureEnvironment() {
-    if (!Encore.isRuntimeEnvironmentConfigured()) {
-        Encore.configureRuntimeEnvironment(process.env.PROJECT_DOMAIN);
-    } else {
-        const envPath = new URL(
-            `./env/${!ENV || ENV === 'undefined' ? '.local.env' : `.${ENV}.env`}`,
-            import.meta.url
-        ).pathname;
-        dotenv.config({ path: envPath });
-    }
+if (!Encore.isRuntimeEnvironmentConfigured()) {
+    Encore.configureRuntimeEnvironment(process.env.NODE_ENV === 'production' ? 'production' : 'dev');
+}
+const production = Encore.isProduction();
+const { PROJECT_DOMAIN: domain, PROJECT_PLATFORM: platform,
+    PROJECT_SOURCE: source, PROJECT_DEST: dest } = process.env;
+if (!source || !dest || !/^[\w-]+$/.test(domain || '')) {
+    throw new Error(`Check PROJECT_SOURCE, PROJECT_DEST and PROJECT_DOMAIN in ${profile}`);
+}
+const input = path.resolve(root, source, domain);
+const output = path.resolve(root, dest, domain);
+console.log(`Building ${theme} (${platform}) → ${output}/assets`);
+
+const platformEntries = {
+    default: [],
+    shopify: ['products', 'collections', 'collection-list', 'single-post', 'blogs', 'pages', 'search', 'lost', 'giftcard', 'cart', 'account', 'password'],
+    wordpress: ['singlepost', 'blogs', 'pages', 'store', 'singleproduct', 'cart', 'checkout', 'account', 'lost'],
+    custom: ['pages'],
+    storefront: ['home'],
+    aichannels: ['home', 'catalog', 'product', 'contact'],
+};
+
+if (!Object.hasOwn(platformEntries, platform)) {
+    throw new Error(`Unsupported PROJECT_PLATFORM in ${profile}: ${platform}`);
 }
 
-/**
- * Platform Entry Points Configuration
- * Dynamically adds entry points based on the platform (shopify, wordpress, custom)
- */
-function configurePlatformEntries() {
-    const platform = process.env.PROJECT_PLATFORM;
-    const domain = process.env.PROJECT_DOMAIN;
-    const source = process.env.PROJECT_SOURCE;
+Encore.setOutputPath(path.join(output, 'assets'))
+    .setPublicPath('/assets')
+    .disableSingleRuntimeChunk()
+    .enableSourceMaps(!production)
+    .enableSassLoader(options => { options.api = 'modern-compiler'; })
+    .enablePostCssLoader()
+    .configureBabel(config => { config.plugins.push('@babel/plugin-transform-runtime'); });
 
-    // Core entries
-    const coreEntries = ['preloader', 'app', 'framework', 'library'];
-    coreEntries.forEach(entry => {
-        Encore.addEntry(`${domain}-${entry}`, `./${source}/${domain}/js/${entry === 'preloader' ? 'preloader' : entry === 'app' ? 'app' : entry === 'framework' ? 'framework' : 'library'}.js`);
+const layered = domain === 'mifan-my' && platform === 'default';
+const layers = ['tokens', 'elements', 'components', 'sections', 'pages'];
+if (layered) {
+    for (const layer of layers) {
+        const name = domain + '-' + layer;
+        const style = path.join(input, 'sass', layer + '.sass');
+        const script = path.join(input, 'js', layer + '.js');
+        if (fs.existsSync(script)) {
+            Encore.addEntry(name, [style, script]);
+        } else {
+            Encore.addStyleEntry(name, style);
+        }
+    }
+    Encore.copyFiles({
+        from: path.join(input, 'fonts'),
+        pattern: /-OFL\.txt$/,
+        to: 'fonts/[name].[ext]'
     });
+} else {
+    const tokens = path.join(input, 'sass', 'tokens.sass');
+    if (fs.existsSync(tokens)) {
+        Encore.addStyleEntry(domain + '-tokens', tokens);
+    }
 
-    // Platform-specific entries
-    const platformEntries = {
-        shopify: ['products', 'collections', 'collection-list', 'single-post', 'blogs', 'pages', 'search', 'lost', 'giftcard', 'cart', 'account', 'password'],
-        wordpress: ['singlepost', 'blogs', 'pages', 'store', 'singleproduct', 'cart', 'checkout', 'account', 'lost'],
-        custom: ['pages'],
-        storefront: ['home'],
-        aichannels: ['home', 'catalog', 'product', 'contact'],
-    };
-
-    if (platformEntries[platform]) {
-        platformEntries[platform].forEach(entry => {
-            Encore.addEntry(`${domain}-${entry}`, `./${source}/${domain}/js/${platform}/${entry}.js`);
-        });
+    for (const entry of ['preloader', 'app', 'framework', 'library']) {
+        // Existing Shopify templates reference apps.js and frameworks.js.
+        const plural = platform === 'shopify' && ['app', 'framework'].includes(entry);
+        Encore.addEntry(`${domain}-${entry}${plural ? 's' : ''}`, path.join(input, 'js', entry + '.js'));
+    }
+    for (const entry of platformEntries[platform]) {
+        Encore.addEntry(`${domain}-${entry}`, path.join(input, 'js', platform, entry + '.js'));
     }
 }
 
-/**
- * Babel Configuration
- * Optimized for modern browsers - no unnecessary transforms
- */
-function configureBabel(config) {
-    // Only essential plugin for runtime helpers
-    config.plugins.push('@babel/plugin-transform-runtime');
-}
-
-/**
- * Babel Preset Environment Configuration
- * Targets modern browsers with ES2025 support
- */
-function configureBabelPresetEnv(config) {
-    Object.assign(config, {
-        useBuiltIns: false,      // Modern browsers don't need polyfills
-        bugfixes: true,          // Enable bugfix transforms
-        shippedProposals: true,  // Include shipped proposals
-        modules: 'auto',
-        targets: {
-            browsers: [
-                'last 2 versions',
-                'Chrome >= 120',
-                'Firefox >= 121',
-                'Safari >= 17',
-                'Edge >= 120',
-                'iOS >= 17',
-                'Android >= 14',
-                'not dead'
-            ]
-        }
+const images = path.join(input, 'images');
+if (fs.existsSync(images)) {
+    Encore.copyFiles({
+        from: images,
+        pattern: /\.(png|jpe?g|svg|webp|avif|gif|ico)$/i,
+        to: 'images/[path][name].[ext]'
     });
 }
 
-/**
- * Clean Output Directory
- * Removes all contents from the build directory
- */
-function cleanOutputDirectory() {
-    const outputPath = `${process.env.PROJECT_DEST}/${process.env.PROJECT_DOMAIN}/assets`;
-    
-    if (!fs.existsSync(outputPath)) return;
-    
-    const removeDirectoryContents = (dirPath) => {
-        const files = fs.readdirSync(dirPath);
-        for (const file of files) {
-            const filePath = path.join(dirPath, file);
-            const stat = fs.statSync(filePath);
-            
-            if (stat.isDirectory()) {
-                removeDirectoryContents(filePath);
-                fs.rmdirSync(filePath);
-            } else {
-                fs.unlinkSync(filePath);
-            }
-        }
-    };
-    
-    removeDirectoryContents(outputPath);
+const config = await Encore.getWebpackConfig();
+// Encore appends style-only entries after scripts. Load tokens first.
+const tokenEntry = domain + '-tokens';
+if (layered) {
+    const ordered = Object.fromEntries(layers.map(layer => {
+        const key = domain + '-' + layer;
+        return [key, config.entry[key]];
+    }));
+    config.entry = { ...ordered, ...config.entry };
+    // Keep production font URLs relative to the CSS when assets move.
+    if (production) config.output.publicPath = 'auto';
+} else if (config.entry[tokenEntry]) {
+    config.entry = { [tokenEntry]: config.entry[tokenEntry], ...config.entry };
 }
-
-/**
- * Configure Encore Base Settings
- */
-function configureEncore() {
-    const domain = process.env.PROJECT_DOMAIN;
-    const source = process.env.PROJECT_SOURCE;
-    const dest = process.env.PROJECT_DEST;
-
-    Encore
-        .setOutputPath(`${dest}/${domain}/assets`)
-        .setPublicPath('/assets')
-        .enableSassLoader(options => { 
-            options.api = 'modern-compiler'; 
-        })
-        .enablePostCssLoader(options => {
-            options.postcssOptions = { 
-                config: new URL('./postcss.config.js', import.meta.url).pathname 
-            };
-        })
-        .disableSingleRuntimeChunk()
-        .configureBabel(configureBabel)
-        .configureBabelPresetEnv(configureBabelPresetEnv);
-
-    // Copy static assets
-    Encore.copyFiles(
-        {
-            from: `./${source}/${domain}/images`,
-            pattern: /\.(png|jpg|jpeg|svg|JPG)$/,
-            to: 'images/[path][name].[ext]'
-        },
-        {
-            from: `./${source}/${domain}/fonts`,
-            pattern: /\.(ttf|eot|woff|svg|woff2)$/,
-            to: 'fonts/[path][name].[ext]'
-        }
-    );
-
-    // Development-only features
-    if (!isProduction) {
-        Encore
-            .enableSourceMaps(true)
-            .enableBuildNotifications();
+if (path.dirname(output) === path.join(root, 'preview')) {
+    config.plugins.push(previewIndex(output, domain));
+}
+config.cache = {
+    type: 'filesystem',
+    name: `${theme}-${config.mode}-${Encore.isDevServer() ? 'server' : 'disk'}`,
+    buildDependencies: {
+        config: [fileURLToPath(import.meta.url), profile,
+            ...['postcss.config.js', '.browserslistrc', 'package-lock.json'].map(file => path.join(root, file))]
     }
-
-    configurePlatformEntries();
-}
-
-// Initialize configuration
-configureEnvironment();
-configureEncore();
-
-// Clean output directory before build (not in dev-server mode)
-if (!isDevServer) {
-    cleanOutputDirectory();
-}
-
-// Get webpack config
-const webpackConfig = Encore.getWebpackConfig();
-const domain = process.env.PROJECT_DOMAIN || 'local';
-
-// Output configuration
-webpackConfig.output = {
-    ...webpackConfig.output,
+};
+Object.assign(config.output, {
+    clean: production,
     filename: '[name].js',
-    chunkFilename: '[name].js',
-    assetModuleFilename: 'assets/[name][ext]',
-    library: { type: 'var', name: 'MifanStudio' },
-    globalObject: 'this',
-    environment: {
-        arrowFunction: true,
-        const: true,
-        destructuring: true,
-        dynamicImport: true,
-        forOf: true,
-        optionalChaining: true,
-        templateLiteral: true
-    }
-};
+    chunkFilename: production ? '[name].[contenthash:8].js' : '[name].js',
+    ...(!layered && { library: { type: 'var', name: 'MifanStudio' } }),
+    globalObject: 'this'
+});
 
-// Enable modern JS features
-webpackConfig.experiments = {
-    ...webpackConfig.experiments,
-    topLevelAwait: true,
-    outputModule: false
-};
-
-// Remove unnecessary plugins
-webpackConfig.plugins = webpackConfig.plugins.filter(
-    plugin => plugin.constructor.name !== 'WebpackManifestPlugin'
-);
-
-// Optimization settings
-webpackConfig.optimization = {
-    ...webpackConfig.optimization,
-    minimize: isProduction,
-    
-    // Production: no code splitting for simpler deployment
-    // Development: enable code splitting for faster rebuilds
-    splitChunks: isProduction ? false : {
-        chunks: 'all',
-        cacheGroups: {
-            vendor: {
-                test: /[\\/]node_modules[\\/]/,
-                name: 'vendors',
-                chunks: 'all',
-                priority: 10,
-                reuseExistingChunk: true
-            },
-            common: {
-                name: 'common',
-                minChunks: 2,
-                chunks: 'all',
-                priority: 5,
-                reuseExistingChunk: true
-            }
-        }
-    },
-    
-    // Remove unused exports
-    usedExports: isProduction,
-    
-    // Side effects optimization
-    sideEffects: isProduction
-};
-
-// Development server configuration
-if (!isProduction) {
-    webpackConfig.devtool = 'eval-source-map';
-    webpackConfig.mode = 'development';
-    
-    webpackConfig.devServer = {
-        ...webpackConfig.devServer,
-        static: [{ 
-            directory: path.join(__dirname, 'preview', domain), 
-            publicPath: '/', 
-            watch: true 
-        }],
+// Templates load entries independently. Only split lazy imports.
+config.optimization.splitChunks = { chunks: 'async' };
+config.optimization.emitOnErrors = false;
+config.devtool = production ? false : 'eval-cheap-module-source-map';
+if (Encore.isDevServer()) {
+    config.devServer = {
+        ...config.devServer,
+        host: process.env.DEV_BIND || '127.0.0.1',
+        allowedHosts: process.env.DEV_HOST ? [process.env.DEV_HOST] : 'auto',
+        client: { ...config.devServer.client, webSocketURL: 'auto://0.0.0.0:0/ws' },
+        headers: { 'Cache-Control': 'no-store' },
+        static: { directory: output, watch: false },
+        // Webpack already watches bundled sources. Watch preview pages separately.
+        watchFiles: {
+            paths: path.join(output, '**/*.html'),
+            options: { ignored: path.join(output, 'assets', '**/*'), ignoreInitial: true }
+        },
         hot: false,
         liveReload: true,
-        watchFiles: [`preview/${domain}/**/*`],
-        open: true,
-        compress: true,
-        port: 8080,
-        headers: { 'Access-Control-Allow-Origin': '*' },
-        devMiddleware: { 
-            writeToDisk: true, 
-            publicPath: '/assets/' 
-        }
-    };
-} else {
-    // Production-specific settings
-    webpackConfig.mode = 'production';
-    webpackConfig.devtool = false;  // No source maps in production
-    
-    // Performance hints for production builds
-    webpackConfig.performance = {
-        hints: 'warning',
-        maxEntrypointSize: 250000,    // 250KB
-        maxAssetSize: 250000          // 250KB
+        open: process.env.OPEN !== 'false',
+        port: Number(process.env.PORT || 8080),
+        devMiddleware: { publicPath: '/assets/', writeToDisk: false }
     };
 }
 
-// Resolve fallbacks for browser compatibility
-webpackConfig.resolve = {
-    ...webpackConfig.resolve,
+config.resolve = {
+    ...config.resolve,
     fallback: {
-        path: path.resolve(__dirname, 'node_modules/path-browserify'),
+        path: path.resolve(root, 'node_modules/path-browserify'),
         fs: false,
         crypto: false,
         stream: false,
@@ -294,13 +167,4 @@ webpackConfig.resolve = {
     }
 };
 
-// Clean output plugin for non-dev-server builds
-if (!isDevServer) {
-    webpackConfig.plugins.push({
-        apply: (compiler) => {
-            compiler.hooks.beforeRun.tap('CleanOutputPlugin', cleanOutputDirectory);
-        }
-    });
-}
-
-export default webpackConfig;
+export default config;

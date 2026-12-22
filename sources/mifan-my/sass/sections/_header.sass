@@ -1,0 +1,22 @@
+header
+    width: 100%
+    box-sizing: border-box
+    height: auto
+
+    .header-hero-image
+
+        img 
+            aspect-ratio: 2/1
+            object-fit: cover
+            width: 100%
+            height: auto
+            border-radius: var(--radius-default)
+            filter: grayscale(100%)
+            transition: filter 0.3s ease
+            &:hover
+                filter: none
+
+
+    @media (max-width: 768px)
+        .grid
+            flex-direction: column

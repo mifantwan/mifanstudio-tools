@@ -1,0 +1,7 @@
+\:root
+    --font-small: 14
+    --font-large: 16
+    --font-small-units: calc(var(--font-small) * 1px)
+    --font-large-units: calc(var(--font-large) * 1px)
+    --font-base: clamp(var(--font-small-units), calc(var(--font-small-units) + (var(--font-large) - var(--font-small)) * (var(--preview-width, 100vw) - var(--screen-small-units)) / (var(--screen-large) - var(--screen-small))), var(--font-large-units))
+    --radius-default: 0.25rem

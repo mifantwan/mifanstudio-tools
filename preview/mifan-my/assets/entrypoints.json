@@ -1,0 +1,35 @@
+{
+  "entrypoints": {
+    "mifan-my-tokens": {
+      "css": [
+        "/assets/mifan-my-tokens.css"
+      ]
+    },
+    "mifan-my-elements": {
+      "css": [
+        "/assets/mifan-my-elements.css"
+      ]
+    },
+    "mifan-my-components": {
+      "css": [
+        "/assets/mifan-my-components.css"
+      ],
+      "js": [
+        "/assets/mifan-my-components.js"
+      ]
+    },
+    "mifan-my-sections": {
+      "css": [
+        "/assets/mifan-my-sections.css"
+      ],
+      "js": [
+        "/assets/mifan-my-sections.js"
+      ]
+    },
+    "mifan-my-pages": {
+      "css": [
+        "/assets/mifan-my-pages.css"
+      ]
+    }
+  }
+}

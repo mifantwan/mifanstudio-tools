@@ -1,0 +1,212 @@
+#local-apps {
+  z-index: 1;
+}
+
+#local-navigation {
+  z-index: 2;
+}
+
+#local-announcement {
+  z-index: 3;
+}
+
+#local-navigation-floating {
+  z-index: 4;
+}
+
+#local-notification {
+  z-index: 5;
+}
+
+#local-widget {
+  z-index: 6;
+}
+
+#local-side-navs {
+  z-index: 7;
+}
+
+#local-side-cart {
+  z-index: 8;
+}
+
+#local-side-account {
+  z-index: 9;
+}
+
+#local-popup-newsletter {
+  z-index: 10;
+}
+
+#local-wishlist {
+  z-index: 11;
+}
+
+#local-cookie {
+  z-index: 12;
+}
+
+#local-preloader {
+  z-index: 13;
+}
+
+.article {
+  max-inline-size: var(--reading-width);
+  margin-inline: auto;
+  font-family: var(--font-text);
+  font-size: var(--font-article);
+  color: var(--color-text-bold);
+}
+.article > * + * {
+  margin-block-start: var(--space-normal);
+}
+.article p {
+  font-size: inherit;
+  line-height: var(--leading-article);
+}
+.article .article-intro {
+  font-size: var(--font-intro);
+  line-height: 1.5;
+}
+
+.dashboard {
+  --dash-shadow: 0 0.6rem 2rem rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 4%);
+  --dash-edge: clamp(16px, 3.125vmin, 24px);
+  --dash-left: calc(var(--dash-edge) + env(safe-area-inset-left, 0px));
+  --dash-top: calc(var(--dash-edge) + env(safe-area-inset-top, 0px));
+  --dash-bottom: calc(var(--dash-edge) + env(safe-area-inset-bottom, 0px));
+  --dash-gap: var(--space-small);
+  --dash-icon-size: max(44px, 3rem);
+  --dash-card-size: calc(var(--dash-icon-size) + 2 * var(--dash-gap));
+  --dash-clearance: calc(var(--dash-card-size) + var(--dash-gap));
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-text) 12%, transparent) 0.7px, transparent 1px);
+  background-size: 1.35rem 1.35rem;
+  background-position: center;
+  min-height: 100dvh;
+}
+.dashboard svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.dashboard .dash-brand, .dashboard .dash-account {
+  position: fixed;
+  left: var(--dash-left);
+  padding: var(--dash-gap);
+  background: var(--color-background);
+  border-radius: var(--radius-default);
+  box-shadow: var(--dash-shadow);
+}
+.dashboard .dash-brand {
+  top: var(--dash-top);
+}
+.dashboard .dash-brand img {
+  display: block;
+  width: var(--dash-icon-size);
+  height: var(--dash-icon-size);
+  -o-object-fit: contain;
+     object-fit: contain;
+  border-radius: var(--radius-default);
+  transition: none;
+}
+.dashboard .dash-account {
+  bottom: var(--dash-bottom);
+  width: var(--dash-icon-size);
+  box-sizing: content-box;
+}
+.dashboard .dash-account img {
+  width: var(--dash-icon-size);
+  height: var(--dash-icon-size);
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center 30%;
+     object-position: center 30%;
+  border-radius: var(--radius-default);
+  pointer-events: none;
+  transition: none;
+}
+.dashboard .dash-account label:hover, .dashboard .dash-account label:has(input:checked) {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+.dashboard .dash-brand, .dashboard .dash-account, .dashboard .dash-center, .dashboard .dash-card {
+  transition: none;
+}
+.dashboard .dash-center {
+  container: dashboard-menu/size;
+  grid-template-rows: minmax(0, 1fr);
+  overscroll-behavior: contain;
+  position: fixed;
+  left: var(--dash-left);
+  top: calc(var(--dash-top) + var(--dash-clearance));
+  bottom: calc(var(--dash-bottom) + var(--dash-clearance));
+  width: var(--dash-card-size);
+  overflow: visible;
+  display: grid;
+}
+.dashboard .dash-card {
+  display: grid;
+  box-sizing: border-box;
+  padding: var(--dash-gap);
+  gap: var(--dash-gap);
+  margin-block: auto;
+  max-height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+  border-radius: var(--radius-default);
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: var(--dash-shadow);
+}
+.dashboard .dash-card label, .dashboard .dash-account label {
+  display: grid;
+  place-items: center;
+  height: var(--dash-icon-size);
+  position: relative;
+  cursor: pointer;
+  border-radius: var(--radius-default);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+       user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s, color 0.12s;
+}
+.dashboard .dash-card label input, .dashboard .dash-account label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  pointer-events: none;
+  transition: none;
+}
+.dashboard .dash-card label svg, .dashboard .dash-account label svg {
+  pointer-events: none;
+}
+.dashboard .dash-card label:has(input:focus-visible), .dashboard .dash-account label:has(input:focus-visible) {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+}
+@media not (pointer: coarse) {
+  .dashboard .dash-card label:hover, .dashboard .dash-account label:hover {
+    background-color: var(--color-accent-primary);
+  }
+}
+.dashboard .dash-card label:active, .dashboard .dash-card label:has(input:checked), .dashboard .dash-account label:active, .dashboard .dash-account label:has(input:checked) {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transition: none;
+}
+@container dashboard-menu (height < 156px) {
+  .dashboard .dash-card {
+    grid-template-columns: repeat(3, var(--dash-icon-size));
+    width: -moz-max-content;
+    width: max-content;
+  }
+}

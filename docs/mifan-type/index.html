@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mifan · Editorial type study</title>
+<style>
+@font-face{font-family:Mifan;src:url(../../sources/mifan-my/fonts/MifanRegular-site.ttf)}
+@font-face{font-family:Source;src:url(SourceSerif4.ttf);font-weight:200 900}
+@font-face{font-family:News;src:url(Newsreader.ttf);font-weight:200 800}
+@font-face{font-family:Lit;src:url(Literata.ttf);font-weight:200 900}
+*{box-sizing:border-box}
+body{background:#faf8f2;color:#22201e;font:16px/1.5 Mifan,sans-serif;margin:auto;max-width:1140px;padding:3vw}
+h1,h2{font-weight:400;line-height:1.08;margin:.45em 0}
+h1{font-size:clamp(32px,5vw,58px)}
+form{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-block:1px solid}
+label:first-child{flex:1 1 100%}
+input,select{display:block;font:inherit;width:100%;padding:.4rem;background:white;border:1px solid #999;accent-color:#b33a16}
+main{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--width)),1fr));margin-block:2rem}
+article{width:min(100%,var(--width));border-top:3px solid;padding-top:.6rem}
+header,small{color:#983119}
+h2{font-family:var(--face),serif;font-size:var(--size);font-weight:600;font-optical-sizing:auto;overflow-wrap:anywhere}
+p{font-size:1.125rem;line-height:1.58;max-width:62ch}
+footer{border-top:1px solid;padding-top:1rem}
+</style>
+<small>01 / MIFAN REGULAR</small>
+<h1>Editorial type study</h1>
+<form onsubmit="return false">
+<label>Try a headline<input id="headline" value="The last train to Kuala Lumpur"></label>
+<label>Column width<select id="column"><option>292</option><option>360</option><option>480</option><option>760</option></select></label>
+<label>Headline size · <output id="value"></output><input type="range" min="20" max="64" value="34" id="scale"></label>
+</form>
+<main></main>
+<footer>All samples use Mifan Regular for article text. Serif titles use weight 600 and automatic optical sizing. Column widths shrink to fit your screen.</footer>
+<script>
+const get=id=>document.getElementById(id);
+for(const [name,face] of [['Source Serif 4','Source'],['Newsreader','News'],['Literata','Lit'],['Mifan Regular','Mifan']]){
+ const a=document.createElement('article');
+ a.style.setProperty('--face',face);
+ a.innerHTML='<header></header><h2></h2><small></small><p>By dawn, the first commuters are already crossing the river. At the station, a vendor lifts the shutters and puts the kettle on.</p>';
+ a.querySelector('header').textContent=name;
+ if(face==='Mifan')a.querySelector('h2').style.fontWeight=400;
+ document.querySelector('main').append(a);
+}
+function update(){
+ const root=document.documentElement.style;
+ root.setProperty('--width',get('column').value+'px');
+ root.setProperty('--size',get('scale').value+'px');
+ get('value').value=get('scale').value+'px';
+ for(const h of document.querySelectorAll('h2')){
+ h.textContent=get('headline').value;
+ h.nextElementSibling.textContent=h.clientWidth+'px · '+Math.round(h.clientHeight/parseFloat(getComputedStyle(h).lineHeight))+' lines';
+ }
+}
+update();document.fonts.ready.then(update);window.addEventListener('resize',update);document.querySelector('form').oninput=update;
+</script>
+</html>

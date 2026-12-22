@@ -1,0 +1,88 @@
+:root {
+  --pantone-black-3-c: #212721;
+  --pantone-11-0601-tcx: #f4f5f0;
+  --pantone-3935-c: #f3ea5d;
+  --color-dark: var(--pantone-black-3-c);
+  --color-light: var(--pantone-11-0601-tcx);
+  --color-primary: var(--pantone-3935-c);
+  color-scheme: light dark;
+  --color-brand: var(--color-primary);
+  --color-theme-primary: var(--color-primary);
+  --color-on-primary: var(--color-dark);
+  --color-background: var(--color-light);
+  --color-text: var(--color-dark);
+  --color-primary-ink: var(--color-dark);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: var(--color-dark);
+    --color-text: var(--color-light);
+    --color-primary-ink: var(--color-primary);
+  }
+}
+:root {
+  --color-text-bold: var(--color-text);
+  --color-theme-secondary: rgba(46, 196, 182, 1);
+  --color-theme-tertiary: var(--color-text);
+  --color-accent-tertiary: var(--color-text);
+  --color-accent-primary: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  --color-accent-secondary: color-mix(in srgb, var(--color-theme-secondary) 25%, transparent);
+  --color-error: rgba(255, 182, 178, 1);
+  --color-info: rgba(179, 197, 245, 1);
+  --color-success: rgba(183, 229, 187, 1);
+  --color-warning: rgba(255, 246, 197, 1);
+  --color-muted: color-mix(in srgb, var(--color-text) 25%, transparent);
+  --widget-background: color-mix(in srgb, var(--color-background) 75%, transparent);
+  --widget-filter: blur(0.5rem);
+  --box-shadow: 0 4px 12px color-mix(in srgb, var(--color-muted) 25%, transparent);
+  --control-main-background: color-mix(in srgb, var(--color-muted) 25%, transparent);
+  --control-widget-background: color-mix(in srgb, var(--color-muted) 0%, transparent);
+}
+
+:root {
+  --font-text: 'Mifan', sans-serif;
+  --font-title: 'Source Serif 4', Georgia, serif;
+  --leading-title: 1.15;
+  --leading-article: 1.7;
+  --reading-width: 65ch;
+  --minor-second: 1.067;
+  --major-second: 1.125;
+  --minor-third: 1.2;
+  --major-third: 1.25;
+  --perfect-fourth: 1.333;
+  --augmented-fourth: 1.414;
+  --perfect-fifth: 1.5;
+  --minor-sixth: 1.6;
+  --golder-ratio: 1.618;
+  --major-sixth: 1.667;
+  --minor-seventh: 1.778;
+  --font-scale: var(--major-third);
+  --font-p: var(--font-base);
+  --font-caption: calc(var(--font-base) / var(--font-scale));
+  --font-article: calc(var(--font-base) * var(--major-second));
+  --font-intro: calc(var(--font-base) * var(--font-scale));
+}
+
+:root {
+  --screen-small-units: 320px;
+  --screen-medium-units: 1024px;
+  --screen-large-units: 1366px;
+  --screen-small: 320;
+  --screen-medium: 1024;
+  --screen-large: 1366;
+}
+
+:root {
+  --font-small: 14;
+  --font-large: 16;
+  --font-small-units: calc(var(--font-small) * 1px);
+  --font-large-units: calc(var(--font-large) * 1px);
+  --font-base: clamp(var(--font-small-units), calc(var(--font-small-units) + (var(--font-large) - var(--font-small)) * (var(--preview-width, 100vw) - var(--screen-small-units)) / (var(--screen-large) - var(--screen-small))), var(--font-large-units));
+  --radius-default: 0.25rem;
+}
+
+:root {
+  --space-small: calc((var(--font-base) / var(--font-scale)) / 2);
+  --space-normal: var(--font-base);
+  --space-large: calc((var(--font-base) / var(--font-scale)) * 2);
+}

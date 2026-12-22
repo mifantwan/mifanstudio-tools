@@ -1,0 +1,39 @@
+form
+    display: flex
+    flex-direction: column
+    width: 100%
+    gap: var(--space-normal)
+
+    // Base interactive element styles
+    %interactive-base
+        padding: var(--space-normal)
+        border-radius: var(--radius-default)
+        border: 1px solid var(--color-text)
+        background-color: transparent
+        cursor: pointer
+        transition: all 0.3s ease
+        width: 100%
+
+    button, input[type="number"]
+        @extend %interactive-base
+
+    button
+        letter-spacing: 0.1rem
+
+        &[type="submit"]
+            background-color: var(--color-theme-primary)
+            color: var(--color-on-primary)
+            padding-inline: var(--space-large)
+
+        &[type="button"]
+            color: var(--color-theme-tertiary)
+            border-color: var(--color-theme-tertiary)
+            padding-inline: var(--space-large)
+
+    div
+        width: inherit
+        display: flex
+        flex-direction: row
+        justify-content: flex-start
+        align-items: center
+        column-gap: var(--space-normal)

@@ -1,0 +1,69 @@
+// Base Responsive Typography
+
+html, body
+    font-size: var(--font-base)
+    width: 100%
+
+    small
+        font-size: var(--font-caption)
+
+    p
+        font-size: var(--font-p)
+        line-height: 1.6
+    h1, h2, h3, h4
+        font-family: var(--font-title)
+        font-optical-sizing: auto
+        font-weight: 600
+        line-height: var(--leading-title)
+        text-wrap: balance
+        overflow-wrap: anywhere
+
+    h5, h6
+        font-family: var(--font-text)
+        font-weight: 400
+        line-height: 1.3
+
+    h1
+        font-size: calc(var(--font-base) * pow(var(--font-scale), 5))
+        line-height: 1.1
+    h2
+        font-size: calc(var(--font-base) * pow(var(--font-scale), 4))
+    h3
+        font-size: calc(var(--font-base) * pow(var(--font-scale), 3))
+    h4
+        font-size: calc(var(--font-base) * pow(var(--font-scale), 2))
+        font-weight: 500
+        line-height: 1.25
+    h5
+        font-size: calc(var(--font-base) * var(--font-scale))
+    h6
+        font-size: var(--font-base)
+
+    // Keep the upper levels compact in narrow reading columns.
+    @media (max-width: 42rem)
+        h1
+            font-size: calc(var(--font-base) * pow(var(--font-scale), 4))
+        h2
+            font-size: calc(var(--font-base) * pow(var(--font-scale), 3))
+        h3
+            font-size: calc(var(--font-base) * pow(var(--font-scale), 2))
+        h4
+            font-size: calc(var(--font-base) * var(--font-scale))
+        h5
+            font-size: var(--font-article)
+
+    strong,
+    em,
+    a,
+    span,
+    code,
+    pre,
+    blockquote
+        font-family: inherit
+        font-size: inherit
+        line-height: inherit
+
+    strong,
+    b
+        font-weight: bold
+        color: var(--color-text-bold)

@@ -1,0 +1,17 @@
+.article
+    max-inline-size: var(--reading-width)
+    margin-inline: auto
+    font-family: var(--font-text)
+    font-size: var(--font-article)
+    color: var(--color-text-bold)
+
+    > * + *
+        margin-block-start: var(--space-normal)
+
+    p
+        font-size: inherit
+        line-height: var(--leading-article)
+
+    .article-intro
+        font-size: var(--font-intro)
+        line-height: 1.5

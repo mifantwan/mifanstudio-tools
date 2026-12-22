@@ -1,0 +1,73 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].oneOf[1].use[2]!./node_modules/resolve-url-loader/index.js??ruleSet[1].rules[4].oneOf[1].use[3]!./node_modules/sass-loader/dist/esm/index.js??ruleSet[1].rules[4].oneOf[1].use[4]!./sources/mifan-my/sass/pages.sass ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+#local-apps {
+  z-index: 1;
+}
+
+#local-navigation {
+  z-index: 2;
+}
+
+#local-announcement {
+  z-index: 3;
+}
+
+#local-navigation-floating {
+  z-index: 4;
+}
+
+#local-notification {
+  z-index: 5;
+}
+
+#local-widget {
+  z-index: 6;
+}
+
+#local-side-navs {
+  z-index: 7;
+}
+
+#local-side-cart {
+  z-index: 8;
+}
+
+#local-side-account {
+  z-index: 9;
+}
+
+#local-popup-newsletter {
+  z-index: 10;
+}
+
+#local-wishlist {
+  z-index: 11;
+}
+
+#local-cookie {
+  z-index: 12;
+}
+
+#local-preloader {
+  z-index: 13;
+}
+
+.article {
+  max-inline-size: var(--reading-width);
+  margin-inline: auto;
+  font-family: var(--font-text);
+  font-size: var(--font-article);
+  color: var(--color-text-bold);
+}
+.article > * + * {
+  margin-block-start: var(--space-normal);
+}
+.article p {
+  font-size: inherit;
+  line-height: var(--leading-article);
+}
+.article .article-intro {
+  font-size: var(--font-intro);
+  line-height: 1.5;
+}
