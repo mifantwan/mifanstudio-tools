@@ -1,0 +1,169 @@
+@layer components {
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  /* Consistent dismiss control across mega-menu panels, modal popups, and drawers. */
+  :is(
+    .tc-mega-close,
+    .tc-cart-top :is([data-dialog-close], [data-cart-close]),
+    .tc-dialog-top :is([data-dialog-close], [data-cart-close]),
+    .tc-mobile-top :is([data-dialog-close], .tc-close)
+  ) {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-round);
+    background: var(--tc-soft);
+    color: var(--tc-muted);
+    font-size: 0;
+    line-height: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      border-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out),
+      box-shadow var(--tc-fast) var(--tc-ease-in-out),
+      transform var(--tc-fast) var(--tc-ease);
+  }
+
+  :is(
+    .tc-mega-close,
+    .tc-cart-top :is([data-dialog-close], [data-cart-close]),
+    .tc-dialog-top :is([data-dialog-close], [data-cart-close]),
+    .tc-mobile-top :is([data-dialog-close], .tc-close)
+  )::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0.875rem;
+    height: 0.875rem;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  :is(
+    .tc-mega-close,
+    .tc-cart-top :is([data-dialog-close], [data-cart-close]),
+    .tc-dialog-top :is([data-dialog-close], [data-cart-close]),
+    .tc-mobile-top :is([data-dialog-close], .tc-close)
+  )::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+  }
+
+  @media (forced-colors: active) {
+    :is(
+      .tc-mega-close,
+      .tc-cart-top :is([data-dialog-close], [data-cart-close]),
+      .tc-dialog-top :is([data-dialog-close], [data-cart-close]),
+      .tc-mobile-top :is([data-dialog-close], .tc-close)
+    )::before {
+      background-color: ButtonText;
+    }
+  }
+
+  :is(
+      .tc-mega-close,
+      .tc-cart-top :is([data-dialog-close], [data-cart-close]),
+      .tc-dialog-top :is([data-dialog-close], [data-cart-close]),
+      .tc-mobile-top :is([data-dialog-close], .tc-close)
+    ):hover:not(:disabled) {
+    background: color-mix(in srgb, var(--tc-line) 65%, var(--tc-soft));
+    border-color: color-mix(in srgb, var(--tc-line) 45%, var(--tc-ink));
+    color: var(--tc-ink);
+    transform: scale(1.05);
+  }
+
+  :is(
+      .tc-mega-close,
+      .tc-cart-top :is([data-dialog-close], [data-cart-close]),
+      .tc-dialog-top :is([data-dialog-close], [data-cart-close]),
+      .tc-mobile-top :is([data-dialog-close], .tc-close)
+    ):active:not(:disabled) {
+    transform: scale(0.93);
+  }
+
+  /* Reusable centered popup modal (<dialog class="tc-dialog"> / .tc-popup) and drawer (<dialog class="tc-drawer">). */
+  :is(.tc-dialog, .tc-popup) {
+    --tc-inset: clamp(0.875rem, 4vw, 1.375rem);
+    box-sizing: border-box;
+    width: min(calc(100% - 2 * var(--tc-gutter)), 32.5rem);
+    max-height: min(85dvh, 45rem);
+    margin: auto;
+    padding: 0;
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-surface);
+    color: var(--tc-ink);
+    box-shadow: var(--tc-shadow-2xl);
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+    transition:
+      opacity var(--tc-normal) var(--tc-ease),
+      transform var(--tc-normal) var(--tc-ease),
+      display var(--tc-normal) allow-discrete,
+      overlay var(--tc-normal) allow-discrete;
+  }
+
+  :is(.tc-dialog, .tc-popup)[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  :is(.tc-dialog, .tc-popup)::backdrop {
+    background: rgb(14 19 29 / 45%);
+    opacity: 0;
+    transition:
+      opacity var(--tc-normal) var(--tc-ease-in-out),
+      display var(--tc-normal) allow-discrete,
+      overlay var(--tc-normal) allow-discrete;
+  }
+
+  :is(.tc-dialog, .tc-popup)[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    :is(.tc-dialog, .tc-popup)[open] {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.98);
+    }
+
+    :is(.tc-dialog, .tc-popup)[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .tc-dialog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-sm);
+    padding: var(--tc-space-10) var(--tc-inset);
+    border-bottom: 0.0625rem solid var(--tc-line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.tc-dialog, .tc-popup),
+    :is(.tc-dialog, .tc-popup)::backdrop {
+      transition: none;
+    }
+
+    :is(
+        .tc-mega-close,
+        .tc-cart-top :is([data-dialog-close], [data-cart-close]),
+        .tc-dialog-top :is([data-dialog-close], [data-cart-close])
+      ):is(:hover, :active):not(:disabled) {
+      transform: none;
+    }
+  }
+}

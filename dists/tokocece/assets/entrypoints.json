@@ -1,0 +1,41 @@
+{
+  "entrypoints": {
+    "tokocece-tokens": {
+      "css": [
+        "/assets/tokocece-tokens.css"
+      ]
+    },
+    "tokocece-elements": {
+      "css": [
+        "/assets/tokocece-elements.css"
+      ],
+      "js": [
+        "/assets/tokocece-elements.js"
+      ]
+    },
+    "tokocece-components": {
+      "css": [
+        "/assets/tokocece-components.css"
+      ],
+      "js": [
+        "/assets/tokocece-components.js"
+      ]
+    },
+    "tokocece-sections": {
+      "css": [
+        "/assets/tokocece-sections.css"
+      ],
+      "js": [
+        "/assets/tokocece-sections.js"
+      ]
+    },
+    "tokocece-pages": {
+      "css": [
+        "/assets/tokocece-pages.css"
+      ],
+      "js": [
+        "/assets/tokocece-pages.js"
+      ]
+    }
+  }
+}

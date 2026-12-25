@@ -1,0 +1,173 @@
+@layer elements {
+  .tc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tc-sm);
+    font-family: var(--tc-font);
+    border-radius: var(--tc-radius);
+    background: var(--tc-action);
+    color: var(--tc-on-action);
+    padding: var(--tc-sm) var(--tc-md);
+    /* Short labels and single icons retain a square minimum. */
+    min-width: var(--tc-control);
+    min-height: var(--tc-control);
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out),
+      border-color var(--tc-fast) var(--tc-ease-in-out),
+      box-shadow var(--tc-fast) var(--tc-ease-in-out),
+      transform var(--tc-fast) var(--tc-ease);
+  }
+
+  .tc-button:hover:not(:disabled) {
+    background: light-dark(
+      color-mix(in srgb, var(--tc-action) 84%, black),
+      color-mix(in srgb, var(--tc-action) 80%, white)
+    );
+    box-shadow: var(--tc-shadow-md);
+  }
+
+  .tc-button:active:not(:disabled),
+  .tc-purchase:active:not(:disabled) {
+    transform: translateY(0.0625rem) scale(0.985);
+    box-shadow: none;
+  }
+
+  .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child) {
+    transform: translateX(0.125rem);
+  }
+
+  .tc-button:disabled {
+    cursor: default;
+  }
+
+  .tc-button--primary,
+  .tc-purchase {
+    background: var(--tc-cta);
+    color: var(--tc-on-cta);
+    font-family: var(--tc-font-title);
+    font-weight: 800;
+    border: 0;
+  }
+
+  .tc-button--primary:hover:not(:disabled),
+  .tc-purchase:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--tc-cta) 86%, black);
+    box-shadow: var(--tc-shadow-cta);
+  }
+
+  .tc-button--primary .tc-icon {
+    filter: brightness(0) invert(1);
+  }
+
+  .tc-button--outline {
+    background: var(--tc-surface);
+    color: var(--tc-ink);
+    border: 0.0625rem solid var(--tc-line);
+  }
+
+  .tc-button--outline:hover:not(:disabled) {
+    background: var(--tc-soft);
+    border-color: color-mix(in srgb, var(--tc-line) 55%, var(--tc-action));
+    box-shadow: none;
+  }
+
+  .tc-button--surface {
+    background: var(--tc-surface);
+    color: var(--tc-ink);
+    border: 0;
+  }
+
+  .tc-button--surface:hover:not(:disabled) {
+    background: var(--tc-soft);
+    box-shadow: none;
+  }
+
+  .tc-button--ghost {
+    background: transparent;
+    color: inherit;
+    border: 0;
+  }
+
+  .tc-button--ghost:hover:not(:disabled) {
+    background: var(--tc-soft);
+    box-shadow: none;
+  }
+
+  .tc-close {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-round);
+    background: var(--tc-soft);
+    color: var(--tc-muted);
+    font-size: 0;
+    line-height: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      border-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out),
+      box-shadow var(--tc-fast) var(--tc-ease-in-out),
+      transform var(--tc-fast) var(--tc-ease);
+  }
+
+  .tc-close::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0.875rem;
+    height: 0.875rem;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .tc-close::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+  }
+
+  @media (forced-colors: active) {
+    .tc-close::before {
+      background-color: ButtonText;
+    }
+  }
+
+  .tc-close:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--tc-line) 65%, var(--tc-soft));
+    border-color: color-mix(in srgb, var(--tc-line) 45%, var(--tc-ink));
+    color: var(--tc-ink);
+    transform: scale(1.05);
+  }
+
+  .tc-close:active:not(:disabled) {
+    transform: scale(0.93);
+  }
+
+  .tc-close:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tc-button:active:not(:disabled),
+    .tc-purchase:active:not(:disabled),
+    .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child),
+    .tc-close:hover:not(:disabled),
+    .tc-close:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+@layer tokens {
+  :root {
+    /* Original logo colors */
+    --tc-brand-navy: #01295d;
+    --tc-brand-coral: #fe533f;
+
+    /* Interface colors */
+    --tc-primary: #23395b;
+    --tc-coral: #ff6f61;
+    --tc-cta: #cb402d;
+    --tc-on-cta: #fff;
+    --tc-teal: #317873;
+    --tc-scene-fill: #e2f6e6;
+
+    /* Translucent fills on dark brand surfaces. */
+    --tc-on-dark-fill: rgb(255 255 255 / 14%);
+    --tc-on-dark-fill-strong: rgb(255 255 255 / 24%);
+
+    color-scheme: light dark;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  :root,
+  [data-theme] {
+    /* Each pair gives the light value first and the dark value second. */
+    --tc-soft: light-dark(#f7f7f8, #18191b);
+    --tc-surface: light-dark(#fff, #232427);
+    --tc-line: light-dark(#e3e4e6, #3b3d41);
+    --tc-ink: light-dark(#272d36, #f3f3f4);
+    --tc-muted: light-dark(#666b73, #b9bcc2);
+    --tc-muted-tint: light-dark(#5f656d, #c0c3c8);
+    --tc-scroll-thumb: light-dark(#d85d10, #ff994d);
+    --tc-scroll-hover: light-dark(#ad4500, #ffb578);
+    --tc-scroll-track: color-mix(in srgb, var(--tc-line) 52%, transparent);
+    --tc-oyster: light-dark(#747c85, #aeb2b8);
+    --tc-accent-text: light-dark(#b53f2c, #ff9587);
+    --tc-action: light-dark(var(--tc-primary), #e4e8ee);
+    --tc-on-action: light-dark(#fff, #18191b);
+    --tc-positive: light-dark(var(--tc-teal), #82d6ca);
+    --tc-positive-bg: light-dark(#ecfaf7, #203633);
+    --tc-promo: light-dark(#ffe9e3, #392926);
+    --tc-promo-ink: light-dark(#67271a, #ffd4cb);
+
+    /* Status text, surface and border pairs for light and dark themes. */
+    --tc-price-old: light-dark(#be3035, #f88);
+    --tc-danger: light-dark(#a42549, #ff97ae);
+    --tc-danger-bg: light-dark(#fff0f3, #401e2a);
+    --tc-danger-border: light-dark(#ca5370, #cc647e);
+    --tc-warning: light-dark(#855000, #ffcb70);
+    --tc-warning-bg: light-dark(#fff5dd, #392b17);
+    --tc-warning-border: light-dark(#ad791d, #c58f38);
+    --tc-info: light-dark(#2858ac, #9bc3ff);
+    --tc-info-bg: light-dark(#ecf3ff, #1c304d);
+    --tc-info-border: light-dark(#567dc4, #699adc);
+    --tc-success: light-dark(#146948, #79dfb0);
+    --tc-success-bg: light-dark(#e7f8f0, #15372c);
+    --tc-success-border: light-dark(#35916c, #41ad80);
+    --tc-neutral: light-dark(#525866, #c4c9d4);
+    --tc-neutral-bg: light-dark(#eff0f4, #30333a);
+    --tc-neutral-border: light-dark(#7b8290, #8e96a7);
+  }
+}

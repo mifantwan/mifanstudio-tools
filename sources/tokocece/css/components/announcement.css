@@ -1,0 +1,91 @@
+@layer components {
+  .tc-announcement {
+    background: var(--tc-primary);
+    color: white;
+    display: flex;
+    gap: var(--tc-sm);
+    align-items: center;
+    min-height: 2rem;
+    padding-block: var(--tc-space-2);
+    font: 400 var(--tc-text-xs)/1.4 var(--tc-font);
+    text-align: center;
+  }
+
+  .tc-announcement-track {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tc-announcement .tc-announcement-toggle[hidden] {
+    display: none;
+  }
+
+  .tc-announcement .tc-announcement-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    min-height: 1.75rem;
+    border: 0;
+    padding: 0;
+    background: var(--tc-on-dark-fill);
+    color: white;
+    font: 700 var(--tc-text-caption)/1 var(--tc-font-title);
+    border-radius: var(--tc-radius-xs);
+    cursor: pointer;
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      transform var(--tc-fast) var(--tc-ease);
+  }
+
+  .tc-announcement .tc-announcement-toggle:hover {
+    background: var(--tc-on-dark-fill-strong);
+  }
+
+  .tc-announcement .tc-announcement-toggle:active {
+    transform: scale(0.96);
+  }
+
+  .tc-announcement-toggle:focus-visible {
+    outline: 0.125rem solid white;
+    outline-offset: -0.125rem;
+  }
+
+  .tc-announcement-track span {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tc-announcement-runner {
+      display: flex;
+      gap: var(--tc-xl);
+    }
+
+    .tc-announcement-runner span {
+      flex: none;
+      margin-inline: auto;
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tc-announcement-runner [aria-hidden] {
+      display: none;
+    }
+  }
+
+  @media (max-width: 46.25rem) {
+    .tc-announcement {
+      font-size: var(--tc-text-2xs);
+      min-height: 1.75rem;
+      text-size-adjust: 100%;
+    }
+
+    .tc-announcement .tc-announcement-toggle {
+      font-size: var(--tc-text-2xs);
+      min-height: 1.5rem;
+      width: 3.25rem;
+    }
+  }
+}

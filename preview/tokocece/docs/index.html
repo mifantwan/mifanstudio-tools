@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wireframe library | Toko Cece</title>
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="../assets/tokocece-tokens.css">
+  <link rel="stylesheet" href="../assets/tokocece-elements.css">
+  <link rel="stylesheet" href="../assets/tokocece-components.css">
+  <link rel="stylesheet" href="../assets/tokocece-sections.css">
   <link rel="stylesheet" href="docs.css">
-  <script defer src="sections/brands.js"></script>
-  <script defer src="sections/footer.js"></script>
+  <script defer src="../assets/tokocece-elements.js"></script>
+  <script defer src="../assets/tokocece-components.js"></script>
+  <script defer src="../assets/tokocece-sections.js"></script>
 </head>
 <body class="tc-container">
 <header>
-  <a class="brand" href="brand/tokocece.jpg"><img src="brand/tokocece.jpg" width="52" height="52" alt="">Toko Cece</a>
-  <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <a class="brand" href="../assets/images/brand/tokocece.jpg"><img src="../assets/images/brand/tokocece.jpg" width="52" height="52" alt="">Toko Cece</a>
+  <label>Theme <select id="theme" data-theme-picker><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 </header>
 <main lang="en">
   <h1 class="tc-display">Design library</h1>
@@ -46,39 +50,49 @@
     <div class="themes">
       <article data-theme="light">
         <h2>Light <code>#F7F7F8</code></h2>
-        <div class="tc-product-card" lang="id">
-          <div><span class="tc-badge">Stok toko</span><h3>ThinkPad T14</h3></div>
-          <div class="tc-product-actions">
-    <button type="button" class="tc-purchase" disabled>Beli</button>
-    <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
-      <img class="tc-icon" src="icons/chat.svg" width="24" height="24" alt="">
-    </button>
+        <article class="tc-product-card" lang="id">
+  <div class="placeholder" aria-hidden="true"></div>
+  <span class="status">Garansi 7 hari</span>
+  <div class="tc-product-info">
+    <h3>MacBook Air M1</h3>
+    <small>8 GB RAM · 256 GB</small>
+    <s class="tc-old-price" aria-label="Harga sebelumnya Rp 10.930.000">Rp 10.930.000</s>
+    <strong class="tc-price">Rp 9.500.000</strong>
+    <div class="tc-rating">
+      <img src="../assets/images/icons/star.svg" width="16" height="16" alt="Nilai">
+      <b>4,9</b> <span>(128 ulasan)</span>
+    </div>
   </div>
-        </div>
+<a class="tc-product-link" href="pages/product.html?produk=macbook-air-m1" aria-label="Lihat MacBook Air M1"></a></article>
       </article>
       <article data-theme="dark">
         <h2>Dark <code>#18191B</code></h2>
-        <div class="tc-product-card" lang="id">
-          <div><span class="tc-badge">Stok toko</span><h3>ThinkPad T14</h3></div>
-          <div class="tc-product-actions">
-    <button type="button" class="tc-purchase" disabled>Beli</button>
-    <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
-      <img class="tc-icon" src="icons/chat.svg" width="24" height="24" alt="">
-    </button>
+        <article class="tc-product-card" lang="id">
+  <div class="placeholder" aria-hidden="true"></div>
+  <span class="status">Garansi 7 hari</span>
+  <div class="tc-product-info">
+    <h3>MacBook Air M1</h3>
+    <small>8 GB RAM · 256 GB</small>
+    <s class="tc-old-price" aria-label="Harga sebelumnya Rp 10.930.000">Rp 10.930.000</s>
+    <strong class="tc-price">Rp 9.500.000</strong>
+    <div class="tc-rating">
+      <img src="../assets/images/icons/star.svg" width="16" height="16" alt="Nilai">
+      <b>4,9</b> <span>(128 ulasan)</span>
+    </div>
   </div>
-        </div>
+<a class="tc-product-link" href="pages/product.html?produk=macbook-air-m1" aria-label="Lihat MacBook Air M1"></a></article>
       </article>
     </div>
   </section>
   <section id="store-profile">
     <h2>Store profile illustration rule</h2>
     <article class="profile-reference">
-      <img src="brand/store-profile.jpg" width="1024" height="1280" alt="A smiling woman in a blue shirt seated beside a white cat wearing a coral bandana.">
+      <img src="../assets/images/brand/store-profile.jpg" width="1024" height="1280" alt="A smiling woman in a blue shirt seated beside a white cat wearing a coral bandana.">
       <div>
         <h3>Store profiles and shop interiors</h3>
         <p>Use the woman and cat together in store profile artwork and scenes inside the shop. Keep their soft 3D style, the woman’s brown hair bun and blue shirt, and the white cat’s coral bandana consistent across scenes.</p>
         <p>Use the existing Toko Cece logo for brand identification. Leave product and article image placeholders empty in wireframes.</p>
-        <a href="brand/store-profile.jpg">Open original reference</a>
+        <a href="../assets/images/brand/store-profile.jpg">Open original reference</a>
       </div>
     </article>
   </section>
@@ -90,9 +104,10 @@
         <h3>Storefront</h3>
         <ul>
           <li><a href="pages/index.html" target="_blank" rel="noopener">Homepage <span>↗</span></a></li>
-          <li><a href="pages/collection/index.html" target="_blank" rel="noopener">Collection <span>↗</span></a></li>
-          <li><a href="pages/collection/category/index.html" target="_blank" rel="noopener">Single collection category <span>↗</span></a></li>
-          <li><a href="pages/collection/category/products.html" target="_blank" rel="noopener">Single products <span>↗</span></a></li>
+          <li><a href="pages/collection/index.html" target="_blank" rel="noopener">All products <span>↗</span></a></li>
+          <li><a href="pages/collection/category/index.html" target="_blank" rel="noopener">PC components <span>↗</span></a></li>
+          <li><a href="pages/collection/category/products.html?kategori=laptop" target="_blank" rel="noopener">Products by category <span>↗</span></a></li>
+          <li><a href="pages/reviews/index.html" target="_blank" rel="noopener">Buyer reviews <span>↗</span></a></li>
           <li><a href="pages/product.html" target="_blank" rel="noopener">Single product <span>↗</span></a></li>
         </ul>
       </article>
@@ -100,25 +115,37 @@
         <h3>Services</h3>
         <ul>
           <li><a href="pages/services/index.html" target="_blank" rel="noopener">Services <span>↗</span></a></li>
-          <li><a href="pages/services/service.html" target="_blank" rel="noopener">Single service <span>↗</span></a></li>
+          <li><a href="pages/services/titip-cari.html" target="_blank" rel="noopener">Titip Cari <span>↗</span></a></li>
+          <li><a href="pages/services/inspeksi.html" target="_blank" rel="noopener">Inspeksi <span>↗</span></a></li>
+          <li><a href="pages/services/rakit-pc.html" target="_blank" rel="noopener">Rakit PC <span>↗</span></a></li>
         </ul>
       </article>
       <article>
         <h3>Blogs</h3>
         <ul>
           <li><a href="pages/blogs/index.html" target="_blank" rel="noopener">Blogs <span>↗</span></a></li>
+          <li><a href="journal-ux.md" target="_blank" rel="noopener">Journal UX notes <span>↗</span></a></li>
           <li><a href="pages/blogs/category/index.html" target="_blank" rel="noopener">Single blog category <span>↗</span></a></li>
-          <li><a href="pages/blogs/category/post.html" target="_blank" rel="noopener">Single blog post <span>↗</span></a></li>
+          <li><details><summary>Single blog posts (12)</summary><ul>
+            <li><a href="pages/blogs/category/komponen-pc.html" target="_blank" rel="noopener">Komponen PC <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/review-produk.html" target="_blank" rel="noopener">Review Produk <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/komparasi.html" target="_blank" rel="noopener">Komparasi <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/tips-tutorial.html" target="_blank" rel="noopener">Tips &amp; Tutorial <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/post.html" target="_blank" rel="noopener">Panduan Belanja <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/elektronik-aksesori.html" target="_blank" rel="noopener">Elektronik &amp; Aksesori <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/rakit-pc.html" target="_blank" rel="noopener">Rakit PC <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/inspeksi-keamanan.html" target="_blank" rel="noopener">Inspeksi &amp; Keamanan <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/cerita-toko-cece.html" target="_blank" rel="noopener">Cerita Toko Cece <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/berita-teknologi.html" target="_blank" rel="noopener">Berita Teknologi <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/harga-tren.html" target="_blank" rel="noopener">Harga &amp; Tren Pasar <span>↗</span></a></li>
+            <li><a href="pages/blogs/category/laptop-komputer.html" target="_blank" rel="noopener">Laptop &amp; Komputer <span>↗</span></a></li>
+          </ul></details></li>
         </ul>
       </article>
       <article>
         <h3>Accounts / User</h3>
         <ul>
           <li><a href="pages/accounts/user/index.html" target="_blank" rel="noopener">Account <span>↗</span></a></li>
-          <li><a href="pages/accounts/user/order/index.html" target="_blank" rel="noopener">Order <span>↗</span></a></li>
-          <li><a href="pages/accounts/user/order/single/index.html" target="_blank" rel="noopener">Single order <span>↗</span></a></li>
-          <li><a href="pages/accounts/user/order/single/item.html" target="_blank" rel="noopener">Item <span>↗</span></a></li>
-          <li><a href="pages/accounts/user/order/single/services.html" target="_blank" rel="noopener">Services <span>↗</span></a></li>
           <li><a href="pages/accounts/user/profile-address.html" target="_blank" rel="noopener">Profile &amp; address <span>↗</span></a></li>
         </ul>
       </article>
@@ -126,10 +153,6 @@
         <h3>Accounts / Partner</h3>
         <ul>
           <li><a href="pages/accounts/partner/index.html" target="_blank" rel="noopener">Account <span>↗</span></a></li>
-          <li><a href="pages/accounts/partner/order/index.html" target="_blank" rel="noopener">Order <span>↗</span></a></li>
-          <li><a href="pages/accounts/partner/order/single/index.html" target="_blank" rel="noopener">Single order <span>↗</span></a></li>
-          <li><a href="pages/accounts/partner/order/single/item.html" target="_blank" rel="noopener">Item <span>↗</span></a></li>
-          <li><a href="pages/accounts/partner/order/single/services.html" target="_blank" rel="noopener">Services <span>↗</span></a></li>
           <li><a href="pages/accounts/partner/profile-address.html" target="_blank" rel="noopener">Profile &amp; address <span>↗</span></a></li>
         </ul>
       </article>
@@ -145,9 +168,9 @@
       </article>
     </div>
   </section>
-  <p>For the examples below, load <a href="library.css">library.css</a> from the docs folder and copy the HTML into your page.</p>
+  <p>For the examples below, load the layered bundles from <a href="../assets/entrypoints.json">entrypoints.json</a> (<code>tokocece-tokens.css</code>, <code>tokocece-elements.css</code>, <code>tokocece-components.css</code>, <code>tokocece-sections.css</code>, and matching <code>.js</code> files) and copy the HTML into your page.</p>
 <section id="tokens"><h2>Tokens</h2>
-<article><h3><a href="tokens/colors.css">Colors ↗</a></h3><p>Load library.css and set <code>data-theme="dark"</code> or <code>data-theme="light"</code> on the html element. Without a selection, the page follows the system theme.</p>
+<article><h3><a href="../assets/tokocece-tokens.css">Colors ↗</a></h3><p>Load <code>tokocece-tokens.css</code> and set <code>data-theme="dark"</code> or <code>data-theme="light"</code> on the html element. Without a selection, the page follows the system theme.</p>
 <details><summary>Theme CSS</summary><pre><code>:root {
   /* Original logo colors */
   --tc-brand-navy: #01295D;
@@ -155,6 +178,9 @@
 
   /* Interface colors */
   --tc-primary: #23395B;
+  --tc-scroll-thumb: light-dark(#D85D10, #FF994D);
+  --tc-scroll-hover: light-dark(#AD4500, #FFB578);
+  --tc-scroll-track:color-mix(in srgb,var(--tc-line) 52%,transparent);
   --tc-coral: #FF6F61;
   --tc-cta: #CB402D;
   --tc-on-cta: #FFFFFF;
@@ -183,6 +209,7 @@
   --tc-promo-ink: light-dark(#67271A, #FFD4CB);
 
   /* Status text, surface and border pairs for light and dark themes. */
+  --tc-price-old: light-dark(#BE3035, #FF8888);
   --tc-danger: light-dark(#A42549, #FF97AE);
   --tc-danger-bg: light-dark(#FFF0F3, #401E2A);
   --tc-danger-border: light-dark(#CA5370, #CC647E);
@@ -244,7 +271,7 @@
 &lt;span class=&quot;tc-badge tc-badge--success&quot;&gt;Pembayaran berhasil&lt;/span&gt;
 &lt;span class=&quot;tc-badge tc-badge--neutral&quot;&gt;Draf pesanan&lt;/span&gt;</code></pre></details>
 </article>
-<article id="typography"><h3><a href="tokens/typography.css">Typography ↗</a></h3>
+<article id="typography"><h3><a href="../assets/tokocece-tokens.css">Typography ↗</a></h3>
   <p>Mifan Regular for body text and controls · Nunito Bold for titles and prices · Nunito ExtraBold for display text</p>
   <p>Four steps equal the golden ratio (1.618). Product names use the body size. Prices sit one step above them.</p>
   <label>Base size in pixels <input id="type-base" type="number" min="10" max="32" step="any"></label>
@@ -281,7 +308,7 @@
 }
 
 :root {
-  /* 14px at 320px through 16px at 1280px with default browser settings. */
+  /* The root grows from 87.5% to 100% of the browser default. */
   --tc-base: clamp(87.5%, 83.333333% + 0.208333vw, 100%);
   font-size: var(--tc-base);
   --tc-font: "Mifan", system-ui, sans-serif;
@@ -290,6 +317,8 @@
   /* Four steps multiply a size by the golden ratio. */
   --tc-step: 1.127838486;
   --tc-body: 1rem;
+  /* Safari checks the computed field size even when the root scales down. */
+  --tc-touch-field-min: max(1rem, 16px);
   --tc-small: calc(var(--tc-body) / var(--tc-step));
   --tc-price: calc(var(--tc-body) * var(--tc-step));
   --tc-title: calc(var(--tc-price) * var(--tc-step));
@@ -332,19 +361,47 @@ small { font-size: var(--tc-small); }
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }</code></pre></details></article>
-<article><h3><a href="tokens/spacing.css">Spacing ↗</a></h3><pre><code>:root {
-  --tc-xs: 4px;
-  --tc-sm: 8px;
-  --tc-md: 16px;
-  --tc-lg: 24px;
-  --tc-xl: 32px;
+<article><h3><a href="../assets/tokocece-tokens.css">Spacing ↗</a></h3><pre><code>:root {
+  --tc-xs: 0.25rem;
+  --tc-sm: 0.5rem;
+  --tc-md: 1rem;
+  --tc-lg: 1.5rem;
+  --tc-xl: 2rem;
+
+  /* Fine steps for dense controls. */
+  --tc-space-2: 0.125rem;
+  --tc-space-3: 0.1875rem;
+  --tc-space-6: 0.375rem;
+  --tc-space-10: 0.625rem;
+  --tc-space-12: 0.75rem;
+  --tc-space-14: 0.875rem;
+  --tc-space-20: 1.25rem;
+  --tc-space-48: 3rem;
 }</code></pre></article>
-<article><h3><a href="tokens/layout.css">Layout ↗</a></h3><pre><code>:root {
-  --tc-radius: 8px;
-  /* Fluid from the smallest supported viewport (320px), with no desktop cap. */
+<article><h3><a href="../assets/tokocece-tokens.css">Layout ↗</a></h3><pre><code>:root {
+  --tc-radius: var(--tc-radius-sm);
+  /* Fluid width with no desktop cap. */
   --tc-width: 100%;
-  --tc-gutter: clamp(16px, 2vw, 32px);
-  --tc-control: 44px;
+  --tc-gutter: clamp(var(--tc-md), 2vw, var(--tc-xl));
+  --tc-control: 2.75rem;
+  --tc-drawer-width: min(100%, 30rem);
+  --tc-header-height: 3.625rem;
+  --tc-nav-padding: var(--tc-sm);
+  --tc-scroll-size: var(--tc-sm);
+  --tc-gap: clamp(0.625rem, 1vw, 1.125rem);
+  --tc-rail: clamp(11.5625rem, 15vw, 16.5625rem);
+}
+
+@media (max-width: 58.75rem) {
+  :root {
+    --tc-control: 3.15rem;
+  }
+}
+
+@media (max-width: 46.25rem) {
+  :root {
+    --tc-header-height: 3.5rem;
+  }
 }
 
 body {
@@ -358,50 +415,63 @@ body {
 }</code></pre></article>
 </section>
 <section id="elements"><h2>Elements</h2>
+<article id="form-fields">
+  <h3>Form fields</h3>
+  <p>Keep labels visible. Mark optional fields with “Opsional”. Check required entries on blur and submit, then clear the message after correction. Connect each error using <code>aria-describedby</code> and mark invalid controls with <code>aria-invalid</code>.</p>
+  <div class="tc-field-samples" lang="id">
+    <label>Barang yang dicari<input placeholder="Contoh: laptop untuk kuliah"></label>
+    <label>Anggaran maksimal<span class="tc-currency"><span>Rp</span><input inputmode="numeric" value="8.500.000" readonly></span></label>
+    <label>Target waktu<select class="tc-select"><option>Fleksibel</option><option>Dalam 1 minggu</option></select></label>
+    <div><label>Harga maksimum<input value="-500" aria-invalid="true" aria-describedby="sample-error" readonly></label><span id="sample-error" class="tc-field-error">Masukkan harga dalam angka.</span></div>
+  </div>
+  <p>Use <code>--tc-field-height</code>, <code>--tc-field-radius</code> and <code>--tc-field-ring</code> for shared geometry and focus. Use <code>data-amount</code> with the amount helper for editable rupiah fields. Try the <a href="pages/services/titip-cari.html">service form</a> or <a href="pages/collection/index.html">catalog filters</a>.</p>
+</article>
 <article id="icons"><h3>Flat 3D icons</h3>
   <p>Open any icon for the original SVG. Use an empty alt attribute beside a text label.</p>
   <div class="icon-gallery">
-    <a href="icons/star.svg"><img class="tc-icon" src="icons/star.svg" width="32" height="32" alt="">star</a>
-    <a href="icons/grid.svg"><img class="tc-icon" src="icons/grid.svg" alt="" width="32" height="32">grid</a>
-    <a href="icons/laptop.svg"><img class="tc-icon" src="icons/laptop.svg" alt="" width="32" height="32">laptop</a>
-    <a href="icons/monitor.svg"><img class="tc-icon" src="icons/monitor.svg" alt="" width="32" height="32">monitor</a>
-    <a href="icons/desktop.svg"><img class="tc-icon" src="icons/desktop.svg" alt="" width="32" height="32">desktop</a>
-    <a href="icons/chip.svg"><img class="tc-icon" src="icons/chip.svg" alt="" width="32" height="32">chip</a>
-    <a href="icons/motherboard.svg"><img class="tc-icon" src="icons/motherboard.svg" alt="" width="32" height="32">motherboard</a>
-    <a href="icons/gpu.svg"><img class="tc-icon" src="icons/gpu.svg" alt="" width="32" height="32">gpu</a>
-    <a href="icons/ram.svg"><img class="tc-icon" src="icons/ram.svg" alt="" width="32" height="32">ram</a>
-    <a href="icons/disk.svg"><img class="tc-icon" src="icons/disk.svg" alt="" width="32" height="32">disk</a>
-    <a href="icons/phone.svg"><img class="tc-icon" src="icons/phone.svg" alt="" width="32" height="32">phone</a>
-    <a href="icons/headphones.svg"><img class="tc-icon" src="icons/headphones.svg" alt="" width="32" height="32">headphones</a>
-    <a href="icons/keyboard.svg"><img class="tc-icon" src="icons/keyboard.svg" alt="" width="32" height="32">keyboard</a>
-    <a href="icons/box.svg"><img class="tc-icon" src="icons/box.svg" alt="" width="32" height="32">box</a>
-    <a href="icons/chat.svg"><img class="tc-icon" src="icons/chat.svg" alt="" width="32" height="32">chat</a>
-    <a href="icons/shield.svg"><img class="tc-icon" src="icons/shield.svg" alt="" width="32" height="32">shield</a>
-    <a href="icons/search.svg"><img class="tc-icon" src="icons/search.svg" alt="" width="32" height="32">search</a>
-    <a href="icons/user.svg"><img class="tc-icon" src="icons/user.svg" alt="" width="32" height="32">user</a>
-    <a href="icons/document.svg"><img class="tc-icon" src="icons/document.svg" alt="" width="32" height="32">document</a>
-    <a href="icons/pin.svg"><img class="tc-icon" src="icons/pin.svg" alt="" width="32" height="32">pin</a>
-    <a href="icons/menu.svg"><img class="tc-icon" src="icons/menu.svg" alt="" width="32" height="32">menu</a>
-    <a href="icons/cart.svg"><img class="tc-icon" src="icons/cart.svg" alt="" width="32" height="32">cart</a>
-    <a href="icons/right.svg"><img class="tc-icon" src="icons/right.svg" alt="" width="32" height="32">right</a>
-    <a href="icons/down.svg"><img class="tc-icon" src="icons/down.svg" alt="" width="32" height="32">down</a>
-    <a href="icons/arrow.svg"><img class="tc-icon" src="icons/arrow.svg" alt="" width="32" height="32">arrow</a>
+    <a href="../assets/images/icons/star.svg"><img class="tc-icon" src="../assets/images/icons/star.svg" width="32" height="32" alt="">star</a>
+    <a href="../assets/images/icons/grid.svg"><img class="tc-icon" src="../assets/images/icons/grid.svg" alt="" width="32" height="32">grid</a>
+    <a href="../assets/images/icons/laptop.svg"><img class="tc-icon" src="../assets/images/icons/laptop.svg" alt="" width="32" height="32">laptop</a>
+    <a href="../assets/images/icons/monitor.svg"><img class="tc-icon" src="../assets/images/icons/monitor.svg" alt="" width="32" height="32">monitor</a>
+    <a href="../assets/images/icons/desktop.svg"><img class="tc-icon" src="../assets/images/icons/desktop.svg" alt="" width="32" height="32">desktop</a>
+    <a href="../assets/images/icons/chip.svg"><img class="tc-icon" src="../assets/images/icons/chip.svg" alt="" width="32" height="32">chip</a>
+    <a href="../assets/images/icons/motherboard.svg"><img class="tc-icon" src="../assets/images/icons/motherboard.svg" alt="" width="32" height="32">motherboard</a>
+    <a href="../assets/images/icons/gpu.svg"><img class="tc-icon" src="../assets/images/icons/gpu.svg" alt="" width="32" height="32">gpu</a>
+    <a href="../assets/images/icons/ram.svg"><img class="tc-icon" src="../assets/images/icons/ram.svg" alt="" width="32" height="32">ram</a>
+    <a href="../assets/images/icons/disk.svg"><img class="tc-icon" src="../assets/images/icons/disk.svg" alt="" width="32" height="32">disk</a>
+    <a href="../assets/images/icons/phone.svg"><img class="tc-icon" src="../assets/images/icons/phone.svg" alt="" width="32" height="32">phone</a>
+    <a href="../assets/images/icons/headphones.svg"><img class="tc-icon" src="../assets/images/icons/headphones.svg" alt="" width="32" height="32">headphones</a>
+    <a href="../assets/images/icons/keyboard.svg"><img class="tc-icon" src="../assets/images/icons/keyboard.svg" alt="" width="32" height="32">keyboard</a>
+    <a href="../assets/images/icons/box.svg"><img class="tc-icon" src="../assets/images/icons/box.svg" alt="" width="32" height="32">box</a>
+    <a href="../assets/images/icons/chat.svg"><img class="tc-icon" src="../assets/images/icons/chat.svg" alt="" width="32" height="32">chat</a>
+    <a href="../assets/images/icons/shield.svg"><img class="tc-icon" src="../assets/images/icons/shield.svg" alt="" width="32" height="32">shield</a>
+    <a href="../assets/images/icons/search.svg"><img class="tc-icon" src="../assets/images/icons/search.svg" alt="" width="32" height="32">search</a>
+    <a href="../assets/images/icons/user.svg"><img class="tc-icon" src="../assets/images/icons/user.svg" alt="" width="32" height="32">user</a>
+    <a href="../assets/images/icons/document.svg"><img class="tc-icon" src="../assets/images/icons/document.svg" alt="" width="32" height="32">document</a>
+    <a href="../assets/images/icons/pin.svg"><img class="tc-icon" src="../assets/images/icons/pin.svg" alt="" width="32" height="32">pin</a>
+    <a href="../assets/images/icons/menu.svg"><img class="tc-icon" src="../assets/images/icons/menu.svg" alt="" width="32" height="32">menu</a>
+    <a href="../assets/images/icons/cart.svg"><img class="tc-icon" src="../assets/images/icons/cart.svg" alt="" width="32" height="32">cart</a>
+    <a href="../assets/images/icons/right.svg"><img class="tc-icon" src="../assets/images/icons/right.svg" alt="" width="32" height="32">right</a>
+    <a href="../assets/images/icons/down.svg"><img class="tc-icon" src="../assets/images/icons/down.svg" alt="" width="32" height="32">down</a>
+    <a href="../assets/images/icons/arrow.svg"><img class="tc-icon" src="../assets/images/icons/arrow.svg" alt="" width="32" height="32">arrow</a>
   </div>
-  <pre><code>&lt;img class="tc-icon" src="icons/laptop.svg" width="24" height="24" alt=""&gt;</code></pre>
+  <pre><code>&lt;img class="tc-icon" src="../assets/images/icons/laptop.svg" width="24" height="24" alt=""&gt;</code></pre>
 </article>
 <article><h3>Button</h3>
-<div class="demo"><button type="button" class="tc-button">Tanya tim kami</button></div>
-<details><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;tc-button&quot;&gt;Tanya tim kami&lt;/button&gt;</code></pre></details>
-<a href="elements/button.css">CSS ↗</a></article>
+<p>Use <code>--tc-control</code> for the minimum width and height of standard buttons. Keep compact icon buttons square and let text buttons grow wider.</p>
+<div class="demo"><button type="button" class="tc-button">Tanya tim kami</button> <button type="button" class="tc-close" aria-label="Tutup">×</button></div>
+<details><summary>HTML</summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;tc-button&quot;&gt;Tanya tim kami&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;tc-close&quot; aria-label=&quot;Tutup&quot;&gt;×&lt;/button&gt;</code></pre></details>
+<a href="../assets/tokocece-elements.css">CSS ↗</a></article>
 <article><h3>Badge</h3>
 <div class="demo"><span class="tc-badge">Stok toko</span></div>
 <details><summary>HTML</summary><pre><code>&lt;span class=&quot;tc-badge&quot;&gt;Stok toko&lt;/span&gt;</code></pre></details>
-<a href="elements/badge.css">CSS ↗</a></article>
+<a href="../assets/tokocece-elements.css">CSS ↗</a></article>
 </section>
 <section id="components"><h2>Components</h2>
 <article><h3>Desktop mega menu</h3>
 <p>Place inside the sticky header. At 941px and above, Belanja, Kategori and Layanan float below the sticky header and fit their contents. The featured links target sections on the homepage.</p>
-<a href="pages/index.html">Preview homepage</a> · <a href="components/mega-menu.css">CSS</a> · <a href="components/mega-menu.js">JavaScript</a>
+<a href="pages/index.html">Preview homepage</a> · <a href="../assets/tokocece-components.css">CSS</a> · <a href="../assets/tokocece-components.js">JavaScript</a>
 <details><summary>HTML</summary><pre><code>    &lt;nav aria-label=&quot;Utama&quot; class=&quot;tc-mega&quot;&gt;
       &lt;button type=&quot;button&quot; class=&quot;tc-mega-trigger&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-belanja&quot;&gt;Belanja&lt;img class=&quot;tc-icon&quot; src=&quot;icons/down.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt;&lt;/button&gt;
       &lt;button type=&quot;button&quot; class=&quot;tc-mega-trigger&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-kategori&quot;&gt;Kategori&lt;img class=&quot;tc-icon&quot; src=&quot;icons/down.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt;&lt;/button&gt;
@@ -410,7 +480,7 @@ body {
       &lt;section class=&quot;tc-mega-panel&quot; id=&quot;menu-belanja&quot; aria-labelledby=&quot;title-rekomendasi&quot; hidden&gt;
         &lt;div class=&quot;tc-mega-top&quot;&gt;
           &lt;div&gt;&lt;small&gt;Pilihan untukmu&lt;/small&gt;&lt;h2 id=&quot;title-rekomendasi&quot;&gt;Belanja&lt;/h2&gt;&lt;/div&gt;
-          &lt;button type=&quot;button&quot; class=&quot;tc-mega-close&quot; aria-label=&quot;Tutup menu Belanja&quot;&gt;×&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;tc-close&quot; aria-label=&quot;Tutup menu Belanja&quot;&gt;×&lt;/button&gt;
         &lt;/div&gt;
         &lt;div class=&quot;tc-mega-columns&quot;&gt;
           &lt;section&gt;
@@ -434,7 +504,7 @@ body {
       &lt;section class=&quot;tc-mega-panel&quot; id=&quot;menu-kategori&quot; aria-labelledby=&quot;title-komponen&quot; hidden&gt;
         &lt;div class=&quot;tc-mega-top&quot;&gt;
           &lt;div&gt;&lt;small&gt;Jelajahi katalog&lt;/small&gt;&lt;h2 id=&quot;title-komponen&quot;&gt;Kategori&lt;/h2&gt;&lt;/div&gt;
-          &lt;button type=&quot;button&quot; class=&quot;tc-mega-close&quot; aria-label=&quot;Tutup menu Kategori&quot;&gt;×&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;tc-close&quot; aria-label=&quot;Tutup menu Kategori&quot;&gt;×&lt;/button&gt;
         &lt;/div&gt;
         &lt;div class=&quot;tc-mega-columns&quot;&gt;
           &lt;section&gt;
@@ -458,7 +528,7 @@ body {
       &lt;section class=&quot;tc-mega-panel&quot; id=&quot;menu-layanan&quot; aria-labelledby=&quot;title-panduan&quot; hidden&gt;
         &lt;div class=&quot;tc-mega-top&quot;&gt;
           &lt;div&gt;&lt;small&gt;Layanan di seluruh Indonesia&lt;/small&gt;&lt;h2 id=&quot;title-panduan&quot;&gt;Layanan&lt;/h2&gt;&lt;/div&gt;
-          &lt;button type=&quot;button&quot; class=&quot;tc-mega-close&quot; aria-label=&quot;Tutup menu Layanan&quot;&gt;×&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;tc-close&quot; aria-label=&quot;Tutup menu Layanan&quot;&gt;×&lt;/button&gt;
         &lt;/div&gt;
         &lt;div class=&quot;tc-mega-columns&quot;&gt;
           &lt;section&gt;
@@ -484,39 +554,80 @@ body {
 &lt;dialog id=&quot;cart-drawer&quot; class=&quot;tc-cart&quot; aria-labelledby=&quot;cart-title&quot; lang=&quot;id&quot;&gt;
   &lt;div class=&quot;tc-cart-top&quot;&gt;
     &lt;h2 id=&quot;cart-title&quot;&gt;
-      &lt;img class=&quot;tc-icon&quot; src=&quot;icons/cart.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt;
+      &lt;img class=&quot;tc-icon&quot; src=&quot;../assets/images/icons/cart.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt;
       Keranjang &lt;span&gt;2 produk&lt;/span&gt;
     &lt;/h2&gt;
-    &lt;button type=&quot;button&quot; data-cart-close aria-label=&quot;Tutup keranjang&quot; autofocus&gt;×&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tc-close&quot; data-dialog-close aria-label=&quot;Tutup keranjang&quot;&gt;×&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class=&quot;tc-cart-items&quot; role=&quot;region&quot; aria-label=&quot;Daftar produk&quot; tabindex=&quot;0&quot;&gt;
-    &lt;article&gt;
-      &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
-      &lt;div&gt;
-        &lt;h3&gt;MacBook Air M1&lt;/h3&gt;
-        &lt;small&gt;8 GB RAM · 256 GB&lt;/small&gt;
-        &lt;div class=&quot;tc-cart-row&quot;&gt;&lt;strong&gt;Rp 9.500.000&lt;/strong&gt;&lt;span&gt;1 unit&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;tc-cart-body&quot;&gt;
+    &lt;div class=&quot;tc-cart-discount&quot;&gt;
+      &lt;label for=&quot;cart-discount&quot;&gt;Tambah &lt;strong&gt;Rp 500.000&lt;/strong&gt; lagi untuk diskon &lt;strong&gt;Rp 100.000&lt;/strong&gt;&lt;/label&gt;
+      &lt;progress id=&quot;cart-discount&quot; value=&quot;11500000&quot; max=&quot;12000000&quot;&gt;96%&lt;/progress&gt;
+      &lt;small&gt;Minimal belanja Rp 12.000.000&lt;/small&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tc-cart-items&quot; role=&quot;region&quot; aria-label=&quot;Daftar produk&quot; tabindex=&quot;0&quot;&gt;
+      &lt;article&gt;
+        &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+        &lt;div&gt;
+          &lt;h3&gt;MacBook Air M1&lt;/h3&gt;
+          &lt;small&gt;8 GB RAM · 256 GB&lt;/small&gt;
+          &lt;div class=&quot;tc-cart-row&quot;&gt;&lt;strong&gt;Rp 9.500.000&lt;/strong&gt;&lt;span&gt;1 unit&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article&gt;
+        &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+        &lt;div&gt;
+          &lt;h3&gt;AMD Ryzen 5 5600G&lt;/h3&gt;
+          &lt;small&gt;AM4 · Grafis terintegrasi&lt;/small&gt;
+          &lt;div class=&quot;tc-cart-row&quot;&gt;&lt;strong&gt;Rp 2.000.000&lt;/strong&gt;&lt;span&gt;1 unit&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;section class=&quot;tc-cart-recommendation&quot; aria-label=&quot;Rekomendasi produk&quot;&gt;
+      &lt;div class=&quot;tc-cart-row&quot;&gt;
+        &lt;h3&gt;Lengkapi rakitanmu&lt;/h3&gt;
+        &lt;button type=&quot;button&quot; data-prev aria-controls=&quot;cart-slides&quot; aria-label=&quot;Produk sebelumnya&quot; disabled&gt;‹&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-next aria-controls=&quot;cart-slides&quot; aria-label=&quot;Produk berikutnya&quot;&gt;›&lt;/button&gt;
       &lt;/div&gt;
-    &lt;/article&gt;
-    &lt;article&gt;
-      &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
-      &lt;div&gt;
-        &lt;h3&gt;AMD Ryzen 5 5600G&lt;/h3&gt;
-        &lt;small&gt;AM4 · Grafis terintegrasi&lt;/small&gt;
-        &lt;div class=&quot;tc-cart-row&quot;&gt;&lt;strong&gt;Rp 2.000.000&lt;/strong&gt;&lt;span&gt;1 unit&lt;/span&gt;&lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/article&gt;
+      &lt;ul class=&quot;tc-cart-slides&quot; id=&quot;cart-slides&quot; tabindex=&quot;0&quot; aria-label=&quot;Produk pilihan&quot;&gt;
+        &lt;li class=&quot;tc-cart-suggestion&quot;&gt;
+          &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;h4&gt;Kingston Fury Beast&lt;/h4&gt;&lt;strong&gt;Rp 650.000&lt;/strong&gt;&lt;/div&gt;
+          &lt;button type=&quot;button&quot; aria-label=&quot;Tambah Kingston Fury Beast&quot; disabled&gt;+&lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;tc-cart-suggestion&quot;&gt;
+          &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;h4&gt;Samsung 980&lt;/h4&gt;&lt;strong&gt;Rp 1.250.000&lt;/strong&gt;&lt;/div&gt;
+          &lt;button type=&quot;button&quot; aria-label=&quot;Tambah Samsung 980&quot; disabled&gt;+&lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;tc-cart-suggestion&quot;&gt;
+          &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;h4&gt;Logitech M331&lt;/h4&gt;&lt;strong&gt;Rp 185.000&lt;/strong&gt;&lt;/div&gt;
+          &lt;button type=&quot;button&quot; aria-label=&quot;Tambah Logitech M331&quot; disabled&gt;+&lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;tc-cart-suggestion&quot;&gt;
+          &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;h4&gt;Seagate BarraCuda&lt;/h4&gt;&lt;strong&gt;Rp 995.000&lt;/strong&gt;&lt;/div&gt;
+          &lt;button type=&quot;button&quot; aria-label=&quot;Tambah Seagate BarraCuda&quot; disabled&gt;+&lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;tc-cart-suggestion&quot;&gt;
+          &lt;div class=&quot;tc-cart-image&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;h4&gt;Logitech K380&lt;/h4&gt;&lt;strong&gt;Rp 459.000&lt;/strong&gt;&lt;/div&gt;
+          &lt;button type=&quot;button&quot; aria-label=&quot;Tambah Logitech K380&quot; disabled&gt;+&lt;/button&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
   &lt;/div&gt;
   &lt;div class=&quot;tc-cart-summary&quot;&gt;
     &lt;div class=&quot;tc-cart-row&quot;&gt;&lt;span&gt;Subtotal&lt;/span&gt;&lt;strong&gt;Rp 11.500.000&lt;/strong&gt;&lt;/div&gt;
     &lt;small&gt;Belum termasuk ongkir.&lt;/small&gt;
     &lt;div class=&quot;tc-cart-actions&quot;&gt;
-      &lt;button type=&quot;button&quot; data-cart-close&gt;Lanjut belanja&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-dialog-close&gt;Lanjut belanja&lt;/button&gt;
       &lt;button type=&quot;button&quot; class=&quot;tc-purchase&quot; disabled&gt;Checkout&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;
-&lt;script defer src=&quot;components/cart-drawer.js&quot;&gt;&lt;/script&gt;</code></pre></details><a href="components/cart-drawer.css">CSS ↗</a> · <a href="components/cart-drawer.js">JavaScript ↗</a></article>
+&lt;script defer src=&quot;../assets/tokocece-components.js&quot;&gt;&lt;/script&gt;</code></pre></details><a href="../assets/tokocece-components.css">CSS ↗</a> · <a href="../assets/tokocece-components.js">JavaScript ↗</a></article>
 
 <article><h3>Product card</h3>
 <div class="demo"><article class="tc-product-card" lang="id">
@@ -525,41 +636,92 @@ body {
   <div class="tc-product-info">
     <h3>MacBook Air M1</h3>
     <small>8 GB RAM · 256 GB</small>
+    <s class="tc-old-price" aria-label="Harga sebelumnya Rp 10.930.000">Rp 10.930.000</s>
     <strong class="tc-price">Rp 9.500.000</strong>
     <div class="tc-rating">
-      <img src="icons/star.svg" width="16" height="16" alt="Nilai">
+      <img src="../assets/images/icons/star.svg" width="16" height="16" alt="Nilai">
       <b>4,9</b> <span>(128 ulasan)</span>
     </div>
-    <div class="tc-product-actions">
-      <button type="button" class="tc-purchase" disabled>Beli</button>
-      <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
-        <img class="tc-icon" src="icons/chat.svg" width="24" height="24" alt="">
-      </button>
-    </div>
   </div>
-</article></div>
+<a class="tc-product-link" href="pages/product.html?produk=macbook-air-m1" aria-label="Lihat MacBook Air M1"></a></article></div>
 <details><summary>HTML</summary><pre><code>&lt;article class=&quot;tc-product-card&quot; lang=&quot;id&quot;&gt;
   &lt;div class=&quot;placeholder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
   &lt;span class=&quot;status&quot;&gt;Garansi 7 hari&lt;/span&gt;
   &lt;div class=&quot;tc-product-info&quot;&gt;
     &lt;h3&gt;MacBook Air M1&lt;/h3&gt;
     &lt;small&gt;8 GB RAM · 256 GB&lt;/small&gt;
+    &lt;s class=&quot;tc-old-price&quot; aria-label=&quot;Harga sebelumnya Rp 10.930.000&quot;&gt;Rp 10.930.000&lt;/s&gt;
     &lt;strong class=&quot;tc-price&quot;&gt;Rp 9.500.000&lt;/strong&gt;
     &lt;div class=&quot;tc-rating&quot;&gt;
       &lt;img src=&quot;icons/star.svg&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Nilai&quot;&gt;
       &lt;b&gt;4,9&lt;/b&gt; &lt;span&gt;(128 ulasan)&lt;/span&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;tc-product-actions&quot;&gt;
-      &lt;button type=&quot;button&quot; class=&quot;tc-purchase&quot; disabled&gt;Beli&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;tc-chat&quot; aria-label=&quot;Chat dengan tim Toko Cece&quot; title=&quot;Chat dengan tim Toko Cece&quot; disabled&gt;
-        &lt;img class=&quot;tc-icon&quot; src=&quot;icons/chat.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt;
-      &lt;/button&gt;
-    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/article&gt;</code></pre></details>
-<a href="components/product-card.css">CSS ↗</a></article>
+<a href="../assets/tokocece-components.css">CSS ↗</a></article>
 </section>
 <section id="sections"><h2>Sections</h2>
+<article id="reviews"><h3>Customer reviews</h3><div class="demo"><section class="tc-reviews tc-container" lang="id" aria-labelledby="demo-reviews-title">
+  <div class="tc-reviews-head">
+    <div class="tc-reviews-title">
+      <h2 id="demo-reviews-title">Ulasan pembeli</h2>
+      <span class="tc-reviews-summary"><img class="tc-icon" src="../assets/images/icons/star.svg" alt="Nilai"><strong>4,9 (12 ulasan)</strong></span>
+    </div>
+    
+    <a class="tc-reviews-all" href="pages/reviews/index.html" aria-label="Lihat semua ulasan pembeli">Lihat semua <img class="tc-icon" src="../assets/images/icons/arrow.svg" alt=""></a>
+    <div class="tc-review-nav" hidden>
+      <button type="button" aria-controls="demo-daftar-ulasan" aria-label="Ulasan sebelumnya">‹</button>
+      <button type="button" aria-controls="demo-daftar-ulasan" aria-label="Ulasan berikutnya">›</button>
+    </div>
+  </div>
+  <div class="tc-reviews-list" id="demo-daftar-ulasan" role="region" aria-labelledby="demo-reviews-title" tabindex="0">
+    <article class="tc-review-body">
+      <div class="tc-review-meta">
+        <span class="tc-review-stars" role="img" aria-label="5 dari 5 bintang"><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""></span>
+        <span class="tc-review-tag">Garansi</span>
+      </div>
+      <p>Layar sentuh responsif dan kondisi unit sesuai laporan pemeriksaan.</p>
+      <div class="tc-review-author">
+        <span class="tc-review-avatar" aria-hidden="true">RP</span>
+        <div><strong>Raka Pratama</strong><small>Surabaya · ThinkPad T14s</small></div>
+      </div>
+  </article>
+    <article class="tc-review-body">
+      <div class="tc-review-meta">
+        <span class="tc-review-stars" role="img" aria-label="5 dari 5 bintang"><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""></span>
+        <span class="tc-review-tag">Stok toko</span>
+      </div>
+      <p>Tim membantu memilih spesifikasi untuk desain. Semua port berfungsi.</p>
+      <div class="tc-review-author">
+        <span class="tc-review-avatar" aria-hidden="true">NK</span>
+        <div><strong>Nadya Kusuma</strong><small>Bandung · MacBook Air M1</small></div>
+      </div>
+  </article>
+    <article class="tc-review-body">
+      <div class="tc-review-meta">
+        <span class="tc-review-stars" role="img" aria-label="5 dari 5 bintang"><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""></span>
+        <span class="tc-review-tag">Cek COD</span>
+      </div>
+      <p>Laporan kondisi SSD dan baterai membantu saya memutuskan sebelum bayar.</p>
+      <div class="tc-review-author">
+        <span class="tc-review-avatar" aria-hidden="true">DS</span>
+        <div><strong>Dimas Saputra</strong><small>Malang · Inspeksi</small></div>
+      </div>
+  </article>
+    <article class="tc-review-body">
+      <div class="tc-review-meta">
+        <span class="tc-review-stars" role="img" aria-label="5 dari 5 bintang"><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""><img src="../assets/images/icons/star.svg" alt=""></span>
+        <span class="tc-review-tag">Rakit PC</span>
+      </div>
+      <p>Kabel tertata rapi. Hasil uji suhu juga disertakan bersama rakitan.</p>
+      <div class="tc-review-author">
+        <span class="tc-review-avatar" aria-hidden="true">SM</span>
+        <div><strong>Sinta Maharani</strong><small>Medan · Ryzen 5 5600G</small></div>
+      </div>
+  </article>
+  </div>
+</section></div>
+<a href="../assets/tokocece-sections.css">CSS ↗</a> · <a href="../assets/tokocece-sections.js">JavaScript ↗</a></article>
 <article id="brands"><h3>Brand strip</h3><div class="demo"><section class="tc-brands tc-container" lang="id" aria-label="Merek pilihan">
   <div class="tc-brands-head">
     <h2>Merek pilihan</h2>
@@ -568,42 +730,42 @@ body {
   <div class="tc-brands-window">
     <div class="tc-brands-track">
       <ul>
-        <li><img class="word" src="brand/logos/asus.svg" alt="ASUS" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/apple.svg" alt="Apple" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/lenovo.svg" alt="Lenovo" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/dell.svg" alt="Dell" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/acer.svg" alt="Acer" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/hp.svg" alt="HP" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/intel.svg" alt="Intel" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/amd.svg" alt="AMD" width="64" height="64"></li>
-        <li><img class="compact" src="brand/logos/nvidia.svg" alt="NVIDIA" width="64" height="64"></li>
-        <li><img class="compact" src="brand/logos/msi.svg" alt="MSI" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/samsung.svg" alt="Samsung" width="64" height="64"></li>
-        <li><img class="compact" src="brand/logos/logitech.svg" alt="Logitech" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/alienware.svg" alt="Alienware" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/corsair.svg" alt="Corsair" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/kingstontechnology.svg" alt="Kingston Technology" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/sandisk.svg" alt="SanDisk" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/seagate.svg" alt="Seagate" width="64" height="64"></li>
-        <li><img class="compact" src="brand/logos/westerndigital.svg" alt="Western Digital" width="64" height="64"></li>
-        <li><img class="compact" src="brand/logos/coolermaster.svg" alt="Cooler Master" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/hyperx.svg" alt="HyperX" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/razer.svg" alt="Razer" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/steelseries.svg" alt="Steelseries" width="64" height="64"></li>
-        <li><img class="compact" src="brand/logos/lg.svg" alt="LG" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/sony.svg" alt="Sony" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/epson.svg" alt="Epson" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/tplink.svg" alt="TP-Link" width="64" height="64"></li>
-        <li><img class="word" src="brand/logos/mikrotik.svg" alt="MikroTik" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/ubiquiti.svg" alt="Ubiquiti" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/xiaomi.svg" alt="Xiaomi" width="64" height="64"></li>
-        <li><img class="symbol" src="brand/logos/jbl.svg" alt="JBL" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/asus.svg" alt="ASUS" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/apple.svg" alt="Apple" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/lenovo.svg" alt="Lenovo" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/dell.svg" alt="Dell" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/acer.svg" alt="Acer" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/hp.svg" alt="HP" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/intel.svg" alt="Intel" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/amd.svg" alt="AMD" width="64" height="64"></li>
+        <li><img class="compact" src="../assets/images/brand/logos/nvidia.svg" alt="NVIDIA" width="64" height="64"></li>
+        <li><img class="compact" src="../assets/images/brand/logos/msi.svg" alt="MSI" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/samsung.svg" alt="Samsung" width="64" height="64"></li>
+        <li><img class="compact" src="../assets/images/brand/logos/logitech.svg" alt="Logitech" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/alienware.svg" alt="Alienware" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/corsair.svg" alt="Corsair" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/kingstontechnology.svg" alt="Kingston Technology" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/sandisk.svg" alt="SanDisk" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/seagate.svg" alt="Seagate" width="64" height="64"></li>
+        <li><img class="compact" src="../assets/images/brand/logos/westerndigital.svg" alt="Western Digital" width="64" height="64"></li>
+        <li><img class="compact" src="../assets/images/brand/logos/coolermaster.svg" alt="Cooler Master" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/hyperx.svg" alt="HyperX" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/razer.svg" alt="Razer" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/steelseries.svg" alt="Steelseries" width="64" height="64"></li>
+        <li><img class="compact" src="../assets/images/brand/logos/lg.svg" alt="LG" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/sony.svg" alt="Sony" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/epson.svg" alt="Epson" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/tplink.svg" alt="TP-Link" width="64" height="64"></li>
+        <li><img class="word" src="../assets/images/brand/logos/mikrotik.svg" alt="MikroTik" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/ubiquiti.svg" alt="Ubiquiti" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/xiaomi.svg" alt="Xiaomi" width="64" height="64"></li>
+        <li><img class="symbol" src="../assets/images/brand/logos/jbl.svg" alt="JBL" width="64" height="64"></li>
       </ul>
     </div>
   </div>
 </section>
 </div>
-<a href="brand/logos/sources.md">Logo sources</a>
+<a href="brand-sources.md">Logo sources</a>
 <details><summary>HTML</summary><pre><code>&lt;section class=&quot;tc-brands tc-container&quot; lang=&quot;id&quot; aria-label=&quot;Merek pilihan&quot;&gt;
   &lt;div class=&quot;tc-brands-head&quot;&gt;
     &lt;h2&gt;Merek pilihan&lt;/h2&gt;
@@ -651,7 +813,7 @@ body {
   <div class="tc-footer-layout">
     <div class="tc-footer-profile">
       <div class="tc-footer-brand">
-        <img src="brand/tokocece.jpg" alt="" width="48" height="48">
+        <img src="../assets/images/brand/tokocece.jpg" alt="" width="48" height="48">
         <div>Toko Cece<p>Melayani semua kota di Indonesia.</p></div>
       </div>
       <address>
@@ -666,10 +828,10 @@ body {
         <button type="button" aria-controls="footer-shop" aria-expanded="false">Belanja</button>
       </h2>
       <ul id="footer-shop">
-        <li>Laptop &amp; PC</li>
-        <li>Komponen PC</li>
-        <li>Elektronik</li>
-        <li>Aksesori</li>
+        <li><a href="pages/collection/index.html">Laptop &amp; PC</a></li>
+        <li><a href="pages/collection/category/index.html">Komponen PC</a></li>
+        <li><a href="pages/collection/category/products.html?kategori=elektronik">Elektronik</a></li>
+        <li><a href="pages/collection/category/products.html?kategori=aksesori">Aksesori</a></li>
       </ul>
     </section>
     <section>
@@ -690,7 +852,7 @@ body {
         <button type="button" aria-controls="footer-help" aria-expanded="false">Bantuan</button>
       </h2>
       <ul id="footer-help">
-        <li>Pertanyaan umum</li>
+        <li><a href="pages/services/index.html#faq-title">Pertanyaan umum</a></li>
         <li>Cek laporan</li>
         <li>Garansi toko</li>
         <li>Pengiriman</li>
@@ -705,7 +867,7 @@ body {
         <li>Profil Toko Cece</li>
         <li>Kemitraan</li>
         <li>Standar pemeriksaan</li>
-        <li>Panduan belanja</li>
+        <li><a href="pages/index.html#panduan">Panduan belanja</a></li>
       </ul>
     </section>
   </div>
@@ -784,7 +946,7 @@ body {
   &lt;/div&gt;
 &lt;/footer&gt;
 &lt;script defer src=&quot;sections/footer.js&quot;&gt;&lt;/script&gt;
-</code></pre></details><a href="sections/footer.css">CSS ↗</a></article>
+</code></pre></details><a href="../assets/tokocece-sections.css">CSS ↗</a></article>
 <article><h3>Product grid</h3>
 <div class="demo"><section class="tc-product-grid">
   <h2>Perangkat pilihan</h2>
@@ -794,19 +956,14 @@ body {
     <div class="tc-product-info">
       <h3>MacBook Air M1</h3>
       <small>8 GB RAM · 256 GB</small>
+      <s class="tc-old-price" aria-label="Harga sebelumnya Rp 10.930.000">Rp 10.930.000</s>
       <strong class="tc-price">Rp 9.500.000</strong>
       <div class="tc-rating">
-        <img src="icons/star.svg" width="16" height="16" alt="Nilai">
+        <img src="../assets/images/icons/star.svg" width="16" height="16" alt="Nilai">
         <b>4,9</b> <span>(128 ulasan)</span>
       </div>
-      <div class="tc-product-actions">
-        <button type="button" class="tc-purchase" disabled>Beli</button>
-        <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
-          <img class="tc-icon" src="icons/chat.svg" width="24" height="24" alt="">
-        </button>
-      </div>
     </div>
-  </article>
+  <a class="tc-product-link" href="pages/product.html?produk=macbook-air-m1" aria-label="Lihat MacBook Air M1"></a></article>
   <article class="tc-product-card" lang="id">
     <div class="placeholder" aria-hidden="true"></div>
     <span class="status">Garansi 7 hari</span>
@@ -815,17 +972,11 @@ body {
       <small>32 GB RAM · 256 GB</small>
       <strong class="tc-price">Rp 8.500.000</strong>
       <div class="tc-rating">
-        <img src="icons/star.svg" width="16" height="16" alt="Nilai">
+        <img src="../assets/images/icons/star.svg" width="16" height="16" alt="Nilai">
         <b>4,8</b> <span>(86 ulasan)</span>
       </div>
-      <div class="tc-product-actions">
-        <button type="button" class="tc-purchase" disabled>Beli</button>
-        <button type="button" class="tc-chat" aria-label="Chat dengan tim Toko Cece" title="Chat dengan tim Toko Cece" disabled>
-          <img class="tc-icon" src="icons/chat.svg" width="24" height="24" alt="">
-        </button>
-      </div>
     </div>
-  </article>
+  <a class="tc-product-link" href="pages/product.html?produk=thinkpad-t14s-touch" aria-label="Lihat ThinkPad T14s Touch"></a></article>
 </section></div>
 <details><summary>HTML</summary><pre><code>&lt;section class=&quot;tc-product-grid&quot;&gt;
   &lt;h2&gt;Perangkat pilihan&lt;/h2&gt;
@@ -835,16 +986,11 @@ body {
     &lt;div class=&quot;tc-product-info&quot;&gt;
       &lt;h3&gt;MacBook Air M1&lt;/h3&gt;
       &lt;small&gt;8 GB RAM · 256 GB&lt;/small&gt;
+      &lt;s class=&quot;tc-old-price&quot; aria-label=&quot;Harga sebelumnya Rp 10.930.000&quot;&gt;Rp 10.930.000&lt;/s&gt;
       &lt;strong class=&quot;tc-price&quot;&gt;Rp 9.500.000&lt;/strong&gt;
       &lt;div class=&quot;tc-rating&quot;&gt;
         &lt;img src=&quot;icons/star.svg&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Nilai&quot;&gt;
         &lt;b&gt;4,9&lt;/b&gt; &lt;span&gt;(128 ulasan)&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;tc-product-actions&quot;&gt;
-        &lt;button type=&quot;button&quot; class=&quot;tc-purchase&quot; disabled&gt;Beli&lt;/button&gt;
-        &lt;button type=&quot;button&quot; class=&quot;tc-chat&quot; aria-label=&quot;Chat dengan tim Toko Cece&quot; title=&quot;Chat dengan tim Toko Cece&quot; disabled&gt;
-          &lt;img class=&quot;tc-icon&quot; src=&quot;icons/chat.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt;
-        &lt;/button&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/article&gt;
@@ -859,54 +1005,71 @@ body {
         &lt;img src=&quot;icons/star.svg&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Nilai&quot;&gt;
         &lt;b&gt;4,8&lt;/b&gt; &lt;span&gt;(86 ulasan)&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;tc-product-actions&quot;&gt;
-        &lt;button type=&quot;button&quot; class=&quot;tc-purchase&quot; disabled&gt;Beli&lt;/button&gt;
-        &lt;button type=&quot;button&quot; class=&quot;tc-chat&quot; aria-label=&quot;Chat dengan tim Toko Cece&quot; title=&quot;Chat dengan tim Toko Cece&quot; disabled&gt;
-          &lt;img class=&quot;tc-icon&quot; src=&quot;icons/chat.svg&quot; width=&quot;24&quot; height=&quot;24&quot; alt=&quot;&quot;&gt;
-        &lt;/button&gt;
-      &lt;/div&gt;
     &lt;/div&gt;
   &lt;/article&gt;
 &lt;/section&gt;</code></pre></details>
-<a href="sections/product-grid.css">CSS ↗</a></article>
+<a href="../assets/tokocece-sections.css">CSS ↗</a></article>
 </section>
 </main>
 <script src="docs.js" defer></script>
 <dialog id="cart-drawer" class="tc-cart" aria-labelledby="cart-title" lang="id">
   <div class="tc-cart-top">
     <h2 id="cart-title">
-      <img class="tc-icon" src="icons/cart.svg" width="24" height="24" alt="">
-      Keranjang <span>2 produk</span>
+      <img class="tc-icon" src="../assets/images/icons/cart.svg" width="24" height="24" alt="">
+      Keranjang <span>0 item</span>
     </h2>
-    <button type="button" data-cart-close aria-label="Tutup keranjang" autofocus>×</button>
+    <button type="button" class="tc-close" data-dialog-close aria-label="Tutup keranjang">×</button>
   </div>
-  <div class="tc-cart-items" role="region" aria-label="Daftar produk" tabindex="0">
-    <article>
-      <div class="tc-cart-image" aria-hidden="true"></div>
-      <div>
-        <h3>MacBook Air M1</h3>
-        <small>8 GB RAM · 256 GB</small>
-        <div class="tc-cart-row"><strong>Rp 9.500.000</strong><span>1 unit</span></div>
+  <div class="tc-cart-body">
+    <div class="tc-cart-discount">
+      <label for="cart-discount">Tambah <strong>Rp 12.000.000</strong> lagi untuk diskon <strong>Rp 100.000</strong></label>
+      <progress id="cart-discount" value="0" max="12000000">0%</progress>
+      <small>Minimal belanja Rp 12.000.000</small>
+    </div>
+    <div class="tc-cart-items" role="region" aria-label="Isi keranjang" aria-live="polite" tabindex="0"><p>Keranjangmu masih kosong.</p></div>
+    <section class="tc-cart-recommendation" aria-label="Rekomendasi produk">
+      <div class="tc-cart-row">
+        <h3>Lengkapi rakitanmu</h3>
+        <button type="button" data-prev aria-controls="cart-slides" aria-label="Produk sebelumnya" disabled>‹</button>
+        <button type="button" data-next aria-controls="cart-slides" aria-label="Produk berikutnya">›</button>
       </div>
-    </article>
-    <article>
-      <div class="tc-cart-image" aria-hidden="true"></div>
-      <div>
-        <h3>AMD Ryzen 5 5600G</h3>
-        <small>AM4 · Grafis terintegrasi</small>
-        <div class="tc-cart-row"><strong>Rp 2.000.000</strong><span>1 unit</span></div>
-      </div>
-    </article>
+      <ul class="tc-cart-slides" id="cart-slides" tabindex="0" aria-label="Produk pilihan">
+        <li class="tc-cart-suggestion">
+          <div class="tc-cart-image" aria-hidden="true"></div>
+          <div><h4>Kingston Fury Beast</h4><strong>Rp 650.000</strong></div>
+          <button type="button" aria-label="Tambah Kingston Fury Beast">+</button>
+        <a class="tc-product-link" href="pages/product.html?produk=kingston-fury-beast" aria-label="Lihat Kingston Fury Beast"></a></li>
+        <li class="tc-cart-suggestion">
+          <div class="tc-cart-image" aria-hidden="true"></div>
+          <div><h4>Samsung 980</h4><strong>Rp 1.250.000</strong></div>
+          <button type="button" aria-label="Tambah Samsung 980">+</button>
+        <a class="tc-product-link" href="pages/product.html?produk=samsung-980" aria-label="Lihat Samsung 980"></a></li>
+        <li class="tc-cart-suggestion">
+          <div class="tc-cart-image" aria-hidden="true"></div>
+          <div><h4>Logitech M331</h4><strong>Rp 185.000</strong></div>
+          <button type="button" aria-label="Tambah Logitech M331">+</button>
+        <a class="tc-product-link" href="pages/product.html?produk=logitech-m331" aria-label="Lihat Logitech M331"></a></li>
+        <li class="tc-cart-suggestion">
+          <div class="tc-cart-image" aria-hidden="true"></div>
+          <div><h4>Seagate BarraCuda</h4><strong>Rp 995.000</strong></div>
+          <button type="button" aria-label="Tambah Seagate BarraCuda">+</button>
+        <a class="tc-product-link" href="pages/product.html?produk=seagate-barracuda" aria-label="Lihat Seagate BarraCuda"></a></li>
+        <li class="tc-cart-suggestion">
+          <div class="tc-cart-image" aria-hidden="true"></div>
+          <div><h4>Logitech K380</h4><strong>Rp 459.000</strong></div>
+          <button type="button" aria-label="Tambah Logitech K380">+</button>
+        <a class="tc-product-link" href="pages/product.html?produk=logitech-k380" aria-label="Lihat Logitech K380"></a></li>
+      </ul>
+    </section>
   </div>
   <div class="tc-cart-summary">
-    <div class="tc-cart-row"><span>Subtotal</span><strong>Rp 11.500.000</strong></div>
-    <small>Belum termasuk ongkir.</small>
+    <div class="tc-cart-row"><span>Subtotal</span><strong>Rp 0</strong></div>
+    <small role="status">Belum termasuk ongkir.</small>
     <div class="tc-cart-actions">
-      <button type="button" data-cart-close>Lanjut belanja</button>
+      <button type="button" data-dialog-close>Lanjut belanja</button>
       <button type="button" class="tc-purchase" disabled>Checkout</button>
     </div>
   </div>
 </dialog>
-<script defer src="components/cart-drawer.js"></script>
 </body>
 </html>

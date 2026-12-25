@@ -1,0 +1,42 @@
+@layer sections {
+  .tc-related {
+    margin-top: var(--tc-xl);
+  }
+  .tc-related,
+  [data-product-reviews] {
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .tc-related {
+    padding-bottom: var(--tc-xl);
+  }
+  .tc-related .tc-reviews-head {
+    margin-bottom: var(--tc-sm);
+  }
+  .tc-related .tc-product-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--tc-gap);
+  }
+  [data-review-title] {
+    font-size: var(--tc-text-caption);
+    color: var(--tc-muted);
+  }
+  @media (max-width: 72rem) {
+    .tc-related .tc-product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 58.75rem) {
+    .tc-related .tc-product-grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: clamp(11rem, 37%, 15rem);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-block: var(--tc-xs) var(--tc-sm);
+    }
+    .tc-related article {
+      scroll-snap-align: start;
+    }
+  }
+}

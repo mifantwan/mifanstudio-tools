@@ -15,9 +15,12 @@ try {
             stdio: 'inherit'
         });
         const { entrypoints } = JSON.parse(readFileSync(join(assets, 'entrypoints.json')));
-        const layered = theme === 'mifan-my';
+        const layers = ['tokens', 'elements', 'components', 'sections', 'pages'];
+        const hasLayerStyle = layer =>
+            existsSync(join('sources', theme, 'css', layer + '.css')) ||
+            existsSync(join('sources', theme, 'sass', layer + '.sass'));
+        const layered = layers.every(hasLayerStyle);
         if (layered) {
-            const layers = ['tokens', 'elements', 'components', 'sections', 'pages'];
             assert.deepEqual(Object.keys(entrypoints), layers.map(layer => theme + '-' + layer));
             for (const layer of layers) {
                 const name = theme + '-' + layer;
@@ -25,14 +28,19 @@ try {
             }
             const css = readFileSync(join(assets, theme + '-elements.css'), 'utf8');
             const fonts = [...css.matchAll(/url\(["']?(fonts\/[^"')]+)["']?\)/g)];
-            assert.equal(fonts.length, 2);
+            assert.ok(fonts.length >= 2, `${theme} elements fonts`);
             for (const [, file] of fonts) assert.ok(existsSync(join(assets, file)), file);
-            assert.ok(existsSync(join(assets, 'fonts/SourceSerif4-OFL.txt')));
+            const sourceFonts = join('sources', theme, 'fonts');
+            if (existsSync(sourceFonts)) {
+                for (const file of readdirSync(sourceFonts).filter(name => /-OFL\.txt$/.test(name))) {
+                    assert.ok(existsSync(join(assets, 'fonts', file)), file);
+                }
+            }
         } else {
             assert.ok(entrypoints[theme + '-preloader']);
         }
         const tokens = theme + '-tokens';
-        if (existsSync(join('sources', theme, 'sass', 'tokens.sass'))) {
+        if (hasLayerStyle('tokens')) {
             assert.deepEqual(entrypoints[tokens].css, ['/assets/' + tokens + '.css']);
         }
         for (const [name, entry] of Object.entries(entrypoints)) {

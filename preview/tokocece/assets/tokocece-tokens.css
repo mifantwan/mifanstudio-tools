@@ -1,0 +1,243 @@
+@layer tokens, elements, components, sections, pages;
+
+@layer tokens {
+  :root {
+    /* Original logo colors */
+    --tc-brand-navy: #01295d;
+    --tc-brand-coral: #fe533f;
+
+    /* Interface colors */
+    --tc-primary: #23395b;
+    --tc-coral: #ff6f61;
+    --tc-cta: #cb402d;
+    --tc-on-cta: #fff;
+    --tc-teal: #317873;
+    --tc-scene-fill: #e2f6e6;
+
+    /* Translucent fills on dark brand surfaces. */
+    --tc-on-dark-fill: rgb(255 255 255 / 14%);
+    --tc-on-dark-fill-strong: rgb(255 255 255 / 24%);
+
+    color-scheme: light dark;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  :root,
+  [data-theme] {
+    /* Each pair gives the light value first and the dark value second. */
+    --tc-soft: light-dark(#f7f7f8, #18191b);
+    --tc-surface: light-dark(#fff, #232427);
+    --tc-line: light-dark(#e3e4e6, #3b3d41);
+    --tc-ink: light-dark(#272d36, #f3f3f4);
+    --tc-muted: light-dark(#666b73, #b9bcc2);
+    --tc-muted-tint: light-dark(#5f656d, #c0c3c8);
+    --tc-scroll-thumb: light-dark(#d85d10, #ff994d);
+    --tc-scroll-hover: light-dark(#ad4500, #ffb578);
+    --tc-scroll-track: color-mix(in srgb, var(--tc-line) 52%, transparent);
+    --tc-oyster: light-dark(#747c85, #aeb2b8);
+    --tc-accent-text: light-dark(#b53f2c, #ff9587);
+    --tc-action: light-dark(var(--tc-primary), #e4e8ee);
+    --tc-on-action: light-dark(#fff, #18191b);
+    --tc-positive: light-dark(var(--tc-teal), #82d6ca);
+    --tc-positive-bg: light-dark(#ecfaf7, #203633);
+    --tc-promo: light-dark(#ffe9e3, #392926);
+    --tc-promo-ink: light-dark(#67271a, #ffd4cb);
+
+    /* Status text, surface and border pairs for light and dark themes. */
+    --tc-price-old: light-dark(#be3035, #f88);
+    --tc-danger: light-dark(#a42549, #ff97ae);
+    --tc-danger-bg: light-dark(#fff0f3, #401e2a);
+    --tc-danger-border: light-dark(#ca5370, #cc647e);
+    --tc-warning: light-dark(#855000, #ffcb70);
+    --tc-warning-bg: light-dark(#fff5dd, #392b17);
+    --tc-warning-border: light-dark(#ad791d, #c58f38);
+    --tc-info: light-dark(#2858ac, #9bc3ff);
+    --tc-info-bg: light-dark(#ecf3ff, #1c304d);
+    --tc-info-border: light-dark(#567dc4, #699adc);
+    --tc-success: light-dark(#146948, #79dfb0);
+    --tc-success-bg: light-dark(#e7f8f0, #15372c);
+    --tc-success-border: light-dark(#35916c, #41ad80);
+    --tc-neutral: light-dark(#525866, #c4c9d4);
+    --tc-neutral-bg: light-dark(#eff0f4, #30333a);
+    --tc-neutral-border: light-dark(#7b8290, #8e96a7);
+  }
+}
+
+@layer tokens {
+  :root {
+    /* The root grows from 87.5% to 100% of the browser default. */
+    --tc-base: clamp(87.5%, 83.333333% + 0.208333vw, 100%);
+    --tc-font: "Mifan", system-ui, sans-serif;
+    --tc-font-title: "Nunito", system-ui, sans-serif;
+    --tc-font-display: var(--tc-font-title);
+
+    /* Four steps multiply a size by the golden ratio (1.618). */
+    --tc-step: 1.127838486;
+    --tc-body: 1rem;
+    /* Safari checks the computed field size even when the root scales down. */
+    --tc-touch-field-min: max(1rem, 16px);
+    --tc-small: calc(var(--tc-body) / var(--tc-step));
+    --tc-price: calc(var(--tc-body) * var(--tc-step));
+    --tc-title: calc(var(--tc-price) * var(--tc-step));
+    --tc-heading: calc(var(--tc-title) * var(--tc-step));
+    --tc-page: calc(var(--tc-heading) * var(--tc-step));
+    --tc-display: calc(var(--tc-page) * var(--tc-step) * var(--tc-step));
+
+    /* Fixed UI sizes for dense labels, metadata and controls. */
+    --tc-text-2xs: 0.6875rem;
+    --tc-text-xs: 0.75rem;
+    --tc-text-caption: 0.8125rem;
+    --tc-text-sm: 0.875rem;
+    --tc-text-md: 0.9375rem;
+    --tc-text-price: 1.0625rem;
+    --tc-text-lg: 1.125rem;
+    --tc-text-xl: 1.25rem;
+    --tc-text-2xl: 1.375rem;
+    --tc-text-3xl: 1.625rem;
+    --tc-text-4xl: 2rem;
+    --tc-text-5xl: 2.25rem;
+    --tc-text-story: 1.5rem;
+    --tc-text-fluid-title: clamp(1.5rem, 2.15vw, 2rem);
+    --tc-text-fluid-product: clamp(1.375rem, 2.2vw, 2rem);
+  }
+}
+
+@layer tokens {
+  :root {
+    /* Core steps. Prefer these for layout rhythm. */
+    --tc-xs: 0.25rem;
+    --tc-sm: 0.5rem;
+    --tc-md: 1rem;
+    --tc-lg: 1.5rem;
+    --tc-xl: 2rem;
+
+    /* Fine steps for dense controls. The suffix is the size in px at a 16px root. */
+    --tc-space-2: 0.125rem;
+    --tc-space-3: 0.1875rem;
+    --tc-space-6: 0.375rem;
+    --tc-space-10: 0.625rem;
+    --tc-space-12: 0.75rem;
+    --tc-space-14: 0.875rem;
+    --tc-space-20: 1.25rem;
+    --tc-space-48: 3rem;
+  }
+}
+
+@layer tokens {
+  :root {
+    /* Corner radius scale. --tc-radius is the default control radius. */
+    --tc-radius-xs: 0.375rem;
+    --tc-radius-sm: 0.5rem;
+    --tc-radius-md: 0.625rem;
+    --tc-radius-lg: 0.75rem;
+    --tc-radius-xl: 0.875rem;
+    --tc-radius-2xl: 1rem;
+    --tc-radius-3xl: 2rem;
+    --tc-radius-pill: 62.4375rem;
+    --tc-radius-round: 50%;
+    --tc-radius: var(--tc-radius-sm);
+
+    /*
+     * Breakpoints. Custom properties cannot be used in @media, so use these widths:
+     * xs 26.25rem · sm 40rem · md 46.25rem · lg 58.75rem · xl 72rem.
+     * Pair a max-width query with min-width: <value + 0.0625rem>.
+     */
+    /* Fluid width with no desktop cap. */
+    --tc-width: 100%;
+    --tc-gutter: clamp(var(--tc-md), 2vw, var(--tc-xl));
+    --tc-control: 2.75rem;
+    --tc-drawer-width: min(100%, 30rem);
+    --tc-header-height: 3.625rem;
+    --tc-scroll-size: var(--tc-sm);
+    --tc-nav-padding: var(--tc-sm);
+    --tc-gap: clamp(0.625rem, 1vw, 1.125rem);
+    --tc-rail: clamp(11.5625rem, 15vw, 16.5625rem);
+  }
+
+  @media (max-width: 58.75rem) {
+    :root {
+      --tc-control: 3.15rem;
+    }
+  }
+
+  @media (max-width: 46.25rem) {
+    :root {
+      --tc-header-height: 3.5rem;
+    }
+  }
+}
+
+@layer tokens {
+  :root,
+  [data-theme] {
+    /* Shadows rise with elevation. Each light-dark() pair gives the light value first. */
+    --tc-shadow-xs: 0 0.125rem 0.25rem rgb(0 0 0 / 8%);
+    --tc-shadow-subtle: 0 0.25rem 0.75rem light-dark(rgb(12 20 36 / 6%), rgb(0 0 0 / 24%));
+    --tc-shadow-sm: 0 0.125rem 0.5rem light-dark(rgb(12 20 36 / 10%), rgb(0 0 0 / 28%));
+    --tc-shadow-search: 0 0.1875rem 0.875rem light-dark(rgb(1 41 93 / 8%), rgb(0 0 0 / 28%));
+    --tc-shadow-md: 0 0.25rem 0.75rem light-dark(rgb(12 20 36 / 14%), rgb(0 0 0 / 32%));
+    --tc-shadow-panel: 0 0.625rem 1.125rem light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 35%));
+    --tc-shadow-card: 0 0.5rem 1.25rem light-dark(rgb(12 20 36 / 8%), rgb(0 0 0 / 28%));
+    --tc-shadow-lg: 0 0.625rem 1.5rem light-dark(rgb(12 20 36 / 8%), rgb(0 0 0 / 28%));
+    --tc-shadow-popover: 0 0.5rem 1.5rem light-dark(rgb(12 20 36 / 12%), rgb(0 0 0 / 35%));
+    --tc-shadow-xl: 0 0.75rem 2rem light-dark(rgb(12 20 36 / 16%), rgb(0 0 0 / 42%));
+    --tc-shadow-2xl: 0 1.125rem 2.625rem light-dark(rgb(12 20 36 / 18%), rgb(0 0 0 / 48%));
+    --tc-shadow-cta: 0 0.25rem 0.75rem color-mix(in srgb, var(--tc-cta) 26%, transparent);
+    --tc-shadow-dock: 0 -0.25rem 1rem rgb(0 0 0 / 6%);
+
+    /* Modal backdrops. */
+    --tc-backdrop: rgb(0 0 0 / 48%);
+    --tc-backdrop-strong: rgb(0 0 0 / 65%);
+  }
+
+  :root {
+    /* Stacking order. Negative values stay local to an isolated component. */
+    --tc-z-raised: 1;
+    --tc-z-above: 2;
+    --tc-z-float: 3;
+    --tc-z-sticky: 4;
+    --tc-z-dock: 9;
+    --tc-z-header: 10;
+  }
+}
+
+@layer tokens {
+  :root {
+    --tc-fast: 160ms;
+    --tc-normal: 220ms;
+    --tc-slow: 280ms;
+    --tc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --tc-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --tc-fast: 0ms;
+      --tc-normal: 0ms;
+      --tc-slow: 0ms;
+    }
+  }
+}
+
+@layer tokens {
+  :root,
+  [data-theme] {
+    --tc-field-height: max(var(--tc-control), 2.875rem);
+    --tc-field-edge: color-mix(in srgb, var(--tc-muted) 62%, var(--tc-line));
+    --tc-field-fill: color-mix(in srgb, var(--tc-neutral-bg) 30%, var(--tc-surface));
+    --tc-field-radius: calc(var(--tc-radius) + 0.125rem);
+    --tc-field-ring: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-info) 16%, transparent);
+    --tc-field-ring-action: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-action) 10%, transparent);
+    --tc-field-ring-danger: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-danger) 16%, transparent);
+    --tc-field-spacing: 0.375rem;
+  }
+}
+
+
+

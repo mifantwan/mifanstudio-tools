@@ -1,0 +1,45 @@
+@layer elements {
+  .tc-badge {
+    display: inline-block;
+    font-family: var(--tc-font);
+    border-radius: var(--tc-radius);
+    background: var(--tc-positive-bg);
+    color: var(--tc-positive);
+    padding: var(--tc-xs) var(--tc-sm);
+    font-size: var(--tc-small);
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out),
+      border-color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  .tc-badge--danger {
+    color: var(--tc-danger);
+    background: var(--tc-danger-bg);
+    border: 0.0625rem solid var(--tc-danger-border);
+  }
+
+  .tc-badge--warning {
+    color: var(--tc-warning);
+    background: var(--tc-warning-bg);
+    border: 0.0625rem solid var(--tc-warning-border);
+  }
+
+  .tc-badge--info {
+    color: var(--tc-info);
+    background: var(--tc-info-bg);
+    border: 0.0625rem solid var(--tc-info-border);
+  }
+
+  .tc-badge--success {
+    color: var(--tc-success);
+    background: var(--tc-success-bg);
+    border: 0.0625rem solid var(--tc-success-border);
+  }
+
+  .tc-badge--neutral {
+    color: var(--tc-neutral);
+    background: var(--tc-neutral-bg);
+    border: 0.0625rem solid var(--tc-neutral-border);
+  }
+}

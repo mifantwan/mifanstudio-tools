@@ -1,0 +1,92 @@
+<form class="tc-pc" method="dialog" data-service="rakit-pc" aria-labelledby="request-heading">
+  <header class="tc-pc-banner">
+    <div><h1 id="request-heading">Rakit PC</h1>
+      <p>Mulai dari contoh rakitan atau pilih komponen sendiri. Lihat perubahan harga dan daya sebelum memesan.</p>
+      <a href="#tc-pc-process">Cara pemesanan ↓</a>
+    </div>
+    <img src="../../assets/images/brand/pc-workshop.webp" alt="">
+  </header>
+  <div class="tc-pc-main">
+    <div data-overview>
+      <div class="tc-pc-line"><h2>Mulai dari contoh rakitan</h2><button type="button" data-clear disabled>Mulai ulang</button></div>
+      {{components}}
+      <details class="tc-pc-panel tc-pc-extra">
+        <summary>Sistem operasi, monitor & aksesori <small>Opsional</small></summary>
+        <fieldset class="tc-pc-options">
+          <legend>Sistem operasi</legend>
+          <div class="tc-pc-option-track tc-pc-os-track">
+            <label>
+              <input type="radio" name="Sistem operasi" value="0" data-none checked>
+              <img src="../../assets/images/icons/desktop.svg" alt="">
+              <strong>Tanpa sistem operasi</strong><small>Rp 0</small>
+            </label>
+            <label>
+              <input type="radio" name="Sistem operasi" value="0">
+              <img src="../../assets/images/brand/ubuntu.svg" alt="">
+              <strong>Ubuntu</strong><small>Rp 0</small>
+            </label>
+            <label>
+              <input type="radio" name="Sistem operasi" value="1850000">
+              <img src="../../assets/images/brand/windows.svg" alt="">
+              <strong>Windows 11 Home</strong><small>+ Rp 1.850.000</small>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="tc-pc-options">
+          <legend>Monitor</legend>
+          <div class="tc-pc-option-track tc-pc-monitor-track">
+            <label>
+              <input type="radio" name="Monitor" value="0" data-none checked>
+              <img src="../../assets/images/icons/monitor.svg" alt="">
+              <strong>Tanpa monitor</strong><small>Rp 0</small>
+            </label>
+            {{monitors}}
+          </div>
+        </fieldset>
+        <label><input type="checkbox" name="Wi-Fi & Bluetooth" value="350000"> Wi-Fi & Bluetooth · Rp 350.000</label>
+        <label><input type="checkbox" name="Fan hub" value="180000"> Fan hub · Rp 180.000</label>
+        <label><input type="checkbox" name="RGB hub" value="260000"> RGB hub · Rp 260.000</label>
+      </details>
+    </div>
+    <section data-picker hidden class="tc-pc-panel">
+      <button type="button" data-back>← Kembali ke rakitan</button>
+      <div data-tabs></div>
+      <h2 tabindex="-1" data-heading></h2>
+      <p data-guidance></p>
+      <div class="tc-pc-tools">
+        <label><span data-label></span><input type="search" autocomplete="off" placeholder="Cari komponen"></label>
+        <label>Harga maksimum<span class="tc-currency"><span>Rp</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="Bebas" data-amount data-limit maxlength="19" data-error="error-limit" aria-describedby="error-limit"></span></label>
+        <label>Urutkan harga<select class="tc-select"><option value="1">Termurah</option><option value="-1">Termahal</option></select></label>
+      </div>
+      <span class="tc-field-error" id="error-limit" aria-live="polite"></span>
+      <div class="tc-pc-line"><small data-results role="status"></small><button type="button" data-reset-filter>Hapus filter</button></div>
+      <div data-list></div>
+      <p hidden data-empty>Tidak ada hasil. Coba kata lain atau naikkan batas harga.</p>
+    </section>
+  </div>
+  <aside class="tc-pc-panel tc-pc-summary">
+    <div class="tc-pc-total">Estimasi rakitan<span data-mobile-power></span><output data-total aria-live="polite">Rp 0</output></div>
+    <div class="tc-pc-breakdown">
+      <div class="tc-pc-line">Komponen<b data-subtotal></b></div>
+      <div class="tc-pc-line">Tambahan<b data-extras></b></div>
+      <div class="tc-pc-line">Estimasi daya<b data-power></b></div>
+      <progress aria-label="Komponen utama" max="7" value="0"></progress>
+      <strong data-status></strong>
+      <small data-missing></small>
+    </div>
+    <button type="button" class="tc-button" data-next-part></button>
+    <button type="submit" class="tc-button tc-button--primary" hidden>Ke keranjang →</button>
+    <small>Tim kami akan mengonfirmasi kecocokan, stok, dan harga akhir sebelum perakitan.</small>
+  </aside>
+</form>
+<section id="tc-pc-process" class="tc-pc-process" aria-labelledby="tc-pc-process-title">
+  <h2 id="tc-pc-process-title">Setelah kamu membuat pesanan</h2>
+  <div class="tc-pc-trust tc-service-slides" role="region" tabindex="0" aria-labelledby="tc-pc-process-title">
+    <div><img src="../../assets/images/icons/document.svg" alt=""><strong>Konfirmasi sebelum dirakit</strong>
+      <p>Tim memeriksa kecocokan dan stok. Kamu bisa meninjau harga akhir sebelum menyetujui rakitan.</p></div>
+    <div><img src="../../assets/images/icons/chip.svg" alt=""><strong>Perakitan & pengujian</strong>
+      <p>Estimasi pre-order 2–3 minggu. PC diuji minimal 2 jam sebelum dikirim.</p></div>
+    <div><img src="../../assets/images/icons/shield.svg" alt=""><strong>Bantuan klaim garansi</strong>
+      <p>Simpan bukti pesanan. Tim kami membantu pengajuan klaim sesuai ketentuan distributor komponen.</p></div>
+  </div>
+</section>

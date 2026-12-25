@@ -1,0 +1,33 @@
+@layer tokens {
+  :root,
+  [data-theme] {
+    /* Shadows rise with elevation. Each light-dark() pair gives the light value first. */
+    --tc-shadow-xs: 0 0.125rem 0.25rem rgb(0 0 0 / 8%);
+    --tc-shadow-subtle: 0 0.25rem 0.75rem light-dark(rgb(12 20 36 / 6%), rgb(0 0 0 / 24%));
+    --tc-shadow-sm: 0 0.125rem 0.5rem light-dark(rgb(12 20 36 / 10%), rgb(0 0 0 / 28%));
+    --tc-shadow-search: 0 0.1875rem 0.875rem light-dark(rgb(1 41 93 / 8%), rgb(0 0 0 / 28%));
+    --tc-shadow-md: 0 0.25rem 0.75rem light-dark(rgb(12 20 36 / 14%), rgb(0 0 0 / 32%));
+    --tc-shadow-panel: 0 0.625rem 1.125rem light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 35%));
+    --tc-shadow-card: 0 0.5rem 1.25rem light-dark(rgb(12 20 36 / 8%), rgb(0 0 0 / 28%));
+    --tc-shadow-lg: 0 0.625rem 1.5rem light-dark(rgb(12 20 36 / 8%), rgb(0 0 0 / 28%));
+    --tc-shadow-popover: 0 0.5rem 1.5rem light-dark(rgb(12 20 36 / 12%), rgb(0 0 0 / 35%));
+    --tc-shadow-xl: 0 0.75rem 2rem light-dark(rgb(12 20 36 / 16%), rgb(0 0 0 / 42%));
+    --tc-shadow-2xl: 0 1.125rem 2.625rem light-dark(rgb(12 20 36 / 18%), rgb(0 0 0 / 48%));
+    --tc-shadow-cta: 0 0.25rem 0.75rem color-mix(in srgb, var(--tc-cta) 26%, transparent);
+    --tc-shadow-dock: 0 -0.25rem 1rem rgb(0 0 0 / 6%);
+
+    /* Modal backdrops. */
+    --tc-backdrop: rgb(0 0 0 / 48%);
+    --tc-backdrop-strong: rgb(0 0 0 / 65%);
+  }
+
+  :root {
+    /* Stacking order. Negative values stay local to an isolated component. */
+    --tc-z-raised: 1;
+    --tc-z-above: 2;
+    --tc-z-float: 3;
+    --tc-z-sticky: 4;
+    --tc-z-dock: 9;
+    --tc-z-header: 10;
+  }
+}

@@ -1,0 +1,13 @@
+@layer tokens {
+  :root,
+  [data-theme] {
+    --tc-field-height: max(var(--tc-control), 2.875rem);
+    --tc-field-edge: color-mix(in srgb, var(--tc-muted) 62%, var(--tc-line));
+    --tc-field-fill: color-mix(in srgb, var(--tc-neutral-bg) 30%, var(--tc-surface));
+    --tc-field-radius: calc(var(--tc-radius) + 0.125rem);
+    --tc-field-ring: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-info) 16%, transparent);
+    --tc-field-ring-action: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-action) 10%, transparent);
+    --tc-field-ring-danger: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-danger) 16%, transparent);
+    --tc-field-spacing: 0.375rem;
+  }
+}

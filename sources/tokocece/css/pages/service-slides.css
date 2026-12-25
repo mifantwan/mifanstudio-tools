@@ -1,0 +1,40 @@
+@layer pages {
+  @media (max-width: 50rem) {
+    .tc-services .tc-service-slides {
+      display: grid;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(84%, 19rem);
+      gap: var(--tc-md);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      max-width: 100%;
+      margin-block: var(--tc-md) 0;
+      padding-bottom: var(--tc-md);
+    }
+    .tc-service-slides > * {
+      scroll-snap-align: start;
+    }
+    .tc-service-process .tc-service-slides li {
+      margin: 0;
+    }
+    .tc-services :is(.tc-pc-trust, .tc-trust) {
+      padding: var(--tc-md);
+      scroll-padding-inline: var(--tc-md);
+    }
+    .tc-service-slides > :not(:last-child) {
+      border-inline-end: 0.0625rem solid var(--tc-line);
+      padding-inline-end: var(--tc-md);
+    }
+    .tc-trust.tc-service-slides > :not(:last-child) {
+      border-color: color-mix(in srgb, currentcolor 25%, transparent);
+    }
+    .tc-trust.tc-service-slides:focus-visible {
+      outline-color: currentcolor;
+    }
+    .tc-services .tc-service-slides:focus-visible {
+      outline-offset: -0.125rem;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+@layer tokens {
+  :root {
+    --tc-fast: 160ms;
+    --tc-normal: 220ms;
+    --tc-slow: 280ms;
+    --tc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --tc-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --tc-fast: 0ms;
+      --tc-normal: 0ms;
+      --tc-slow: 0ms;
+    }
+  }
+}

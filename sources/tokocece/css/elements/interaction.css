@@ -1,0 +1,58 @@
+@layer elements {
+  /* Cover nested scrollers and dialogs too. Allow panning and pinch zoom. */
+  :where(*) {
+    touch-action: manipulation;
+  }
+
+  /* Keep the focus size stable across component and page font shorthands. */
+  @media (any-pointer: coarse), (pointer: coarse) {
+    :where(
+      input:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="button"],
+        [type="submit"],
+        [type="reset"]
+      ),
+      textarea,
+      select,
+      [contenteditable]:not([contenteditable="false"])
+    ) {
+      font-size: max(1em, var(--tc-touch-field-min)) !important;
+    }
+  }
+
+  :where(a, area, button, input, label, select, summary, textarea, [role="button"], [tabindex]) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(button, summary, [role="button"]) {
+    user-select: none;
+  }
+
+  a {
+    text-decoration: none;
+    transition:
+      color var(--tc-fast) var(--tc-ease-in-out),
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      opacity var(--tc-fast) var(--tc-ease-in-out),
+      text-decoration-color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  label,
+  [role="button"] {
+    font: inherit;
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out),
+      border-color var(--tc-fast) var(--tc-ease-in-out),
+      box-shadow var(--tc-fast) var(--tc-ease-in-out),
+      transform var(--tc-fast) var(--tc-ease);
+  }
+}

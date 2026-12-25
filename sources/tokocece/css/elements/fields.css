@@ -1,0 +1,67 @@
+@layer elements {
+  :is(
+    input:not(
+      [type="radio"],
+      [type="checkbox"],
+      [type="hidden"],
+      [type="range"],
+      [type="submit"],
+      [type="button"]
+    ),
+    textarea,
+    select
+  ) {
+    min-width: 0;
+    min-height: var(--tc-field-height);
+    padding: var(--tc-space-10) var(--tc-space-14);
+    border: 0.0625rem solid var(--tc-field-edge);
+    border-radius: var(--tc-field-radius);
+    background-color: var(--tc-field-fill);
+    color: var(--tc-ink);
+    caret-color: var(--tc-info);
+    font: 400 var(--tc-text-md)/1.4 var(--tc-font);
+    text-overflow: ellipsis;
+  }
+  textarea {
+    resize: vertical;
+  }
+  :is(input, textarea)::placeholder {
+    color: var(--tc-muted);
+    opacity: 1;
+  }
+  :is(input, textarea, select):enabled:hover {
+    border-color: var(--tc-action);
+  }
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
+    outline: 0.125rem solid transparent;
+    border-color: var(--tc-info);
+    box-shadow: var(--tc-field-ring);
+    background-color: var(--tc-surface);
+  }
+  :is(input, textarea, select)[aria-invalid="true"] {
+    border-color: var(--tc-danger);
+    background-color: var(--tc-danger-bg);
+  }
+  :is(input, textarea, select)[aria-invalid="true"]:focus {
+    border-color: var(--tc-danger);
+    box-shadow: var(--tc-field-ring-danger);
+  }
+  :is(input, textarea, select):disabled {
+    color: var(--tc-muted);
+    cursor: not-allowed;
+  }
+  :is(input[type="checkbox"], input[type="radio"]) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--tc-info);
+    cursor: pointer;
+  }
+  :where(label:has(input[type="checkbox"]), label:has(input[type="radio"])) {
+    cursor: pointer;
+  }
+  [inputmode="numeric"] {
+    font-variant-numeric: tabular-nums;
+  }
+}

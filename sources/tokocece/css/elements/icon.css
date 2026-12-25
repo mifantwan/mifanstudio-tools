@@ -1,0 +1,13 @@
+@layer elements {
+  .tc-icon {
+    display: block;
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+    transition:
+      transform var(--tc-normal) var(--tc-ease),
+      opacity var(--tc-fast) var(--tc-ease-in-out),
+      filter var(--tc-fast) var(--tc-ease-in-out);
+  }
+}

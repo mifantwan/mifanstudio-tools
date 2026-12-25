@@ -1,0 +1,31 @@
+@layer elements {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Fade content without moving sticky navigation or fixed purchase controls. */
+    @keyframes tc-content-enter {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    :where(main) {
+      animation: tc-content-enter var(--tc-normal) var(--tc-ease);
+    }
+
+    :where(details[open] > :not(summary), dialog[open]) {
+      animation: tc-content-enter var(--tc-fast) var(--tc-ease-in-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(html, body, *) {
+      scroll-behavior: auto !important;
+    }
+  }
+}

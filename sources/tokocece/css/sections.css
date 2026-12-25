@@ -1,0 +1,8 @@
+@import "./layers.css";
+@import "./sections/header.css";
+@import "./sections/product-grid.css";
+@import "./sections/reviews.css";
+@import "./sections/brands.css";
+@import "./sections/footer.css";
+@import "./sections/product-extras.css";
+@import "./sections/service-art.css";

@@ -1,0 +1,68 @@
+@layer components {
+  .tc-currency {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+  .tc-currency > span {
+    position: absolute;
+    inset-inline-start: var(--tc-space-14);
+    top: 50%;
+    transform: translateY(-50%);
+    padding-right: var(--tc-space-10);
+    border-right: 0.0625rem solid var(--tc-field-edge);
+    font-weight: 700;
+    color: var(--tc-action);
+    pointer-events: none;
+  }
+  .tc-currency input {
+    width: 100%;
+    padding-inline-start: 3.5rem;
+  }
+  .tc-currency:focus-within > span {
+    color: var(--tc-info);
+  }
+  .tc-field-error {
+    display: block;
+    color: var(--tc-danger);
+    margin-top: var(--tc-field-spacing);
+    font: 500 var(--tc-text-caption)/1.45 var(--tc-font);
+  }
+  .tc-field-error:empty {
+    display: none;
+  }
+  .tc-search-field {
+    border: 0.0625rem solid var(--tc-field-edge);
+    border-radius: var(--tc-field-radius);
+    background-color: var(--tc-surface);
+    transition:
+      box-shadow var(--tc-fast),
+      border-color var(--tc-fast);
+  }
+  .tc-search-field:focus-within {
+    border-color: var(--tc-info);
+    box-shadow: var(--tc-field-ring);
+  }
+  .tc-search-field input,
+  .tc-search-field input:focus {
+    min-width: 0;
+    flex: 1;
+    min-height: var(--tc-control);
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--tc-ink);
+    box-shadow: none;
+    outline: none;
+  }
+  .tc-field-group {
+    min-width: 0;
+    margin-bottom: var(--tc-md);
+  }
+  @media (forced-colors: active) {
+    .tc-search-field:focus-within {
+      outline: 0.125rem solid Highlight;
+    }
+  }
+}

@@ -1,0 +1,262 @@
+import { amount, formatRupiah } from '../components/amount.js';
+import { feedback } from '../components/feedback.js';
+
+export default function mountBuilder(form, signal) {
+  const find = selector => form.querySelector(selector);
+  const all = selector => [...form.querySelectorAll(selector)];
+  const rows = all('[data-row]');
+  const presets = all('[data-build]');
+  const categories = find('[data-tabs]');
+  const picker = find('[data-picker]');
+  const overview = find('[data-overview]');
+  const search = find('[type=search]');
+  const limit = find('[data-limit]');
+  const resetFilter = find('[data-reset-filter]');
+  const sort = find('.tc-pc-tools select');
+  const next = find('[data-next-part]');
+  const list = find('[data-list]');
+  categories.replaceChildren(find('[data-categories]').content.cloneNode(true));
+  list.replaceChildren(find('[data-options]').content.cloneNode(true));
+  const parts = rows.map((row, i) => ({
+    row,
+    id: row.dataset.row,
+    section: list.children[i],
+    options: [...list.children[i].querySelectorAll('button')].map(button => ({
+      button,
+      name: button.dataset.model,
+      cost: Number(button.dataset.cost),
+      watts: Number(button.dataset.watts),
+    })),
+  }));
+  const selected = new Map();
+  let active;
+  let previous;
+  let offset;
+
+  function estimate() {
+    const missing = parts.filter(p => p.row.hasAttribute('data-core') && !selected.has(p));
+    const extras = all('.tc-pc-extra input:checked:not([data-none])').map(el => [
+      el.name,
+      el.labels[0].querySelector('strong')?.textContent,
+      Number(el.value),
+    ]);
+    const subtotal = [...selected.values()].reduce((n, o) => n + o.cost, 0);
+    const extra = extras.reduce((n, o) => n + o[2], 0);
+    const watts = [...selected.values()].reduce((n, o) => n + o.watts, 0);
+    const lineRows = parts
+      .filter(p => selected.has(p))
+      .map(p => {
+        const o = selected.get(p);
+        return [p.row.dataset.name, o.name + ' · ' + formatRupiah(o.cost)];
+      });
+    for (const [name, label, cost] of extras) {
+      lineRows.push([name, (label ? label + ' · ' : '') + formatRupiah(cost)]);
+    }
+    return { missing, subtotal, extra, watts, rows: lineRows };
+  }
+
+  function update() {
+    const { missing, subtotal, extra, watts, rows: lineRows } = estimate();
+    const indices = parts
+      .map(p => (selected.has(p) ? p.options.indexOf(selected.get(p)) : null))
+      .join(',');
+    for (const button of presets) {
+      button.setAttribute('aria-pressed', button.dataset.build === indices);
+    }
+    for (const p of parts) {
+      const option = selected.get(p);
+      p.row.querySelector('.tc-pc-thumbnail img').hidden = !!option;
+      const hint = p.row.querySelector('small');
+      hint.textContent = option?.name || hint.dataset.hint;
+      p.row.querySelector('b').textContent = option ? formatRupiah(option.cost) : '';
+      p.row.querySelector('.tc-pc-pick').textContent = option ? 'Ubah' : 'Pilih';
+      p.row.querySelector('[data-remove]').hidden = !option;
+    }
+    find('[data-clear]').disabled = !lineRows.length;
+    find('[data-count]').textContent = selected.size + ' / ' + parts.length + ' dipilih';
+    find('[data-total]').value = formatRupiah(subtotal + extra);
+    find('[data-subtotal]').textContent = formatRupiah(subtotal);
+    find('[data-extras]').textContent = formatRupiah(extra);
+    find('[data-power]').textContent = watts + ' W';
+    find('[data-mobile-power]').textContent = ' · ' + watts + ' W';
+    const progress = find('progress');
+    progress.max = parts.filter(p => p.row.hasAttribute('data-core')).length;
+    progress.value = progress.max - missing.length;
+    find('[data-status]').textContent = missing.length
+      ? missing.length + ' komponen utama belum dipilih'
+      : 'Komponen utama lengkap';
+    find('[data-missing]').textContent = missing.map(p => p.row.dataset.name).join(', ');
+    next.hidden = !missing.length;
+    next.textContent = 'Pilih ' + (missing[0]?.row.dataset.name || '');
+    find('[type=submit]').hidden = !!missing.length;
+    find('[type=submit]').disabled = !!missing.length || !!active;
+  }
+
+  function filter() {
+    let count = 0;
+    const normalize = value => value.toLowerCase().replace(/\s/g, '');
+    const query = normalize(search.value);
+    const maximum = amount(limit.value) ?? Infinity;
+    resetFilter.hidden = !query && !limit.value && sort.value === '1';
+    const invalid = Number.isNaN(maximum);
+    if (!invalid) feedback(limit, '');
+    const current = selected.get(active);
+    for (const option of [...active.options].sort(
+      (a, b) => (a.cost - b.cost) * Number(sort.value),
+    )) {
+      const button = option.button;
+      active.section.append(button);
+      button.hidden = !normalize(option.name).includes(query) || option.cost > maximum;
+      if (!button.hidden) count++;
+      const delta = option.cost - (current?.cost || 0);
+      button.querySelector('b').textContent =
+        current && delta ? (delta > 0 ? '+' : '−') + formatRupiah(Math.abs(delta)) : '';
+      button.querySelector('.tc-pc-pick').textContent = option === current ? 'Dipilih' : 'Pilih';
+      button.setAttribute('aria-pressed', option === current);
+    }
+    find('[data-results]').textContent =
+      count +
+      ' dari ' +
+      active.options.length +
+      ' pilihan' +
+      (invalid ? ' · Batas harga belum diterapkan' : '');
+    find('[data-empty]').hidden = !!count;
+  }
+
+  function clearFilters() {
+    search.value = '';
+    limit.value = '';
+    sort.value = '1';
+    filter();
+  }
+
+  function display(part) {
+    active = part;
+    overview.hidden = !!part;
+    picker.hidden = !part;
+    find('.tc-pc-banner').hidden = !!part;
+    form.classList.toggle('is-picking', !!part);
+    update();
+    if (!part) {
+      previous?.focus({ preventScroll: true });
+      if (offset != null) window.scrollTo({ top: offset, behavior: 'instant' });
+      return;
+    }
+    for (const p of parts) p.section.hidden = p !== part;
+    for (const tab of categories.children) {
+      tab.setAttribute('aria-pressed', tab.dataset.open === part.id);
+      if (tab.dataset.open === part.id) categories.scrollLeft = tab.offsetLeft;
+    }
+    const name = part.row.dataset.name;
+    const heading = find('[data-heading]');
+    heading.textContent = 'Pilih ' + name.toLowerCase();
+    find('[data-guidance]').textContent = part.section.dataset.guide;
+    find('[data-label]').textContent = 'Cari ' + name.toLowerCase();
+    search.placeholder = 'Contoh: ' + part.options[0].name;
+    clearFilters();
+    heading.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  const byId = id => parts.find(p => p.id === id);
+  const fromUrl = () => byId(new URL(location.href).searchParams.get('part'));
+  function open(part, trigger) {
+    const url = new URL(location.href);
+    url.searchParams.set('part', part.id);
+    if (!active) {
+      offset = window.scrollY;
+      previous = trigger;
+      history.pushState({ ...history.state, pcPicker: true }, '', url);
+    } else {
+      history.replaceState(history.state, '', url);
+    }
+    display(part);
+  }
+  function back() {
+    if (history.state?.pcPicker) return history.back();
+    const url = new URL(location.href);
+    url.searchParams.delete('part');
+    history.replaceState(history.state, '', url);
+    display(null);
+  }
+
+  form.addEventListener(
+    'click',
+    event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const data = button.dataset;
+      if (data.open) return open(byId(data.open), button);
+      if (button === next) return open(estimate().missing[0], button);
+      if ('back' in data) return back();
+      if (data.model) {
+        selected.set(
+          active,
+          active.options.find(o => o.button === button),
+        );
+        return back();
+      }
+      if (data.build) {
+        selected.clear();
+        data.build.split(',').forEach((value, i) => {
+          if (value) selected.set(parts[i], parts[i].options[Number(value)]);
+        });
+      } else if ('remove' in data) {
+        const p = byId(button.closest('[data-row]').dataset.row);
+        selected.delete(p);
+        p.row.querySelector('button').focus();
+      } else if ('clear' in data) {
+        selected.clear();
+        form.reset();
+        for (const track of all('.tc-pc-option-track')) track.scrollLeft = 0;
+        presets[0].focus({ preventScroll: true });
+      } else {
+        return;
+      }
+      update();
+    },
+    { signal },
+  );
+  resetFilter.addEventListener(
+    'click',
+    () => {
+      clearFilters();
+      search.focus();
+    },
+    { signal },
+  );
+  limit.addEventListener('input', filter, { signal });
+  limit.addEventListener(
+    'blur',
+    () => {
+      if (Number.isNaN(amount(limit.value))) {
+        feedback(limit, 'Masukkan harga dalam angka, misalnya 1.500.000.');
+      }
+    },
+    { signal },
+  );
+  search.addEventListener('input', filter, { signal });
+  sort.addEventListener('change', filter, { signal });
+  find('.tc-pc-extra').addEventListener(
+    'change',
+    event => {
+      if (event.target.type !== 'radio') return;
+      event.target.closest('label').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    },
+    { signal },
+  );
+  find('.tc-pc-extra').addEventListener('change', update, { signal });
+  window.addEventListener('popstate', () => display(fromUrl()), { signal });
+  window.addEventListener('pageshow', update, { signal });
+  display(fromUrl());
+  return () => {
+    const { missing, rows: lineRows, subtotal, extra, watts } = estimate();
+    if (active || missing.length) return null;
+    return {
+      rows: [...lineRows, ['Estimasi daya', watts + ' W']],
+      price: subtotal + extra,
+      amount: ['Estimasi rakitan', formatRupiah(subtotal + extra)],
+      next: 'Tim akan memeriksa kompatibilitas, stok, dan harga akhir sebelum perakitan.',
+    };
+  };
+}

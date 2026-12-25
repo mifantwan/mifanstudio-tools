@@ -1,0 +1,38 @@
+<form class="tc-request-form" data-service="titip-cari" method="dialog" aria-labelledby="request-form-heading">
+  <h2 id="request-form-heading">Perangkat apa yang kamu cari?</h2>
+  <p>{{summary}}</p>
+  <p>Kolom bertanda <b>*</b> wajib diisi.</p>
+  <div class="tc-field-group"><label>Barang yang dicari <b>*</b>
+    <input name="product" data-error="error-product" aria-describedby="error-product" required maxlength="120" placeholder="Contoh: laptop untuk kuliah">
+  </label><span class="tc-field-error" id="error-product" aria-live="polite"></span></div>
+  <div class="tc-suggestions" aria-label="Contoh kebutuhan" role="group">
+    <button type="button">Laptop kuliah</button><button type="button">Laptop desain</button><button type="button">SSD 1 TB</button>
+  </div>
+  <div class="tc-request-pair">
+    <div class="tc-field-group"><label>Anggaran maksimal <b>*</b>
+      <span class="tc-currency"><span>Rp</span><input name="budget" data-error="error-budget" aria-describedby="error-budget" data-amount type="text" inputmode="numeric" required maxlength="19" placeholder="8.500.000"></span>
+    </label><span class="tc-field-error" id="error-budget" aria-live="polite"></span></div>
+    <div class="tc-field-group"><label>Nama kamu <b>*</b>
+      <input name="customer" data-error="error-customer" aria-describedby="error-customer" required autocomplete="given-name" maxlength="70" placeholder="Nama panggilan">
+    </label><span class="tc-field-error" id="error-customer" aria-live="polite"></span></div>
+  </div>
+  <label>Target waktu pencarian <small>Opsional</small>
+    <select class="tc-select" name="timing">
+      <option>Fleksibel</option><option>Dalam 1 minggu</option><option>Dalam 2 minggu</option><option>Dalam 1 bulan</option>
+    </select>
+  </label>
+  <details>
+    <summary>Spesifikasi dan referensi <small>Opsional</small></summary>
+    <label>Spesifikasi atau kebutuhan khusus
+      <textarea name="specs" rows="2" maxlength="500" placeholder="Contoh: RAM 16 GB, SSD 512 GB, layar 14 inci"></textarea>
+    </label>
+    <label>Catatan atau tautan referensi
+      <input name="notes" maxlength="500" placeholder="Warna, kota tujuan, atau tautan produk">
+    </label>
+  </details>
+  <div class="tc-budget-note"><img class="tc-icon" src="../../assets/images/icons/shield.svg" alt=""><span>Untuk laptop bekas, tim memeriksa kondisi fisik, performa, baterai, dan port sebelum serah terima.</span></div>
+  <div class="tc-request-actions">
+    <button type="submit" class="tc-button tc-button--primary">Ke keranjang <span aria-hidden="true">→</span></button>
+    <small>Anggaran adalah batas harga. Tidak ada pembayaran saat memesan pencarian.</small>
+  </div>
+</form>

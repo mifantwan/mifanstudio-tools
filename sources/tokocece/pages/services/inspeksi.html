@@ -1,0 +1,50 @@
+<form class="tc-request-form" data-service="inspeksi" method="dialog" aria-labelledby="request-form-heading">
+  <h2 id="request-form-heading">Jadwalkan inspeksi COD</h2>
+  <p>{{summary}}</p>
+  <p>Kolom bertanda <b>*</b> wajib diisi.</p>
+  <div class="tc-fee-note"><strong>Malang Kota · Rp 100.000</strong><p>Di luar Malang Kota, konfirmasikan jangkauan dan biaya dengan tim kami.</p></div>
+  <div class="tc-field-group"><label>Laptop yang ingin diperiksa <b>*</b>
+    <input name="product" data-error="error-product" aria-describedby="error-product" required maxlength="120" placeholder="Contoh: MacBook Air M1">
+  </label><span class="tc-field-error" id="error-product" aria-live="polite"></span></div>
+  <div class="tc-field-group"><label>Alamat penjual <b>*</b>
+    <textarea name="address" data-error="error-address" aria-describedby="error-address" autocomplete="off" required rows="2" maxlength="400" placeholder="Alamat lengkap, kota, dan patokan lokasi COD"></textarea>
+  </label><span class="tc-field-error" id="error-address" aria-live="polite"></span></div>
+  <label>Waktu COD <small>Opsional</small>
+    <input name="timing" maxlength="100" placeholder="Contoh: Sabtu pukul 14.00">
+  </label>
+  <details>
+    <summary>Detail laptop <small>Opsional</small></summary>
+    <div class="tc-request-pair">
+      <label>Spesifikasi<input name="specs" maxlength="200" placeholder="RAM 8 GB, SSD 256 GB"></label>
+      <div class="tc-field-group"><label>Harga laptop<span class="tc-currency"><span>Rp</span><input name="budget" data-error="error-budget" aria-describedby="error-budget" data-amount inputmode="numeric" maxlength="19" placeholder="9.500.000"></span></label><span class="tc-field-error" id="error-budget" aria-live="polite"></span></div>
+    </div>
+    <label>Catatan atau tautan iklan<input name="notes" maxlength="500" placeholder="Contoh: cek kesehatan baterai"></label>
+  </details>
+  <details>
+    <summary>Kontak pembeli dan penjual <small>Opsional</small></summary>
+    <div class="tc-request-pair">
+      <label>Nama kamu<input name="customer" placeholder="Nama panggilan" autocomplete="given-name" maxlength="70"></label>
+      <label>Telepon kamu<input name="phone" placeholder="0812 3456 7890" type="tel" autocomplete="tel" maxlength="24"></label>
+      <label>Nama penjual<input name="seller" placeholder="Nama penjual" autocomplete="off" maxlength="70"></label>
+      <label>Telepon penjual<input name="sellerPhone" placeholder="0812 3456 7890" type="tel" autocomplete="off" maxlength="24"></label>
+    </div>
+  </details>
+  <label class="tc-call-option"><input type="checkbox" name="video"><span>Ikut lewat panggilan video</span><strong>+Rp 20.000</strong></label>
+  <div class="tc-estimate"><span>Estimasi biaya inspeksi</span><output aria-live="polite">Rp 100.000</output></div>
+  <div class="tc-request-actions">
+    <button type="submit" class="tc-button tc-button--primary">Ke keranjang <span aria-hidden="true">→</span></button>
+    <small>Bayar jasa setelah teknisi hadir. Harga laptop dibayar terpisah ke penjual.</small>
+  </div>
+</form>
+<section class="tc-request-steps" id="pemeriksaan" aria-labelledby="checks-title">
+  <h2 id="checks-title">Enam bagian yang diperiksa</h2>
+  <ul class="tc-service-slides" tabindex="0" aria-labelledby="checks-title">
+    <li><img src="../../assets/images/icons/chip.svg" alt=""><strong>Mesin dan suhu</strong><p>Performa prosesor dan suhu laptop saat menjalankan tugas berat.</p></li>
+    <li><img src="../../assets/images/icons/ram.svg" alt=""><strong>RAM</strong><p>Kestabilan memori selama pengujian.</p></li>
+    <li><img src="../../assets/images/icons/disk.svg" alt=""><strong>SSD dan hard disk</strong><p>Kondisi media penyimpanan serta kecepatan membaca dan menulis data.</p></li>
+    <li><img src="../../assets/images/icons/monitor.svg" alt=""><strong>Layar</strong><p>Ketepatan warna, bercak, dan piksel mati.</p></li>
+    <li><img src="../../assets/images/icons/battery.svg" alt=""><strong>Baterai</strong><p>Kapasitas baterai yang tersisa dan riwayat pengisian daya.</p></li>
+    <li><img src="../../assets/images/icons/laptop.svg" alt=""><strong>Fisik dan koneksi</strong><p>Engsel, keyboard, port, kamera, audio, dan koneksi nirkabel.</p></li>
+  </ul>
+</section>
+

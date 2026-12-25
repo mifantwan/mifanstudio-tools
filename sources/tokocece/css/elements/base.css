@@ -1,0 +1,96 @@
+@layer elements {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :root {
+    font-size: var(--tc-base);
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--tc-soft);
+    color: var(--tc-ink);
+    font: var(--tc-body)/1.5 var(--tc-font);
+    transition:
+      background-color var(--tc-normal) var(--tc-ease-in-out),
+      color var(--tc-normal) var(--tc-ease-in-out);
+  }
+
+  input:disabled,
+  button:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 0.125rem solid var(--tc-action);
+    outline-offset: 0.125rem;
+  }
+
+  /* Keep automatic focus transfers quiet without hiding subsequent Tab stops. */
+  dialog:focus,
+  dialog [autofocus][tabindex="-1"]:focus,
+  [data-dialog-return]:focus {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .tc-title,
+  .tc-display {
+    font-family: var(--tc-font-title);
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: var(--tc-page);
+  }
+  h2 {
+    font-size: var(--tc-heading);
+  }
+  h3,
+  .tc-title {
+    font-size: var(--tc-title);
+  }
+  h4 {
+    font-size: var(--tc-price);
+  }
+  h5,
+  h6,
+  code,
+  pre {
+    font-size: var(--tc-body);
+  }
+  small {
+    font-size: var(--tc-small);
+  }
+
+  .tc-display {
+    font-family: var(--tc-font-display);
+    font-size: var(--tc-display);
+    font-weight: 800;
+  }
+
+  .tc-price {
+    font-family: var(--tc-font-title);
+    font-size: var(--tc-price);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tc-container {
+    box-sizing: border-box;
+    width: var(--tc-width);
+    padding-inline: var(--tc-gutter);
+  }
+}

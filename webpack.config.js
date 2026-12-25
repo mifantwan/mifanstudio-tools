@@ -53,15 +53,16 @@ Encore.setOutputPath(path.join(output, 'assets'))
     .enablePostCssLoader()
     .configureBabel(config => { config.plugins.push('@babel/plugin-transform-runtime'); });
 
-const wireframePreview = output === path.join(root, 'preview', 'tokocece');
-const layered = domain === 'mifan-my' && platform === 'default';
 const layers = ['tokens', 'elements', 'components', 'sections', 'pages'];
-if (wireframePreview) {
-    Encore.addStyleEntry('tokocece-home', path.join(output, 'docs/pages/home.css'));
-} else if (layered) {
+const resolveLayerStyle = layer => [
+    path.join(input, 'css', `${layer}.css`),
+    path.join(input, 'sass', `${layer}.sass`)
+].find(file => fs.existsSync(file));
+const layered = platform === 'default' && layers.every(layer => Boolean(resolveLayerStyle(layer)));
+if (layered) {
     for (const layer of layers) {
         const name = domain + '-' + layer;
-        const style = path.join(input, 'sass', layer + '.sass');
+        const style = resolveLayerStyle(layer);
         const script = path.join(input, 'js', layer + '.js');
         if (fs.existsSync(script)) {
             Encore.addEntry(name, [style, script]);
@@ -69,14 +70,17 @@ if (wireframePreview) {
             Encore.addStyleEntry(name, style);
         }
     }
-    Encore.copyFiles({
-        from: path.join(input, 'fonts'),
-        pattern: /-OFL\.txt$/,
-        to: 'fonts/[name].[ext]'
-    });
+    const fonts = path.join(input, 'fonts');
+    if (fs.existsSync(fonts) && fs.readdirSync(fonts).some(name => /-OFL\.txt$/.test(name))) {
+        Encore.copyFiles({
+            from: fonts,
+            pattern: /-OFL\.txt$/,
+            to: 'fonts/[name].[ext]'
+        });
+    }
 } else {
-    const tokens = path.join(input, 'sass', 'tokens.sass');
-    if (fs.existsSync(tokens)) {
+    const tokens = resolveLayerStyle('tokens');
+    if (tokens) {
         Encore.addStyleEntry(domain + '-tokens', tokens);
     }
 
@@ -113,29 +117,7 @@ if (layered) {
 } else if (config.entry[tokenEntry]) {
     config.entry = { [tokenEntry]: config.entry[tokenEntry], ...config.entry };
 }
-if (wireframePreview) {
-    if (production) config.output.publicPath = 'auto';
-    // Keep the root preview in sync with the editable docs sample.
-    const source = path.join(output, 'docs/pages/index.html');
-    const target = path.join(output, 'index.html');
-    config.plugins.push({
-        apply(compiler) {
-            compiler.hooks.afterCompile.tap('TokocecePreview', compilation => {
-                compilation.fileDependencies.add(source);
-            });
-            compiler.hooks.afterEmit.tap('TokocecePreview', compilation => {
-                if (compilation.errors.length) return;
-                const html = fs.readFileSync(source, 'utf8')
-                    .replace('href="home.css"', 'href="assets/tokocece-home.css"')
-                    .replaceAll('href="../pages/', 'href="docs/pages/')
-                    .replaceAll('src="../', 'src="docs/');
-                if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== html) {
-                    fs.writeFileSync(target, html);
-                }
-            });
-        }
-    });
-} else if (path.dirname(output) === path.join(root, 'preview')) {
+if (path.dirname(output) === path.join(root, 'preview')) {
     config.plugins.push(previewIndex(output, domain));
 }
 config.cache = {

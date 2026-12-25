@@ -1,0 +1,43 @@
+@layer tokens {
+  :root {
+    /* Corner radius scale. --tc-radius is the default control radius. */
+    --tc-radius-xs: 0.375rem;
+    --tc-radius-sm: 0.5rem;
+    --tc-radius-md: 0.625rem;
+    --tc-radius-lg: 0.75rem;
+    --tc-radius-xl: 0.875rem;
+    --tc-radius-2xl: 1rem;
+    --tc-radius-3xl: 2rem;
+    --tc-radius-pill: 62.4375rem;
+    --tc-radius-round: 50%;
+    --tc-radius: var(--tc-radius-sm);
+
+    /*
+     * Breakpoints. Custom properties cannot be used in @media, so use these widths:
+     * xs 26.25rem · sm 40rem · md 46.25rem · lg 58.75rem · xl 72rem.
+     * Pair a max-width query with min-width: <value + 0.0625rem>.
+     */
+    /* Fluid width with no desktop cap. */
+    --tc-width: 100%;
+    --tc-gutter: clamp(var(--tc-md), 2vw, var(--tc-xl));
+    --tc-control: 2.75rem;
+    --tc-drawer-width: min(100%, 30rem);
+    --tc-header-height: 3.625rem;
+    --tc-scroll-size: var(--tc-sm);
+    --tc-nav-padding: var(--tc-sm);
+    --tc-gap: clamp(0.625rem, 1vw, 1.125rem);
+    --tc-rail: clamp(11.5625rem, 15vw, 16.5625rem);
+  }
+
+  @media (max-width: 58.75rem) {
+    :root {
+      --tc-control: 3.15rem;
+    }
+  }
+
+  @media (max-width: 46.25rem) {
+    :root {
+      --tc-header-height: 3.5rem;
+    }
+  }
+}

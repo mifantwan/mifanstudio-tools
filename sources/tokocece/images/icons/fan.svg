@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<defs><linearGradient id="blue" x2="0.35" y2="1"><stop stop-color="#62ACFF"/><stop offset="1" stop-color="#275BCD"/></linearGradient><linearGradient id="orange" x2="0.35" y2="1"><stop stop-color="#FFB343"/><stop offset="1" stop-color="#FF6726"/></linearGradient><linearGradient id="sky" x2="0.35" y2="1"><stop stop-color="#DCF6FF"/><stop offset="1" stop-color="#63BCFF"/></linearGradient></defs>
+<rect x="2" y="4" width="28" height="27" rx="5" fill="#193F95"/>
+<rect x="2" y="2" width="28" height="27" rx="5" fill="url(#blue)"/>
+<circle cx="16" cy="15.5" r="11.5" fill="#163D84"/>
+<path id="blade" d="M16 16Q5 11 13 6Q21 3 16 16" fill="url(#sky)"/>
+<use href="#blade" transform="rotate(72 16 16)"/><use href="#blade" transform="rotate(144 16 16)"/><use href="#blade" transform="rotate(216 16 16)"/><use href="#blade" transform="rotate(288 16 16)"/>
+<circle cx="16" cy="16" r="4" fill="url(#orange)"/></svg>

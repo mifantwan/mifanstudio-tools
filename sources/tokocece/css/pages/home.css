@@ -1,0 +1,695 @@
+@layer pages {
+  .tc-home .quick li {
+    position: relative;
+  }
+
+  .tc-home .quick li a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tc-home .quick li a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  body.tc-page-home {
+    font-size: var(--tc-small);
+    line-height: 1.45;
+  }
+
+  .tc-home {
+    display: grid;
+    grid-template-columns: var(--tc-rail) minmax(0, 1fr) var(--tc-rail);
+    grid-template-areas:
+      "rail hero quick"
+      "rail featured inspection"
+      "rail parts builder"
+      "rail guides guides";
+    gap: var(--tc-gap);
+    padding-block: var(--tc-gap) var(--tc-xl);
+  }
+
+  .tc-home > * {
+    min-width: 0;
+  }
+
+  .tc-home :is(h1, h2, h3, p, ul) {
+    margin: 0;
+  }
+
+  .tc-home h2 {
+    font-size: var(--tc-title);
+  }
+
+  .tc-home h3:not(.tc-product-card h3) {
+    font-size: var(--tc-body);
+  }
+
+  .tc-home :is(p, small, .popular) {
+    color: var(--tc-muted);
+  }
+
+  .tc-home :is(.section-head, .categories h2, .hero h1) {
+    color: var(--tc-action);
+  }
+
+  .tc-home :where(button:not(.tc-close), .search, .popular, .section-head, li) {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+  }
+
+  .tc-home :where(button:not(.tc-close)) {
+    border: 0;
+    color: inherit;
+    background: transparent;
+    padding: var(--tc-sm) var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    font: 700 var(--tc-small)/1.3 var(--tc-font-title);
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out),
+      border-color var(--tc-fast) var(--tc-ease-in-out),
+      box-shadow var(--tc-fast) var(--tc-ease-in-out),
+      transform var(--tc-fast) var(--tc-ease);
+  }
+
+  .tc-home :where(button:not(.tc-close)):enabled {
+    cursor: pointer;
+  }
+
+  .tc-home :where(button:not(.tc-close)):enabled:active {
+    transform: translateY(0.0625rem) scale(0.97);
+  }
+
+  .tc-home :where(button:not(.tc-close)):enabled:hover .tc-icon:last-child:not(:first-child) {
+    transform: translateX(0.125rem);
+  }
+
+  .tc-home button.primary {
+    background: var(--tc-cta);
+    color: var(--tc-on-cta);
+    font-weight: 800;
+  }
+
+  .tc-home button.primary:enabled:hover {
+    background: color-mix(in srgb, var(--tc-cta) 86%, black);
+    box-shadow: var(--tc-shadow-cta);
+  }
+
+  .tc-home button.primary .tc-icon {
+    filter: brightness(0) invert(1);
+  }
+
+  /* The main grid ends above the footer and bounds the sticky rail. */
+  .tc-home .rail {
+    grid-area: rail;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--tc-header-height) + var(--tc-gap));
+    z-index: var(--tc-z-above);
+    max-height: calc(100dvh - var(--tc-header-height) - 2 * var(--tc-gap));
+    overflow-y: auto;
+  }
+
+  .tc-home .hero {
+    grid-area: hero;
+  }
+  .tc-home .quick {
+    grid-area: quick;
+  }
+  .tc-home .featured {
+    grid-area: featured;
+  }
+  .tc-home .inspection {
+    grid-area: inspection;
+  }
+  .tc-home .parts {
+    grid-area: parts;
+  }
+  .tc-home .builder {
+    grid-area: builder;
+  }
+  .tc-home .guides {
+    grid-area: guides;
+  }
+
+  .tc-home :is(.panel, .consult, .inspection, .builder) {
+    border: 0;
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-surface);
+    padding: var(--tc-md);
+    transition:
+      background-color var(--tc-normal) var(--tc-ease-in-out),
+      box-shadow var(--tc-normal) var(--tc-ease),
+      transform var(--tc-normal) var(--tc-ease);
+  }
+
+  .tc-home .eyebrow {
+    font: 800 var(--tc-text-caption)/1.3 var(--tc-font-title);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--tc-muted);
+  }
+
+  .tc-home ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--tc-sm);
+  }
+
+  .tc-home li {
+    min-height: 2.5rem;
+    font-size: var(--tc-small);
+    border-radius: var(--tc-radius);
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out),
+      transform var(--tc-fast) var(--tc-ease);
+  }
+
+  .tc-home :is(.categories, .quick) li {
+    padding-inline: var(--tc-space-6);
+    margin-inline: -0.375rem;
+  }
+
+  @media (hover: hover) {
+    .tc-home :is(.categories, .quick) li:hover {
+      background-color: var(--tc-soft);
+      color: var(--tc-action);
+    }
+
+    .tc-home .categories li:first-child:hover {
+      color: var(--tc-accent-text);
+    }
+
+    .tc-home :is(.categories, .quick) li:hover .tc-icon:first-child {
+      transform: scale(1.08);
+    }
+  }
+
+  .tc-home li .tc-icon:last-child {
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-left: auto;
+  }
+
+  .tc-home .categories li:first-child {
+    color: var(--tc-accent-text);
+  }
+
+  .tc-home .categories li:first-child {
+    font-family: var(--tc-font-title);
+    font-weight: 800;
+  }
+
+  .tc-home .categories li .tc-icon:first-child,
+  .tc-home .quick li .tc-icon:first-child {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .tc-home .categories li .tc-icon:last-child,
+  .tc-home .quick li .tc-icon:last-child {
+    display: none;
+  }
+
+  .tc-home .quick {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tc-home .quick ul {
+    flex: 1;
+    display: grid;
+  }
+
+  .tc-home .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--tc-space-20) var(--tc-lg);
+  }
+
+  .tc-home .hero .eyebrow,
+  .tc-home em {
+    color: var(--tc-positive);
+    font-style: normal;
+  }
+
+  .tc-home h1 {
+    margin-block: var(--tc-space-6) var(--tc-space-14);
+    font: 800 var(--tc-page)/1.12 var(--tc-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .tc-home .hero::before {
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+    z-index: -1;
+    pointer-events: none;
+    background: url("../../images/brand/computer-shop.webp") 80% center / cover no-repeat;
+    filter: blur(0.125rem);
+    opacity: 0.82;
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 13.33%), rgb(0 0 0 / 26.67%) 38%, black 75%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .tc-home .hero::before {
+      opacity: 0.58;
+    }
+  }
+
+  [data-theme="dark"] .tc-home .hero::before {
+    opacity: 0.58;
+  }
+  [data-theme="light"] .tc-home .hero::before {
+    opacity: 0.82;
+  }
+
+  .tc-home .hero .popular {
+    color: var(--tc-ink);
+  }
+
+  .tc-home .hero .search {
+    background: var(--tc-surface);
+    box-shadow: var(--tc-shadow-search);
+    transition:
+      border-color var(--tc-fast) var(--tc-ease-in-out),
+      box-shadow var(--tc-normal) var(--tc-ease),
+      background-color var(--tc-normal) var(--tc-ease-in-out);
+  }
+
+  .tc-home .search {
+    padding: var(--tc-space-6) var(--tc-space-6) var(--tc-space-6) var(--tc-space-14);
+    width: min(100%, max(63%, 28rem));
+  }
+  .tc-home .hero .search:focus-within {
+    border-color: var(--tc-info);
+    box-shadow: var(--tc-field-ring);
+  }
+  .tc-home .search .tc-select {
+    width: min(40%, 11rem);
+    border-color: transparent;
+    font-size: var(--tc-text-sm);
+    min-height: var(--tc-control);
+  }
+  .tc-home .search .tc-select:focus-visible {
+    border-color: var(--tc-info);
+  }
+  .tc-home .search button {
+    cursor: pointer;
+    min-height: var(--tc-control);
+  }
+  .tc-home .popular {
+    font-size: var(--tc-text-caption);
+    flex-wrap: wrap;
+    gap: var(--tc-xs) var(--tc-space-14);
+    margin-top: var(--tc-space-10);
+  }
+
+  .tc-home .popular span {
+    transition: color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  @media (hover: hover) {
+    .tc-home .popular span:hover {
+      color: var(--tc-accent-text);
+    }
+  }
+
+  .tc-home .section-head {
+    min-height: 3rem;
+    justify-content: space-between;
+  }
+
+  .tc-home .view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tc-xs);
+    min-height: 2.5rem;
+    color: var(--tc-accent-text);
+    font: 700 var(--tc-small)/1.3 var(--tc-font-title);
+    text-decoration: none;
+    transition: color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  .tc-home .view-all:hover,
+  .tc-home .view-all:focus-visible {
+    color: var(--tc-info);
+  }
+
+  .tc-home .view-all:is(:hover, :focus-visible) .tc-icon {
+    transform: translateX(0.1875rem);
+  }
+
+  .tc-home .view-all .tc-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .tc-home > [id] {
+    scroll-margin-top: calc(var(--tc-header-height) + 0.75rem);
+  }
+
+  .tc-home .products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--tc-gap);
+  }
+
+  .tc-home .stories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tc-gap);
+  }
+
+  .tc-home .stories .placeholder {
+    aspect-ratio: 2.3;
+    background: color-mix(in srgb, var(--tc-line) 50%, var(--tc-surface));
+    border-radius: var(--tc-radius-sm);
+    margin-bottom: var(--tc-space-10);
+    transition: background-color var(--tc-normal) var(--tc-ease-in-out);
+  }
+
+  .tc-home .stories h3 {
+    margin-top: var(--tc-space-6);
+    transition: color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  @media (hover: hover) {
+    .tc-home .stories article:hover {
+      transform: translateY(-0.1875rem);
+      box-shadow:
+        inset 0 0 0 0.0625rem color-mix(in srgb, var(--tc-line) 55%, var(--tc-action)),
+        var(--tc-shadow-lg);
+    }
+
+    .tc-home .stories article:hover .placeholder {
+      background: color-mix(in srgb, var(--tc-line) 68%, var(--tc-surface));
+    }
+
+    .tc-home .stories article:hover h3 {
+      color: var(--tc-action);
+    }
+  }
+
+  .tc-home :is(.consult, .inspection, .builder) {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--tc-space-10);
+    overflow: hidden;
+  }
+
+  /* Keep promotional tints softer than status badges. */
+  .tc-home .consult {
+    margin-top: var(--tc-gap);
+    --tc-panel-tint: var(--tc-success-bg);
+  }
+
+  .tc-home .inspection {
+    --tc-panel-tint: var(--tc-warning-bg);
+  }
+
+  .tc-home :is(.consult, .inspection) {
+    background: color-mix(in srgb, var(--tc-panel-tint) 55%, var(--tc-surface));
+    color: var(--tc-ink);
+  }
+
+  .tc-home :is(.consult, .inspection) p {
+    color: var(--tc-muted-tint);
+  }
+
+  .tc-home .service-title {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    width: 100%;
+  }
+
+  .tc-home .service-title .tc-icon {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+
+  .tc-home .service-title h2 {
+    min-width: 0;
+    font-size: var(--tc-price);
+    line-height: 1.25;
+    max-height: 2.5em;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tc-home :is(.consult, .inspection, .builder) button {
+    background: var(--tc-surface);
+    color: var(--tc-ink);
+  }
+
+  .tc-home :is(.consult, .inspection, .builder) button:enabled:hover {
+    background: var(--tc-soft);
+    box-shadow: var(--tc-shadow-md);
+  }
+
+  @media (hover: hover) {
+    .tc-home :is(.consult, .inspection):hover .service-title .tc-icon {
+      transform: scale(1.08);
+    }
+  }
+
+  .tc-home :is(.inspection, .builder) {
+    margin-top: var(--tc-space-48);
+    padding-top: 1.375rem;
+  }
+
+  .tc-home :is(.inspection, .builder) button {
+    margin-top: auto;
+  }
+
+  .tc-home .builder {
+    --tc-builder-shade: color-mix(in srgb, var(--tc-primary) 94%, transparent);
+    background-color: var(--tc-primary);
+    background-image:
+      linear-gradient(
+        to bottom,
+        var(--tc-builder-shade) 44%,
+        transparent 66%,
+        var(--tc-primary) 98%
+      ),
+      url("../../images/brand/rakit-pc.webp");
+    background-size:
+      cover,
+      119% auto;
+    background-position:
+      center,
+      left 55% bottom 1.5rem;
+    background-repeat: no-repeat;
+    color: white;
+  }
+
+  .tc-home .builder :is(p, small) {
+    color: inherit;
+  }
+
+  @media (max-width: 72rem) {
+    .tc-home {
+      grid-template-columns: var(--tc-rail) minmax(0, 1fr);
+      grid-template-areas:
+        "rail hero"
+        "rail featured"
+        "rail parts"
+        "rail quick"
+        "rail inspection"
+        "rail builder"
+        "rail guides";
+    }
+
+    .tc-home .quick ul {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--tc-space-12);
+    }
+
+    .tc-home :is(.inspection, .builder) {
+      margin-top: 0;
+      padding: var(--tc-md);
+    }
+
+    .tc-home .builder {
+      padding-inline-end: min(42%, 16rem);
+      background-image:
+        linear-gradient(to right, var(--tc-builder-shade) 48%, transparent 82%),
+        url("../../images/brand/rakit-pc.webp");
+      background-size:
+        cover,
+        auto 100%;
+      background-position:
+        center,
+        right bottom;
+    }
+
+    .tc-home :is(.inspection, .builder, .consult) {
+      gap: var(--tc-sm);
+    }
+  }
+
+  @media (max-width: 58.75rem) {
+    .tc-home {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "hero"
+        "rail"
+        "featured"
+        "parts"
+        "quick"
+        "inspection"
+        "builder"
+        "guides";
+    }
+
+    .tc-home .rail {
+      top: var(--tc-header-height);
+      background: var(--tc-soft);
+      padding-block: var(--tc-xs);
+    }
+
+    .tc-home .categories {
+      padding: var(--tc-sm) var(--tc-space-12);
+    }
+
+    .tc-home .categories ul {
+      display: flex;
+      gap: var(--tc-space-6);
+      margin: 0;
+      overflow-x: auto;
+    }
+
+    .tc-home .categories li {
+      white-space: nowrap;
+      min-height: 2rem;
+      padding-inline: var(--tc-space-6);
+      margin-inline: 0;
+    }
+
+    .tc-home :is(.categories h2, .consult) {
+      display: none;
+    }
+
+    .tc-home > [id] {
+      scroll-margin-top: calc(var(--tc-header-height) + 4.5rem);
+    }
+  }
+
+  @media (max-width: 46.25rem) {
+    .tc-home .search .tc-select {
+      display: none;
+    }
+
+    .tc-home .quick ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 var(--tc-md);
+    }
+
+    .tc-home .section-head {
+      flex-wrap: wrap;
+    }
+
+    .tc-home .view-all {
+      min-height: var(--tc-control);
+    }
+
+    .tc-home .swipe-row {
+      display: flex;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-top: var(--tc-xs);
+      margin-top: -0.25rem;
+      padding-bottom: var(--tc-xs);
+    }
+
+    .tc-home .swipe-row > article {
+      flex: 0 0 clamp(9.375rem, 43%, 12.5rem);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    .tc-home .stories.swipe-row > article {
+      flex-basis: min(82%, 18.75rem);
+    }
+
+    .tc-home .swipe-row:focus-visible {
+      outline: 0.125rem solid var(--tc-action);
+      outline-offset: 0.125rem;
+    }
+
+    .tc-home .search {
+      width: 100%;
+    }
+
+    .tc-home .hero::before {
+      background-position: right center;
+      mask-image:
+        linear-gradient(100deg, rgb(0 0 0 / 6.67%) 10%, rgb(0 0 0 / 20%) 48%, black 88%),
+        linear-gradient(black 40%, rgb(0 0 0 / 13.33%) 92%);
+      mask-composite: intersect;
+      filter: blur(0.078125rem);
+    }
+
+    .tc-home .hero {
+      padding: var(--tc-md);
+    }
+
+    .tc-home .popular {
+      gap: var(--tc-xs) 0.4375rem;
+    }
+
+    .tc-home .popular b {
+      display: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .tc-home .builder {
+      background-size:
+        cover,
+        66% auto;
+      background-position:
+        center,
+        right bottom 15%;
+    }
+  }
+
+  @media (max-width: 26.25rem) {
+    .tc-home .hero h1 {
+      font-size: var(--tc-heading);
+    }
+
+    .tc-home .search {
+      padding-left: var(--tc-sm);
+      gap: var(--tc-xs);
+    }
+
+    .tc-home .search button {
+      padding: 0.4375rem 0.5625rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tc-home button:enabled:active,
+    .tc-home button:enabled:hover .tc-icon:last-child:not(:first-child),
+    .tc-home :is(.categories, .quick) li:hover .tc-icon:first-child,
+    .tc-home .view-all:is(:hover, :focus-visible) .tc-icon,
+    .tc-home .stories article:hover,
+    .tc-home :is(.consult, .inspection):hover .service-title .tc-icon {
+      transform: none;
+    }
+  }
+}

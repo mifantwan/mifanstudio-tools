@@ -1,0 +1,60 @@
+@layer components {
+  .tc-buy-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--tc-z-dock);
+    display: flex;
+    align-items: center;
+    gap: var(--tc-lg);
+    padding: var(--tc-space-12) var(--tc-gutter)
+      calc(var(--tc-space-12) + env(safe-area-inset-bottom));
+    background: var(--tc-surface);
+    border-top: 0.0625rem solid var(--tc-line);
+    box-shadow: var(--tc-shadow-dock);
+    transition:
+      transform var(--tc-normal) var(--tc-ease),
+      visibility var(--tc-normal);
+  }
+  .tc-buy-bar[inert] {
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: none;
+  }
+  .tc-bar-product {
+    min-width: 0;
+    flex: 1;
+  }
+  .tc-bar-price {
+    text-align: right;
+  }
+  .tc-buy-bar strong {
+    font: 800 var(--tc-body)/1.4 var(--tc-font-title);
+  }
+  .tc-buy-bar span,
+  .tc-buy-bar strong {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .tc-buy-bar span {
+    font-size: var(--tc-text-caption);
+    color: var(--tc-muted);
+  }
+  @media (max-width: 46.25rem) {
+    .tc-bar-product {
+      display: none;
+    }
+    .tc-bar-price {
+      text-align: left;
+    }
+    .tc-buy-bar {
+      justify-content: space-between;
+      gap: var(--tc-sm);
+    }
+    .tc-buy-bar button {
+      padding-inline: var(--tc-space-12);
+      font-size: var(--tc-text-sm);
+    }
+  }
+}

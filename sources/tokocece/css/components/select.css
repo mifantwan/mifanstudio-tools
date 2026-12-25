@@ -1,0 +1,70 @@
+@layer components {
+  .tc-select {
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    padding-inline-end: 2.25rem;
+    background-image: url("../../images/icons/down.svg");
+    background-position: right 0.75rem center;
+    background-size: 0.875rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  /* Keep the platform picker when customizable selects are unavailable. */
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    .tc-select,
+    .tc-select::picker(select) {
+      appearance: base-select;
+    }
+    .tc-select {
+      align-items: center;
+    }
+    .tc-select::picker-icon {
+      display: none;
+    }
+    .tc-select:open {
+      border-color: var(--tc-action);
+      box-shadow: var(--tc-field-ring-action);
+    }
+    .tc-select::picker(select) {
+      margin-block: var(--tc-xs);
+      padding: var(--tc-xs);
+      max-height: min(18rem, 45dvh);
+      overflow-y: auto;
+      background: var(--tc-surface);
+      color: var(--tc-ink);
+      border: 0.0625rem solid var(--tc-line);
+      border-radius: var(--tc-radius);
+      box-shadow: var(--tc-shadow-popover);
+    }
+    .tc-select option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 2.625rem;
+      padding: var(--tc-sm);
+      border-radius: var(--tc-radius-xs);
+      cursor: pointer;
+      transition: background-color var(--tc-fast);
+    }
+    .tc-select option:checked {
+      background: color-mix(in srgb, var(--tc-action) 9%, var(--tc-surface));
+      color: var(--tc-action);
+      font-weight: 700;
+    }
+    .tc-select option::checkmark {
+      order: 1;
+      color: var(--tc-accent-text);
+    }
+    .tc-select option:is(:hover, :focus-visible) {
+      background: var(--tc-neutral-bg);
+    }
+  }
+  @media (forced-colors: active) {
+    .tc-select {
+      appearance: auto;
+      background-image: none;
+    }
+  }
+}

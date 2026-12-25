@@ -10,9 +10,9 @@ Keep one image space, one short status, the model, a specification line, the pri
 
 ## Navigating on a phone
 
-A partially visible card is easy to miss. Keep native swipe and offer a visible button to reveal all items. This applies [W3C guidance on carousel controls](https://www.w3.org/WAI/tutorials/carousels/functionality/) to the three scrollable lists. Use the compact menu to reach each section directly. Keep the heading visible below both sticky bars.
+A partially visible card is easy to miss. Keep native swipe and offer a “Lihat semua” link to the full listing. This applies [W3C guidance on carousel controls](https://www.w3.org/WAI/tutorials/carousels/functionality/) to the four scrollable lists. Use the compact menu to reach each section directly. Keep the heading visible below both sticky bars.
 
-The mobile header and product actions reserve 44 CSS pixels for touch. This is a design choice above the [WCAG minimum target size](https://www.w3.org/TR/WCAG22/#target-size-minimum). The 28-pixel-high announcement control keeps the strip compact.
+The mobile header and product actions use the shared touch target token. This is a design choice above the [WCAG minimum target size](https://www.w3.org/TR/WCAG22/#target-size-minimum). The small announcement control keeps the strip compact.
 
 ## Motion and attention
 

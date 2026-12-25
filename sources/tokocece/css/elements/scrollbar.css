@@ -1,0 +1,27 @@
+@layer elements {
+  @media (forced-colors: none) {
+    @supports selector(::-webkit-scrollbar) {
+      ::-webkit-scrollbar {
+        width: var(--tc-scroll-size);
+        height: var(--tc-scroll-size);
+      }
+      ::-webkit-scrollbar-track,
+      ::-webkit-scrollbar-corner {
+        background: var(--tc-scroll-track);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--tc-scroll-thumb);
+        border-radius: var(--tc-scroll-size);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--tc-scroll-hover);
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      :where(*) {
+        scrollbar-width: thin;
+        scrollbar-color: var(--tc-scroll-thumb) var(--tc-scroll-track);
+      }
+    }
+  }
+}

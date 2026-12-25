@@ -1,11 +1,9 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Single service · Services | Toko Cece</title>
-  <link rel="stylesheet" href="../../library.css">
-</head>
-<body>
-</body>
-</html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layanan · Toko Cece</title>
+<script>
+  const routes = new Map([['titip-cari','titip-cari.html'],['inspeksi','inspeksi.html'],['rakit-pc','rakit-pc.html']]);
+  location.replace(routes.get(new URLSearchParams(location.search).get('layanan')) || 'titip-cari.html');
+</script>
+</head><body><a href="index.html">Semua layanan</a></body></html>
