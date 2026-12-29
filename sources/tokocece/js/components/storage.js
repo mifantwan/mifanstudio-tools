@@ -14,7 +14,7 @@ export function createTextStorage(key, fallback = '', area = 'localStorage') {
   return {
     read() {
       try {
-        return resolveArea(area)?.getItem(key) || fallback;
+        return resolveArea(area)?.getItem(key) ?? fallback;
       } catch {
         return fallback;
       }
@@ -32,12 +32,20 @@ export function createTextStorage(key, fallback = '', area = 'localStorage') {
   };
 }
 
-export function createJsonStorage(key, createFallback = () => [], area = 'sessionStorage') {
+export function createJsonStorage(
+  key,
+  createFallback = () => [],
+  area = 'sessionStorage',
+  validate = null,
+) {
   return {
     read() {
       try {
         const raw = resolveArea(area)?.getItem(key);
-        return raw ? JSON.parse(raw) : createFallback();
+        if (!raw) return createFallback();
+        const parsed = JSON.parse(raw);
+        if (validate && !validate(parsed)) return createFallback();
+        return parsed;
       } catch {
         return createFallback();
       }

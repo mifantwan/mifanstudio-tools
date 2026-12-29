@@ -1,4 +1,12 @@
+import { mountLayer } from './runtime.js';
+import initThemeScenes from './elements/theme-scenes.js';
 import initPagePosition from './elements/page-position.js';
 
 // Set restoration before the browser finishes loading the document.
-export const cleanup = initPagePosition();
+const restorePosition = initPagePosition(document);
+const stopLayer = mountLayer([initThemeScenes]);
+
+export const cleanup = () => {
+  stopLayer();
+  restorePosition();
+};

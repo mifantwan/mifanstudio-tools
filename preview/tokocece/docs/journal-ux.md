@@ -46,3 +46,24 @@ uses sample prices. No tracking, timed prompts or automatic slides are needed.
 - [Research on sales pressure](https://researchworks.creighton.edu/esploro/outputs/journalArticle/An-offer-you-cant-refuse-consumer/991006010430402656) informed the choice to offer optional detail links.
 
 Test whether readers can explain why suggestions fit and can keep reading without interruption.
+
+### Publication routes for the Rust preview
+
+Open `pages/blogs/jurnal.html` directly. Page links stay relative and retain
+the HTML extension. Use `sources/tokocece/journal/routes.mjs` for public handles
+and the site origin. Each post keeps its handle when its title or category changes.
+
+| Preview under docs/pages | Content |
+| --- | --- |
+| blogs/jurnal.html?page=2 | Nine articles per page |
+| blogs/jurnal/rakit-pc-gaming-7-juta.html | One article |
+| blogs/jurnal/tagged/rakit-pc.html | Category archive |
+| blogs/jurnal/tagged/upgrade.html | Topic archive |
+| author/tim-toko-cece.html | Team profile, public path /pages/author/tim-toko-cece.html |
+| blogs/jurnal.atom and blogs/jurnal.rss | Article summaries |
+
+Both archive types use the same renderer and share a unique handle namespace.
+Older files forward bookmarks with their query and fragment intact. When migrating
+to Rust, use server redirects, emit the paginated canonical URL on the server,
+and verify the public origin and image paths before publishing. The preview
+updates the page number in the head with JavaScript. Comment previews stay local.

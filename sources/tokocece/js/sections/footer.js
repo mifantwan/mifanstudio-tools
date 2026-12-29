@@ -7,6 +7,27 @@ export default function initFooters(root = document) {
     if (mounted.has(footer)) continue;
     mounted.add(footer);
 
+    const brand = footer.querySelector('.tc-footer-brand');
+    const copy = brand?.querySelector('.tc-brand-copy');
+    if (copy) {
+      let frameId;
+      const syncHeight = () => {
+        const height = copy.getBoundingClientRect().height;
+        if (height) brand.style.setProperty('--tc-footer-copy-height', height + 'px');
+      };
+      const observer = new ResizeObserver(() => {
+        cancelAnimationFrame(frameId);
+        frameId = requestAnimationFrame(syncHeight);
+      });
+      syncHeight();
+      observer.observe(copy);
+      cleanups.push(() => {
+        observer.disconnect();
+        cancelAnimationFrame(frameId);
+        brand.style.removeProperty('--tc-footer-copy-height');
+      });
+    }
+
     const groups = footer.querySelectorAll('h2 button');
     footer.classList.add('tc-footer-ready');
     const frame = requestAnimationFrame(() => {

@@ -1,8 +1,9 @@
 // Document navigation only. Components own their internal scroll and popstate.
-export default function initPagePosition(view = window) {
+export default function initPagePosition(root = document) {
+  const view = 'history' in root ? root : root.defaultView || window;
   const { history, location } = view;
   const original = history.scrollRestoration;
-  const navigation = view.performance.getEntriesByType('navigation')[0];
+  const navigation = view.performance?.getEntriesByType?.('navigation')[0];
   const directAnchor = location.hash && navigation?.type === 'navigate';
   history.scrollRestoration = 'manual';
 

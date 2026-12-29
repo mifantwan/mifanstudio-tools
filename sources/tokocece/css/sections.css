@@ -1,5 +1,6 @@
 @import "./layers.css";
 @import "./sections/header.css";
+@import "./sections/image-heading.css";
 @import "./sections/product-grid.css";
 @import "./sections/reviews.css";
 @import "./sections/brands.css";

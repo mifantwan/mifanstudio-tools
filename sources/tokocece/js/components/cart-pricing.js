@@ -5,7 +5,8 @@ export const DEFAULT_DISCOUNT_AMOUNT = 100000;
 export function calculateCartTotals(items, threshold, discountAmount = DEFAULT_DISCOUNT_AMOUNT) {
   const sum = items.reduce((total, line) => total + line.price * line.quantity, 0);
   const eligible = items.reduce(
-    (total, line) => (line.service ? total : total + line.price * line.quantity),
+    (total, line) =>
+      line.service || line.prepaidService ? total : total + line.price * line.quantity,
     0,
   );
   const discount = threshold > 0 && eligible >= threshold ? discountAmount : 0;

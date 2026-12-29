@@ -1,0 +1,282 @@
+@layer pages {
+  .tc-page-account [hidden] {
+    display: none;
+  }
+  .tc-page-account {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-size: var(--tc-small);
+    background: var(--tc-surface);
+  }
+  .tc-account-header,
+  .tc-account-header nav,
+  .tc-account-footer,
+  .tc-account-between {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-md);
+  }
+  .tc-account-header,
+  .tc-account-footer {
+    padding-inline: clamp(var(--tc-md), 5vw, 6rem);
+    padding-block: var(--tc-sm);
+    color: var(--tc-action);
+    font-weight: 600;
+    font-size: var(--tc-text-sm);
+  }
+  .tc-account-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--tc-z-header);
+    background: var(--tc-surface);
+    border-bottom: 0.0625rem solid var(--tc-line);
+    justify-content: space-between;
+  }
+  .tc-account-header nav {
+    flex: none;
+  }
+  .tc-account-header a,
+  .tc-account-footer a,
+  .tc-account-between a,
+  .tc-account-center,
+  .tc-account-guest {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tc-control);
+    gap: var(--tc-xs);
+  }
+  .tc-account-header nav a,
+  .tc-account-footer a {
+    color: inherit;
+  }
+  .tc-account-header nav a:hover,
+  .tc-account-footer a:hover {
+    color: var(--tc-info);
+  }
+  .tc-account-footer {
+    font-size: var(--tc-text-caption);
+    border-top: 0.0625rem solid var(--tc-line);
+    color: var(--tc-muted);
+    flex-wrap: wrap;
+    gap: var(--tc-xs) var(--tc-md);
+    padding-inline-end: var(--tc-switch-edge);
+    padding-bottom: max(var(--tc-sm), env(safe-area-inset-bottom));
+  }
+  .tc-account-footer span {
+    margin-right: auto;
+  }
+  .tc-account-layout {
+    display: grid;
+    width: min(100%, 74rem);
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--tc-xl), 6vw, 6rem);
+    padding: clamp(var(--tc-lg), 4vw, 4rem) var(--tc-gutter);
+    justify-self: center;
+  }
+  .tc-account-art {
+    position: sticky;
+    top: calc(var(--tc-header-height) + var(--tc-xl));
+    width: 100%;
+    height: clamp(22rem, 65dvh, 35rem);
+    border-radius: var(--tc-radius-2xl);
+    background: var(--tc-soft) url("../../images/brand/store-day.webp") 87% center / cover no-repeat;
+  }
+  [data-theme="dark"] .tc-account-art {
+    background-image: url("../../images/brand/store-night.webp");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tc-account-art {
+      background-image: url("../../images/brand/store-night.webp");
+    }
+  }
+  .tc-account-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-self: center;
+    width: min(100%, 26rem);
+    gap: var(--tc-space-12);
+    overflow-wrap: anywhere;
+  }
+  .tc-account-panel :is(h1, h2, p, ul) {
+    margin: 0;
+  }
+  .tc-account-intro {
+    margin-bottom: var(--tc-sm);
+  }
+  .tc-account-intro h1 {
+    font: 800 var(--tc-text-fluid-title)/1.2 var(--tc-font-display);
+    color: var(--tc-action);
+    letter-spacing: -0.025em;
+    margin-bottom: var(--tc-sm);
+  }
+  .tc-account-intro p,
+  .tc-account-note,
+  .tc-account-hint p {
+    color: var(--tc-muted);
+  }
+  .tc-account-note,
+  .tc-account-hint p {
+    font-size: var(--tc-text-caption);
+  }
+  .tc-account-panel :is(.tc-button, a) {
+    font-weight: 600;
+  }
+  .tc-account-panel a:not(.tc-button, .tc-account-row) {
+    color: var(--tc-info);
+  }
+  .tc-account-panel a.tc-account-warn:not(.tc-button, .tc-account-row) {
+    color: var(--tc-danger);
+  }
+  .tc-account-panel a:not(.tc-button, .tc-account-row):hover {
+    color: var(--tc-action);
+  }
+  .tc-account-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-md);
+    font-size: var(--tc-text-caption);
+    color: var(--tc-muted);
+  }
+  .tc-account-divider::before,
+  .tc-account-divider::after {
+    content: "";
+    flex: 1;
+    height: 0.0625rem;
+    background: var(--tc-line);
+  }
+  .tc-account-center,
+  .tc-account-guest {
+    justify-content: center;
+  }
+  .tc-account-guest {
+    border-top: 0.0625rem solid var(--tc-line);
+    padding-top: var(--tc-sm);
+  }
+  .tc-account-end {
+    justify-self: end;
+  }
+  .tc-account-between {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--tc-xs);
+  }
+  .tc-account-hint {
+    border-top: 0.0625rem solid var(--tc-line);
+    padding-top: var(--tc-sm);
+  }
+  .tc-account-address {
+    display: grid;
+    gap: var(--tc-sm);
+    margin-top: var(--tc-xs);
+    padding: var(--tc-md);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-surface);
+  }
+  .tc-account-address-title {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    flex-wrap: wrap;
+  }
+  .tc-account-address p {
+    color: var(--tc-muted);
+    line-height: 1.55;
+  }
+  .tc-account-address p strong {
+    color: var(--tc-ink);
+  }
+  .tc-account-address > .tc-account-between:last-child {
+    padding-top: var(--tc-xs);
+    border-top: 0.0625rem solid var(--tc-line);
+  }
+  .tc-account-hint summary {
+    cursor: pointer;
+    min-height: var(--tc-control);
+    padding-block: var(--tc-sm);
+    font-weight: 600;
+  }
+  .tc-account-address h2 {
+    font-size: var(--tc-price);
+  }
+  .tc-account-effects {
+    display: grid;
+    gap: var(--tc-sm);
+    padding-inline-start: var(--tc-space-20);
+  }
+  @media (max-width: 46.25rem) {
+    .tc-account-layout {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(100%, 31rem);
+      align-content: start;
+      gap: var(--tc-lg);
+      padding-block: var(--tc-md) var(--tc-xl);
+    }
+    .tc-account-art {
+      position: static;
+      height: auto;
+      aspect-ratio: 3;
+    }
+    .tc-account-panel {
+      width: 100%;
+    }
+    .tc-account-header .tc-brand-tag {
+      display: none;
+    }
+    .tc-account-header nav {
+      gap: var(--tc-space-12);
+    }
+    .tc-account-header .tc-brand-wordmark {
+      font-size: var(--tc-body);
+    }
+    .tc-account-header .tc-brand-mark {
+      height: 2.5rem;
+      width: 2.5rem;
+    }
+    .tc-account-header .tc-brand {
+      gap: var(--tc-xs);
+    }
+  }
+  @media (max-height: 35rem) and (max-width: 46.25rem) {
+    .tc-account-art {
+      display: none;
+    }
+  }
+
+  .tc-account-summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--tc-sm) var(--tc-md);
+    margin: 0;
+    padding-block: var(--tc-md);
+    border-block: 0.0625rem solid var(--tc-line);
+  }
+  .tc-account-summary dt {
+    color: var(--tc-muted);
+  }
+  .tc-account-summary dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .tc-account-options {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .tc-account-options legend {
+    font-weight: 600;
+    padding: 0;
+  }
+  .tc-account-options label {
+    min-height: var(--tc-control);
+    align-items: center;
+    border-bottom: 0.0625rem solid var(--tc-line);
+  }
+  .tc-account-options small {
+    margin: 0 0 0 auto;
+  }
+}

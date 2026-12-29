@@ -1,7 +1,7 @@
 @layer sections {
   .tc-product-grid {
     font-family: var(--tc-font);
-    border-radius: var(--tc-radius);
+    border-radius: var(--tc-radius-xl);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.375rem), 1fr));
     gap: var(--tc-md);
@@ -12,5 +12,10 @@
     grid-column: 1 / -1;
     margin: 0;
     font-size: var(--tc-heading);
+  }
+
+  /* Align prices when some cards in a listing have no reviews. */
+  .tc-product-grid:has(.tc-rating) .tc-product-info:not(:has(.tc-rating)) .tc-price {
+    margin-bottom: calc(var(--tc-space-6) + var(--tc-text-xs) * 1.2);
   }
 }

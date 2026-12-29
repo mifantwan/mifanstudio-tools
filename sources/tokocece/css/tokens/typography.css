@@ -2,9 +2,12 @@
   :root {
     /* The root grows from 87.5% to 100% of the browser default. */
     --tc-base: clamp(87.5%, 83.333333% + 0.208333vw, 100%);
+    /* Four-role type system: Mifan UI/body, Nunito 700 titles, Nunito 800 brand/display, mono specs/codes. */
     --tc-font: "Mifan", system-ui, sans-serif;
     --tc-font-title: "Nunito", system-ui, sans-serif;
-    --tc-font-display: var(--tc-font-title);
+    --tc-font-brand: "Nunito", system-ui, sans-serif;
+    --tc-font-display: var(--tc-font-brand);
+    --tc-font-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
 
     /* Four steps multiply a size by the golden ratio (1.618). */
     --tc-step: 1.127838486;

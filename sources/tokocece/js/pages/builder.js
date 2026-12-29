@@ -1,7 +1,7 @@
 import { amount, formatRupiah } from '../components/amount.js';
 import { feedback } from '../components/feedback.js';
 
-export default function mountBuilder(form, signal) {
+export default function bindBuilder(form, signal) {
   const find = selector => form.querySelector(selector);
   const all = selector => [...form.querySelectorAll(selector)];
   const rows = all('[data-row]');
@@ -28,6 +28,7 @@ export default function mountBuilder(form, signal) {
       watts: Number(button.dataset.watts),
     })),
   }));
+  const assemblyFee = Number(form.dataset.assemblyFee);
   const selected = new Map();
   let active;
   let previous;
@@ -35,28 +36,35 @@ export default function mountBuilder(form, signal) {
 
   function estimate() {
     const missing = parts.filter(p => p.row.hasAttribute('data-core') && !selected.has(p));
-    const extras = all('.tc-pc-extra input:checked:not([data-none])').map(el => [
-      el.name,
-      el.labels[0].querySelector('strong')?.textContent,
-      Number(el.value),
-    ]);
-    const subtotal = [...selected.values()].reduce((n, o) => n + o.cost, 0);
-    const extra = extras.reduce((n, o) => n + o[2], 0);
-    const watts = [...selected.values()].reduce((n, o) => n + o.watts, 0);
-    const lineRows = parts
-      .filter(p => selected.has(p))
-      .map(p => {
-        const o = selected.get(p);
-        return [p.row.dataset.name, o.name + ' · ' + formatRupiah(o.cost)];
+    const components = parts
+      .filter(part => selected.has(part))
+      .map(part => {
+        const option = selected.get(part);
+        return { name: option.name, spec: part.row.dataset.name, price: option.cost, quantity: 1 };
       });
-    for (const [name, label, cost] of extras) {
-      lineRows.push([name, (label ? label + ' · ' : '') + formatRupiah(cost)]);
-    }
-    return { missing, subtotal, extra, watts, rows: lineRows };
+    const extras = all('.tc-pc-extra input:checked:not([data-none])').map(el => {
+      const model = el.labels[0].querySelector('strong')?.textContent;
+      return {
+        name: model || el.name,
+        spec: model ? el.name : 'Aksesori',
+        price: Number(el.value),
+        quantity: 1,
+      };
+    });
+    const sum = lines => lines.reduce((n, line) => n + line.price, 0);
+    const subtotal = sum(components);
+    const extra = sum(extras);
+    const watts = [...selected.values()].reduce((n, o) => n + o.watts, 0);
+    const psuPart = parts.find(part => part.id === 'psu');
+    const psuOption = psuPart ? selected.get(psuPart) : null;
+    const psuCapacity = Number(psuOption?.name.match(/(\d+)\s*W/i)?.[1] || 0);
+    const products = [...components, ...extras];
+    const total = products.length ? subtotal + extra + assemblyFee : 0;
+    return { missing, subtotal, extra, watts, psuCapacity, products, total };
   }
 
   function update() {
-    const { missing, subtotal, extra, watts, rows: lineRows } = estimate();
+    const { missing, subtotal, extra, watts, psuCapacity, products, total } = estimate();
     const indices = parts
       .map(p => (selected.has(p) ? p.options.indexOf(selected.get(p)) : null))
       .join(',');
@@ -72,13 +80,21 @@ export default function mountBuilder(form, signal) {
       p.row.querySelector('.tc-pc-pick').textContent = option ? 'Ubah' : 'Pilih';
       p.row.querySelector('[data-remove]').hidden = !option;
     }
-    find('[data-clear]').disabled = !lineRows.length;
+    find('[data-clear]').disabled = !products.length;
     find('[data-count]').textContent = selected.size + ' / ' + parts.length + ' dipilih';
-    find('[data-total]').value = formatRupiah(subtotal + extra);
+    find('[data-total]').value = formatRupiah(total);
     find('[data-subtotal]').textContent = formatRupiah(subtotal);
     find('[data-extras]').textContent = formatRupiah(extra);
     find('[data-power]').textContent = watts + ' W';
     find('[data-mobile-power]').textContent = ' · ' + watts + ' W';
+    const powerWarning = find('[data-power-warning]');
+    if (powerWarning) {
+      const tight = psuCapacity > 0 && watts > psuCapacity * 0.8;
+      powerWarning.hidden = !tight;
+      powerWarning.textContent = tight
+        ? `Estimasi daya ${watts} W mendekati batas PSU ${psuCapacity} W. Pilih PSU berdaya lebih besar agar sistem stabil.`
+        : '';
+    }
     const progress = find('progress');
     progress.max = parts.filter(p => p.row.hasAttribute('data-core')).length;
     progress.value = progress.max - missing.length;
@@ -138,7 +154,7 @@ export default function mountBuilder(form, signal) {
     form.classList.toggle('is-picking', !!part);
     update();
     if (!part) {
-      previous?.focus({ preventScroll: true });
+      (previous || overview.querySelector('button'))?.focus({ preventScroll: true });
       if (offset != null) window.scrollTo({ top: offset, behavior: 'instant' });
       return;
     }
@@ -230,7 +246,7 @@ export default function mountBuilder(form, signal) {
     'blur',
     () => {
       if (Number.isNaN(amount(limit.value))) {
-        feedback(limit, 'Masukkan harga dalam angka, misalnya 1.500.000.');
+        feedback(limit, 'Gunakan angka, misalnya 1.500.000.');
       }
     },
     { signal },
@@ -241,7 +257,11 @@ export default function mountBuilder(form, signal) {
     'change',
     event => {
       if (event.target.type !== 'radio') return;
-      event.target.closest('label').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      event.target.closest('label').scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
     },
     { signal },
   );
@@ -250,13 +270,18 @@ export default function mountBuilder(form, signal) {
   window.addEventListener('pageshow', update, { signal });
   display(fromUrl());
   return () => {
-    const { missing, rows: lineRows, subtotal, extra, watts } = estimate();
+    const { missing, products } = estimate();
     if (active || missing.length) return null;
-    return {
-      rows: [...lineRows, ['Estimasi daya', watts + ' W']],
-      price: subtotal + extra,
-      amount: ['Estimasi rakitan', formatRupiah(subtotal + extra)],
-      next: 'Tim akan memeriksa kompatibilitas, stok, dan harga akhir sebelum perakitan.',
-    };
+    return [
+      ...products.map(line => ({ ...line, requiresShipping: true })),
+      {
+        name: 'Jasa rakit',
+        prepaidService: true,
+        spec: 'Perakitan dan pengujian PC',
+        price: assemblyFee,
+        quantity: 1,
+        requiresShipping: true,
+      },
+    ];
   };
 }

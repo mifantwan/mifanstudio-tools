@@ -1,0 +1,57 @@
+@layer components {
+  :root:has(main > .tc-crumbs) {
+    --tc-sticky-top: calc(var(--tc-header-height) + var(--tc-crumbs-height));
+  }
+
+  :where(main:has(> .tc-crumbs) :is(a, button, summary, [tabindex], [id])) {
+    scroll-margin-top: var(--tc-sticky-top);
+  }
+
+  .tc-crumbs {
+    position: sticky;
+    top: var(--tc-header-height);
+    z-index: var(--tc-z-crumbs);
+    background: var(--tc-soft);
+    box-shadow: inset 0 -0.0625rem var(--tc-line);
+    height: var(--tc-crumbs-height);
+    min-width: 0;
+    max-width: 100%;
+    overflow: auto hidden;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: var(--tc-xs);
+    margin: 0 0 var(--tc-sm);
+    font-size: var(--tc-small);
+    line-height: 1.4;
+    color: var(--tc-muted);
+  }
+
+  .tc-crumbs > * {
+    flex: none;
+  }
+
+  .tc-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    outline-offset: -0.125rem;
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  .tc-crumbs a:hover {
+    color: var(--tc-info);
+  }
+
+  .tc-crumbs [aria-current="page"] {
+    color: var(--tc-ink);
+    font-weight: 600;
+  }
+
+  .tc-crumbs [aria-hidden="true"] {
+    color: var(--tc-muted);
+    opacity: 0.7;
+  }
+}

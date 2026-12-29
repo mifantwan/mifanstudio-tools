@@ -1,12 +1,15 @@
+import { requestFee, videoFee } from '../../services/fees.mjs';
 import { amount, bindAmounts, formatAmount, formatRupiah } from '../components/amount.js';
 import { bindValidation } from '../components/feedback.js';
-import mountBuilder from './builder.js';
+import bindBuilder from './builder.js';
 
-function inspection(form, signal) {
+const mounted = new WeakSet();
+
+function bindInspection(form, signal) {
   const video = form.elements.video;
   const fee = form.querySelector('output');
   function update() {
-    fee.value = formatRupiah(100000 + (video.checked ? 20000 : 0));
+    fee.value = formatRupiah(requestFee('inspeksi', video.checked));
   }
   video.addEventListener('change', update, { signal });
   window.addEventListener('pageshow', update, { signal });
@@ -23,15 +26,15 @@ function inspection(form, signal) {
       ['Telepon pembeli', data.phone],
       ['Penjual', data.seller],
       ['Telepon penjual', data.sellerPhone],
-      ['Panggilan video', video.checked ? 'Ya (+Rp 20.000)' : 'Tidak'],
+      ['Panggilan video', video.checked ? `Ya (+${formatRupiah(videoFee)})` : 'Tidak'],
     ],
-    price: 100000 + (video.checked ? 20000 : 0),
-    amount: ['Estimasi jasa di Malang Kota', fee.value],
-    next: 'Tim akan mengonfirmasi lokasi, jadwal, dan biaya inspeksi. Harga laptop dibayar terpisah kepada penjual.',
+    price: requestFee('inspeksi', video.checked),
+    amount: ['Biaya inspeksi', fee.value],
+    next: 'Teknisi berangkat setelah pembayaran jasa dan jadwal dikonfirmasi. Harga laptop dibayar terpisah kepada penjual.',
   });
 }
 
-function sourcing(form, signal) {
+function bindSourcing(form, signal) {
   const product = form.elements.product;
   for (const button of form.querySelectorAll('.tc-suggestions button')) {
     button.addEventListener(
@@ -49,45 +52,72 @@ function sourcing(form, signal) {
       ['Perangkat', data.product],
       ['Nama', data.customer],
       ['Target pencarian', data.timing],
+      ['Anggaran maksimal', 'Rp ' + data.budget],
       ['Spesifikasi', data.specs],
       ['Catatan', data.notes],
     ],
-    price: 0,
-    amount: ['Anggaran maksimal', 'Rp ' + data.budget],
-    next: 'Tim akan mencarikan pilihan sesuai anggaranmu. Kamu bisa meninjau perangkat dan harga sebelum membeli.',
+    price: requestFee('titip-cari'),
+    amount: ['Biaya Titip Cari', formatRupiah(requestFee('titip-cari'))],
+    next: 'Pencarian dimulai setelah pembayaran jasa terverifikasi. Kamu bisa meninjau perangkat dan harga sebelum membeli.',
   });
 }
 
+// Each request handler returns all cart lines for a single submission.
+function serviceLine(bind) {
+  return (form, signal) => {
+    const summarize = bind(form, signal);
+    const name =
+      form.ownerDocument.querySelector('#request-heading')?.textContent || form.dataset.service;
+    return values => [{ name, service: form.dataset.service, quantity: 1, ...summarize(values) }];
+  };
+}
+
+const handlers = {
+  inspeksi: serviceLine(bindInspection),
+  'titip-cari': serviceLine(bindSourcing),
+  'rakit-pc': bindBuilder,
+};
+
+const requiredMessages = {
+  inspeksi: {
+    product: 'Masukkan merek atau model laptop.',
+    customer: 'Isi nama panggilan.',
+    address: 'Masukkan alamat dan kota tempat COD.',
+  },
+  'titip-cari': {
+    product: 'Sebutkan perangkat yang kamu cari.',
+    customer: 'Isi nama panggilan.',
+    budget: 'Masukkan anggaran maksimal.',
+  },
+};
+
 export default function initRequest(root = document) {
   const form = root.querySelector('form[data-service]');
-  if (!form) return;
+  if (!form || mounted.has(form)) return () => {};
+  const serviceKey = form.dataset.service;
+  const bindService = handlers[serviceKey];
+  if (!bindService) return () => {};
+  mounted.add(form);
+
   const events = new AbortController();
   const { signal } = events;
-  const handlers = { inspeksi: inspection, 'titip-cari': sourcing, 'rakit-pc': mountBuilder };
-  const summarize = handlers[form.dataset.service](form, signal);
+  const summarize = bindService(form, signal);
   const budget = form.elements.budget;
   bindAmounts(form, signal);
-  const required = {
-    product:
-      form.dataset.service === 'inspeksi'
-        ? 'Masukkan merek atau model laptop.'
-        : 'Sebutkan perangkat yang kamu cari.',
-    customer: 'Masukkan nama panggilanmu.',
-    address: 'Masukkan alamat dan kota tempat COD.',
-    budget: 'Masukkan anggaran maksimal.',
-  };
+  const required = requiredMessages[serviceKey] || {};
   const validate = bindValidation(
     form,
     field => {
       if (field.required && !field.value.trim()) return required[field.name];
       if (field === budget && field.value.trim()) {
         const value = amount(field.value);
-        if (!Number.isFinite(value)) return 'Gunakan angka rupiah, misalnya 8.500.000.';
-        if (field.required && !value) return 'Masukkan anggaran lebih dari Rp 0.';
+        if (!Number.isFinite(value)) return 'Gunakan angka, misalnya 8.500.000.';
+        if (field.required && !value) return 'Isi nominal di atas Rp 0.';
       }
       return '';
     },
     signal,
+    { selector: '[data-error]' },
   );
   form.addEventListener(
     'submit',
@@ -96,22 +126,15 @@ export default function initRequest(root = document) {
       if (budget) formatAmount(budget);
       if (!validate()) return;
       const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
-      const summary = summarize(values);
-      if (!summary) return;
+      const lines = summarize(values);
+      if (!lines?.length) return;
       const button = event.submitter || form.querySelector('button[type="submit"]');
-      button.dispatchEvent(
-        new CustomEvent('tc:add-to-cart', {
-          bubbles: true,
-          detail: {
-            name: root.querySelector('#request-heading').textContent,
-            service: form.dataset.service,
-            quantity: 1,
-            ...summary,
-          },
-        }),
-      );
+      button.dispatchEvent(new CustomEvent('tc:add-to-cart', { bubbles: true, detail: lines }));
     },
     { signal },
   );
-  return () => events.abort();
+  return () => {
+    events.abort();
+    mounted.delete(form);
+  };
 }

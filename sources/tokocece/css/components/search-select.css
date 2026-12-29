@@ -1,0 +1,91 @@
+@layer components {
+  .tc-search-select {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    display: grid;
+    gap: var(--tc-xs);
+  }
+  .tc-search-select > label {
+    font-weight: 600;
+  }
+  .tc-search-select > select {
+    width: 100%;
+  }
+  .tc-search-select [hidden],
+  .tc-search-select [role="status"]:empty {
+    display: none;
+  }
+  .tc-search-select-control {
+    position: relative;
+  }
+  .tc-search-select .tc-search-field {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    padding-inline-start: var(--tc-space-12);
+    min-height: var(--tc-field-height);
+  }
+  .tc-search-select .tc-search-field:has([aria-invalid="true"]) {
+    border-color: var(--tc-danger);
+  }
+  .tc-search-select .tc-search-field:has(button[hidden]) {
+    padding-inline-end: 2rem;
+    background: var(--tc-surface) url("../../images/icons/down.svg") right var(--tc-sm) center /
+      0.875rem no-repeat;
+  }
+  .tc-search-select .tc-search-field button {
+    flex: none;
+    width: var(--tc-control);
+    aspect-ratio: 1;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    font-size: var(--tc-title);
+    color: var(--tc-muted);
+  }
+  .tc-search-select-popup {
+    position: absolute;
+    z-index: var(--tc-z-float);
+    inset-inline: 0;
+    top: calc(100% + var(--tc-xs));
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-md);
+    background: var(--tc-surface);
+    box-shadow: var(--tc-shadow-popover);
+    padding: var(--tc-xs);
+  }
+  .tc-search-select-popup.is-above {
+    top: auto;
+    bottom: calc(100% + var(--tc-xs));
+  }
+  .tc-search-select [role="listbox"] {
+    position: relative;
+    max-height: min(17rem, 42dvh, calc(var(--tc-control) * var(--tc-list-space, 5)));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .tc-search-select [role="option"] {
+    cursor: pointer;
+    color: var(--tc-action);
+    font-weight: 600;
+    display: grid;
+    align-content: center;
+    padding: var(--tc-sm) var(--tc-space-10);
+    min-height: var(--tc-control);
+    overflow-wrap: anywhere;
+    border-radius: var(--tc-radius-xs);
+    transition: background-color var(--tc-fast);
+  }
+  .tc-search-select [role="option"][aria-selected="true"] {
+    color: var(--tc-info);
+  }
+  .tc-search-select [role="option"]:is(:hover, .is-active) {
+    background: var(--tc-info-bg);
+  }
+  .tc-search-select [role="status"]:not(:empty) {
+    display: block;
+    padding: var(--tc-sm);
+  }
+}

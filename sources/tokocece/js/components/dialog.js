@@ -1,6 +1,6 @@
 import openDialog from './open-dialog.js';
 
-const mountedDialogs = new WeakSet();
+const dialogBindings = new WeakMap();
 const mountedTriggers = new WeakSet();
 
 export default function initDialogs(root = document) {
@@ -29,13 +29,14 @@ export default function initDialogs(root = document) {
       mountedTriggers.delete(trigger);
     });
 
-    if (!mountedDialogs.has(dialog)) {
-      mountedDialogs.add(dialog);
-
+    let binding = dialogBindings.get(dialog);
+    if (!binding) {
       const onDialogClick = event => {
         const rect = dialog.getBoundingClientRect();
+        // Non-pointer/keyboard activations report detail === 0 at (0, 0); do not treat as backdrop click.
         const outside =
           event.target === dialog &&
+          event.detail !== 0 &&
           (event.clientX < rect.left ||
             event.clientX > rect.right ||
             event.clientY < rect.top ||
@@ -55,12 +56,22 @@ export default function initDialogs(root = document) {
 
       dialog.addEventListener('click', onDialogClick);
       dialog.addEventListener('close', onDialogClose);
-      cleanups.push(() => {
-        dialog.removeEventListener('click', onDialogClick);
-        dialog.removeEventListener('close', onDialogClose);
-        mountedDialogs.delete(dialog);
-      });
+      binding = {
+        count: 0,
+        teardown() {
+          dialog.removeEventListener('click', onDialogClick);
+          dialog.removeEventListener('close', onDialogClose);
+          dialogBindings.delete(dialog);
+        },
+      };
+      dialogBindings.set(dialog, binding);
     }
+
+    binding.count += 1;
+    cleanups.push(() => {
+      binding.count -= 1;
+      if (binding.count <= 0) binding.teardown();
+    });
   }
 
   return () => {

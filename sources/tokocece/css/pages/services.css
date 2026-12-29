@@ -5,10 +5,6 @@
   .tc-services {
     padding-bottom: var(--tc-xl);
   }
-  .tc-services .tc-crumbs a {
-    color: inherit;
-    text-decoration: none;
-  }
   .tc-services :is(h1, h2) {
     margin: 0;
     color: var(--tc-action);
@@ -45,23 +41,15 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    border: 0.0625rem solid var(--tc-line);
-    border-radius: var(--tc-radius-2xl);
-    background: var(--tc-surface);
-    scroll-margin-top: calc(var(--tc-header-height) + var(--tc-md));
-    transition:
-      border-color var(--tc-normal),
-      box-shadow var(--tc-normal);
-  }
-  .tc-service:is(:hover, :focus-within, :target) {
-    border-color: color-mix(in srgb, var(--tc-action) 40%, var(--tc-line));
-    box-shadow: var(--tc-shadow-card);
+    border-radius: var(--tc-radius-xl);
+    scroll-margin-top: calc(var(--tc-sticky-top) + var(--tc-md));
   }
   .tc-service-copy {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: clamp(1rem, 1.5vw, 1.5rem);
+
+    padding-block: var(--tc-md);
   }
   .tc-service-copy h2 {
     display: flex;
@@ -97,7 +85,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--tc-radius-2xl);
+    border-radius: var(--tc-radius-xl);
   }
   .tc-service-copy .tc-button span {
     font-size: var(--tc-text-xl);
@@ -112,6 +100,10 @@
     border-radius: var(--tc-radius-2xl);
     background: var(--tc-primary);
     color: var(--tc-on-cta);
+  }
+  .tc-trust:focus-visible,
+  .tc-trust a:focus-visible {
+    outline-color: var(--tc-on-cta);
   }
   .tc-trust > div {
     display: flex;
@@ -170,7 +162,7 @@
     margin: 0 0 var(--tc-md);
     max-width: 72ch;
   }
-  @media (max-width: 48rem) {
+  @media (max-width: 46.25rem) {
     .tc-service-list,
     .tc-service-faq {
       grid-template-columns: 1fr;
@@ -181,9 +173,6 @@
     .tc-service-list {
       width: min(100%, 28rem);
       margin-inline: auto;
-    }
-    .tc-service-copy {
-      padding: var(--tc-space-14);
     }
     .tc-service-copy p {
       margin-bottom: var(--tc-sm);

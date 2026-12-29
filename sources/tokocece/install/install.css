@@ -1,0 +1,499 @@
+@layer pages {
+  .tc-install {
+    --tc-scene-position: 25% 100%;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 70rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(32rem, 1.38fr);
+    gap: clamp(var(--tc-xl), 4.5vw, 4.5rem);
+    align-items: center;
+    padding-block: var(--tc-lg);
+  }
+  .tc-install--complete {
+    --tc-scene-position: 100% 100%;
+  }
+  .tc-install-intro {
+    text-align: center;
+  }
+  .tc-install .tc-system-art {
+    width: min(100%, 21rem, 42vh);
+    margin: auto;
+  }
+  .tc-install h1 {
+    font: 800 var(--tc-text-fluid-title)/1.18 var(--tc-font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: var(--tc-lg) 0 var(--tc-sm);
+  }
+  .tc-install p {
+    color: var(--tc-muted);
+    line-height: 1.6;
+    font-size: var(--tc-body);
+    margin: 0;
+  }
+  .tc-install-intro p {
+    max-width: 36ch;
+    margin: auto;
+  }
+  .tc-install-panel {
+    padding: clamp(var(--tc-md), 3vw, var(--tc-xl));
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-2xl);
+    box-shadow: var(--tc-shadow-card);
+    min-width: 0;
+  }
+  .tc-install-noscript {
+    margin: 0 0 var(--tc-md);
+    padding: var(--tc-space-12) var(--tc-md);
+    border: 0.0625rem solid var(--tc-warning-border);
+    border-radius: var(--tc-radius);
+    background: var(--tc-warning-bg);
+    color: var(--tc-warning);
+    font: 600 var(--tc-small)/1.45 var(--tc-font);
+  }
+  .tc-install-status,
+  .tc-install-actions,
+  .tc-install-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+  }
+  .tc-install-status {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-weight: 700;
+    color: var(--tc-action);
+  }
+  .tc-install-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--tc-xs);
+    padding: 0;
+    margin: var(--tc-md) 0 var(--tc-lg);
+  }
+  .tc-install-steps li {
+    min-width: 0;
+  }
+  .tc-install-step {
+    width: 100%;
+    min-height: var(--tc-control);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--tc-xs);
+    padding: var(--tc-sm) var(--tc-space-2) var(--tc-xs);
+    border: 0;
+    border-top: 0.25rem solid var(--tc-neutral-border);
+    border-radius: 0 0 var(--tc-radius-xs) var(--tc-radius-xs);
+    background: transparent;
+    color: var(--tc-muted);
+    font: 600 var(--tc-text-xs)/1.25 var(--tc-font);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color var(--tc-fast) var(--tc-ease-in-out),
+      border-color var(--tc-fast) var(--tc-ease-in-out),
+      color var(--tc-fast) var(--tc-ease-in-out);
+  }
+  .tc-install-step:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+  .tc-install-step:not(:disabled):hover {
+    background: var(--tc-soft);
+  }
+  .tc-install-step-num {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--tc-radius-round);
+    border: 0.0625rem solid var(--tc-neutral-border);
+    background: var(--tc-soft);
+    color: var(--tc-neutral);
+    font: 700 var(--tc-text-xs)/1 var(--tc-font-mono);
+  }
+  .tc-install-step-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tc-install-step[aria-current="step"] {
+    border-top-color: var(--tc-cta);
+    color: var(--tc-accent-text);
+    font-weight: 700;
+  }
+  .tc-install-step[aria-current="step"] .tc-install-step-num {
+    border-color: var(--tc-cta);
+    background: var(--tc-cta);
+    color: var(--tc-on-cta);
+  }
+  .tc-install-step.is-complete:not([aria-current="step"]) {
+    border-top-color: var(--tc-success);
+    color: var(--tc-success);
+  }
+  .tc-install-step.is-complete:not([aria-current="step"]) .tc-install-step-num {
+    border-color: var(--tc-success-border);
+    background: var(--tc-success-bg);
+    color: var(--tc-success);
+  }
+  .tc-install h2 {
+    font: 700 var(--tc-heading)/1.25 var(--tc-font-title);
+    margin: 0;
+  }
+  .tc-install h2:focus {
+    outline: none;
+  }
+  .tc-install-heading {
+    margin-bottom: var(--tc-xs);
+  }
+  .tc-install-complete-head {
+    margin-top: var(--tc-md);
+  }
+  .tc-install-heading .tc-icon {
+    width: var(--tc-xl);
+    height: var(--tc-xl);
+    flex: none;
+  }
+  .tc-install-form {
+    margin-top: var(--tc-lg);
+  }
+  .tc-install-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tc-md);
+  }
+  .tc-install-fields > :last-child:nth-child(odd),
+  .tc-install-fields--single > * {
+    grid-column: 1 / -1;
+  }
+  .tc-install-optional {
+    font-weight: 400;
+    color: var(--tc-muted);
+    font-size: var(--tc-text-caption);
+  }
+  .tc-install-actions {
+    justify-content: space-between;
+    border-top: 0.0625rem solid var(--tc-line);
+    padding-top: var(--tc-md);
+    margin-top: var(--tc-xs);
+  }
+  .tc-install-actions > :only-child {
+    margin-left: auto;
+  }
+  .tc-install-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tc-md);
+    padding: var(--tc-md);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-lg);
+    overflow-wrap: anywhere;
+  }
+  .tc-install-qr-frame {
+    flex: none;
+    margin-inline: auto;
+    padding: var(--tc-xs);
+    background: var(--tc-on-cta);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius);
+  }
+  .tc-install-qr {
+    display: block;
+    width: 9.5rem;
+    max-width: 100%;
+    height: auto;
+    fill: var(--tc-brand-navy);
+  }
+  .tc-install-totp-copy {
+    flex: 1 1 14rem;
+    display: grid;
+    gap: var(--tc-sm);
+  }
+  .tc-install-totp-copy p {
+    font-size: var(--tc-small);
+  }
+  .tc-install-secret-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tc-sm);
+  }
+  .tc-install-secret {
+    flex: 1 1 11rem;
+    padding: var(--tc-sm) var(--tc-space-12);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius);
+    color: var(--tc-ink);
+    font: 700 var(--tc-small)/1.4 var(--tc-font-mono);
+    letter-spacing: 0.08em;
+    user-select: all;
+  }
+  .tc-install-copy {
+    padding-inline: var(--tc-space-12);
+    font-size: var(--tc-text-caption);
+    font-weight: 600;
+  }
+  .tc-install-recovery-note {
+    font-size: var(--tc-text-caption);
+  }
+  .tc-install-hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tc-sm);
+    padding: var(--tc-sm) var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    background: var(--tc-info-bg);
+    border: 0.0625rem solid var(--tc-info-border);
+    color: var(--tc-ink);
+    font-size: var(--tc-text-caption);
+  }
+  .tc-install-hint strong {
+    font-family: var(--tc-font-mono);
+    letter-spacing: 0.08em;
+  }
+  .tc-install-summary {
+    display: grid;
+    gap: var(--tc-xs);
+    margin: var(--tc-md) 0 var(--tc-lg);
+    padding: var(--tc-sm) var(--tc-md);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-lg);
+  }
+  .tc-install-service {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-xs) var(--tc-sm);
+    padding-block: var(--tc-sm);
+    border-bottom: 0.0625rem solid var(--tc-line);
+  }
+  .tc-install-service:last-child {
+    border-bottom: 0;
+  }
+  .tc-install-service dt,
+  .tc-install-service dd {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    margin: 0;
+    min-width: 0;
+  }
+  .tc-install-service dt {
+    font-weight: 700;
+    color: var(--tc-action);
+  }
+  .tc-install-service dd {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .tc-install-service code {
+    color: var(--tc-muted);
+    font-size: var(--tc-text-xs);
+    overflow-wrap: anywhere;
+  }
+  .tc-install-recovery {
+    padding: var(--tc-md);
+    border: 0.0625rem solid var(--tc-warning-border);
+    border-radius: var(--tc-radius-lg);
+    background: color-mix(in srgb, var(--tc-warning-bg) 48%, var(--tc-surface));
+    margin-bottom: var(--tc-lg);
+  }
+  .tc-install-recovery-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-sm);
+    margin-bottom: var(--tc-xs);
+  }
+  .tc-install-recovery h3 {
+    font: 700 var(--tc-body)/1.3 var(--tc-font-title);
+    margin: 0;
+  }
+  .tc-install-recovery p {
+    font-size: var(--tc-small);
+  }
+  .tc-install-codes {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--tc-sm);
+    padding: 0;
+    margin: var(--tc-md) 0;
+  }
+  .tc-install-codes li {
+    padding: var(--tc-sm);
+    text-align: center;
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius);
+  }
+  .tc-install-codes code {
+    font: 700 var(--tc-text-caption)/1.3 var(--tc-font-mono);
+    letter-spacing: 0.06em;
+    color: var(--tc-ink);
+    user-select: all;
+  }
+  .tc-install-recovery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tc-sm);
+  }
+  .tc-install-submit[aria-disabled="true"] {
+    cursor: wait;
+  }
+  .tc-install-submit[data-submit-state] {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+  }
+  .tc-install-submit[data-submit-state]::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 var(--tc-text-caption)/1 var(--tc-font);
+    border-radius: inherit;
+    color: var(--tc-ink);
+    background: var(--tc-soft);
+    content: "Memeriksa…";
+    padding-inline-start: var(--tc-space-20);
+  }
+  .tc-install-submit[data-submit-state="pending"]::before {
+    content: "";
+    position: absolute;
+    z-index: var(--tc-z-raised);
+    inset-inline-start: calc(50% - 2.75rem);
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 0.125rem solid var(--tc-line);
+    border-top-color: var(--tc-cta);
+    border-right-color: var(--tc-cta);
+    border-radius: var(--tc-radius-round);
+  }
+  .tc-install-submit[data-submit-state="success"]::after {
+    content: "✓ Berhasil";
+    padding: 0;
+    background: var(--tc-success);
+    color: var(--tc-surface);
+  }
+  .tc-install-submit[data-submit-state="error"] {
+    pointer-events: auto;
+  }
+  .tc-install-submit[data-submit-state="error"]::after {
+    content: "× Gagal";
+    padding: 0;
+    background: var(--tc-danger);
+    color: var(--tc-surface);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes tc-install-spin {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+    .tc-install-submit[data-submit-state="pending"]::before {
+      animation: tc-install-spin 0.7s linear infinite;
+    }
+    .tc-install-submit[data-submit-state]::after {
+      transition:
+        background-color var(--tc-fast),
+        color var(--tc-fast);
+    }
+  }
+
+  @media (max-width: 58.75rem) {
+    .tc-install {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 39rem;
+      gap: var(--tc-md);
+      padding-top: 0;
+    }
+    .tc-install-intro {
+      display: flex;
+      align-items: center;
+      gap: var(--tc-md);
+      text-align: left;
+    }
+    .tc-install .tc-system-art {
+      margin: 0;
+      width: min(24%, 6.5rem);
+      flex: none;
+    }
+    .tc-install h1 {
+      margin: 0 0 var(--tc-xs);
+      font-size: var(--tc-page);
+    }
+    .tc-install h2 {
+      font-size: var(--tc-title);
+    }
+    .tc-install-intro p {
+      font-size: var(--tc-small);
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .tc-install-intro p {
+      display: none;
+    }
+    .tc-install-steps {
+      margin-bottom: var(--tc-md);
+    }
+    .tc-install-step {
+      justify-content: center;
+      padding-block: var(--tc-xs);
+    }
+    .tc-install-step-label {
+      display: none;
+    }
+    .tc-install-fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--tc-space-12);
+    }
+    .tc-install-codes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tc-install-actions {
+      flex-wrap: wrap-reverse;
+    }
+    .tc-install-actions .tc-button {
+      flex: 1 1 10rem;
+      padding-inline: var(--tc-sm);
+    }
+  }
+
+  @media print {
+    .tc-theme-switch,
+    .tc-skip-link,
+    .tc-install-intro .tc-system-art,
+    .tc-install-recovery-actions,
+    .tc-install-complete-actions {
+      display: none;
+    }
+    .tc-page-system {
+      background: transparent;
+      padding: 0;
+    }
+    .tc-install {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tc-install-panel {
+      box-shadow: none;
+    }
+  }
+}

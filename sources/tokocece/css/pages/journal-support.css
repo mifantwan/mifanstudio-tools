@@ -3,10 +3,9 @@
     grid-column: 1/-1;
     min-width: 0;
     margin-block: var(--tc-md);
-    padding: var(--tc-md);
-    border: 0.0625rem solid var(--tc-line);
-    border-radius: var(--tc-radius);
-    background: var(--tc-surface);
+
+    border-top: 0.0625rem solid var(--tc-line);
+    padding-block: var(--tc-md);
   }
   .tc-journal-support header {
     display: grid;
@@ -57,7 +56,7 @@
     align-items: center;
     height: 100%;
     outline-offset: -0.125rem;
-    scroll-margin-top: var(--tc-journal-offset, var(--tc-header-height));
+    scroll-margin-top: var(--tc-journal-offset, var(--tc-sticky-top));
   }
   .tc-support-art {
     width: 100%;
@@ -79,8 +78,8 @@
     color: var(--tc-accent-text);
   }
   .tc-journal-support :is(h3, strong) {
-    font-size: var(--tc-text-md);
-    line-height: 1.3;
+    font: 700 var(--tc-text-md)/1.3 var(--tc-font-title);
+    font-variant-numeric: tabular-nums;
     color: var(--tc-action);
   }
   .tc-journal-support li p {
@@ -90,10 +89,7 @@
   .tc-journal-support a:is(:hover, :focus-visible) h3 {
     color: var(--tc-accent-text);
   }
-  @media (max-width: 52rem) {
-    .tc-journal-support {
-      padding: var(--tc-space-12) var(--tc-space-14) 0;
-    }
+  @media (max-width: 58.75rem) {
     .tc-journal-support h2 {
       font-size: var(--tc-text-price);
     }

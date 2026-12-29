@@ -29,6 +29,8 @@ export default function initAnnouncements(root = document) {
     toggle.className = 'tc-announcement-toggle';
     toggle.hidden = true;
     toggle.textContent = labelPause;
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.setAttribute('aria-label', labelPause + ' pengumuman');
     track.after(toggle);
 
     let paused = false;
@@ -37,7 +39,10 @@ export default function initAnnouncements(root = document) {
 
     const onToggle = () => {
       paused = !paused;
-      toggle.textContent = paused ? labelPlay : labelPause;
+      const nextLabel = paused ? labelPlay : labelPause;
+      toggle.textContent = nextLabel;
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', nextLabel + ' pengumuman');
       if (paused) motion?.pause();
       else motion?.play();
     };

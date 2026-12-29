@@ -1,0 +1,36 @@
+// Catalog products keep a blank image slot. Services use the same artwork in every view.
+const services = { inspeksi: 'shield', 'titip-cari': 'search', 'rakit-pc': 'desktop' };
+
+export function itemMedia(line) {
+  const key = services[line.service] || (line.prepaidService ? 'desktop' : '');
+  const el = document.createElement(key ? 'img' : 'div');
+  el.className = 'tc-item-media ' + (key ? 'tc-icon' : 'tc-product-placeholder');
+  el.setAttribute('aria-hidden', 'true');
+  if (key) {
+    el.alt = '';
+    el.src = new URL(key + '.svg', document.querySelector('.tc-header .account img').src).href;
+  }
+  return el;
+}
+export function serviceSummary(item) {
+  return (
+    item.rows?.find(([key]) => key === 'Perangkat' || key === 'Laptop')?.[1] || item.spec || ''
+  );
+}
+export function oneLine(tag, value) {
+  const el = document.createElement(tag);
+  el.className = 'tc-item-title';
+  el.textContent = value;
+  el.title = value;
+  return el;
+}
+export function lineSummary(item, price) {
+  const row = document.createElement('div');
+  row.className = 'tc-line-summary';
+  const info = document.createElement('div');
+  const details = document.createElement('small');
+  details.textContent = [serviceSummary(item), item.plan, price].filter(Boolean).join(' · ');
+  info.append(oneLine('strong', item.quantity + ' × ' + item.name), details);
+  row.append(itemMedia(item), info);
+  return row;
+}

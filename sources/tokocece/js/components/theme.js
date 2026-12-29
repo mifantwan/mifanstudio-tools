@@ -1,46 +1,64 @@
 import { createTextStorage } from './storage.js';
 
-const mounted = new WeakSet();
+const modes = {
+  system: { label: 'Ikuti sistem', next: 'light' },
+  light: { label: 'Terang', next: 'dark' },
+  dark: { label: 'Gelap', next: 'system' },
+};
+const mountedDocs = new WeakSet();
+const STORAGE_KEY = 'tokocece.theme.v1';
 
 export default function initThemeSwitchers(root = document) {
-  const cleanups = [];
   const doc = root.ownerDocument || root;
-  const prefersDark = matchMedia('(prefers-color-scheme: dark)');
+  if (mountedDocs.has(doc)) return;
+  mountedDocs.add(doc);
 
-  for (const picker of root.querySelectorAll('[data-theme-picker], select#theme')) {
-    if (mounted.has(picker)) continue;
-    mounted.add(picker);
+  const win = doc.defaultView;
+  const prefersDark = win.matchMedia('(prefers-color-scheme: dark)');
+  const store = createTextStorage(STORAGE_KEY, 'system');
+  const button = doc.querySelector('.tc-theme-switch');
+  // The design library also previews the system setting.
+  const picker = doc.querySelector('[data-theme-picker]');
+  let choice;
 
-    const store = createTextStorage(
-      picker.dataset.storageKey || 'tc-docs-theme',
-      'system',
-      'localStorage',
-    );
-
-    const applyTheme = () => {
-      const system = prefersDark.matches ? 'dark' : 'light';
-      doc.documentElement.dataset.theme = picker.value === 'system' ? system : picker.value;
-    };
-
-    picker.value = store.read();
-
-    const onChange = () => {
-      applyTheme();
-      store.write(picker.value);
-    };
-
-    picker.addEventListener('change', onChange);
-    prefersDark.addEventListener('change', applyTheme);
-    applyTheme();
-
-    cleanups.push(() => {
-      picker.removeEventListener('change', onChange);
-      prefersDark.removeEventListener('change', applyTheme);
-      mounted.delete(picker);
-    });
+  function apply(value) {
+    choice = value === 'light' || value === 'dark' ? value : 'system';
+    const dark = choice === 'system' ? prefersDark.matches : choice === 'dark';
+    doc.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (picker) picker.value = choice;
+    if (button) {
+      const { label, next } = modes[choice];
+      button.dataset.mode = choice;
+      button.setAttribute('aria-label', `Tema ${label}. Ganti ke ${modes[next].label}`);
+      button.hidden = false;
+    }
   }
 
+  function select(value) {
+    apply(value);
+    store.write(choice);
+  }
+
+  const cycleMode = () => select(modes[choice].next);
+  const onPick = () => select(picker.value);
+  const onSystemChange = () => {
+    if (choice === 'system') apply(choice);
+  };
+  const onStorage = event => {
+    if (event.key === STORAGE_KEY || event.key === null) apply(store.read());
+  };
+
+  apply(store.read());
+  button?.addEventListener('click', cycleMode);
+  picker?.addEventListener('change', onPick);
+  prefersDark.addEventListener('change', onSystemChange);
+  win.addEventListener('storage', onStorage);
+
   return () => {
-    for (const cleanup of cleanups) cleanup();
+    button?.removeEventListener('click', cycleMode);
+    picker?.removeEventListener('change', onPick);
+    prefersDark.removeEventListener('change', onSystemChange);
+    win.removeEventListener('storage', onStorage);
+    mountedDocs.delete(doc);
   };
 }

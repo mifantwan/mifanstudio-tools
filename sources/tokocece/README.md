@@ -4,6 +4,12 @@ Pure static HTML, native CSS (`@layer`, `light-dark()`, custom properties), and 
 
 During development, Webpack Encore compiles `sources/tokocece` into `preview/tokocece/assets/` (`THEME=tokocece npm run dev` or `THEME=tokocece npm run watch`). For release assets, run `THEME=tokocece-dists npm run build` to emit `dists/tokocece/assets/`.
 
+## Open the wireframes
+
+Open `preview/tokocece/docs/index.html#pages` in a browser. Under Storefront, expand Product categories or Product samples to open individual HTML files. Keep the preview folder together so relative links and assets work from disk.
+
+Each page under `preview/tokocece/docs/pages/` has its own HTML. Shared generators in `sources/tokocece/` write these files from the homepage shell and fixtures. Edit the generator for durable template changes. Running `render-catalog.mjs` overwrites generated pages.
+
 ## Loading order
 
 ```html
@@ -22,25 +28,33 @@ During development, Webpack Encore compiles `sources/tokocece` into `preview/tok
 | --- | --- |
 | `tokens` | Pure `:root` / `[data-theme]` custom properties (`colors`, `typography`, `spacing`, `layout`, `elevation`, `motion`, `fields`) |
 | `elements` | `@font-face` declarations, base reset, document scroll position, touch behavior, page motion, fluid typography, `.tc-container`, `.tc-icon`, `.tc-button`, `.tc-badge` |
-| `components` | Self-contained UI widgets (`announcement`, `mega-menu`, `<dialog>` drawers, `product-card`, theme picker) |
+| `components` | Self-contained UI widgets (`announcement`, `mega-menu`, `<dialog>` drawers, `product-card`, theme cycle button) |
 | `sections` | Page landmarks (`header`, `product-grid`, `reviews`, `brands`, `footer`) |
 | `pages` | Scoped page-specific layouts (`.tc-home` grid and mobile swipe rows) |
 
-Segregate imports by page type: account and administrator wireframes only need `tokens` and `elements`, storefront subpages add `components` and `sections`, and the homepage adds `pages`.
+The storefront shares the five layers above. The pages script checks for matching markup and loads the relevant interaction code on demand. Keep the hashed `tc-*.js` files next to `tokocece-pages.js`. Deploy the entire assets folder from one build. CSS stays in shared layer files so page layouts render before JavaScript runs.
 
 ## Rust SSR handoff
 
-Use the five layers for the client assets of a full-page Rust renderer. The release build produces static files only. The server still needs templates, routes and typed data. The wireframe keeps purchase, search and account actions inactive.
+Use the five layers for the client assets of a full-page Rust renderer. The release build produces static files only. The server still needs templates, routes and typed data. Cart, search, checkout and other interactions use sample data and browser storage. No backend processes orders or payments. Administrator files are placeholders.
+
+### Account wireframes
+
+Open `preview/tokocece/docs/pages/accounts/login.html` for shared sign-in or `accounts/user/index.html` for the customer dashboard. The account menu links to profile, security, role upgrades and sample Mitra and Partner views. The storefront header returns to the active dashboard. Over HTTP, the role and recent receipt reference are tab-scoped. When opening HTML files directly, these two preview keys use local storage for Firefox compatibility. Sign out to clear them. Product lists remain browser-local. No cross-device sync is performed.
+
+The guest wishlist, comparison and order confirmation link into registration with an allowlisted destination. The same product list renderer powers the guest and account pages. See `preview/tokocece/docs/account-journeys.md` for the review, acceptance steps and Rust integration notes.
+
+The templates in `accounts/` render individual HTML files. The forms accept a sample six-digit code and do not store credentials, send email, grant permissions or change account data. Rust SSR will supply the identity, authorized roles, activity and form actions.
 
 ### SOLID review
 
 | Principle | Current evidence | What to keep separate in Rust |
 | --- | --- | --- |
-| Single responsibility | CSS layers divide tokens, controls, widgets, landmarks and layout. Shared modules separate `formatRupiah` (`amount.js`), `<dl>` rendering (`details.js`), cart pricing (`cart-pricing.js`), and persistence (`order-store.js`, `storage.js`). | Keep CMS queries and price formatting outside the card template. |
-| Open/closed | `product-info.mjs` uses an extensible `categoryFormatters` registry (`registerCategoryFormatter`). Component CSS uses `data-scene` and `--tc-finish` attributes instead of instance IDs or hardcoded variant selectors. | Add a section renderer and register it in the page composition. Avoid editing each page for a new variant. |
-| Liskov substitution | Layer entry initializers follow `(root = document) => cleanupFn` via `mountLayer`, while scoped helpers use `bind*` / `mount*` prefixes. Both native dialogs share a trigger contract. | Exercise each variant with the same open, Escape, close, focus and trigger state tests. |
-| Interface segregation | Routes select only needed layer bundles. `sections.js` owns `initProductExtras` and reacts to `tc:product-ready` events without cross-layer imports from `pages.js`. | Pass each partial only the values it renders. Keep storefront dependencies off simple administrative pages. |
-| Dependency inversion | `storage.js` wraps browser `localStorage`/`sessionStorage` behind safe adapters, and `cart.js` reads `data-card-*` / `data-discount` hooks before DOM fallbacks. | Map records into view models before rendering. Use route and asset helpers so templates do not depend on database records or preview paths. |
+| Single responsibility | CSS layers divide pure tokens, controls, widgets, landmarks and page layouts. Shared JS/SSR modules separate `formatRupiah` (`amount.js`, `ssr/format.mjs`), `<dl>` rendering (`details.js`), cart line views (`cart-view.js`), cart pricing (`cart-pricing.js`), shopping flow steps (`pages/shopping/*`), and persistence (`order-store.js`, `storage.js`). | Keep CMS queries and price formatting outside the card template. |
+| Open/closed | `product-info.mjs` uses an extensible `categoryFormatters` registry (`registerCategoryFormatter`). Service and help forms dispatch through handler registries (`request.js`, `help.js`, `shopping.js`), and cart items carry capability flags (`pricePending`) instead of slug checks. Component CSS uses `data-scene`, `--tc-heading-*`, and `--tc-finish` hooks instead of cross-layer `:not()` overrides. | Add a section renderer and register it in the page composition. Avoid editing each page for a new variant. |
+| Liskov substitution | All layer entry initializers (`elements`, `components`, `sections`, `pages`) follow `(root = document) => cleanupFn` via `mountLayer` with idempotent `WeakSet` guards, while scoped helpers use `bind*` prefixes (`bindAmounts`, `bindValidation`, `bindStepScroller`, `bindBuilder`). Modal and drawer `<dialog>` components share a uniform trigger and dismiss contract. | Exercise each variant with the same open, Escape, close, focus and trigger state tests. |
+| Interface segregation | The page loader matches only the controls in the current HTML. Product specs, related cards and reviews are rendered by the static templates. | Keep data selection in Rust and limit browser code to the interactions on each page. |
+| Dependency inversion | `storage.js` wraps browser storage behind versioned `tokocece.*.v1` adapters, `feedback.js` centralizes `aria-describedby` + `aria-invalid` validation across all forms, `ssr/catalog-data.mjs` provides typed fixtures instead of HTML scraping, and client scripts read `data-route` hooks before preview fallbacks. | Map records into view models before rendering. Use route and asset helpers so templates do not depend on database records or preview paths. |
 
 ### First vertical slice
 
@@ -65,24 +79,20 @@ npm test
 
 `npm run lint` runs Stylelint (enforcing `--tc-*` custom property prefixes, zero ID selectors, no raw hex outside `css/tokens/`, and tokenized `font-size`, `border-radius`, and positive `z-index`) plus Prettier formatting checks across `sources/tokocece`.
 
-The check covers normalized preview body parity, unique IDs, controls, fragment links and release file references for the current markup. It does not run a Rust server. Test a nested route with zero, one and many products, long names, missing reviews, JavaScript disabled and reduced motion before connecting live CMS data.
+The static check verifies matching homepage bodies, release asset references, page IDs, local links, control targets, category contents and initial product markup. It never starts a Rust server.
 
 ## Catalog wireframe
 
-The collection landing page includes the eight homepage products and sixteen local examples. Prices, review numbers and availability are illustrative. Rebuild the three HTML files after changing the shared homepage shell or sample products.
+Use one Rust template per page type. The generated files are example outputs of shared templates. The fixtures in `ssr/catalog-data.mjs` supply 11 categories and 24 products. Only the MacBook Air M1 sample includes the subscription selector.
 
-```sh
-node sources/tokocece/render-catalog.mjs
-THEME=tokocece npm run build
-```
-
-| Preview under docs/pages | Purpose |
+| Preview under docs/pages | Source |
 | --- | --- |
-| collection/index.html | Complete sample catalog |
-| collection/category/index.html | PC parts across five component categories |
-| collection/category/products.html?kategori=laptop | One category selected by its slug |
+| `collection/index.html` and `collection/category/index.html` | `render-catalog.mjs` for the full catalog and PC parts |
+| `collection/category/<slug>.html` | `render-catalog.mjs` with a category filter applied before rendering |
+| `products/<slug>.html` | `render-product.mjs`, `product-info.mjs`, `ssr/product-extras.mjs` and `render-reviews.mjs` |
+| `product.html` and `collection/category/products.html` | Compatibility entry points for older bookmarks |
 
-Load the pages layer for catalog routes. Native JS selects the category from the URL, adapts filters to available values and moves one filter form between the desktop rail and mobile dialog. In the CMS, render the selected products and filter options on the server using typed records. Replace the static generator and derived display-text fields with those records. Keep category links and catalog state usable without client-side filtering.
+Search terms, sorts and other temporary UI choices stay in query parameters or browser state. The initial product and category content is available directly in HTML. Product options update the sample specification locally.
 
 ### Shared page behavior
 

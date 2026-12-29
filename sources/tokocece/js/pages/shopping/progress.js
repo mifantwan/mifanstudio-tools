@@ -1,0 +1,101 @@
+// One set of payment and fulfillment labels for checkout, guest lookup and account views.
+export function orderStatus(order) {
+  const physical = order.items.some(item => !item.service || item.requiresShipping);
+  const assembly = order.items.some(item => item.prepaidService);
+  const service = order.items.some(item => item.service) || assembly;
+  const pickup = order.shipping === 'pickup';
+  const pending = order.status === 'pending';
+  const failed = order.status === 'failed';
+  const cancelled = order.status === 'cancelled';
+  const paid = order.status === 'paid' || Boolean(order.demo) || !order.status;
+  const payment = cancelled
+    ? 'Dibatalkan'
+    : failed
+      ? 'Gagal'
+      : pending
+        ? 'Menunggu verifikasi'
+        : 'Lunas';
+  const label = cancelled
+    ? 'Dibatalkan'
+    : !paid
+      ? failed
+        ? 'Pembayaran gagal'
+        : 'Menunggu verifikasi'
+      : order.demo
+        ? 'Dalam proses'
+        : service && !physical
+          ? 'Menunggu tim'
+          : 'Menunggu proses';
+  const tracks = [];
+  const add = (title, steps) => {
+    const events = [
+      'Pesanan diterima',
+      ...(paid ? [] : [label]),
+      'Pembayaran terverifikasi',
+      ...steps,
+    ];
+    if (paid && !order.demo) events.splice(2, 0, label);
+    tracks.push({ title, events, current: paid ? 2 : 1 });
+  };
+  if (cancelled) {
+    const events = ['Pesanan diterima'];
+    for (const event of order.history || []) {
+      if (event.status === 'failed') events.push('Pembayaran gagal');
+      if (event.status === 'pending') events.push('Menunggu verifikasi');
+    }
+    events.push('Pesanan dibatalkan');
+    tracks.push({ title: 'Riwayat pesanan', events, current: events.length - 1 });
+  } else {
+    for (const item of order.items) {
+      if (item.service === 'titip-cari') add(item.name, ['Pencarian perangkat', 'Tinjau pilihan']);
+      if (item.service === 'inspeksi')
+        add(item.name, ['Konfirmasi jadwal', 'Pemeriksaan perangkat', 'Laporan inspeksi']);
+    }
+    if (physical)
+      add(pickup ? 'Pengambilan di toko' : 'Pengiriman', [
+        ...(assembly ? ['Perakitan dan pengujian'] : ['Dalam proses']),
+        ...(pickup ? ['Siap diambil', 'Sudah diambil'] : ['Dalam pengiriman', 'Paket diterima']),
+      ]);
+  }
+  return {
+    cancelled,
+    physical,
+    service,
+    paid,
+    payment,
+    label,
+    tone: cancelled ? 'neutral' : failed ? 'danger' : pending ? 'warning' : 'info',
+    tracks,
+    kind: service ? (physical ? 'product service' : 'service') : 'product',
+  };
+}
+
+export function cancelledTime(order) {
+  return order.cancelledAt
+    ? new Date(order.cancelledAt).toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+        timeZone: 'Asia/Jakarta',
+      }) + ' WIB'
+    : '';
+}
+export function renderProgress(host, order) {
+  host.replaceChildren();
+  const { tracks } = orderStatus(order);
+  for (const { title, events, current } of tracks) {
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const list = document.createElement('ol');
+    list.className = 'tc-order-timeline';
+    for (const [i, text] of events.entries()) {
+      const item = document.createElement('li');
+      const label = document.createElement('strong');
+      label.textContent = text;
+      item.append(label);
+      if (i === current) item.setAttribute('aria-current', 'step');
+      else if (i < current) item.className = 'tc-order-done';
+      list.append(item);
+    }
+    host.append(heading, list);
+  }
+}

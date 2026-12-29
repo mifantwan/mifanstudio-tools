@@ -1,8 +1,8 @@
 @layer sections {
   .tc-footer {
-    --tc-footer-rule: rgb(255 255 255 / 18%);
+    --tc-footer-rule: var(--tc-on-dark-line);
     background: light-dark(var(--tc-primary), var(--tc-surface));
-    color: rgb(255 255 255 / 84%);
+    color: var(--tc-on-dark-muted);
     font: var(--tc-small)/1.45 var(--tc-font);
     overflow-wrap: anywhere;
     container-type: inline-size;
@@ -12,25 +12,38 @@
     display: grid;
     grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr));
     gap: var(--tc-lg);
-    padding-block: calc(var(--tc-lg) + 0.5rem);
+    padding-block: var(--tc-xl);
   }
 
   .tc-footer-brand {
+    --tc-brand-ink: var(--tc-on-cta);
+    --tc-brand-accent: var(--tc-coral);
+    --tc-brand-sub: var(--tc-on-dark-muted);
     display: flex;
-    gap: var(--tc-space-10);
+    gap: var(--tc-space-12);
     align-items: center;
-    color: white;
-    font: 800 var(--tc-heading)/1.1 var(--tc-font-display);
+    color: var(--tc-on-cta);
+  }
+
+  .tc-footer-brand .tc-brand-wordmark {
+    font-size: var(--tc-heading);
   }
 
   .tc-footer-brand img {
-    border-radius: var(--tc-radius-round);
-    flex: none;
+    /* The masked artwork occupies 996 of the original 1254 units, starting at y=101. */
+    --tc-mark-height: var(--tc-footer-copy-height, 4rem);
+    width: calc(var(--tc-mark-height) * 1254 / 996);
+    height: var(--tc-mark-height);
+    margin-inline: calc(var(--tc-mark-height) * -129 / 996);
+    object-fit: cover;
+    object-position: center 39%;
+    mask-size: 100% auto;
+    mask-position: center 39%;
   }
 
   .tc-footer-brand p {
     margin: var(--tc-space-3) 0 0;
-    color: rgb(255 255 255 / 84%);
+    color: var(--tc-on-dark-muted);
     font: var(--tc-small)/1.4 var(--tc-font);
   }
 
@@ -41,14 +54,14 @@
 
   .tc-footer strong {
     display: block;
-    font: 700 var(--tc-small)/1.5 var(--tc-font-title);
-    color: white;
+    font: 700 var(--tc-small)/1.5 var(--tc-font);
+    color: var(--tc-on-cta);
   }
 
   .tc-footer h2 {
-    color: white;
+    color: var(--tc-on-cta);
     margin: 0;
-    font: 800 var(--tc-body)/1.4 var(--tc-font-title);
+    font: 700 var(--tc-body)/1.4 var(--tc-font-title);
   }
 
   .tc-footer h2 button {
@@ -88,11 +101,15 @@
       color var(--tc-fast),
       transform var(--tc-fast) var(--tc-ease);
   }
-  .tc-footer a:is(:hover, :focus-visible) {
-    color: var(--tc-on-cta);
-    transform: translateX(0.25rem);
+  @media (hover: hover) {
+    .tc-footer a:hover {
+      color: var(--tc-on-cta);
+      transform: translateX(0.25rem);
+    }
   }
+
   .tc-footer a:focus-visible {
+    color: var(--tc-on-cta);
     outline-color: var(--tc-coral);
   }
   .tc-footer h2 button[aria-expanded="true"] {
@@ -102,6 +119,7 @@
     color: color-mix(in srgb, var(--tc-on-cta) 76%, transparent);
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     font-size: var(--tc-text-caption);
     gap: var(--tc-sm) var(--tc-lg);
     border-top: 0.0625rem solid var(--tc-footer-rule);
@@ -149,13 +167,8 @@
       margin-bottom: var(--tc-sm);
     }
 
-    .tc-footer-brand {
+    .tc-footer-brand .tc-brand-wordmark {
       font-size: var(--tc-title);
-    }
-
-    .tc-footer-brand img {
-      width: 2.375rem;
-      height: 2.375rem;
     }
 
     .tc-footer-brand p {
@@ -257,7 +270,13 @@
 
     .tc-footer-legal {
       column-gap: var(--tc-md);
-      padding-block: 0.875rem max(0.875rem, env(safe-area-inset-bottom));
+      padding-block: var(--tc-space-14) max(var(--tc-space-14), env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tc-footer a:is(:hover, :focus-visible) {
+      transform: none;
     }
   }
 

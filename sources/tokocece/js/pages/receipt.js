@@ -1,0 +1,217 @@
+import { bindOrderSearch } from './order-search.js';
+import { showDetails } from '../components/details.js';
+import { readOrders, attachOrder, findOrder, canCancel } from '../components/order-store.js';
+import { lastOrder } from '../components/account-view.js';
+import { demoOrder, deliveryLabels } from './shopping/state.js';
+import { formatRupiah as money } from '../components/amount.js';
+import { orderStatus, renderProgress, cancelledTime } from './shopping/progress.js';
+import { itemMedia, lineSummary } from '../components/item-media.js';
+
+function total(order) {
+  return order.due ?? order.items.reduce((sum, line) => sum + line.price * line.quantity, 0);
+}
+function heading(host, order) {
+  const { label, tone, service, physical } = orderStatus(order);
+  const first = order.items[0];
+  const title =
+    first.name + (order.items.length > 1 ? ' + ' + (order.items.length - 1) + ' lainnya' : '');
+  host.querySelector('[data-order-name]').textContent = title;
+  host.querySelector('[data-order-name]').title = order.items.map(item => item.name).join(', ');
+  host.querySelector('[data-order-id]').textContent = order.id;
+  const badge = host.querySelector('.tc-badge');
+  badge.className = 'tc-badge tc-badge--' + tone;
+  badge.textContent = label;
+  host.querySelector('.tc-product-placeholder')?.replaceWith(itemMedia(first));
+  for (const a of host.querySelectorAll('a[href*="/orders/recent/"]')) {
+    const url = new URL(a.href);
+    url.searchParams.set('id', order.id);
+    a.href = url.href;
+    if (a.dataset.orderTab === 'tracking' && service && !physical) {
+      a.querySelector('span').textContent = 'Progres';
+      a.setAttribute('aria-label', 'Progres layanan');
+    }
+  }
+}
+
+function orderRow(template, order) {
+  const row = template.cloneNode(true);
+  const state = orderStatus(order);
+  row.dataset.kind = state.kind + (state.cancelled ? ' cancelled' : state.paid ? '' : ' payment');
+  row.dataset.query = order.items.map(item => item.name).join(' ');
+  heading(row, order);
+
+  row.querySelector('[data-order-amount]').textContent = money(total(order));
+  row.querySelector('[data-order-payment]').textContent = state.cancelled
+    ? 'Tanpa tagihan'
+    : state.paid
+      ? 'Lunas'
+      : 'Belum lunas';
+  if (order.date) row.querySelector('[data-order-date]').textContent = ' · ' + order.date;
+  if (order.created)
+    row.querySelector('[data-order-date]').textContent =
+      ' · ' +
+      new Date(order.created).toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+  row.hidden = false;
+  return row;
+}
+function renderList(root, orders) {
+  const template = root.querySelector('[data-recent-order]');
+  const history = root.querySelector('[data-order-history]');
+  const list = template.parentElement;
+  const fresh = [];
+  for (const order of orders) {
+    const row = orderRow(template, order);
+    const sample = [...list.children].find(
+      el => el !== template && el.querySelector('[data-order-id]').textContent === order.id,
+    );
+    if (sample) {
+      row.querySelector('a').href = sample.querySelector('a').href;
+      sample.replaceWith(row);
+    } else fresh.push(row);
+  }
+  template.replaceWith(...fresh);
+  const rows = [...list.children];
+  if (!history) {
+    rows.slice(3).forEach(row => (row.hidden = true));
+    return;
+  }
+  return bindOrderSearch(history, rows);
+}
+function renderReceipt(view, order) {
+  const title = view.querySelector('[data-recent-heading]');
+  const info = view.querySelector('[data-recent-info]');
+  if (!order) {
+    title.textContent = 'Pesanan tidak tersedia di sesi ini.';
+    info.hidden = true;
+    view.querySelector('.tc-order-heading').hidden = true;
+    view.querySelector('.tc-order-tabs').hidden = true;
+    return;
+  }
+  heading(view, order);
+  const state = orderStatus(order);
+  for (const link of view.querySelectorAll('a[href*="/support/"]')) {
+    const url = new URL(link.href);
+    url.searchParams.set('order', order.id);
+    link.href = url.href;
+  }
+  const due = total(order);
+  const summary = [state.cancelled ? 'Total awal' : 'Total', money(due)];
+  const cancelled = ['Dibatalkan pada', cancelledTime(order)];
+  const balance = ['Sisa tagihan', money(canCancel(order) ? due : 0)];
+  const destination = [order.address?.district, order.address?.city].filter(Boolean).join(', ');
+  if (view.dataset.recentView === 'details') {
+    const lines = document.createElement('div');
+    for (const line of order.items) {
+      lines.append(lineSummary(line, money(line.quantity * line.price)));
+      if (line.service) {
+        const facts = document.createElement('dl');
+        facts.className = 'tc-account-summary';
+        showDetails(
+          facts,
+          (line.rows || []).filter(([key]) =>
+            [
+              'Anggaran maksimal',
+              'Target pencarian',
+              'Lokasi COD',
+              'Usulan waktu',
+              'Panggilan video',
+              'Spesifikasi',
+            ].includes(key),
+          ),
+        );
+        lines.append(facts);
+      }
+    }
+    info.before(lines);
+    showDetails(info, [
+      ['Pembayaran', state.payment],
+      cancelled,
+      ['Metode', deliveryLabels[order.shipping]],
+      ['Tujuan', destination],
+      ['Subtotal', money(order.items.reduce((sum, line) => sum + line.quantity * line.price, 0))],
+      ['Ongkir', state.physical ? money(order.fee || 0) : ''],
+      ['Diskon', order.discount ? '− ' + money(order.discount) : ''],
+      ['Kartu hadiah', order.credit ? '− ' + money(order.credit) : ''],
+      summary,
+      ...(state.cancelled ? [balance] : []),
+    ]);
+  } else if (view.dataset.recentView === 'payment') {
+    title.textContent = state.payment;
+    showDetails(info, [['Metode', order.method], summary, balance, cancelled]);
+  } else {
+    title.textContent = state.service && !state.physical ? 'Progres layanan' : 'Status pesanan';
+    if (!state.physical) view.closest('main').querySelector('h1').textContent = 'Progres layanan';
+    showDetails(info, [
+      ['Metode', deliveryLabels[order.shipping]],
+      ['Tujuan', destination],
+      ['Status', state.label],
+      cancelled,
+    ]);
+    renderProgress(view.querySelector('[data-recent-progress]'), order);
+  }
+  if (canCancel(order)) {
+    const action = document.createElement('a');
+    action.href =
+      view.dataset.store +
+      (order.status === 'failed' ? 'payment' : 'payment-pending') +
+      '.html?id=' +
+      encodeURIComponent(order.id);
+    action.className = 'tc-button tc-button--primary';
+    action.textContent = order.status === 'failed' ? 'Coba lagi' : 'Cek pembayaran';
+    const cancel = document.createElement('a');
+    cancel.href = view.dataset.store + 'cancel-order.html?id=' + encodeURIComponent(order.id);
+    cancel.className = 'tc-flow-link tc-cancel-link';
+    cancel.textContent = 'Batalkan pesanan';
+    cancel.dataset.cancelOrder = '';
+    info.after(action, cancel);
+  } else if (state.paid && view.dataset.recentView === 'details') {
+    const support = document.createElement('a');
+    support.className = 'tc-order-help';
+    support.href = view.dataset.store + 'support/orders.html?order=' + encodeURIComponent(order.id);
+    support.textContent = 'Ajukan perubahan pesanan →';
+    info.after(support);
+    if (order.items.some(line => line.recurring)) {
+      const subscription = document.createElement('a');
+      subscription.className = 'tc-order-help';
+      subscription.href =
+        view.dataset.store + 'support/subscriptions.html?order=' + encodeURIComponent(order.id);
+      subscription.textContent = 'Kelola langganan →';
+      support.after(subscription);
+    }
+  }
+}
+export default function initReceipt(root = document) {
+  const id = lastOrder.read();
+  if (id) attachOrder(id);
+  const orders = readOrders().filter(order => order.member);
+  const snapshot = JSON.stringify(orders);
+  if (id === demoOrder.id) orders.unshift(demoOrder);
+  const view = root.querySelector('[data-recent-view]');
+  const restore = e => {
+    if (e.persisted && JSON.stringify(readOrders().filter(o => o.member)) !== snapshot)
+      location.reload();
+  };
+  window.addEventListener('pageshow', restore);
+  const cleanup = () => window.removeEventListener('pageshow', restore);
+  if (!view) {
+    const dispose = renderList(root, orders);
+    return () => {
+      dispose?.();
+      cleanup();
+    };
+  }
+  const key = new URLSearchParams(location.search).get('id');
+  const selected = view.dataset.sampleId
+    ? findOrder(view.dataset.sampleId)
+    : key === demoOrder.id
+      ? demoOrder
+      : key
+        ? orders.find(order => order.id === key)
+        : orders[0] || demoOrder;
+  renderReceipt(view, selected);
+  return cleanup;
+}

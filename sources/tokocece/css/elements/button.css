@@ -31,31 +31,30 @@
     box-shadow: var(--tc-shadow-md);
   }
 
-  .tc-button:active:not(:disabled),
-  .tc-purchase:active:not(:disabled) {
+  .tc-button:active:not(:disabled) {
     transform: translateY(0.0625rem) scale(0.985);
     box-shadow: none;
   }
 
-  .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child) {
-    transform: translateX(0.125rem);
+  @media (hover: hover) {
+    .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child) {
+      transform: translateX(0.125rem);
+    }
   }
 
   .tc-button:disabled {
     cursor: default;
   }
 
-  .tc-button--primary,
-  .tc-purchase {
+  .tc-button--primary {
     background: var(--tc-cta);
     color: var(--tc-on-cta);
-    font-family: var(--tc-font-title);
-    font-weight: 800;
+    font-family: var(--tc-font);
+    font-weight: 700;
     border: 0;
   }
 
-  .tc-button--primary:hover:not(:disabled),
-  .tc-purchase:hover:not(:disabled) {
+  .tc-button--primary:hover:not(:disabled) {
     background: color-mix(in srgb, var(--tc-cta) 86%, black);
     box-shadow: var(--tc-shadow-cta);
   }
@@ -145,11 +144,13 @@
     }
   }
 
-  .tc-close:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--tc-line) 65%, var(--tc-soft));
-    border-color: color-mix(in srgb, var(--tc-line) 45%, var(--tc-ink));
-    color: var(--tc-ink);
-    transform: scale(1.05);
+  @media (hover: hover) {
+    .tc-close:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tc-line) 65%, var(--tc-soft));
+      border-color: color-mix(in srgb, var(--tc-line) 45%, var(--tc-ink));
+      color: var(--tc-ink);
+      transform: scale(1.05);
+    }
   }
 
   .tc-close:active:not(:disabled) {
@@ -163,7 +164,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .tc-button:active:not(:disabled),
-    .tc-purchase:active:not(:disabled),
     .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child),
     .tc-close:hover:not(:disabled),
     .tc-close:active:not(:disabled) {

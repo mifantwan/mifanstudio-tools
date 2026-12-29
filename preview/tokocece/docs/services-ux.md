@@ -1,6 +1,6 @@
 # Service wireframes
 
-Edit the four HTML sources in `sources/tokocece/pages/services/`. The fifth file, `review.html`, is shared. Run `node sources/tokocece/render-catalog.mjs` from the project root to rebuild the preview pages. Rebuild the Tokocece bundles when changing styles or JavaScript.
+Edit the four HTML sources in `sources/tokocece/pages/services/`. Run `node sources/tokocece/render-catalog.mjs` from the project root to rebuild the preview pages. Rebuild the Tokocece bundles when changing styles or JavaScript.
 
 ## Why the design changed
 

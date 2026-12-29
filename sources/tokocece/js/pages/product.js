@@ -1,16 +1,22 @@
 import { formatRupiah } from '../components/amount.js';
 import { showDetails } from '../components/details.js';
 import bindMobileDisclosures from '../components/mobile-disclosures.js';
-import { productInfo } from '../../product-info.mjs';
+import { composeHardwareSpec, formatVariantLabel, productInfo } from '../../product-info.mjs';
+
+const mounted = new WeakSet();
 
 export default function initProduct(root = document) {
   const page = root.querySelector('.tc-detail');
-  if (!page) return;
+  if (!page || mounted.has(page)) return () => {};
+  mounted.add(page);
+
+  const doc = root.ownerDocument || root;
   const find = selector => page.querySelector(selector);
   const controller = new AbortController();
   bindMobileDisclosures(find('.tc-product-overview'), controller.signal);
   const listen = (el, type, fn) => el.addEventListener(type, fn, { signal: controller.signal });
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
   function highlight(element) {
     if (reducedMotion.matches) return;
     element.classList.add('tc-value-change');
@@ -18,62 +24,63 @@ export default function initProduct(root = document) {
       if (motion.animationName === 'tc-value-enter') motion.currentTime = 0;
     }
   }
+
   listen(page, 'animationend', event => {
     if (event.animationName === 'tc-value-enter') event.target.classList.remove('tc-value-change');
   });
-  const products = JSON.parse(find('[data-products]').textContent);
-  const slug = new URLSearchParams(location.search).get('produk');
-  const item = products.find(p => p.slug === slug) || products[0];
-  document.title = item.title + ' · Toko Cece';
-  page.querySelectorAll('[data-title]').forEach(el => {
-    el.textContent = item.title;
-  });
-  for (const key of ['brand', 'badge', 'rating', 'group', 'old']) {
-    find('[data-' + key + ']').textContent = item[key] || '';
+
+  const item = JSON.parse(find('[data-product-config]').textContent);
+  // Preserve bookmarked links from the original single-product preview.
+  const legacy = new URLSearchParams(location.search).get('produk');
+  if (legacy && item.aliases?.includes(legacy)) {
+    location.replace('products/' + legacy + '.html' + location.hash);
+    return () => controller.abort();
   }
-  find('.tc-rating').hidden = !item.rating;
-  find('[data-group]').href = 'collection/category/products.html?kategori=' + item.category;
   const list = find('[data-specs]');
   function renderConfiguration({ spec, description, specs }) {
     find('[data-spec]').textContent = spec;
     find('[data-description]').textContent = description;
     showDetails(list, specs);
   }
-  renderConfiguration(item);
-  page.dispatchEvent(
-    new CustomEvent('tc:product-ready', {
-      bubbles: true,
-      detail: { item, products },
-    }),
-  );
+
   const form = find('form');
   let quantity = 1;
   let selection;
   const delivery = find('.tc-delivery, #delivery');
   const bar = find('.tc-buy-bar');
   const variants = find('.tc-variants');
-  const hardware = find('template[data-hardware="' + item.slug + '"]');
-  if (hardware && !form.elements.namedItem('options[ram]')) {
-    variants.prepend(hardware.content.cloneNode(true));
-  }
+  const hardware = form.elements.namedItem('options[ram]');
+  const allowRecurring = Boolean(delivery);
+
   function update() {
+    const display = find('[data-display]')?.textContent || '';
     if (hardware) {
-      const ram = form.elements.namedItem('options[ram]').value;
-      const storage = form.elements.namedItem('options[storage]').value;
-      const color = form.elements.namedItem('options[color]').value;
-      const display = find('[data-display]').textContent;
-      const spec = [ram + ' RAM', storage, display, color].join(' · ');
-      if (spec !== find('[data-spec]').textContent) {
-        renderConfiguration({ spec, ...productInfo({ ...item, spec, display, color }) });
+      const nextHardware = composeHardwareSpec(form, display);
+      if (nextHardware && nextHardware.spec !== find('[data-spec]').textContent) {
+        renderConfiguration({
+          spec: nextHardware.spec,
+          ...productInfo({ ...item, ...nextHardware }),
+        });
       }
     }
-    const recurring = form.elements.purchase.value === 'repeat';
-    delivery.disabled = delivery.hidden = !recurring;
-    const interval = delivery.querySelector(':checked').parentElement.textContent;
+    const recurring = allowRecurring && form.elements.purchase?.value === 'repeat';
+    if (delivery) delivery.disabled = delivery.hidden = !recurring;
+    const interval = delivery?.querySelector(':checked')?.parentElement?.textContent || '';
     const schedule = recurring ? 'Setiap ' + interval : 'Sekali beli';
     const selected = [...variants.querySelectorAll(':checked')];
+    const extrasInputs = [...variants.querySelectorAll('.tc-buy-extras :checked')];
+    const extrasCost = extrasInputs.reduce(
+      (sum, option) => sum + Number(option.dataset.extra || 0),
+      0,
+    );
+    const extrasSummary = find('[data-extras-summary]');
+    if (extrasSummary) {
+      extrasSummary.textContent = extrasCost
+        ? 'Dipilih · +' + formatRupiah(extrasCost)
+        : 'Standar (+Rp 0)';
+    }
     const price =
-      item.price + selected.reduce((sum, option) => sum + Number(option.dataset.extra), 0);
+      item.price + selected.reduce((sum, option) => sum + Number(option.dataset.extra || 0), 0);
     const total = formatRupiah(price * quantity);
     find('[data-old]').hidden = price !== item.price;
     const unit = find('[data-price]');
@@ -89,41 +96,42 @@ export default function initProduct(root = document) {
       highlight(find('[data-bar-total]'));
     }
     totalNode.textContent = total;
-    find('[data-renewal]').textContent =
-      total + ' ditagih otomatis setiap ' + interval + ' hingga langganan dibatalkan.';
-    find('.tc-detail-actions .tc-button--primary').textContent = recurring
-      ? 'Berlangganan'
-      : 'Beli sekarang';
+    const renewal = find('[data-renewal]');
+    if (renewal) {
+      renewal.textContent = recurring
+        ? total + ' ditagih otomatis setiap ' + interval + ' hingga langganan dibatalkan.'
+        : '';
+    }
+    const primaryBtn = find('.tc-detail-actions .tc-button--primary');
+    if (primaryBtn) primaryBtn.textContent = recurring ? 'Berlangganan' : 'Beli sekarang';
     find('[data-summary]').textContent = selected
-      .map(input =>
-        input.name === 'options[ram]'
-          ? input.value + ' RAM'
-          : input.name === 'options[color]'
-            ? find('[data-display]').textContent + ' · ' + input.value
-            : input.value,
-      )
+      .map(input => formatVariantLabel(input, { display }))
       .join(' · ');
     selection = {
       name: item.title,
+      slug: form.querySelector('[data-list-action="favorite"]')?.dataset.item,
       quantity,
       price,
       plan: schedule,
       recurring,
+      requiresShipping: true,
       spec: find('[data-summary]').textContent,
     };
     find('[data-bar-total]').textContent = total;
     find('[data-bar-plan]').textContent = quantity + ' unit · ' + schedule;
   }
+
   listen(form, 'change', update);
-  for (const button of form.querySelectorAll('[data-add-product]')) {
-    listen(button, 'click', () =>
+  for (const button of form.querySelectorAll('[data-add-product], [data-buy-now]')) {
+    listen(button, 'click', () => {
+      const buyNow = button.hasAttribute('data-buy-now');
       button.dispatchEvent(
         new CustomEvent('tc:add-to-cart', {
           bubbles: true,
-          detail: { ...selection },
+          detail: buyNow ? { buyNow: true, item: { ...selection } } : { ...selection },
         }),
-      ),
-    );
+      );
+    });
   }
   page.querySelectorAll('[data-delta]').forEach(btn =>
     listen(btn, 'click', () => {
@@ -134,32 +142,46 @@ export default function initProduct(root = document) {
   update();
 
   const header = root.querySelector('.tc-header');
+  const crumbs = page.querySelector('.tc-crumbs');
+  const stickyBottom = () =>
+    Math.max(
+      header?.getBoundingClientRect().bottom ?? 0,
+      crumbs?.getBoundingClientRect().bottom ?? 0,
+    );
   const submit = find('.tc-detail-actions .tc-button--primary');
   const plan = find('.tc-plan');
   const edit = find('[data-edit]');
   const viewport = window.visualViewport;
+
   function syncBar() {
     const bounds = submit.getBoundingClientRect();
     const top = viewport?.offsetTop ?? 0;
     const bottom = top + (viewport?.height ?? window.innerHeight);
+    const headerBottom = stickyBottom();
     const below = bounds.top >= bottom;
-    const above = bounds.bottom <= Math.max(top, header.getBoundingClientRect().bottom);
+    const above = bounds.bottom <= Math.max(top, headerBottom);
     const visible = below || above;
     if (bar.inert === visible) {
       bar.inert = !visible;
-      document.body.classList.toggle('tc-bar-visible', visible);
+      doc.body?.classList.toggle('tc-bar-visible', visible);
     }
     if (visible) {
       const label = below ? 'Ke pembelian' : 'Ubah pilihan';
       if (edit.textContent !== label) edit.textContent = label;
     }
   }
+
   listen(edit, 'click', () => {
+    const headerBottom = stickyBottom();
     const target =
-      submit.getBoundingClientRect().top > header.getBoundingClientRect().bottom ? plan : variants;
-    target.querySelector(':checked').focus({ preventScroll: true });
+      submit.getBoundingClientRect().top > headerBottom
+        ? plan && !plan.hidden
+          ? plan
+          : submit
+        : variants;
+    (target.querySelector?.(':checked') || target).focus({ preventScroll: true });
     target.scrollIntoView({
-      block: target === plan ? 'center' : 'start',
+      block: target === variants ? 'start' : 'center',
       behavior: reducedMotion.matches ? 'instant' : 'smooth',
     });
   });
@@ -168,10 +190,10 @@ export default function initProduct(root = document) {
     listen(source, 'resize', syncBar);
   }
   const observer = new ResizeObserver(() => {
-    document.documentElement.style.setProperty('--tc-bar-height', bar.offsetHeight + 'px');
+    doc.documentElement?.style.setProperty('--tc-bar-height', bar.offsetHeight + 'px');
     syncBar();
   });
-  [bar, header, form, submit, page].forEach(el => observer.observe(el));
+  [bar, header, crumbs, form, submit, page].filter(Boolean).forEach(el => observer.observe(el));
   syncBar();
 
   const popup = find('dialog');
@@ -179,9 +201,12 @@ export default function initProduct(root = document) {
     const track = gallery.querySelector('.tc-slides');
     const thumbs = [...gallery.querySelectorAll('[data-photo]')];
     const index = () => Math.round(track.scrollLeft / track.clientWidth);
-    function show(n, behavior = 'auto') {
+    function show(n, behavior) {
       const target = (n + thumbs.length) % thumbs.length;
-      track.scrollTo({ left: target * track.clientWidth, behavior });
+      track.scrollTo({
+        left: target * track.clientWidth,
+        behavior: behavior || (reducedMotion.matches ? 'instant' : 'smooth'),
+      });
     }
     function mark(active) {
       thumbs.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === active)));
@@ -215,6 +240,7 @@ export default function initProduct(root = document) {
     });
     return { show, setGroup };
   });
+
   // Number the combinations in form order and materialize only the active slides.
   const groups = [...variants.querySelectorAll('fieldset')].map(field => [
     ...field.querySelectorAll('input'),
@@ -237,14 +263,19 @@ export default function initProduct(root = document) {
   });
   page
     .querySelectorAll('.tc-slides button')
-    .forEach((btn, i) => listen(btn, 'click', () => large.show(i, 'instant')));
-  listen(popup, 'close', () =>
-    main.show(Number(popup.querySelector('[aria-pressed=true]').dataset.photo), 'instant'),
-  );
+    .forEach((btn, i) =>
+      listen(btn, 'click', () => requestAnimationFrame(() => large.show(i, 'instant'))),
+    );
+  listen(popup, 'close', () => {
+    const activeThumb = popup.querySelector('[aria-pressed=true]');
+    if (activeThumb) main.show(Number(activeThumb.dataset.photo), 'instant');
+  });
+
   return () => {
     observer.disconnect();
     controller.abort();
-    document.body.classList.remove('tc-bar-visible');
-    document.documentElement.style.removeProperty('--tc-bar-height');
+    doc.body?.classList.remove('tc-bar-visible');
+    doc.documentElement?.style.removeProperty('--tc-bar-height');
+    mounted.delete(page);
   };
 }

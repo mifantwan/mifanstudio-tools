@@ -27,9 +27,9 @@
     "build": "encore production",
     "install-deps": "npm ci",
     "watch": "encore dev --watch",
-    "lint:css": "stylelint \"sources/tokocece/css/**/*.css\"",
-    "format": "prettier --write \"sources/tokocece/**/*.{css,js,mjs}\"",
-    "format:check": "prettier --check \"sources/tokocece/**/*.{css,js,mjs}\"",
+    "lint:css": "stylelint \"sources/tokocece/css/**/*.css\" \"sources/tokocece/install/**/*.css\" \"preview/tokocece/docs/docs.css\"",
+    "format": "prettier --write \"sources/tokocece/**/*.{css,js,mjs}\" \"preview/tokocece/docs/docs.{css,js}\"",
+    "format:check": "prettier --check \"sources/tokocece/**/*.{css,js,mjs}\" \"preview/tokocece/docs/docs.{css,js}\"",
     "lint": "npm run lint:css && npm run format:check",
     "test": "node scripts/check-build.js"
   },

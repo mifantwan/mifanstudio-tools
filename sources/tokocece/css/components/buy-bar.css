@@ -28,7 +28,8 @@
     text-align: right;
   }
   .tc-buy-bar strong {
-    font: 800 var(--tc-body)/1.4 var(--tc-font-title);
+    font: 700 var(--tc-body)/1.4 var(--tc-font-title);
+    font-variant-numeric: tabular-nums;
   }
   .tc-buy-bar span,
   .tc-buy-bar strong {

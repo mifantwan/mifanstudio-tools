@@ -4,8 +4,9 @@
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
-    border-radius: var(--tc-radius-2xl) var(--tc-radius-2xl) 0 0;
+
     background: var(--tc-info-bg);
+    border-radius: var(--tc-radius-xl);
   }
   .tc-service-art img {
     position: absolute;
@@ -21,11 +22,11 @@
   .tc-rakit-pc .tc-service-art img {
     object-position: 92% center;
   }
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .tc-service-art img {
       transition: transform var(--tc-slow) var(--tc-ease);
     }
-    .tc-service:is(:hover, :focus-within) .tc-service-art img {
+    .tc-service:hover .tc-service-art img {
       transform: scale(1.025);
     }
   }

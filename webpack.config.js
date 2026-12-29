@@ -145,7 +145,24 @@ if (Encore.isDevServer()) {
         ...config.devServer,
         host: process.env.DEV_BIND || '127.0.0.1',
         allowedHosts: process.env.DEV_HOST ? [process.env.DEV_HOST] : 'auto',
-        client: { ...config.devServer.client, webSocketURL: 'auto://0.0.0.0:0/ws' },
+        client: {
+            ...config.devServer.client,
+            webSocketURL: 'auto://0.0.0.0:0/ws',
+            ...(theme === 'tokocece' && {
+                overlay: {
+                    errors: true,
+                    warnings: true,
+                    // Firefox iOS injects reader scripts into the page before its bridge is ready.
+                    // Webpack serializes this predicate into the browser, so keep it self-contained.
+                    runtimeErrors: error => {
+                        const message = String(error?.message || error).trim();
+                        const missingBridge = /^(?:Uncaught\s+)?(?:ReferenceError:\s*)?(?:can['’]t (?:find )?variable:\s*__firefox__|__firefox__ is not defined)$/i;
+                        const bridgeAccess = /evaluating ['"]window\.__firefox__(?:\.|\[|['"])/i;
+                        return !missingBridge.test(message) && !bridgeAccess.test(message);
+                    }
+                }
+            })
+        },
         headers: { 'Cache-Control': 'no-store' },
         static: { directory: output, watch: false },
         // Webpack already watches bundled sources. Watch preview pages separately.

@@ -1,4 +1,17 @@
 @layer components {
+  :root,
+  [data-theme="light"] {
+    --tc-menu-art: url("../../images/brand/menu-scenes.webp");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --tc-menu-art: url("../../images/brand/menu-scenes-night.webp");
+    }
+  }
+  [data-theme="dark"] {
+    --tc-menu-art: url("../../images/brand/menu-scenes-night.webp");
+  }
+
   .tc-mega-panel[hidden] {
     display: none;
   }
@@ -12,7 +25,7 @@
       border: 0;
       background: transparent;
       color: inherit;
-      font: 700 var(--tc-small)/1.3 var(--tc-font-title);
+      font: 600 var(--tc-small)/1.3 var(--tc-font);
       cursor: pointer;
       border-radius: 0;
       box-shadow: inset 0 -0.125rem transparent;
@@ -84,7 +97,7 @@
     }
 
     .tc-mega-top small {
-      font: 800 var(--tc-small)/1.4 var(--tc-font-title);
+      font: 700 var(--tc-text-xs)/1.4 var(--tc-font);
       color: var(--tc-positive);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -128,10 +141,21 @@
         transform var(--tc-fast) var(--tc-ease);
     }
 
-    .tc-mega-columns li:hover {
-      background: var(--tc-soft);
-      color: var(--tc-ink);
-      transform: translateX(0.125rem);
+    @media (hover: hover) {
+      .tc-mega-columns li:hover {
+        background: var(--tc-soft);
+        color: var(--tc-ink);
+        transform: translateX(0.125rem);
+      }
+    }
+
+    .tc-mega-columns li a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tc-mega-columns li a:hover {
+      color: var(--tc-info);
     }
 
     /* Each third of the artwork is one square scene. */
@@ -143,19 +167,31 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-radius: var(--tc-radius-xl);
+      border-radius: var(--tc-radius-lg);
       background:
-        linear-gradient(transparent 73%, rgb(9 23 45 / 88%)),
-        url("../../images/brand/menu-scenes.webp") var(--tc-scene) center / 300% 100% no-repeat,
+        linear-gradient(
+          to bottom,
+          light-dark(transparent, var(--tc-scene-scrim-soft)) 0%,
+          transparent 36%,
+          transparent 70%,
+          var(--tc-scene-scrim) 100%
+        ),
+        var(--tc-menu-art) var(--tc-scene) center / 300% 100% no-repeat,
         var(--tc-scene-fill);
-      color: var(--tc-primary);
+      color: light-dark(var(--tc-primary), var(--tc-on-cta));
       transition:
         transform var(--tc-normal) var(--tc-ease),
         box-shadow var(--tc-normal) var(--tc-ease);
     }
 
-    .tc-mega-feature:is(:hover, :focus-within) {
-      transform: translateY(-0.125rem);
+    @media (hover: hover) {
+      .tc-mega-feature:hover {
+        transform: translateY(-0.125rem);
+        box-shadow: var(--tc-shadow-lg);
+      }
+    }
+
+    .tc-mega-feature:focus-within {
       box-shadow: var(--tc-shadow-lg);
     }
 
@@ -169,14 +205,14 @@
 
     .tc-mega-feature h3 {
       padding: var(--tc-space-12) var(--tc-space-14) 0;
-      font: 800 var(--tc-body)/1.15 var(--tc-font-title);
+      font: 700 var(--tc-body)/1.2 var(--tc-font-title);
       text-wrap: balance;
     }
 
     .tc-mega-feature a {
       padding: var(--tc-space-12) var(--tc-space-14);
-      color: white;
-      font: 800 var(--tc-small)/1.3 var(--tc-font-title);
+      color: var(--tc-on-cta);
+      font: 700 var(--tc-small)/1.3 var(--tc-font);
       text-decoration: none;
     }
 
@@ -184,11 +220,11 @@
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: var(--tc-radius-xl);
+      border-radius: inherit;
     }
 
     .tc-mega-feature a:hover {
-      color: var(--tc-info);
+      color: color-mix(in srgb, var(--tc-coral) 35%, var(--tc-on-cta));
     }
 
     .tc-mega-feature a:focus-visible::after {

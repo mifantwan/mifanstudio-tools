@@ -43,7 +43,25 @@ export default function initMegaMenus(root = document) {
     };
 
     const onKeydown = event => {
-      if (event.key === 'Escape') closeMenu(true);
+      if (event.defaultPrevented || doc.querySelector('dialog[open]')) return;
+      if (event.key === 'Escape') {
+        closeMenu(true);
+        return;
+      }
+      if (
+        (event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
+        event.target?.classList?.contains('tc-mega-trigger')
+      ) {
+        const triggers = [...menu.querySelectorAll('.tc-mega-trigger')];
+        const index = triggers.indexOf(event.target);
+        if (index < 0) return;
+        event.preventDefault();
+        const next =
+          triggers[
+            (index + (event.key === 'ArrowRight' ? 1 : -1) + triggers.length) % triggers.length
+          ];
+        next.focus();
+      }
     };
 
     const onOutside = event => {

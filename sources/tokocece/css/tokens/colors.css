@@ -3,6 +3,7 @@
     /* Original logo colors */
     --tc-brand-navy: #01295d;
     --tc-brand-coral: #fe533f;
+    --tc-brand-shadow: #ff8c32;
 
     /* Interface colors */
     --tc-primary: #23395b;
@@ -10,11 +11,15 @@
     --tc-cta: #cb402d;
     --tc-on-cta: #fff;
     --tc-teal: #317873;
-    --tc-scene-fill: #e2f6e6;
+    --tc-scene-fill: light-dark(#e2f6e6, #142238);
 
-    /* Translucent fills on dark brand surfaces. */
+    /* Translucent fills and copy on dark brand surfaces. */
     --tc-on-dark-fill: rgb(255 255 255 / 14%);
     --tc-on-dark-fill-strong: rgb(255 255 255 / 24%);
+    --tc-on-dark-line: rgb(255 255 255 / 18%);
+    --tc-on-dark-muted: rgb(255 255 255 / 84%);
+    --tc-scene-scrim: rgb(9 21 42 / 94%);
+    --tc-scene-scrim-soft: rgb(9 21 42 / 62%);
 
     color-scheme: light dark;
   }

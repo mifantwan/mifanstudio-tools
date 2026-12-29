@@ -33,12 +33,13 @@ export function previewIndex(directory, domain) {
                 for (const entry of compilation.entrypoints.values()) {
                     for (const file of entry.getFiles()) files.add(file);
                 }
-                const tags = [];
+                const styles = [];
+                const scripts = [];
                 for (const file of files) {
-                    if (file.endsWith('.css')) tags.push(`<link rel="stylesheet" href="assets/${file}">`);
-                    if (file.endsWith('.js')) tags.push(`<script defer src="assets/${file}"></script>`);
+                    if (file.endsWith('.css')) styles.push(`<link rel="stylesheet" href="assets/${file}">`);
+                    if (file.endsWith('.js')) scripts.push(`<script defer src="assets/${file}"></script>`);
                 }
-                const next = [html.slice(0, from + start.length), ...tags, html.slice(to)].join('\n    ');
+                const next = [html.slice(0, from + start.length), ...styles, ...scripts, html.slice(to)].join('\n    ');
                 if (next !== previous) {
                     fs.mkdirSync(directory, { recursive: true });
                     fs.writeFileSync(index, next);

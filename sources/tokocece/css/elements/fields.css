@@ -40,15 +40,19 @@
   }
   :is(input, textarea, select)[aria-invalid="true"] {
     border-color: var(--tc-danger);
-    background-color: var(--tc-danger-bg);
+    background-color: var(--tc-field-fill);
   }
   :is(input, textarea, select)[aria-invalid="true"]:focus {
     border-color: var(--tc-danger);
     box-shadow: var(--tc-field-ring-danger);
   }
-  :is(input, textarea, select):disabled {
+  :is(input:not([type="button"], [type="submit"], [type="reset"]), textarea, select):disabled {
     color: var(--tc-muted);
     cursor: not-allowed;
+  }
+  input:is([type="button"], [type="submit"], [type="reset"]):disabled {
+    opacity: 0.55;
+    cursor: default;
   }
   :is(input[type="checkbox"], input[type="radio"]) {
     flex: none;

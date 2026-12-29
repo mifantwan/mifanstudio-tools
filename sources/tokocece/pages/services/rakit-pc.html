@@ -1,17 +1,17 @@
-<form class="tc-pc" method="dialog" data-service="rakit-pc" aria-labelledby="request-heading">
+<form class="tc-pc" data-service="rakit-pc" data-assembly-fee="{{assemblyFee}}" aria-labelledby="request-heading">
   <header class="tc-pc-banner">
     <div><h1 id="request-heading">Rakit PC</h1>
-      <p>Mulai dari contoh rakitan atau pilih komponen sendiri. Lihat perubahan harga dan daya sebelum memesan.</p>
+      <p>Mulai dari contoh rakitan atau pilih komponen sendiri. Harga contoh dan estimasi sudah termasuk jasa rakit {{assemblyPrice}} per PC.</p>
       <a href="#tc-pc-process">Cara pemesanan ↓</a>
     </div>
-    <img src="../../assets/images/brand/pc-workshop.webp" alt="">
+    {{workshop}}
   </header>
   <div class="tc-pc-main">
     <div data-overview>
       <div class="tc-pc-line"><h2>Mulai dari contoh rakitan</h2><button type="button" data-clear disabled>Mulai ulang</button></div>
       {{components}}
       <details class="tc-pc-panel tc-pc-extra">
-        <summary>Sistem operasi, monitor & aksesori <small>Opsional</small></summary>
+        <summary>Sistem operasi, monitor &amp; aksesori <small>Opsional</small></summary>
         <fieldset class="tc-pc-options">
           <legend>Sistem operasi</legend>
           <div class="tc-pc-option-track tc-pc-os-track">
@@ -43,7 +43,7 @@
             {{monitors}}
           </div>
         </fieldset>
-        <label><input type="checkbox" name="Wi-Fi & Bluetooth" value="350000"> Wi-Fi & Bluetooth · Rp 350.000</label>
+        <label><input type="checkbox" name="Wi-Fi &amp; Bluetooth" value="350000"> Wi-Fi &amp; Bluetooth · Rp 350.000</label>
         <label><input type="checkbox" name="Fan hub" value="180000"> Fan hub · Rp 180.000</label>
         <label><input type="checkbox" name="RGB hub" value="260000"> RGB hub · Rp 260.000</label>
       </details>
@@ -54,11 +54,10 @@
       <h2 tabindex="-1" data-heading></h2>
       <p data-guidance></p>
       <div class="tc-pc-tools">
-        <label><span data-label></span><input type="search" autocomplete="off" placeholder="Cari komponen"></label>
-        <label>Harga maksimum<span class="tc-currency"><span>Rp</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="Bebas" data-amount data-limit maxlength="19" data-error="error-limit" aria-describedby="error-limit"></span></label>
+        <label><span data-label>Cari komponen</span><input type="search" autocomplete="off" placeholder="Cari komponen"></label>
+        <label><span id="tc-limit-label">Harga maksimum</span><span class="tc-currency"><span>Rp</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="Bebas" data-amount data-limit aria-labelledby="tc-limit-label" maxlength="19" data-error="error-limit" aria-describedby="error-limit"></span><span class="tc-field-error" id="error-limit" aria-live="polite"></span></label>
         <label>Urutkan harga<select class="tc-select"><option value="1">Termurah</option><option value="-1">Termahal</option></select></label>
       </div>
-      <span class="tc-field-error" id="error-limit" aria-live="polite"></span>
       <div class="tc-pc-line"><small data-results role="status"></small><button type="button" data-reset-filter>Hapus filter</button></div>
       <div data-list></div>
       <p hidden data-empty>Tidak ada hasil. Coba kata lain atau naikkan batas harga.</p>
@@ -69,23 +68,25 @@
     <div class="tc-pc-breakdown">
       <div class="tc-pc-line">Komponen<b data-subtotal></b></div>
       <div class="tc-pc-line">Tambahan<b data-extras></b></div>
+      <div class="tc-pc-line">Jasa rakit<b>{{assemblyPrice}}</b></div>
       <div class="tc-pc-line">Estimasi daya<b data-power></b></div>
+      <p class="tc-pc-warning" data-power-warning role="alert" hidden></p>
       <progress aria-label="Komponen utama" max="7" value="0"></progress>
       <strong data-status></strong>
       <small data-missing></small>
     </div>
     <button type="button" class="tc-button" data-next-part></button>
     <button type="submit" class="tc-button tc-button--primary" hidden>Ke keranjang →</button>
-    <small>Tim kami akan mengonfirmasi kecocokan, stok, dan harga akhir sebelum perakitan.</small>
+    <small>Estimasi prapesan 2–3 minggu. Tim mulai merakit setelah stok, harga akhir, dan pembayaran terkonfirmasi.</small>
   </aside>
 </form>
 <section id="tc-pc-process" class="tc-pc-process" aria-labelledby="tc-pc-process-title">
   <h2 id="tc-pc-process-title">Setelah kamu membuat pesanan</h2>
   <div class="tc-pc-trust tc-service-slides" role="region" tabindex="0" aria-labelledby="tc-pc-process-title">
     <div><img src="../../assets/images/icons/document.svg" alt=""><strong>Konfirmasi sebelum dirakit</strong>
-      <p>Tim memeriksa kecocokan dan stok. Kamu bisa meninjau harga akhir sebelum menyetujui rakitan.</p></div>
-    <div><img src="../../assets/images/icons/chip.svg" alt=""><strong>Perakitan & pengujian</strong>
-      <p>Estimasi pre-order 2–3 minggu. PC diuji minimal 2 jam sebelum dikirim.</p></div>
+      <p>Tim memeriksa kecocokan dan stok. Periksa harga akhir dan lunasi pesanan sebelum PC dirakit.</p></div>
+    <div><img src="../../assets/images/icons/chip.svg" alt=""><strong>Perakitan &amp; pengujian</strong>
+      <p>Estimasi prapesan 2–3 minggu. PC diuji minimal 2 jam sebelum dikirim.</p></div>
     <div><img src="../../assets/images/icons/shield.svg" alt=""><strong>Bantuan klaim garansi</strong>
       <p>Simpan bukti pesanan. Tim kami membantu pengajuan klaim sesuai ketentuan distributor komponen.</p></div>
   </div>

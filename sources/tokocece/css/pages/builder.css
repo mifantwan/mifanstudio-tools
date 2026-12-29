@@ -6,9 +6,6 @@
     gap: var(--tc-lg);
     margin: var(--tc-md) 0 var(--tc-xl);
   }
-  .tc-pc [hidden] {
-    display: none !important;
-  }
   .tc-pc small {
     display: block;
     color: var(--tc-muted);
@@ -82,7 +79,7 @@
     display: block;
     width: 3rem;
     aspect-ratio: 1;
-    border-radius: var(--tc-radius-sm);
+    border-radius: var(--tc-radius);
     background: var(--tc-neutral-bg);
     border: 0.0625rem solid var(--tc-line);
   }
@@ -90,7 +87,7 @@
   .tc-pc-presets button[data-build] {
     background: var(--tc-surface);
     border: 0.0625rem solid var(--tc-line);
-    border-radius: var(--tc-radius);
+    border-radius: var(--tc-radius-xl);
     padding: var(--tc-md);
   }
   .tc-pc-line,
@@ -114,7 +111,7 @@
     cursor: default;
   }
   .tc-pc-presets,
-  [data-tabs] {
+  .tc-pc [data-tabs] {
     display: flex;
     gap: var(--tc-space-12);
     margin: var(--tc-space-12) 0 var(--tc-md);
@@ -140,14 +137,16 @@
   }
   .tc-pc-presets b {
     display: block;
+    font: 700 var(--tc-small)/1.3 var(--tc-font-title);
+    font-variant-numeric: tabular-nums;
     color: var(--tc-accent-text);
     margin-top: var(--tc-space-10);
   }
   .tc-pc-presets button::after {
     content: "+";
     position: absolute;
-    right: 0.875rem;
-    top: 0.875rem;
+    right: var(--tc-space-14);
+    top: var(--tc-space-14);
     text-align: center;
     background: var(--tc-info-bg);
     color: var(--tc-action);
@@ -167,16 +166,17 @@
     background: var(--tc-info-bg);
   }
   .tc-pc-presets button:focus-visible,
-  [data-tabs] button:focus-visible {
+  .tc-pc [data-tabs] button:focus-visible {
     outline-offset: -0.1875rem;
   }
   .tc-pc-panel > .tc-pc-line {
     min-height: 2.5rem;
     padding-bottom: var(--tc-space-10);
   }
-  main [data-count] {
+  .tc-pc [data-count] {
     color: var(--tc-muted);
     font-size: var(--tc-text-caption);
+    font-variant-numeric: tabular-nums;
   }
   .tc-pc-row,
   .tc-pc button[data-model] {
@@ -201,7 +201,7 @@
     color: var(--tc-action);
     font-weight: 600;
     padding: var(--tc-sm) var(--tc-space-14);
-    border-radius: var(--tc-radius-sm);
+    border-radius: var(--tc-radius);
   }
   .tc-pc button[data-remove] {
     font-size: var(--tc-text-xl);
@@ -226,19 +226,23 @@
   }
   .tc-pc-summary {
     position: sticky;
-    top: calc(var(--tc-header-height, 5rem) + var(--tc-md));
+    top: calc(var(--tc-sticky-top) + var(--tc-md));
     padding: var(--tc-lg);
   }
-  [data-mobile-power] {
+  .tc-pc [data-mobile-power] {
     display: none;
+  }
+  .tc-pc :is([data-power], [data-mobile-power]) {
+    font-family: var(--tc-font-mono);
+    font-variant-numeric: tabular-nums;
   }
   .tc-pc-total {
     color: var(--tc-muted);
   }
   .tc-pc-total output {
     display: block;
-    font-size: var(--tc-text-3xl);
-    font-weight: 700;
+    font: 700 var(--tc-text-3xl)/1.2 var(--tc-font-title);
+    font-variant-numeric: tabular-nums;
     color: var(--tc-action);
   }
   .tc-pc-breakdown {
@@ -249,11 +253,29 @@
   .tc-pc-breakdown .tc-pc-line {
     margin-top: var(--tc-space-10);
   }
+  .tc-pc-breakdown b,
+  .tc-pc-row b,
+  .tc-pc [data-model] b {
+    font-family: var(--tc-font-title);
+    font-variant-numeric: tabular-nums;
+  }
+  .tc-pc-warning {
+    margin: var(--tc-sm) 0 0;
+    padding: var(--tc-sm) var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    background: var(--tc-warning-bg);
+    border: 0.0625rem solid var(--tc-warning-border);
+    color: var(--tc-warning);
+    font-size: var(--tc-text-caption);
+    line-height: 1.45;
+  }
   .tc-pc-breakdown progress {
     display: block;
     width: 100%;
     height: 0.5rem;
     margin: var(--tc-space-20) 0 var(--tc-space-12);
+    border-radius: var(--tc-radius-pill);
+    overflow: hidden;
     accent-color: var(--tc-positive);
   }
   .tc-pc-breakdown small {
@@ -342,10 +364,13 @@
     outline: 0.125rem solid var(--tc-info);
     outline-offset: -0.1875rem;
   }
+  .tc-pc-option-track input:focus-visible {
+    outline: none;
+  }
   .tc-pc [data-tabs] button {
     background: var(--tc-soft);
     padding: var(--tc-space-10) var(--tc-space-14);
-    border-radius: var(--tc-radius-3xl);
+    border-radius: var(--tc-radius-pill);
     flex: none;
     scroll-snap-align: start;
   }
@@ -354,6 +379,9 @@
     align-items: end;
     grid-template-columns: 1.6fr 1fr minmax(9rem, auto);
     margin: var(--tc-md) 0 var(--tc-sm);
+  }
+  .tc-pc-tools:has([aria-invalid="true"]) {
+    align-items: start;
   }
   .tc-pc-tools label {
     display: grid;
@@ -373,24 +401,24 @@
     color: var(--tc-accent-text);
     font-weight: 600;
   }
-  [data-guidance],
+  .tc-pc [data-guidance],
   .tc-pc-trust p {
     margin: var(--tc-space-6) 0 0;
     line-height: 1.5;
     color: var(--tc-muted);
   }
   .tc-pc-process {
-    scroll-margin-top: calc(var(--tc-header-height) + var(--tc-md));
+    scroll-margin-top: calc(var(--tc-sticky-top) + var(--tc-md));
     margin-bottom: var(--tc-xl);
   }
   .tc-pc-trust {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--tc-lg);
-    background: var(--tc-info-bg);
-    padding: var(--tc-lg);
-    border-radius: var(--tc-radius-2xl);
+
     margin-top: var(--tc-md);
+    border-top: 0.0625rem solid var(--tc-line);
+    padding-block: var(--tc-md);
   }
   .tc-pc-trust img {
     display: inline-block;
@@ -401,7 +429,7 @@
   .tc-pc-trust p {
     color: var(--tc-ink);
   }
-  @media (min-width: 58.8125rem) and (max-width: 68rem), (max-width: 40rem) {
+  @media (min-width: 58.8125rem) and (max-width: 72rem), (max-width: 40rem) {
     .tc-pc-tools {
       grid-template-columns: minmax(0, 1fr) minmax(8.75rem, 0.85fr);
     }
@@ -430,7 +458,7 @@
       gap: var(--tc-space-6);
     }
     .tc-pc:not(.is-picking) .tc-pc-summary :is(.tc-pc-breakdown, small),
-    .is-picking .tc-pc-summary button {
+    .tc-pc.is-picking .tc-pc-summary button {
       display: none;
     }
     .tc-pc-summary button {
@@ -484,7 +512,7 @@
       font-size: var(--tc-text-sm);
     }
     .tc-pc-row b,
-    [data-model] b {
+    .tc-pc [data-model] b {
       grid-column: 2;
       font-size: var(--tc-text-caption);
     }
@@ -497,8 +525,14 @@
       grid-row: 1/3;
       width: 2.5rem;
     }
+    .tc-pc-tools:has([aria-invalid="true"]) {
+      align-items: start;
+    }
     .tc-pc-tools label {
       font-size: var(--tc-text-caption);
     }
+  }
+  .tc-pc :is([hidden], button[data-model][hidden], .tc-button[hidden]) {
+    display: none;
   }
 }

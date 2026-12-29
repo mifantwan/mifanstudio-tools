@@ -1,5 +1,10 @@
-import { reviewContent } from './render-reviews.mjs';
+import { savedPrompt } from './accounts/invitation.mjs';
+import { relatedProducts } from './ssr/product-extras.mjs';
+import { categoryComments } from './ssr/product-fixtures.mjs';
 import { productInfo } from './product-info.mjs';
+import { reviewContent } from './render-reviews.mjs';
+import { statusTone } from './ssr/catalog-data.mjs';
+import { escapeHtml, formatRupiah, renderBreadcrumbs, slugify } from './ssr/format.mjs';
 
 const photos = [1, 2, 3, 4, 5];
 // Product finishes and their swatch colors. Replace with CMS variant data.
@@ -8,7 +13,6 @@ const finishes = [
   ['Silver', '#dedfe1'],
   ['Gold', '#e6c5ae'],
 ];
-const slug = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export function linkCards(html, prefix) {
   return html.replace(
@@ -16,7 +20,26 @@ export function linkCards(html, prefix) {
     (match, tag, body) => {
       const title = body.match(/<h[34]>(.*?)<\/h[34]>/)?.[1];
       if (!title) return match;
-      const link = `<a class="tc-product-link" href="${prefix}product.html?produk=${slug(title)}" aria-label="Lihat ${title}"></a>`;
+      const itemSlug = slugify(title);
+      const safeTitle = escapeHtml(title);
+      const link = `<a class="tc-product-link" href="${prefix}products/${itemSlug}.html" aria-label="Lihat ${safeTitle}"></a>`;
+      if (tag.startsWith('<article')) {
+        const buttons = ['favorite', 'compare']
+          .map(
+            key =>
+              `<button type="button" data-list-action="${key}" data-item="${itemSlug}" aria-pressed="false" aria-label="${key === 'favorite' ? 'Favorit' : 'Bandingkan'} · ${safeTitle}"></button>`,
+          )
+          .join('');
+        body = body
+          .replace(
+            /<div class="placeholder"[^>]*>.*?<\/div>/,
+            `<div class="placeholder"><span class="tc-card-tools">${buttons}</span></div>`,
+          )
+          .replace(/<span class="status"[^>]*>(.*?)<\/span>/, (_, label) => {
+            const tone = statusTone(label.trim());
+            return `<span class="status"${tone ? ` data-status="${tone}"` : ''}>${label}</span>`;
+          });
+      }
       return tag + body.replace(/<a class="tc-product-link".*?<\/a>/g, '') + link;
     },
   );
@@ -26,29 +49,54 @@ function gallery(large) {
   const slides = photos.map(n =>
     large
       ? `<div role="img" aria-label="Foto ${n}">0${n}</div>`
-      : `<button aria-haspopup="dialog" aria-controls="photo-popup" aria-label="Perbesar foto ${n}">0${n}</button>`,
+      : `<button type="button" aria-haspopup="dialog" aria-controls="photo-popup" aria-label="Perbesar foto ${n}">0${n}</button>`,
   );
   return `<div class="tc-gallery">
     <div class="tc-stage">
       <div class="tc-slides">${slides.join('')}</div>
-      <button data-step="-1" aria-label="Foto sebelumnya">‹</button>
-      <button data-step="1" aria-label="Foto berikutnya">›</button>
+      <button type="button" data-step="-1" aria-label="Foto sebelumnya">‹</button>
+      <button type="button" data-step="1" aria-label="Foto berikutnya">›</button>
       <span class="tc-photo-group" data-photo-group></span>
       <output aria-label="Posisi foto">1 / ${photos.length}</output>
     </div>
-    <div class="tc-thumbs">${photos.map(n => `<button data-photo="${n - 1}" aria-label="Lihat foto ${n}" aria-pressed="${n === 1}">0${n}</button>`).join('')}</div>
+    <div class="tc-thumbs">${photos.map(n => `<button type="button" data-photo="${n - 1}" aria-label="Lihat foto ${n}" aria-pressed="${n === 1}">0${n}</button>`).join('')}</div>
   </div>`;
 }
 
 function variant(label, name, choices) {
-  const options = choices.map(([title, amount], i) => {
-    const delta = amount
-      ? (amount > 0 ? '+' : '−') + 'Rp ' + Math.abs(amount).toLocaleString('id-ID')
-      : 'Harga dasar';
-    return `<label><input type="radio" name="options[${name}]" value="${title}" data-extra="${amount}"${i ? '' : ' checked'}>
-      <span>${title}<small>${delta}</small></span></label>`;
+  const options = choices.map(([title, extra], i) => {
+    const delta = extra ? (extra > 0 ? '+' : '−') + formatRupiah(Math.abs(extra)) : 'Harga dasar';
+    return `<label><input type="radio" name="options[${name}]" value="${escapeHtml(title)}" data-extra="${extra}"${i ? '' : ' checked'}>
+      <span>${escapeHtml(title)}<small>${escapeHtml(delta)}</small></span></label>`;
   });
-  return `<fieldset><legend>${label}</legend><div class="tc-option-list">${options.join('')}</div></fieldset>`;
+  return `<fieldset><legend>${escapeHtml(label)}</legend><div class="tc-option-list">${options.join('')}</div></fieldset>`;
+}
+
+function hardwareOptions(slug) {
+  if (slug !== 'macbook-air-m1') return '';
+  return `${variant('RAM', 'ram', [
+    ['8 GB', 0],
+    ['16 GB', 1500000],
+  ])}
+          ${variant('Penyimpanan SSD', 'storage', [
+            ['256 GB', 0],
+            ['512 GB', 1000000],
+            ['1 TB', 2500000],
+            ['2 TB', 4500000],
+          ])}
+          <div class="tc-display-size"><strong>Ukuran layar</strong><span data-display>13,3 inci</span></div>
+          <fieldset><legend>Warna</legend>
+            <div class="tc-option-list tc-finishes">
+              ${finishes
+                .map(
+                  ([color, swatch], i) => `<label>
+                <input type="radio" name="options[color]" value="${escapeHtml(color)}" data-extra="0"${i ? '' : ' checked'}>
+                <span class="tc-swatch" style="--tc-finish:${swatch}" aria-hidden="true"></span>${escapeHtml(color)}
+              </label>`,
+                )
+                .join('')}
+            </div>
+          </fieldset>`;
 }
 
 function sellingPlan() {
@@ -64,132 +112,127 @@ function sellingPlan() {
         <label><input type="radio" name="selling_plan" value="4m">4 bulan</label>
       </div>
       <p data-renewal aria-live="polite"></p>
+      <a href="../pages/support/subscriptions.html">Cara mengatur langganan →</a>
     </fieldset>
   </fieldset>`;
 }
 
-export function productPage(products, categories) {
-  const data = products.map(({ html, category, brand, price }) => {
-    const doc = html.replace(/<a class="tc-product-link".*?<\/a>/, '');
-    const title = doc.match(/<h3>(.*?)<\/h3>/)[1];
-    return {
-      title,
-      slug: slug(title),
-      category,
-      brand,
-      price: Number(price),
-      group: categories.find(([key]) => key === category)[1].replace('&amp;', '&'),
-      badge: doc.match(/class="status">([^<]+)/)[1],
-      spec: doc.match(/<small>(.*?)<\/small>/)[1],
-      old: doc.match(/<s class="tc-old-price"[^>]*>(.*?)<\/s>/)?.[1],
-      rating: doc
-        .match(/<div class="tc-rating">([\s\S]*?)<\/div>/)?.[1]
-        .replace(/<[^>]*>/g, ' ')
-        .trim()
-        .replace(/\s+/g, ' '),
+export function productDetails(products, categories) {
+  return products.map(item => {
+    const group = categories.find(([key]) => key === item.category)[1].replace('&amp;', '&');
+    const base = {
+      title: item.title,
+      slug: item.slug || slugify(item.title),
+      category: item.category,
+      brand: item.brand,
+      price: Number(item.price),
+      group,
+      recurringEligible: item.recurringEligible,
+      badge: item.badge,
+      spec: item.spec,
+      old: item.old,
+      rating: item.rating,
     };
+    return { ...base, ...productInfo(base) };
   });
-  const details = data.map(item => ({ ...item, ...productInfo(item) }));
-  return `<main class="tc-detail tc-container">
-    <script type="application/json" data-products>${JSON.stringify(details).replaceAll('<', '\\u003c')}</script>
-    <nav class="tc-crumbs" aria-label="Lokasi"><a href="index.html">Beranda</a> / <a href="collection/index.html">Katalog</a> / <a data-group></a></nav>
+}
+
+export function productPage(initial, products, aliases = []) {
+  const { slug, title, category, brand, price, spec } = initial;
+  const config = { slug, title, category, brand, price, spec };
+  if (aliases.length) config.aliases = aliases;
+  const specs = Object.entries(initial.specs)
+    .filter(([, value]) => value)
+    .map(([key, value]) => `<dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd>`)
+    .join('');
+  const picks = relatedProducts(initial, products)
+    .map(p => p.html)
+    .join('');
+  return `<main id="main-content" class="tc-detail tc-container">
+    <script type="application/json" data-product-config>${JSON.stringify(config).replaceAll('<', '\\u003c')}</script>
+    ${renderBreadcrumbs([
+      ['Beranda', '../pages/index.html'],
+      ['Katalog', '../pages/collection/index.html'],
+      [initial.group, '../pages/collection/category/' + category + '.html', 'data-group'],
+      [initial.title, '', 'data-title'],
+    ])}
     <div class="tc-detail-grid">
       <section aria-label="Galeri produk">
         ${gallery(false)}
         <dialog id="photo-popup" class="tc-photo-popup" aria-label="Perbesar foto produk">
-          <div class="tc-dialog-top"><strong data-title></strong><button data-dialog-close aria-label="Tutup foto"></button></div>
+          <div class="tc-dialog-top"><strong data-title>${escapeHtml(initial.title)}</strong><button type="button" class="tc-close" data-dialog-close aria-label="Tutup foto">×</button></div>
           ${gallery(true)}
         </dialog>
       </section>
       <form class="tc-buy">
-        <div class="tc-tags"><span data-brand></span><span data-badge></span></div>
-        <h1 data-title></h1>
-        <div class="tc-meta"><span data-spec></span><span class="tc-rating"><img src="../../assets/images/icons/star.svg" alt="Rating"><b data-rating></b></span></div>
-        <div class="tc-detail-price"><strong data-price></strong> <s data-old></s></div>
-        <template data-hardware="macbook-air-m1">
-          ${variant('RAM', 'ram', [
-            ['8 GB', 0],
-            ['16 GB', 1500000],
-          ])}
-          ${variant('Penyimpanan SSD', 'storage', [
-            ['256 GB', 0],
-            ['512 GB', 1000000],
-            ['1 TB', 2500000],
-            ['2 TB', 4500000],
-          ])}
-          <div class="tc-display-size"><strong>Ukuran layar</strong><span data-display>13,3 inci</span></div>
-          <fieldset><legend>Warna</legend>
-            <div class="tc-option-list tc-finishes">
-              ${finishes
-                .map(
-                  ([color, swatch], i) => `<label>
-                <input type="radio" name="options[color]" value="${color}" data-extra="0"${i ? '' : ' checked'}>
-                <span class="tc-swatch" style="--tc-finish:${swatch}" aria-hidden="true"></span>${color}
-              </label>`,
-                )
-                .join('')}
-            </div>
-          </fieldset>
-        </template>
-        <div class="tc-variants">
+        <div class="tc-tags"><span data-brand>${escapeHtml(initial.brand)}</span><span data-badge>${escapeHtml(initial.badge)}</span></div>
+        <h1 data-title>${escapeHtml(initial.title)}</h1>
+        <div class="tc-shop-actions" role="group" aria-label="Pilihan produk"><button type="button" data-list-action="favorite" data-list-text data-item="${slug}">Simpan ke favorit</button><button type="button" data-list-action="compare" data-list-text data-item="${slug}">Bandingkan</button></div>
+        ${savedPrompt()}
+        <div class="tc-meta"><span data-spec>${escapeHtml(initial.spec)}</span><span class="tc-rating"${initial.rating ? '' : ' hidden'}><img src="../../assets/images/icons/star.svg" alt="Nilai"><b data-rating>${escapeHtml(initial.rating || '')}</b></span></div>
+        <div class="tc-detail-price"><strong data-price>${escapeHtml(formatRupiah(initial.price))}</strong> <s data-old>${escapeHtml(initial.old || '')}</s></div>
+        <p class="tc-buy-trust"><span>Unit diperiksa sebelum kirim ·</span> <a href="../pages/support/warranty.html">Cek ketentuan garansi 7 hari →</a></p>
+        <div class="tc-variants">${hardwareOptions(slug)}
           ${variant('Kondisi', 'condition', [
             ['Standar', 0],
             ['Open box', -25000],
             ['Rekondisi', -50000],
           ])}
-          ${variant('Paket aksesori', 'accessories', [
-            ['Unit saja', 0],
-            ['Kit pembersih', 35000],
-            ['Pelindung', 50000],
-            ['Paket lengkap', 85000],
-          ])}
-          ${variant('Garansi tambahan', 'warranty', [
-            ['Tanpa tambahan', 0],
-            ['3 bulan', 45000],
-            ['6 bulan', 80000],
-            ['12 bulan', 125000],
-          ])}
-          ${variant('Kemasan', 'packaging', [
-            ['Reguler', 0],
-            ['Bubble wrap', 10000],
-            ['Peti kayu', 50000],
-          ])}
+          <details class="tc-buy-extras">
+            <summary><span>Tambahan opsional (aksesori, garansi, kemasan)</span><small data-extras-summary>Standar (+Rp 0)</small></summary>
+            ${variant('Paket aksesori', 'accessories', [
+              ['Unit saja', 0],
+              ['Kit pembersih', 35000],
+              ['Pelindung', 50000],
+              ['Paket lengkap', 85000],
+            ])}
+            ${variant('Garansi tambahan', 'warranty', [
+              ['Tanpa tambahan', 0],
+              ['3 bulan', 45000],
+              ['6 bulan', 80000],
+              ['12 bulan', 125000],
+            ])}
+            ${variant('Kemasan', 'packaging', [
+              ['Reguler', 0],
+              ['Bubble wrap', 10000],
+              ['Peti kayu', 50000],
+            ])}
+          </details>
         </div>
-        ${sellingPlan()}
+${initial.recurringEligible ? '        ' + sellingPlan() : ''}
         <div class="tc-order-row">
           <div class="tc-quantity"><button type="button" data-delta="-1" aria-label="Kurangi jumlah">−</button><output aria-label="Jumlah">1</output><button type="button" data-delta="1" aria-label="Tambah jumlah">+</button></div>
-          <div><small data-period></small><strong aria-live="polite" data-total></strong></div>
+          <div><small data-period>Total</small><strong aria-live="polite" data-total>${escapeHtml(formatRupiah(initial.price))}</strong></div>
         </div>
         <div class="tc-detail-actions">
-          <button type="button" class="tc-button tc-button--outline" disabled><img class="tc-icon" src="../../assets/images/icons/chat.svg" alt="Chat"></button>
+          <a class="tc-button tc-button--outline" href="../pages/support/contact.html" aria-label="Tanya tim tentang produk ini"><img class="tc-icon" src="../../assets/images/icons/chat.svg" alt=""><span>Tanya</span></a>
           <button type="button" class="tc-button tc-button--outline" data-add-product>+ Keranjang</button>
-          <button type="button" class="tc-button tc-button--primary" data-add-product>Beli sekarang</button>
+          <button type="button" class="tc-button tc-button--primary" data-buy-now>Beli sekarang</button>
         </div>
       </form>
     </div>
     <div class="tc-product-overview">
       <section aria-labelledby="description-title">
         <h2 id="description-title">Deskripsi produk</h2>
-        <p data-description></p>
+        <p data-description>${escapeHtml(initial.description)}</p>
       </section>
       <section aria-labelledby="specs-title">
         <h2 id="specs-title">Spesifikasi perangkat</h2>
-        <dl data-specs></dl>
+        <dl data-specs>${specs}</dl>
       </section>
     </div>
     <section class="tc-reviews tc-related" aria-labelledby="related-title">
       <div class="tc-reviews-head">
         <div class="tc-reviews-title"><h2 id="related-title">Rekomendasi produk</h2></div>
-        <a class="tc-reviews-all" href="collection/index.html">Lihat semua <img class="tc-icon" src="../../assets/images/icons/arrow.svg" alt=""></a>
+        <a class="tc-reviews-all" href="../pages/collection/index.html">Lihat semua <img class="tc-icon" src="../../assets/images/icons/arrow.svg" alt=""></a>
       </div>
-      <template data-card-library>${products.map(product => product.html).join('')}</template>
-      <div class="tc-product-grid" data-picks tabindex="0" role="region" aria-labelledby="related-title"></div>
+      <div class="tc-product-grid" data-picks tabindex="0" role="region" aria-labelledby="related-title">${picks}</div>
     </section>
     <section class="tc-reviews" id="ulasan" data-product-reviews aria-labelledby="reviews-title">
-      ${reviewContent('../../assets/', { product: true })}
+      ${reviewContent('../../assets/', { product: initial, comment: categoryComments[category] })}
     </section>
     <aside class="tc-buy-bar" aria-label="Ringkasan pembelian" inert>
-      <div class="tc-bar-product"><strong data-title></strong><span data-summary></span></div>
+      <div class="tc-bar-product"><strong data-title>${escapeHtml(title)}</strong><span data-summary></span></div>
       <div class="tc-bar-price"><strong data-bar-total></strong><span data-bar-plan></span></div>
       <button type="button" class="tc-button tc-button--primary" data-edit>Ubah pilihan</button>
     </aside>

@@ -1,0 +1,43 @@
+@layer components {
+  .tc-line-summary {
+    display: grid;
+    align-items: center;
+    grid-template-columns: var(--tc-control) minmax(0, 1fr);
+    gap: var(--tc-space-12);
+    padding-block: var(--tc-sm);
+  }
+  .tc-line-summary + .tc-line-summary {
+    border-top: 0.0625rem solid var(--tc-line);
+  }
+  .tc-line-summary .tc-item-media {
+    aspect-ratio: 1;
+    width: 100%;
+    height: auto;
+    border-radius: var(--tc-radius);
+  }
+  .tc-line-summary .tc-item-title {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--tc-small);
+    color: var(--tc-action);
+  }
+  .tc-line-summary small {
+    display: block;
+    font-size: var(--tc-text-caption);
+    color: var(--tc-muted);
+    overflow-wrap: anywhere;
+  }
+  .tc-cart-service .tc-cart-image {
+    align-self: start;
+  }
+  .tc-cart-service details {
+    white-space: normal;
+  }
+  .tc-cart-service details small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

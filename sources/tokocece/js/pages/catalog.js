@@ -1,9 +1,13 @@
 import { amount, bindAmounts } from '../components/amount.js';
-import { feedback } from '../components/feedback.js';
+import { feedback, focusInvalid } from '../components/feedback.js';
+
+const mounted = new WeakSet();
 
 export default function initCatalog(root = document) {
   const catalog = root.querySelector('.tc-catalog');
-  if (!catalog) return;
+  if (!catalog || mounted.has(catalog)) return () => {};
+  mounted.add(catalog);
+  const doc = root.ownerDocument || root;
   const find = selector => catalog.querySelector(selector);
   const grid = find('.tc-product-grid');
   const menu = [...catalog.querySelectorAll('[data-category]')];
@@ -15,10 +19,19 @@ export default function initCatalog(root = document) {
       : catalog.dataset.default;
   const active = categories.get(current);
   active.setAttribute('aria-current', 'page');
+  const crumb = find('[data-current-category]');
+  if (crumb && current !== 'all') crumb.textContent = active.textContent.trim();
   const nav = find('.tc-category-list');
   nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-  find('h1').textContent = active.textContent;
-  document.title = active.textContent + ' · Toko Cece';
+  const { view } = catalog.dataset;
+  const heading = find('h1');
+  const baseTitle =
+    view === 'promo'
+      ? 'Promo pilihan'
+      : view === 'search'
+        ? 'Hasil pencarian'
+        : active.textContent.trim();
+  const scoped = view === 'promo' || view === 'search';
 
   const search = find('.tc-catalog-search');
   search.elements.q.value = new URLSearchParams(location.search).get('q') || '';
@@ -109,7 +122,7 @@ export default function initCatalog(root = document) {
         Number.isNaN(high)
           ? 'Masukkan harga dalam angka.'
           : high !== null && low > high
-            ? 'Harga maksimum harus sama atau lebih tinggi dari harga minimum.'
+            ? 'Harga maksimum tidak boleh di bawah minimum.'
             : '',
       ],
     ];
@@ -125,6 +138,24 @@ export default function initCatalog(root = document) {
   for (const input of [minimum, maximum]) on(input, 'blur', () => range(true));
 
   function render() {
+    const query = search.elements.q.value.trim();
+    heading.textContent =
+      baseTitle +
+      (scoped && current !== 'all' ? ' · ' + active.textContent.trim() : '') +
+      (view === 'search' && query ? ' “' + query + '”' : '');
+    doc.title = heading.textContent + ' · Toko Cece';
+    const basePath = location.pathname.split('/').pop() || './';
+    if (scoped)
+      for (const link of menu) {
+        const params = new URLSearchParams();
+        if (link.dataset.category !== 'all') params.set('kategori', link.dataset.category);
+        if (query) params.set('q', query);
+        link.href = basePath + (params.size ? '?' + params : '');
+      }
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    if (url.search !== location.search) history.replaceState(history.state, '', url);
     const { low, high, invalid } = range();
     // Keep search and other filters responsive while a price is being corrected.
     const data = new FormData(filters);
@@ -191,8 +222,7 @@ export default function initCatalog(root = document) {
     event.preventDefault();
     const { invalid } = range(true);
     if (invalid) {
-      invalid.closest('details').open = true;
-      invalid.focus();
+      focusInvalid(invalid);
       return;
     }
     render();
@@ -213,5 +243,6 @@ export default function initCatalog(root = document) {
     more.hidden = true;
     status.textContent = original.length + ' produk';
     grid.replaceChildren(...original);
+    mounted.delete(catalog);
   };
 }

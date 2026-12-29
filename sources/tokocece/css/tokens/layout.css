@@ -23,6 +23,8 @@
     --tc-control: 2.75rem;
     --tc-drawer-width: min(100%, 30rem);
     --tc-header-height: 3.625rem;
+    --tc-crumbs-height: 2.75rem;
+    --tc-sticky-top: var(--tc-header-height);
     --tc-scroll-size: var(--tc-sm);
     --tc-nav-padding: var(--tc-sm);
     --tc-gap: clamp(0.625rem, 1vw, 1.125rem);

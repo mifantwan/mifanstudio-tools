@@ -1,3 +1,6 @@
+import { requestFees, videoFee } from './fees.mjs';
+import { assemblyFee } from './parts.mjs';
+import { formatRupiah } from '../ssr/format.mjs';
 export const services = [
   {
     id: 'titip-cari',
@@ -6,11 +9,14 @@ export const services = [
     action: 'Mulai titip cari',
     summary:
       'Belum tahu model yang cocok? Ceritakan kebutuhanmu dan bandingkan pilihan perangkat yang kami carikan.',
-    fact: 'Sesuai anggaranmu',
-    detail: 'Kamu pilih unit sebelum membeli',
+    fact: `Jasa pencarian ${formatRupiah(requestFees['titip-cari'])}`,
+    detail: 'Bayar jasa sebelum pencarian dimulai',
     process: 'Dari pencarian sampai serah terima',
     steps: [
-      ['Tentukan kebutuhan', 'Sebutkan aktivitas, spesifikasi penting, dan batas harga.'],
+      [
+        'Tentukan kebutuhan',
+        'Tentukan kebutuhan dan anggaran perangkat. Bayar jasa di checkout agar tim mulai mencari.',
+      ],
       [
         'Bandingkan pilihan',
         'Tinjau kondisi dan harga perangkat yang ditemukan. Kamu yang memilih unitnya.',
@@ -27,7 +33,7 @@ export const services = [
       ],
       [
         'Apakah anggaran langsung ditagihkan?',
-        'Tidak. Anggaran adalah batas pencarian. Kamu meninjau harga dan kondisi unit sebelum memutuskan untuk membeli.',
+        'Tidak. Kamu hanya membayar jasa pencarian di awal. Harga perangkat dibayar terpisah jika kamu memilih untuk membeli.',
       ],
       [
         'Apa yang dicek pada laptop bekas?',
@@ -41,12 +47,12 @@ export const services = [
     icon: 'shield',
     action: 'Atur inspeksi',
     summary:
-      'Sudah menemukan laptop bekas? Ajak teknisi mengecek enam bagian laptop saat COD sebelum kamu membayar.',
-    fact: 'Rp 100.000 di Malang Kota',
+      'Sudah menemukan laptop bekas? Ajak teknisi mengecek enam bagian laptop saat COD sebelum kamu membayar laptop ke penjual.',
+    fact: `${formatRupiah(requestFees.inspeksi)} di Malang Kota`,
     detail: 'Konfirmasi biaya untuk lokasi lain',
     process: 'Saat bertemu penjual',
     steps: [
-      ['Sepakati jadwal', 'Tim mengonfirmasi lokasi COD, ketersediaan teknisi, dan biaya.'],
+      ['Sepakati jadwal', 'Konfirmasikan lokasi dan biaya. Bayar jasa sebelum teknisi berangkat.'],
       [
         'Periksa bersama',
         'Teknisi menguji laptop dan menjelaskan temuan. Kamu juga bisa ikut lewat panggilan video.',
@@ -63,11 +69,11 @@ export const services = [
       ],
       [
         'Kapan saya membayar jasa inspeksi?',
-        'Biaya jasa dibayar setelah teknisi hadir di lokasi. Biaya ini terpisah dari harga laptop.',
+        'Bayar jasa saat checkout. Teknisi berangkat setelah pembayaran terverifikasi. Harga laptop dibayarkan langsung kepada penjual.',
       ],
       [
         'Bagaimana kalau saya tidak bisa hadir?',
-        'Pilih panggilan video dengan tambahan Rp 20.000 untuk mengikuti pemeriksaan dari jarak jauh.',
+        `Pilih panggilan video dengan tambahan ${formatRupiah(videoFee)} untuk mengikuti pemeriksaan dari jarak jauh.`,
       ],
     ],
   },
@@ -78,18 +84,21 @@ export const services = [
     action: 'Susun rakitan',
     summary:
       'Pilih rakitan untuk kerja atau bermain gim. Ganti komponen dan lihat perubahan biaya serta perkiraan daya.',
-    fact: 'Estimasi per komponen',
+    fact: `Jasa rakit ${formatRupiah(assemblyFee)} per PC`,
     detail: 'Stok dan kecocokan dicek tim',
     process: 'Sebelum PC dirakit',
     steps: [
       ['Pilih titik awal', 'Gunakan contoh sesuai kebutuhan atau tentukan komponen sendiri.'],
       ['Sesuaikan biaya', 'Bandingkan harga komponen dan cek perkiraan kebutuhan daya.'],
-      ['Konfirmasi rakitan', 'Tim memeriksa kecocokan, stok, dan harga akhir sebelum perakitan.'],
+      [
+        'Konfirmasi rakitan',
+        'Tim memeriksa stok dan kecocokan. Perakitan dimulai setelah pembayaran terverifikasi.',
+      ],
     ],
     faq: [
       [
         'Apakah total yang muncul sudah final?',
-        'Total dihitung dari komponen yang kamu pilih. Stok dan harga akhir perlu dikonfirmasi dengan tim.',
+        `Estimasi mencakup komponen pilihan dan jasa rakit ${formatRupiah(assemblyFee)} per PC. Tim akan mengonfirmasi stok dan harga akhir.`,
       ],
       [
         'Apakah semua komponen pasti cocok?',
@@ -97,7 +106,7 @@ export const services = [
       ],
       [
         'Apa saja yang termasuk dalam estimasi?',
-        'Estimasi mencakup komponen yang tertera pada ringkasan. Monitor, aksesori, dan sistem operasi hanya dihitung jika dipilih. Estimasi daya hanya mencakup komponen internal PC.',
+        'Setiap komponen dan jasa rakit dicantumkan terpisah di keranjang. Monitor, aksesori, dan sistem operasi hanya dihitung jika dipilih. Estimasi daya hanya mencakup komponen internal PC.',
       ],
     ],
   },

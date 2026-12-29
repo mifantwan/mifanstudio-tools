@@ -1,3 +1,11 @@
+import { catalogRecords } from '../ssr/catalog-data.mjs';
+import { escapeHtml, formatRupiah as money } from '../ssr/format.mjs';
+
+export const assemblyFee = 200000;
+
+const catalogPrice = (title, fallback) =>
+  catalogRecords.find(record => record.title === title)?.price ?? fallback;
+
 // Sample configurations share the same AM4 / DDR4 platform with integrated graphics.
 const parts = [
   [
@@ -6,7 +14,7 @@ const parts = [
     'chip',
     'CPU dengan grafis bawaan',
     [
-      ['AMD Ryzen 5 5600G', 1850000, 65],
+      ['AMD Ryzen 5 5600G', catalogPrice('AMD Ryzen 5 5600G', 2000000), 65],
       ['AMD Ryzen 7 5700G', 2600000, 65],
       ['AMD Ryzen 5 4600G', 1450000, 65],
     ],
@@ -128,18 +136,17 @@ const guidance = {
 };
 const thumbnail = '<span class="tc-pc-thumbnail" aria-hidden="true"></span>';
 const builds = [
-  ['Kerja harian', 'Dokumen & kelas online', 'laptop', [0, 0, null, 0, 0, null, 0, 0, 0, null]],
-  ['Kreatif hemat', 'Desain & edit foto', 'monitor', [1, 1, null, 1, 1, null, 1, 1, 1, null]],
-  ['Studio kreatif', 'Video & rendering 3D', 'gpu', [1, 1, 0, 1, 1, null, 1, 1, 1, null]],
+  ['Kerja harian', 'Dokumen &amp; kelas online', 'laptop', [0, 0, null, 0, 0, null, 0, 0, 0, null]],
+  ['Kreatif hemat', 'Desain &amp; edit foto', 'monitor', [1, 1, null, 1, 1, null, 1, 1, 1, null]],
+  ['Studio kreatif', 'Video &amp; rendering 3D', 'gpu', [1, 1, 0, 1, 1, null, 1, 1, 1, null]],
 ];
-const money = n => 'Rp ' + n.toLocaleString('id-ID');
 const icon = name => `<img src="../../assets/images/icons/${name}.svg" alt="">`;
 const button = '<button type="button"';
 export function builderOptions() {
   return `<div class="tc-pc-presets">${builds
     .map(([title, hint, img, indices]) => {
       const total = indices.reduce((sum, index, i) => sum + (parts[i][4][index]?.[1] || 0), 0);
-      return `${button} data-build="${indices.join(',')}" aria-pressed="false">${icon(img)}<strong>${title}</strong><small>${hint}</small><b>${money(total)}</b></button>`;
+      return `${button} data-build="${indices.join(',')}" aria-pressed="false">${icon(img)}<strong>${title}</strong><small>${hint}</small><b>${money(total + assemblyFee)}</b></button>`;
     })
     .join('')}</div>
   <section class="tc-pc-panel">
@@ -153,9 +160,9 @@ export function builderOptions() {
           hint,
           ,
           optional,
-        ]) => `<div class="tc-pc-row" data-row="${id}" data-name="${title}" ${optional ? '' : 'data-core'}>
-      ${button} data-open="${id}"><span class="tc-pc-thumbnail" aria-hidden="true">${icon(img)}</span><span><strong>${title}</strong><small data-hint="${hint}">${hint}</small></span><b></b><span class="tc-pc-pick">Pilih</span></button>
-      ${button} data-remove hidden aria-label="Hapus ${title}">×</button>
+        ]) => `<div class="tc-pc-row" data-row="${id}" data-name="${escapeHtml(title)}"${optional ? '' : ' data-core'}>
+      ${button} data-open="${id}"><span class="tc-pc-thumbnail" aria-hidden="true">${icon(img)}</span><span><strong>${escapeHtml(title)}</strong><small data-hint="${escapeHtml(hint)}">${escapeHtml(hint)}</small></span><b></b><span class="tc-pc-pick">Pilih</span></button>
+      ${button} data-remove hidden aria-label="Hapus ${escapeHtml(title)}">×</button>
     </div>`,
       )
       .join('')}
@@ -179,16 +186,16 @@ export function builderOptions() {
   <template data-categories>${parts.map(([id, title]) => `${button} data-open="${id}">${title}</button>`).join('')}</template>`;
 }
 
-// Illustrative monitor options for the PC builder.
+// Illustrative monitor options sorted by screen size and price ascending.
 const monitors = [
-  ['24″ Full HD', 1500000],
-  ['27″ QHD', 3200000],
   ['19″ HD', 850000],
   ['22″ Full HD', 1150000],
+  ['24″ Full HD', 1500000],
   ['24″ FHD 100 Hz', 1750000],
   ['24″ FHD 180 Hz', 2200000],
   ['25″ FHD 240 Hz', 3500000],
   ['27″ Full HD', 2150000],
+  ['27″ QHD', 3200000],
   ['27″ QHD 165 Hz', 4100000],
   ['27″ 4K UHD', 4950000],
   ['29″ UltraWide', 3750000],

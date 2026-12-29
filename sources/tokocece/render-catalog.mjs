@@ -1,13 +1,38 @@
+import { writeAccounts } from './accounts/pages.mjs';
+import { writeInstall } from './install/render.mjs';
+import { syncThemeSwitch } from './ssr/theme.mjs';
+import { writeSystem } from './system/pages.mjs';
+import { policyFooter, writePolicies } from './policies/pages.mjs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { companyLinks, writeCompany } from './company/pages.mjs';
+import { writePublications } from './journal/output.mjs';
+import { journalFile } from './journal/routes.mjs';
 import { journalSupport } from './journal/support.mjs';
-import { journalPage, journalPosts } from './render-journal.mjs';
+import { linkCards, productDetails, productPage } from './render-product.mjs';
 import { reviewContent } from './render-reviews.mjs';
-// Generate static wireframes from the homepage shell and card markup.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { servicePages, servicesPage } from './render-services.mjs';
+import { shoppingLinks, writeShopping } from './shopping/pages.mjs';
+import { syncBrandLockups } from './ssr/brand.mjs';
+import {
+  catalogRecords,
+  categories,
+  partCategorySet as parts,
+  renderProductCard,
+} from './ssr/catalog-data.mjs';
+import {
+  applyPageShell,
+  escapeHtml,
+  renderBreadcrumbs,
+  resolveRelativePaths,
+} from './ssr/format.mjs';
+import { storeGuide, storeNavigation } from './storefront/navigation.mjs';
+import { writeStorefront } from './storefront/pages.mjs';
+import { helpLinks, writeHelp } from './support/pages.mjs';
+
 const preview = new URL('../../preview/tokocece/', import.meta.url);
 const pages = new URL('docs/pages/', preview);
 const read = file => readFileSync(file, 'utf8');
-import { servicesPage, servicePages } from './render-services.mjs';
-import { linkCards, productPage } from './render-product.mjs';
+
 for (const [file, prefix] of [
   ['index.html', 'docs/pages/'],
   ['docs/index.html', 'pages/'],
@@ -15,35 +40,30 @@ for (const [file, prefix] of [
 ]) {
   const url = new URL(file, preview);
   const original = read(url);
-  const linked = linkCards(original, prefix);
+  const linked = linkCards(original, prefix).replaceAll('blogs/index.html', journalFile);
   if (linked !== original) writeFileSync(url, linked);
 }
-const categories = [
-  ['laptop', 'Laptop', 'laptop'],
-  ['komputer', 'Komputer &amp; PC', 'desktop'],
-  ['prosesor', 'Prosesor', 'chip'],
-  ['kartu-grafis', 'Kartu grafis', 'gpu'],
-  ['motherboard', 'Motherboard', 'motherboard'],
-  ['ram', 'RAM', 'ram'],
-  ['ssd-hdd', 'SSD &amp; HDD', 'disk'],
-  ['monitor', 'Monitor', 'monitor'],
-  ['elektronik', 'Elektronik', 'phone'],
-  ['audio', 'Audio', 'headphones'],
-  ['aksesori', 'Aksesori', 'keyboard'],
-];
+
 function replaceReviews(html, content) {
   return html.replace(
     /(<section class="tc-reviews tc-container"[^>]*>)[\s\S]*?<\/section>/,
     (_, open) => open + '\n  ' + content + '\n</section>',
   );
 }
+
 const guide = new URL('docs/index.html', preview);
 const example = reviewContent('../assets/', {
   prefix: 'demo-',
   href: 'pages/reviews/index.html',
   limit: 4,
 });
-writeFileSync(guide, replaceReviews(read(guide), example));
+writeFileSync(
+  guide,
+  syncBrandLockups(storeGuide(replaceReviews(read(guide), example)), {
+    assetsPrefix: '../assets/',
+    headerHref: '../index.html',
+  }),
+);
 
 // Keep the same search options in the two static homepage entry points.
 for (const [file, prefix] of [
@@ -52,81 +72,57 @@ for (const [file, prefix] of [
 ]) {
   const path = new URL(file, preview);
   const html = read(path);
-  const search = `<form class="search tc-search-field" role="search" action="${prefix}collection/index.html">
-        <img class="tc-icon" src="${prefix === 'docs/pages/' ? '' : '../../'}assets/images/icons/search.svg" width="24" height="24" alt="">
+  const assets = file === 'index.html' ? 'assets/' : '../../assets/';
+  const search = `<form class="search tc-search-field" role="search" action="${prefix}search.html">
+        <img class="tc-icon" src="${assets}images/icons/search.svg" width="24" height="24" alt="">
         <input type="search" name="q" aria-label="Cari produk" placeholder="Cari perangkat…" enterkeyhint="search">
         <select class="tc-select" name="kategori" aria-label="Kategori pencarian">
           <option value="all">Semua kategori</option>
           ${categories.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}
         </select>
-        <button type="submit" class="primary">Cari <img class="tc-icon" src="${prefix === 'docs/pages/' ? '' : '../../'}assets/images/icons/arrow.svg" width="24" height="24" alt=""></button>
+        <button type="submit" class="tc-button tc-button--primary">Cari <img class="tc-icon" src="${assets}images/icons/arrow.svg" width="24" height="24" alt=""></button>
       </form>`;
-  const assets = file === 'index.html' ? 'assets/' : '../../assets/';
   const reviews = reviewContent(assets, { href: prefix + 'reviews/index.html' });
-  const next = replaceReviews(html, reviews).replace(
+  const synced = syncBrandLockups(html, { assetsPrefix: assets });
+  const next = replaceReviews(
+    companyLinks(
+      helpLinks(
+        shoppingLinks(
+          storeNavigation(policyFooter(syncThemeSwitch(synced), prefix), prefix, assets),
+          prefix,
+        ),
+        prefix,
+      ),
+      prefix,
+    ),
+    reviews,
+  ).replace(
     /<(?:form|div) class="search(?: tc-search-field)?"[^>]*>[\s\S]*?<\/(?:form|div)>/,
     search,
   );
   if (next !== html) writeFileSync(path, next);
 }
+
 const home = read(new URL('index.html', pages));
-const parts = new Set(['prosesor', 'kartu-grafis', 'motherboard', 'ram', 'ssd-hdd']);
-const productURL = slug => 'collection/category/products.html?kategori=' + slug;
+const categoryURL = slug => 'collection/category/' + slug + '.html';
 const icon = name =>
   '<img class="tc-icon" src="../../assets/images/icons/' + name + '.svg" alt="">';
-const sourceCards = [
-  ...home.matchAll(/<article class="tc-product-card"[^>]*>[\s\S]*?<\/article>/g),
-].map(m => m[0]);
-const features = display => display.replace(/[^\d]/g, '');
-const products = sourceCards.map((html, i) => ({
-  html,
-  category: i < 3 ? 'laptop' : i === 3 ? 'komputer' : 'prosesor',
-  brand: ['Apple', 'Lenovo', 'Dell', 'Apple', 'AMD', 'Intel', 'Intel', 'Intel'][i],
-  price: features(html.match(/class="tc-price">([^<]+)/)[1]),
+
+const products = catalogRecords.map(record => ({
+  ...record,
+  html: renderProductCard(record, {
+    assetsPrefix: '../../assets/',
+    pagesPrefix: '../pages/',
+  }),
 }));
-// Additional illustrative products for testing category coverage. No inventory feed.
-const samples = [
-  ['kartu-grafis', 'ASUS', 'ASUS Dual RTX 4060', '8 GB · GDDR6', 5150000, 5930000],
-  ['monitor', 'LG', 'LG UltraGear 24GN60R', '24 inci · IPS 144 Hz', 2199000],
-  ['ram', 'Kingston', 'Kingston Fury Beast', '16 GB · DDR4 3200', 650000],
-  ['ssd-hdd', 'Samsung', 'Samsung 980', '1 TB · NVMe', 1250000, 1380000],
-  ['motherboard', 'MSI', 'MSI B550M PRO-VDH', 'AM4 · DDR4', 1650000],
-  ['audio', 'Sony', 'Sony WH-CH520', 'Bluetooth · On-ear', 699000],
-  ['aksesori', 'Logitech', 'Logitech M331', 'Mouse · Nirkabel', 185000, 210000],
-  ['elektronik', 'Xiaomi', 'Xiaomi Smart Band 9', 'AMOLED · Bluetooth', 499000],
-  ['komputer', 'ASUS', 'ASUS Mini PC PN64', '16 GB RAM · 512 GB', 7900000],
-  ['laptop', 'Lenovo', 'ThinkPad T16 Touch', '16 GB RAM · 256 GB', 7100000],
-  ['ssd-hdd', 'Seagate', 'Seagate BarraCuda', '2 TB · SATA', 995000],
-  ['aksesori', 'Logitech', 'Logitech K380', 'Keyboard · Bluetooth', 459000],
-  ['ram', 'Kingston', 'Kingston Fury Impact', '8 GB · DDR4 3200', 360000],
-  ['audio', 'JBL', 'JBL Go 4', 'Speaker · Bluetooth', 585000, 640000],
-  ['kartu-grafis', 'MSI', 'MSI GeForce RTX 3060', '12 GB · GDDR6', 4250000, 4770000],
-  ['monitor', 'Samsung', 'Samsung Essential S3', '24 inci · IPS 100 Hz', 1599000],
-];
-for (const [category, brand, title, spec, price, oldPrice] of samples) {
-  const previous = oldPrice > price ? 'Rp ' + oldPrice.toLocaleString('id-ID') : '';
-  const oldLabel = previous
-    ? '<s class="tc-old-price" aria-label="Harga sebelumnya ' + previous + '">' + previous + '</s>'
-    : '';
-  const html = sourceCards[0]
-    .replace(/<s class="tc-old-price".*?<\/s>\s*/, '')
-    .replace('Garansi 7 hari', 'Harga acuan')
-    .replace(/<h3>.*?<\/h3>/, '<h3>' + title + '</h3>')
-    .replace(/<small>.*?<\/small>/, '<small>' + spec + '</small>')
-    .replace(
-      /<strong class="tc-price">.*?<\/strong>/,
-      oldLabel + '<strong class="tc-price">Rp ' + price.toLocaleString('id-ID') + '</strong>',
-    )
-    .replace(/<div class="tc-rating">[\s\S]*?<\/div>/, '');
-  products.push({ html: linkCards(html, '../pages/'), category, brand, price });
-}
+
 function categoryLink(slug, label, image) {
   const href =
     slug === 'all'
       ? 'collection/index.html'
       : slug === 'komponen-pc'
         ? 'collection/category/index.html'
-        : productURL(slug);
+        : categoryURL(slug);
   return (
     '<a data-category="' +
     slug +
@@ -143,33 +139,88 @@ function categoryLink(slug, label, image) {
 const start = home
   .slice(0, home.indexOf('<main '))
   .replace('class="tc-page-home"', 'class="tc-page-catalog"')
-  .replace(/<div class="brand">(.*?)<\/div>/, '<a class="brand" href="../pages/index.html">$1</a>')
+  .replace(
+    /<div class="brand(?:\s+tc-brand)?">(.*?)<\/div>/,
+    '<a class="brand tc-brand" href="../pages/index.html">$1</a>',
+  )
   .replace('href="#rekomendasi"', 'href="../pages/collection/index.html"')
   .replace('href="#komponen"', 'href="../pages/collection/category/index.html"')
-  .replace('href="#panduan"', 'href="../pages/blogs/index.html"');
+  .replace('href="#panduan"', 'href="../pages/' + journalFile + '"');
 const end = home.slice(home.indexOf('<section class="tc-brands '));
+
 const reviewsPage =
-  start.replace(/<title>.*?<\/title>/, '<title>Ulasan pembeli · Toko Cece</title>') +
+  applyPageShell(start, {
+    bodyClass: 'tc-page-reviews',
+    title: 'Ulasan pembeli · Toko Cece',
+    description:
+      'Baca pengalaman pembeli laptop, komponen PC, inspeksi COD, dan rakit PC di Toko Cece.',
+  }) +
   `
-  <main class="tc-container tc-review-index">
-    <nav class="tc-crumbs" aria-label="Lokasi"><a href="../pages/index.html">Beranda</a> / Ulasan</nav>
+  <main id="main-content" class="tc-container tc-review-index">
+    ${renderBreadcrumbs([['Beranda', '../pages/index.html'], ['Ulasan pembeli']])}
     ${reviewContent('../../assets/', { all: true })}
   </main>` +
   end;
 writeFileSync(
   new URL('reviews/index.html', pages),
-  reviewsPage.replaceAll('../../assets/', '../../../assets/').replaceAll('../pages/', '../'),
+  resolveRelativePaths(reviewsPage, 'reviews/index.html'),
 );
 
-for (const file of [
-  'collection/index.html',
-  'collection/category/index.html',
-  'collection/category/products.html',
-]) {
+const catalogDescriptions = {
+  'search.html':
+    'Cari laptop, komputer, komponen PC, monitor, elektronik, audio, dan aksesori di Toko Cece.',
+  'promotions.html':
+    'Bandingkan harga awal dan harga promo perangkat pilihan di katalog Toko Cece.',
+  'collection/index.html':
+    'Jelajahi katalog lengkap laptop, komputer, komponen PC, elektronik, dan aksesori di Toko Cece.',
+  'collection/category/index.html':
+    'Pilih komponen PC mulai dari prosesor, motherboard, kartu grafis, RAM, hingga SSD dan HDD di Toko Cece.',
+  'collection/category/products.html':
+    'Filter produk berdasarkan kategori, merek, spesifikasi, dan rentang harga di Toko Cece.',
+};
+
+const categoryFiles = new Map(
+  categories.map(([slug, label]) => [categoryURL(slug), { slug, label }]),
+);
+for (const file of [...Object.keys(catalogDescriptions), ...categoryFiles.keys()]) {
+  const category = categoryFiles.get(file);
   const isParts = file.endsWith('category/index.html');
-  const prefix = file.includes('category/') ? '../../' : '../';
-  const list = products.filter(p => !isParts || parts.has(p.category));
-  const title = isParts ? 'Komponen PC' : 'Semua produk';
+  const promo = file === 'promotions.html';
+  const searching = file === 'search.html';
+  const list = products.filter(p => {
+    if (category) return p.category === category.slug;
+    if (promo) return Boolean(p.old);
+    return !isParts || parts.has(p.category);
+  });
+  const title = category
+    ? category.label
+    : promo
+      ? 'Promo pilihan'
+      : searching
+        ? 'Hasil pencarian'
+        : isParts
+          ? 'Komponen PC'
+          : 'Semua produk';
+  const crumbs = promo
+    ? renderBreadcrumbs([['Beranda', '../pages/index.html'], ['Promo pilihan']])
+    : searching
+      ? renderBreadcrumbs([['Beranda', '../pages/index.html'], ['Hasil pencarian']])
+      : isParts
+        ? renderBreadcrumbs([
+            ['Beranda', '../pages/index.html'],
+            ['Katalog', '../pages/collection/index.html'],
+            ['Komponen PC'],
+          ])
+        : category || file.endsWith('products.html')
+          ? renderBreadcrumbs([
+              ['Beranda', '../pages/index.html'],
+              ['Katalog', '../pages/collection/index.html'],
+              ['Semua kategori', '../pages/collection/categories.html'],
+              category
+                ? [category.label.replaceAll('&amp;', '&')]
+                : ['Produk kategori', '', 'data-current-category'],
+            ])
+          : renderBreadcrumbs([['Beranda', '../pages/index.html'], ['Semua produk']]);
   const cards = list.map(p =>
     p.html.replace(
       '<article ',
@@ -190,17 +241,33 @@ for (const file of [
     ...categories,
   ];
   const markup = `
-  <main class="tc-catalog tc-container" data-default="${isParts ? 'komponen-pc' : 'all'}">
-    <nav class="tc-crumbs" aria-label="Lokasi"><a href="../pages/index.html">Beranda</a> / <a href="../pages/collection/index.html">Katalog</a></nav>
+  <main id="main-content" class="tc-catalog tc-container" data-view="${promo ? 'promo' : searching ? 'search' : 'catalog'}" data-default="${category?.slug ?? (isParts ? 'komponen-pc' : 'all')}">
+    ${crumbs}
+${promo ? '<section class="tc-promo-banner tc-image-heading"><div><p><strong>Harga turun, pilihan lebih luas</strong></p><p>Bandingkan harga awal dan harga promo sebelum memilih perangkat.</p></div></section>' : ''}
     <nav class="tc-category-list" aria-label="Kategori produk">
-      ${links.map(args => categoryLink(...args)).join('\n      ')}
+      ${links
+        .filter(
+          ([slug]) =>
+            !promo ||
+            slug === 'all' ||
+            list.some(p => (slug === 'komponen-pc' ? parts.has(p.category) : p.category === slug)),
+        )
+        .map(args =>
+          promo || searching
+            ? categoryLink(...args).replace(
+                /href="[^"]+"/,
+                'href="../pages/' + file + '?kategori=' + args[0] + '"',
+              )
+            : categoryLink(...args),
+        )
+        .join('\n      ')}
     </nav>
     <div class="tc-catalog-tools">
-      <button class="tc-button tc-open-filters" aria-haspopup="dialog" aria-controls="catalog-filters" aria-expanded="false">Filter</button>
+      <button type="button" class="tc-button tc-open-filters" aria-haspopup="dialog" aria-controls="catalog-filters" aria-expanded="false">Filter</button>
       <form role="search" class="tc-catalog-search tc-search-field">
         ${icon('search')}
         <input type="search" name="q" enterkeyhint="search" aria-label="Cari produk" placeholder="Cari produk…">
-        <button class="tc-button tc-button--primary">Cari</button>
+        <button type="submit" class="tc-button tc-button--primary">Cari</button>
       </form>
     </div>
     <div class="tc-catalog-layout">
@@ -238,27 +305,69 @@ for (const file of [
           ${cards.join('\n          ')}
         </div>
         <button type="button" class="tc-button tc-button--outline tc-load-more" aria-controls="catalog-products" hidden>Muat lebih banyak</button>
-        <div class="tc-no-results" hidden><h2>Produk tidak ditemukan</h2><button class="tc-button">Hapus pencarian dan filter</button></div>
+        <div class="tc-no-results" hidden><h2>Produk tidak ditemukan</h2><p>Belum ketemu perangkat yang kamu cari? Coba hapus filter atau minta tim mencarikan lewat Titip Cari.</p><div class="tc-no-results-actions"><button type="button" class="tc-button tc-button--outline">Hapus pencarian dan filter</button><a class="tc-button tc-button--primary" href="../pages/services/titip-cari.html">Gunakan Titip Cari →</a></div></div>
       </section>
     </div>
     <dialog class="tc-mobile-drawer tc-filter-drawer" id="catalog-filters" aria-label="Filter produk">
-      <div class="tc-mobile-top"><strong>Filter produk</strong><button class="tc-close" data-dialog-close aria-label="Tutup filter">×</button></div>
+      <div class="tc-mobile-top"><strong>Filter produk</strong><button type="button" class="tc-close" data-dialog-close aria-label="Tutup filter">×</button></div>
       <div class="tc-mobile-body"></div>
-      <div class="tc-mobile-foot"><button class="tc-button tc-button--primary tc-filter-apply" form="product-filters">Lihat hasil</button></div>
+      <div class="tc-mobile-foot"><button type="submit" class="tc-button tc-button--primary tc-filter-apply" form="product-filters">Lihat hasil</button></div>
     </dialog>
   </main>
 `;
-  const html = (start + markup + end)
-    .replace(/<title>.*?<\/title>/, '<title>' + title + ' · Toko Cece</title>')
-    .replaceAll('../../assets/', prefix + '../../assets/')
-    .replaceAll('../pages/', prefix);
-  writeFileSync(new URL(file, pages), html);
+  const shell = applyPageShell(start, {
+    bodyClass: 'tc-page-catalog',
+    title: title.replaceAll('&amp;', '&') + ' · Toko Cece',
+    description: category
+      ? 'Jelajahi pilihan ' + category.label.replaceAll('&amp;', '&') + ' di Toko Cece.'
+      : catalogDescriptions[file],
+  });
+  writeFileSync(new URL(file, pages), resolveRelativePaths(shell + markup + end, file));
 }
 
-const detail = start
-  .replace('tc-page-catalog', 'tc-page-product')
-  .replace(/<title>.*?<\/title>/, '<title>Produk · Toko Cece</title>');
-writeFileSync(new URL('product.html', pages), detail + productPage(products, categories) + end);
+const lists = writeStorefront({ start, end, products, categories, pages });
+
+mkdirSync(new URL('products/', pages), { recursive: true });
+const details = productDetails(products, categories);
+function writeProduct(file, item, legacy = false) {
+  const shell = applyPageShell(start, {
+    bodyClass: 'tc-page-product',
+    title: item.title + ' · Toko Cece',
+    description: item.description,
+  });
+  const aliases = legacy ? details.map(product => product.slug) : [];
+  writeFileSync(
+    new URL(file, pages),
+    resolveRelativePaths(shell + productPage(item, products, aliases) + end, file),
+  );
+}
+writeProduct('product.html', details[0], true);
+for (const item of details) writeProduct('products/' + item.slug + '.html', item);
+
+const samples = [
+  ['Product categories', categories.map(([slug, label]) => [categoryURL(slug), label])],
+  [
+    'Product samples',
+    details.map(item => ['products/' + item.slug + '.html', escapeHtml(item.title)]),
+  ],
+]
+  .map(
+    ([title, links]) =>
+      `<details><summary>${title} (${links.length})</summary><ul>${links
+        .map(
+          ([file, label]) =>
+            `<li><a href="pages/${file}" target="_blank" rel="noopener">${label} <span>↗</span></a></li>`,
+        )
+        .join('')}</ul></details>`,
+  )
+  .join('');
+writeFileSync(
+  guide,
+  read(guide).replace(
+    /(<h3>Storefront<\/h3>\s*<ul>[\s\S]*?<\/ul>)(?:\s*<div data-catalog-samples>[\s\S]*?<\/div>)?/,
+    '$1\n        <div data-catalog-samples>' + samples + '</div>',
+  ),
+);
 
 writeFileSync(new URL('services/index.html', pages), servicesPage(start, end));
 
@@ -267,35 +376,15 @@ for (const [id, html] of servicePages(start, end)) {
 }
 
 const support = journalSupport(products, categories);
-const journal = start
-  .replace('tc-page-catalog', 'tc-page-journal')
-  .replace(/<title>.*?<\/title>/, '<title>Jurnal Toko Cece · Artikel</title>')
-  .replace(
-    /<meta name="description".*?>/,
-    '<meta name="description" content="Panduan belanja, review perangkat, tips inspeksi, dan inspirasi rakit PC dari Toko Cece.">',
-  )
-  .replace(
-    'href="../pages/blogs/index.html">Artikel',
-    'href="../pages/blogs/index.html" aria-current="page">Artikel',
-  );
-writeFileSync(
-  new URL('blogs/index.html', pages),
-  (journal + journalPage(support) + end)
-    .replaceAll('../../assets/', '../../../assets/')
-    .replaceAll('../pages/', '../'),
-);
+writePublications({ pages, guide, start, end, support });
 
-for (const post of journalPosts(support)) {
-  const head = journal
-    .replace(/<title>.*?<\/title>/, '<title>' + post.title + ' · Toko Cece</title>')
-    .replace(
-      /<meta name="description".*?>/,
-      '<meta name="description" content="' + post.description + '">',
-    );
-  writeFileSync(
-    new URL('blogs/category/' + post.file, pages),
-    (head + post.html + end)
-      .replaceAll('../../assets/', '../../../../assets/')
-      .replaceAll('../pages/', '../../'),
-  );
-}
+writeShopping({ start, end, pages, guide, read });
+
+writeHelp({ start, end, pages, guide, read });
+
+writeCompany({ start, end, pages, guide, read });
+writePolicies({ start, end, pages, guide, read });
+writeSystem({ start, end, pages, guide, read });
+
+writeAccounts({ start, end, products, pages, guide, read, lists });
+await writeInstall({ guide, read });

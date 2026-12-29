@@ -10,7 +10,8 @@ export default {
     ],
     'declaration-property-value-disallowed-list': {
       'font-size': ['/\\b\\d*\\.?\\d+(?:rem|px)\\b/'],
-      '/^border(-[a-z]+)*-radius$/': ['/\\b\\d*\\.?\\d+(?:rem|px|em|%)\\b/'],
+      font: ['/\\b\\d*\\.?\\d+(?:rem|px)\\b/'],
+      '/^border(-[a-z]+)*-radius$/': ['/\\b\\d*\\.?\\d+(?:(?:rem|px|em)\\b|%)/'],
       'z-index': ['/^[1-9]\\d*$/'],
     },
     'number-max-precision': 10,

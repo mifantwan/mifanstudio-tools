@@ -1,5 +1,5 @@
 @layer pages {
-  @media (max-width: 50rem) {
+  @media (max-width: 58.75rem) {
     .tc-services .tc-service-slides {
       display: grid;
       grid-template-columns: none;

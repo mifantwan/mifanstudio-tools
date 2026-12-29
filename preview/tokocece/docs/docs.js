@@ -10,13 +10,15 @@ for (const code of document.querySelectorAll('pre code')) {
       window.getSelection()?.selectAllChildren(code);
       button.textContent = 'Selected — press Ctrl/Cmd+C';
     }
-    setTimeout(() => { button.textContent = 'Copy code'; }, 2500);
+    setTimeout(() => {
+      button.textContent = 'Copy code';
+    }, 2500);
   });
   code.parentElement.after(button);
 }
 
-const baseInput = document.querySelector('#type-base');
-const resetButton = document.querySelector('#type-reset');
+const baseInput = document.querySelector('[data-type-base]');
+const resetButton = document.querySelector('[data-type-reset]');
 const scaleRows = document.querySelectorAll('.type-scale li');
 
 if (baseInput && resetButton && scaleRows.length) {
@@ -31,9 +33,10 @@ if (baseInput && resetButton && scaleRows.length) {
       const output = row.querySelector('output');
       if (!sample || !output) continue;
       const rem = parseFloat(getComputedStyle(sample).fontSize) / rootSize;
-      output.value = baseInput.validity.valid && Number.isFinite(base)
-        ? `${Number(rem.toFixed(3))}rem · ${(base * rem).toFixed(2)}px`
-        : '—';
+      output.value =
+        baseInput.validity.valid && Number.isFinite(base)
+          ? `${Number(rem.toFixed(3))}rem · ${(base * rem).toFixed(2)}px`
+          : '—';
     }
   };
 

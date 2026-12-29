@@ -16,7 +16,10 @@ export default function initBrands(root = document) {
 
     const repeat = list.cloneNode(true);
     repeat.setAttribute('aria-hidden', 'true');
+    repeat.inert = true;
     section.style.setProperty('--tc-brands', String(list.children.length));
+    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', labelPause + ' daftar merek');
 
     const updateMotion = () => {
       button.hidden = reduced.matches;
@@ -27,7 +30,10 @@ export default function initBrands(root = document) {
 
     const onClick = () => {
       const paused = section.classList.toggle('is-paused');
-      button.textContent = paused ? labelPlay : labelPause;
+      const nextLabel = paused ? labelPlay : labelPause;
+      button.textContent = nextLabel;
+      button.setAttribute('aria-pressed', String(paused));
+      button.setAttribute('aria-label', nextLabel + ' daftar merek');
     };
 
     button.addEventListener('click', onClick);
@@ -38,6 +44,10 @@ export default function initBrands(root = document) {
       button.removeEventListener('click', onClick);
       reduced.removeEventListener('change', updateMotion);
       repeat.remove();
+      section.style.removeProperty('--tc-brands');
+      button.hidden = false;
+      button.textContent = labelPause;
+      button.removeAttribute('aria-pressed');
       section.classList.remove('is-looping', 'is-paused');
       mounted.delete(section);
     });

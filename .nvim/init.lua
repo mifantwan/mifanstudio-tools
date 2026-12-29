@@ -216,12 +216,16 @@ end, {
   desc = 'Switch AI chat between Codex and Agy',
 })
 api.nvim_create_user_command('FocusEditor', focus_editor, {})
-vim.keymap.set('n', '<F2>', toggle_files, { desc = 'Toggle file tree' })
-vim.keymap.set('n', '<F3>', focus_editor, { desc = 'Focus editor' })
-vim.keymap.set('n', '<F4>', toggle_chat, { desc = 'Focus or hide AI chat' })
-vim.keymap.set('n', '<F5>', focus_terminal, { desc = 'Focus terminal' })
-vim.keymap.set('n', '<F6>', focus_files, { desc = 'Focus file tree' })
-vim.keymap.set('i', '<F6>', '<Esc><Cmd>FocusFiles<CR>', { desc = 'Focus file tree' })
+local function pane_key(key, action, description)
+  vim.keymap.set('n', key, action, { desc = description })
+  vim.keymap.set('i', key, '<Esc>' .. key, { remap = true, desc = description })
+end
+
+pane_key('<F2>', toggle_files, 'Toggle file tree')
+pane_key('<F3>', focus_editor, 'Focus editor')
+pane_key('<F4>', toggle_chat, 'Focus or hide AI chat')
+pane_key('<F5>', focus_terminal, 'Focus terminal')
+pane_key('<F6>', focus_files, 'Focus file tree')
 vim.keymap.set({ 'n', 'i', 't' }, '<F7>', '<Cmd>confirm qall<CR>', { desc = 'Quit Neovim' })
 vim.keymap.set('n', '<F8>', switch_chat, { desc = 'Switch ChatGPT and Agy' })
 vim.keymap.set('i', '<F8>', '<Esc><Cmd>SwitchAIChat<CR>', { desc = 'Switch ChatGPT and Agy' })

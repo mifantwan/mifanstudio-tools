@@ -1,7 +1,7 @@
 @layer components {
   .tc-announcement {
     background: var(--tc-primary);
-    color: white;
+    color: var(--tc-on-cta);
     display: flex;
     gap: var(--tc-sm);
     align-items: center;
@@ -30,8 +30,8 @@
     border: 0;
     padding: 0;
     background: var(--tc-on-dark-fill);
-    color: white;
-    font: 700 var(--tc-text-caption)/1 var(--tc-font-title);
+    color: var(--tc-on-cta);
+    font: 700 var(--tc-text-caption)/1 var(--tc-font);
     border-radius: var(--tc-radius-xs);
     cursor: pointer;
     transition:
@@ -48,7 +48,7 @@
   }
 
   .tc-announcement-toggle:focus-visible {
-    outline: 0.125rem solid white;
+    outline: 0.125rem solid var(--tc-on-cta);
     outline-offset: -0.125rem;
   }
 
@@ -72,6 +72,10 @@
   @media (prefers-reduced-motion: reduce) {
     .tc-announcement-runner [aria-hidden] {
       display: none;
+    }
+
+    .tc-announcement .tc-announcement-toggle:active {
+      transform: none;
     }
   }
 

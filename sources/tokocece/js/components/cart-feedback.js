@@ -8,11 +8,13 @@ export default function bindCartFeedback(signal) {
     if (pending) return;
     pending = true;
     const form = button.form;
-    const controls = form.querySelectorAll('[data-add-product], button[type="submit"]');
+    const controls = form
+      ? form.querySelectorAll('[data-add-product], [data-buy-now], button[type="submit"]')
+      : [button];
     const status = document.createElement('span');
     status.className = 'tc-cart-status';
     status.setAttribute('role', 'status');
-    form.append(status);
+    (form || button.parentElement).append(status);
     for (const control of controls) control.setAttribute('aria-disabled', 'true');
     button.setAttribute('aria-busy', 'true');
     button.dataset.cartState = 'pending';

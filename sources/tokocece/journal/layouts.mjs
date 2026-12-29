@@ -13,9 +13,3 @@ export const layouts = {
   budget: ['harga-tren', 'split', ['komparasi', 'inspeksi', 'laptop']],
   titip: ['laptop-komputer', 'reverse', ['laptop', 'kirim', 'komparasi']],
 };
-
-export function postFile(item) {
-  if (item.topic !== item.id) return item.id + '.html';
-  // Retain the original style guide's example URL.
-  return item.id === 'laptop' ? 'post.html' : layouts[item.id][0] + '.html';
-}

@@ -10,6 +10,25 @@
   .tc-button[aria-disabled="true"] {
     cursor: wait;
   }
+  .tc-cart-suggestion button[data-cart-state] {
+    color: transparent;
+    cursor: wait;
+  }
+  .tc-cart-suggestion button[data-cart-state]::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    content: "…";
+    color: var(--tc-promo-ink);
+    background: var(--tc-promo);
+    border-radius: inherit;
+  }
+  .tc-cart-suggestion button[data-cart-state="success"]::after {
+    content: "✓";
+    color: var(--tc-success);
+    background: var(--tc-success-bg);
+  }
   /* Keep the original label in the layout so the form stays still. */
   .tc-button[data-cart-state] {
     position: relative;
@@ -25,7 +44,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font: 700 var(--tc-text-caption)/1 var(--tc-font-title);
+    font: 700 var(--tc-text-caption)/1 var(--tc-font);
     border-radius: inherit;
     color: var(--tc-ink);
     background: var(--tc-soft);

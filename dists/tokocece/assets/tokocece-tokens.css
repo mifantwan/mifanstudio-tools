@@ -5,6 +5,7 @@
     /* Original logo colors */
     --tc-brand-navy: #01295d;
     --tc-brand-coral: #fe533f;
+    --tc-brand-shadow: #ff8c32;
 
     /* Interface colors */
     --tc-primary: #23395b;
@@ -12,11 +13,15 @@
     --tc-cta: #cb402d;
     --tc-on-cta: #fff;
     --tc-teal: #317873;
-    --tc-scene-fill: #e2f6e6;
+    --tc-scene-fill: light-dark(#e2f6e6, #142238);
 
-    /* Translucent fills on dark brand surfaces. */
+    /* Translucent fills and copy on dark brand surfaces. */
     --tc-on-dark-fill: rgb(255 255 255 / 14%);
     --tc-on-dark-fill-strong: rgb(255 255 255 / 24%);
+    --tc-on-dark-line: rgb(255 255 255 / 18%);
+    --tc-on-dark-muted: rgb(255 255 255 / 84%);
+    --tc-scene-scrim: rgb(9 21 42 / 94%);
+    --tc-scene-scrim-soft: rgb(9 21 42 / 62%);
 
     color-scheme: light dark;
   }
@@ -73,9 +78,12 @@
   :root {
     /* The root grows from 87.5% to 100% of the browser default. */
     --tc-base: clamp(87.5%, 83.333333% + 0.208333vw, 100%);
+    /* Four-role type system: Mifan UI/body, Nunito 700 titles, Nunito 800 brand/display, mono specs/codes. */
     --tc-font: "Mifan", system-ui, sans-serif;
     --tc-font-title: "Nunito", system-ui, sans-serif;
-    --tc-font-display: var(--tc-font-title);
+    --tc-font-brand: "Nunito", system-ui, sans-serif;
+    --tc-font-display: var(--tc-font-brand);
+    --tc-font-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
 
     /* Four steps multiply a size by the golden ratio (1.618). */
     --tc-step: 1.127838486;
@@ -154,6 +162,8 @@
     --tc-control: 2.75rem;
     --tc-drawer-width: min(100%, 30rem);
     --tc-header-height: 3.625rem;
+    --tc-crumbs-height: 2.75rem;
+    --tc-sticky-top: var(--tc-header-height);
     --tc-scroll-size: var(--tc-sm);
     --tc-nav-padding: var(--tc-sm);
     --tc-gap: clamp(0.625rem, 1vw, 1.125rem);
@@ -177,7 +187,7 @@
   :root,
   [data-theme] {
     /* Shadows rise with elevation. Each light-dark() pair gives the light value first. */
-    --tc-shadow-xs: 0 0.125rem 0.25rem rgb(0 0 0 / 8%);
+    --tc-shadow-xs: 0 0.125rem 0.25rem light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 28%));
     --tc-shadow-subtle: 0 0.25rem 0.75rem light-dark(rgb(12 20 36 / 6%), rgb(0 0 0 / 24%));
     --tc-shadow-sm: 0 0.125rem 0.5rem light-dark(rgb(12 20 36 / 10%), rgb(0 0 0 / 28%));
     --tc-shadow-search: 0 0.1875rem 0.875rem light-dark(rgb(1 41 93 / 8%), rgb(0 0 0 / 28%));
@@ -189,7 +199,7 @@
     --tc-shadow-xl: 0 0.75rem 2rem light-dark(rgb(12 20 36 / 16%), rgb(0 0 0 / 42%));
     --tc-shadow-2xl: 0 1.125rem 2.625rem light-dark(rgb(12 20 36 / 18%), rgb(0 0 0 / 48%));
     --tc-shadow-cta: 0 0.25rem 0.75rem color-mix(in srgb, var(--tc-cta) 26%, transparent);
-    --tc-shadow-dock: 0 -0.25rem 1rem rgb(0 0 0 / 6%);
+    --tc-shadow-dock: 0 -0.25rem 1rem light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 32%));
 
     /* Modal backdrops. */
     --tc-backdrop: rgb(0 0 0 / 48%);
@@ -202,6 +212,8 @@
     --tc-z-above: 2;
     --tc-z-float: 3;
     --tc-z-sticky: 4;
+    --tc-z-crumbs: 5;
+    --tc-z-switch: 8;
     --tc-z-dock: 9;
     --tc-z-header: 10;
   }
@@ -231,11 +243,11 @@
     --tc-field-height: max(var(--tc-control), 2.875rem);
     --tc-field-edge: color-mix(in srgb, var(--tc-muted) 62%, var(--tc-line));
     --tc-field-fill: color-mix(in srgb, var(--tc-neutral-bg) 30%, var(--tc-surface));
-    --tc-field-radius: calc(var(--tc-radius) + 0.125rem);
+    --tc-field-radius: var(--tc-radius);
     --tc-field-ring: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-info) 16%, transparent);
     --tc-field-ring-action: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-action) 10%, transparent);
     --tc-field-ring-danger: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-danger) 16%, transparent);
-    --tc-field-spacing: 0.375rem;
+    --tc-field-spacing: var(--tc-space-6);
   }
 }
 

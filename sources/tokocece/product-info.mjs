@@ -43,10 +43,11 @@ function formatAccessory({ title, first, second, specs }) {
   const [device, connection] = first === 'Bluetooth' ? [second, first] : [first, second];
   specs.Jenis = device === 'On-ear' ? 'Headphone on-ear' : device;
   specs.Koneksi = connection;
+  const useCase = accessoryUses[device] || 'melengkapi perangkat kerjamu sehari-hari';
   return (
     title +
     ' cocok untuk ' +
-    accessoryUses[device] +
+    useCase +
     '. ' +
     (connection === 'Bluetooth'
       ? 'Pasangkan dengan perangkat yang mendukung Bluetooth untuk mulai menggunakannya.'
@@ -158,6 +159,26 @@ export const categoryFormatters = {
 
 export function registerCategoryFormatter(category, formatter) {
   categoryFormatters[category] = formatter;
+}
+
+export function formatVariantLabel(input, context = {}) {
+  if (input.name === 'options[ram]') return input.value + ' RAM';
+  if (input.name === 'options[color]' && context.display) {
+    return context.display + ' · ' + input.value;
+  }
+  return input.value;
+}
+
+export function composeHardwareSpec(form, display = '') {
+  const ram = form.elements.namedItem('options[ram]')?.value;
+  const storage = form.elements.namedItem('options[storage]')?.value;
+  const color = form.elements.namedItem('options[color]')?.value;
+  if (!ram || !storage) return null;
+  return {
+    spec: [ram + ' RAM', storage, display, color].filter(Boolean).join(' · '),
+    display,
+    color,
+  };
 }
 
 function formatDefault({ title, spec, specs }) {

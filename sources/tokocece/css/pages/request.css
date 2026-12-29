@@ -33,9 +33,6 @@
   .tc-request-form label:focus-within {
     color: var(--tc-info);
   }
-  .tc-request-form label:has([aria-invalid="true"]) {
-    color: var(--tc-danger);
-  }
   .tc-request-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -118,7 +115,8 @@
   .tc-call-option strong {
     margin-left: auto;
     white-space: nowrap;
-    font-size: var(--tc-text-caption);
+    font: 700 var(--tc-text-caption)/1.2 var(--tc-font-title);
+    font-variant-numeric: tabular-nums;
   }
   .tc-estimate {
     display: flex;
@@ -132,27 +130,20 @@
     margin-top: var(--tc-sm);
   }
   .tc-estimate output {
-    font: 800 var(--tc-text-lg) var(--tc-font-title);
+    font: 700 var(--tc-text-lg) var(--tc-font-title);
+    font-variant-numeric: tabular-nums;
     color: var(--tc-action);
     white-space: nowrap;
-  }
-
-  .tc-home :is(.inspection, .builder) a.tc-button {
-    background: var(--tc-surface);
-    color: var(--tc-ink);
-    font-weight: 700;
-    margin-top: auto;
-    align-self: start;
   }
 }
 @layer pages {
   .tc-request-layout {
     display: grid;
-    --tc-lead-offset: calc(var(--tc-header-height) + var(--tc-md));
+    --tc-lead-offset: calc(var(--tc-sticky-top) + var(--tc-md));
     grid-template-columns:
       minmax(0, min(38%, 34rem, max(17rem, 100svh - var(--tc-lead-offset) - var(--tc-md))))
       minmax(0, 1fr);
-    gap: var(--tc-lg) clamp(var(--tc-lg), 3vw, 3rem);
+    gap: var(--tc-lg) clamp(var(--tc-lg), 3vw, var(--tc-space-48));
     align-items: start;
     margin-top: var(--tc-md);
   }
@@ -204,7 +195,7 @@
     grid-column: 1/-1;
     grid-row: 2;
   }
-  @media (min-width: 50.0625rem) {
+  @media (min-width: 58.8125rem) {
     .tc-request-layout .tc-service-process ol {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -249,10 +240,9 @@
   .tc-request-form {
     grid-column: 2;
     grid-row: 1;
-    padding: clamp(1rem, 2vw, 2rem);
-    background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
-    border-radius: var(--tc-radius-2xl);
+
+    border-top: 0.0625rem solid var(--tc-line);
+    padding-top: var(--tc-md);
   }
   .tc-request-form > h2 {
     font-size: var(--tc-text-xl);
@@ -270,7 +260,7 @@
     border: 0.0625rem solid var(--tc-line);
     background: var(--tc-soft);
     color: var(--tc-action);
-    border-radius: var(--tc-radius-2xl);
+    border-radius: var(--tc-radius-pill);
     padding: var(--tc-space-6) var(--tc-space-10);
     font-size: var(--tc-text-caption);
     cursor: pointer;
@@ -282,10 +272,9 @@
   .tc-fee-note,
   .tc-budget-note,
   .tc-totals {
-    border-radius: var(--tc-radius);
-    background: var(--tc-soft);
-    padding: var(--tc-space-14);
     margin-block: var(--tc-md);
+    border-top: 0.0625rem solid var(--tc-line);
+    padding-block: var(--tc-md);
   }
   .tc-request-form .tc-fee-note p {
     margin: var(--tc-space-3) 0 0;
@@ -302,26 +291,7 @@
   .tc-request-form .tc-call-option {
     font-size: var(--tc-text-sm);
   }
-  .tc-service-guide {
-    margin: auto;
-    width: min(calc(100% - 2rem), var(--tc-drawer-width));
-    padding: var(--tc-lg);
-    max-height: 90dvh;
-    border: 0.0625rem solid var(--tc-line);
-    border-radius: var(--tc-radius-2xl);
-    background: var(--tc-surface);
-    color: var(--tc-ink);
-  }
-  .tc-service-guide::backdrop {
-    background: var(--tc-backdrop);
-  }
-  .tc-service-guide .tc-dialog-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--tc-space-12);
-  }
-  @media (max-width: 50rem) {
+  @media (max-width: 58.75rem) {
     .tc-request-layout {
       display: flex;
       flex-direction: column;
@@ -342,11 +312,8 @@
     .tc-request-steps {
       order: 2;
     }
-    .tc-request-form {
-      padding: var(--tc-md);
-    }
   }
-  @media (max-width: 36rem) {
+  @media (max-width: 40rem) {
     .tc-request-pair {
       grid-template-columns: 1fr;
       gap: 0;

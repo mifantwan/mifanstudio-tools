@@ -4,7 +4,7 @@
   }
   .tc-catalog {
     --tc-tools-height: calc(var(--tc-control) + 1.75rem);
-    --tc-catalog-top: calc(var(--tc-header-height) + var(--tc-tools-height) + var(--tc-sm));
+    --tc-catalog-top: calc(var(--tc-sticky-top) + var(--tc-tools-height) + var(--tc-sm));
     padding-bottom: var(--tc-xl);
     min-height: 70dvh;
   }
@@ -12,7 +12,6 @@
     color: var(--tc-action);
     margin: 0;
   }
-  .tc-crumbs,
   .tc-category-list,
   .tc-catalog-tools,
   .tc-catalog-search,
@@ -23,28 +22,9 @@
     align-items: center;
     gap: var(--tc-sm);
   }
-  .tc-crumbs {
-    padding-block: var(--tc-md) var(--tc-sm);
-    color: var(--tc-muted);
-    font-size: var(--tc-text-caption);
-  }
-  .tc-catalog a,
-  .tc-home .categories a,
-  .tc-mega-columns li a {
+  .tc-catalog a:not(.tc-button) {
     color: inherit;
     text-decoration: none;
-  }
-  .tc-crumbs a:hover,
-  .tc-mega-columns li a:hover {
-    color: var(--tc-info);
-  }
-  .tc-home .categories li {
-    position: relative;
-  }
-  .tc-home .categories li a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
   }
   .tc-category-list {
     position: relative;
@@ -62,16 +42,15 @@
     text-align: center;
     min-height: 5.5rem;
     padding: var(--tc-sm) var(--tc-xs);
-    font: 700 var(--tc-text-caption)/1.15 var(--tc-font-title);
-    background: var(--tc-surface);
-    border-radius: var(--tc-radius-lg);
-    border: 0.0625rem solid var(--tc-line);
+    font: 600 var(--tc-text-caption)/1.15 var(--tc-font);
+
     scroll-snap-align: center;
     transition:
       background-color var(--tc-fast),
       border-color var(--tc-fast);
+    border-bottom: 0.125rem solid transparent;
   }
-  @media (min-width: 72rem) {
+  @media (min-width: 72.0625rem) {
     .tc-category-list a {
       flex: 1 1 0;
       min-width: 0;
@@ -94,15 +73,13 @@
   .tc-catalog-tools {
     position: sticky;
     z-index: var(--tc-z-sticky);
-    top: var(--tc-header-height);
+    top: var(--tc-sticky-top);
     height: var(--tc-tools-height);
     background: var(--tc-soft);
   }
   .tc-filter-rail,
   .tc-no-results {
-    background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
-    border-radius: var(--tc-radius-xl);
+    border-top: 0.0625rem solid var(--tc-line);
   }
   .tc-catalog-search {
     padding: var(--tc-xs) var(--tc-xs) var(--tc-xs) var(--tc-md);
@@ -110,7 +87,7 @@
     min-width: 0;
   }
   .tc-catalog .tc-button {
-    font: 800 var(--tc-small)/1.25 var(--tc-font-title);
+    font: 700 var(--tc-small)/1.25 var(--tc-font);
   }
   .tc-catalog-search .tc-button {
     padding-inline: var(--tc-lg);
@@ -126,7 +103,8 @@
     top: var(--tc-catalog-top);
     max-height: max(10rem, 100dvh - var(--tc-catalog-top) - var(--tc-md));
     overflow-y: auto;
-    padding: var(--tc-md);
+
+    padding-block: var(--tc-md);
   }
   .tc-filter-heading,
   .tc-results-head {
@@ -157,7 +135,7 @@
     min-height: var(--tc-control);
     list-style: none;
     cursor: pointer;
-    font: 800 var(--tc-small)/1.4 var(--tc-font-title);
+    font: 700 var(--tc-small)/1.4 var(--tc-font);
     transition: color var(--tc-fast) var(--tc-ease);
   }
   .tc-filters summary::-webkit-details-marker {
@@ -227,11 +205,12 @@
     margin-block: var(--tc-sm) var(--tc-md);
   }
   .tc-results-head h1 {
-    font: 800 var(--tc-heading)/1.25 var(--tc-font-title);
+    font: 700 var(--tc-heading)/1.25 var(--tc-font-title);
   }
   .tc-results-head span {
     color: var(--tc-muted);
     font-size: var(--tc-text-sm);
+    font-variant-numeric: tabular-nums;
   }
   .tc-results-head select {
     cursor: pointer;
@@ -252,8 +231,20 @@
     padding: var(--tc-xl);
     text-align: center;
   }
-  .tc-no-results button {
+  .tc-no-results p {
+    margin: var(--tc-sm) auto 0;
+    max-width: 48ch;
+    color: var(--tc-muted);
+  }
+  .tc-no-results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--tc-sm);
     margin-top: var(--tc-md);
+  }
+  .tc-no-results-actions .tc-button {
+    margin-top: 0;
   }
   .tc-catalog .tc-open-filters,
   .tc-catalog .tc-filter-apply {

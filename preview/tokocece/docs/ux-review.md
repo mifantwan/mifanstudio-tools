@@ -6,7 +6,7 @@ This review applies published research to the static homepage. It includes brows
 
 [Baymard’s product-list usability research](https://baymard.com/blog/product-listing-page-plp-ux) highlights the importance of showing enough information to evaluate an item from the list. A shopper looking for a 16 GB laptop should be able to compare models and prices without opening several pages.
 
-Keep one image space, one short status, the model, a specification line, the price and a star with review count. Keep RAM before storage. The model and price now carry more visual weight. Group the specification with the model and the rating with its count, using [the proximity principle](https://www.nngroup.com/articles/gestalt-proximity/). Keep reference prices labeled. Ratings and review counts are local wireframe examples.
+Keep one inset media space, one semantic status pill (`data-status="ready"` for store warranty stock, `data-status="preorder"` for pre-orders, neutral default for reference prices), a two-line readable model title, a specification line, a dominant purchase price (with subordinate strikethrough previous price), and a compact star with review count. Keep RAM before storage. Secondary quick actions (favorite and compare) remain quiet on fine pointers until hover, focus, or active selection so grids scan without visual clutter, following [the proximity principle](https://www.nngroup.com/articles/gestalt-proximity/). Ratings and review counts are local wireframe examples.
 
 ## Navigating on a phone
 

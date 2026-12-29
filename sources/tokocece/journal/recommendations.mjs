@@ -45,7 +45,7 @@ export const recommendations = {
     'source',
   ],
   rakit: [
-    'Simulasikan rakitan atau bandingkan komponen secara terpisah.',
+    'Susun rakitan PC atau bandingkan komponen secara terpisah.',
     'build',
     'kingston-fury-beast',
     'samsung-980',
@@ -100,7 +100,7 @@ export const recommendations = {
     'samsung-essential-s3',
   ],
   kantor: [
-    'Mulai dari prosesor dengan grafis terintegrasi atau coba simulasi.',
+    'Mulai dari prosesor dengan grafis terintegrasi atau pilih komponen sendiri.',
     'build',
     'amd-ryzen-5-5600g',
     'intel-core-i5-12400',
