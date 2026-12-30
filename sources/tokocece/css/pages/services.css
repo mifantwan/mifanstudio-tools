@@ -136,27 +136,9 @@
     border-bottom: 0.0625rem solid var(--tc-line);
   }
   .tc-service-faq summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--tc-sm);
     padding-block: var(--tc-space-14);
     font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-  }
-  .tc-service-faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .tc-service-faq summary::after {
-    content: "+";
-    font-size: var(--tc-text-xl);
-    line-height: 1;
     color: var(--tc-action);
-    transition: transform var(--tc-normal);
-  }
-  .tc-service-faq details[open] summary::after {
-    transform: rotate(45deg);
   }
   .tc-service-faq p {
     margin: 0 0 var(--tc-md);

@@ -155,6 +155,9 @@
   .tc-install-complete-head {
     margin-top: var(--tc-md);
   }
+  [data-install-icon="keydb"] {
+    filter: drop-shadow(0 0 0.06rem light-dark(transparent, var(--tc-ink)));
+  }
   .tc-install-heading .tc-icon {
     width: var(--tc-xl);
     height: var(--tc-xl);
@@ -173,6 +176,8 @@
     grid-column: 1 / -1;
   }
   .tc-install-optional {
+    display: inline;
+    margin-inline-start: var(--tc-xs);
     font-weight: 400;
     color: var(--tc-muted);
     font-size: var(--tc-text-caption);
@@ -351,6 +356,44 @@
     flex-wrap: wrap;
     gap: var(--tc-sm);
   }
+  .tc-install-help {
+    margin-top: var(--tc-md);
+    border-top: 0.0625rem solid var(--tc-line);
+  }
+  .tc-install-help summary {
+    min-height: var(--tc-control);
+    padding-block: var(--tc-sm);
+    font: 700 var(--tc-small)/1.4 var(--tc-font);
+    color: var(--tc-action);
+  }
+  .tc-install-help summary:is(:hover, :focus-visible) {
+    color: var(--tc-accent-text);
+  }
+  .tc-install-help-body {
+    display: grid;
+    gap: var(--tc-xs);
+    padding-bottom: var(--tc-sm);
+    color: var(--tc-muted);
+    font-size: var(--tc-small);
+  }
+  .tc-install-help-body p {
+    font-size: var(--tc-small);
+  }
+  .tc-install-help-body ul {
+    margin: 0;
+    padding-inline-start: var(--tc-space-20);
+    display: grid;
+    gap: var(--tc-xs);
+    line-height: 1.5;
+  }
+  .tc-install-help-body code {
+    padding: 0.0625rem var(--tc-xs);
+    border-radius: var(--tc-radius-xs);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    color: var(--tc-ink);
+    font-size: var(--tc-text-xs);
+  }
   .tc-install-submit[aria-disabled="true"] {
     cursor: wait;
   }
@@ -387,8 +430,9 @@
   .tc-install-submit[data-submit-state="success"]::after {
     content: "✓ Berhasil";
     padding: 0;
-    background: var(--tc-success);
-    color: var(--tc-surface);
+    color: var(--tc-success);
+    background: var(--tc-success-bg);
+    box-shadow: inset 0 0 0 0.0625rem var(--tc-success-border);
   }
   .tc-install-submit[data-submit-state="error"] {
     pointer-events: auto;
@@ -396,8 +440,9 @@
   .tc-install-submit[data-submit-state="error"]::after {
     content: "× Gagal";
     padding: 0;
-    background: var(--tc-danger);
-    color: var(--tc-surface);
+    color: var(--tc-danger);
+    background: var(--tc-danger-bg);
+    box-shadow: inset 0 0 0 0.0625rem var(--tc-danger-border);
   }
 
   @media (prefers-reduced-motion: no-preference) {

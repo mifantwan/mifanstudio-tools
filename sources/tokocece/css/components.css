@@ -10,7 +10,9 @@
 @import "./components/select.css";
 @import "./components/fields.css";
 @import "./components/search-select.css";
+@import "./components/calendar.css";
 @import "./components/buy-bar.css";
 @import "./components/theme-switch.css";
 @import "./components/account-fields.css";
 @import "./components/item-media.css";
+@import "./components/pagination.css";

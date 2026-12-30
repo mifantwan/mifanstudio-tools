@@ -13,6 +13,12 @@
     --tc-teal: #317873;
     --tc-scene-fill: light-dark(#e2f6e6, #142238);
 
+    /* WhatsApp official brand system (Meta Click-to-Chat palette) */
+    --tc-whatsapp: #25d366;
+    --tc-whatsapp-hover: #1ebe5d;
+    --tc-whatsapp-teal: #075e54;
+    --tc-whatsapp-ink: #111b21;
+
     /* Translucent fills and copy on dark brand surfaces. */
     --tc-on-dark-fill: rgb(255 255 255 / 14%);
     --tc-on-dark-fill-strong: rgb(255 255 255 / 24%);
@@ -69,5 +75,8 @@
     --tc-neutral: light-dark(#525866, #c4c9d4);
     --tc-neutral-bg: light-dark(#eff0f4, #30333a);
     --tc-neutral-border: light-dark(#7b8290, #8e96a7);
+    --tc-whatsapp-bg: light-dark(#e8f9ef, #12281e);
+    --tc-whatsapp-border: light-dark(#88d9ad, #206d46);
+    --tc-whatsapp-accent: light-dark(#0b6b41, #59e391);
   }
 }

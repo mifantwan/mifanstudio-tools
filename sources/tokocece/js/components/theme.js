@@ -19,12 +19,34 @@ export default function initThemeSwitchers(root = document) {
   const button = doc.querySelector('.tc-theme-switch');
   // The design library also previews the system setting.
   const picker = doc.querySelector('[data-theme-picker]');
+  const headThemes = [
+    ...doc.querySelectorAll('link[rel="icon"][media], meta[name="theme-color"][media]'),
+  ]
+    .map(node => {
+      const scheme = node.media.includes('dark')
+        ? 'dark'
+        : node.media.includes('light')
+          ? 'light'
+          : '';
+      return scheme ? [node, scheme] : null;
+    })
+    .filter(Boolean);
   let choice;
 
   function apply(value) {
     choice = value === 'light' || value === 'dark' ? value : 'system';
     const dark = choice === 'system' ? prefersDark.matches : choice === 'dark';
-    doc.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const active = dark ? 'dark' : 'light';
+    doc.documentElement.dataset.theme = active;
+    for (const [node, scheme] of headThemes) {
+      const query =
+        choice === 'system'
+          ? `(prefers-color-scheme: ${scheme})`
+          : scheme === active
+            ? 'all'
+            : 'not all';
+      if (node.media !== query) node.media = query;
+    }
     if (picker) picker.value = choice;
     if (button) {
       const { label, next } = modes[choice];

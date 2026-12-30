@@ -9,6 +9,7 @@ import {
   renderBreadcrumbs,
   resolveRelativePaths,
 } from '../ssr/format.mjs';
+import { itemListSchema, publicPageUrl } from '../ssr/metadata.mjs';
 
 const asset = '../../assets/images/';
 const link = (path, text) => `<a href="../pages/${path}">${text}</a>`;
@@ -52,16 +53,21 @@ const assist = brand =>
   `<aside class="tc-store-help"><div><h2>Butuh bantuan mencari produk ${escapeHtml(brand)}?</h2><p>Sampaikan spesifikasi dan anggaranmu. Tim Toko Cece akan membantu mencari perangkatnya.</p></div>${link('services/titip-cari.html', 'Titip Cari →')}</aside>`;
 
 export function writeStorefront({ start, end, products, categories, pages }) {
-  function write(file, title, description, content, trail = baseTrail) {
+  function write(file, title, description, content, trail = baseTrail, extraMeta = {}) {
     const target = new URL(file, pages);
     mkdirSync(new URL('.', target), { recursive: true });
+    const crumbs = [...trail, [title]];
     const main = `<main id="main-content" class="tc-store tc-container" data-product-route="../pages/products/">
-  ${renderBreadcrumbs([...trail, [title]])}
+  ${renderBreadcrumbs(crumbs)}
   <h1>${escapeHtml(title)}</h1>${content}</main>`;
     const shell = applyPageShell(start, {
       bodyClass: 'tc-page-storefront',
+      file,
       title: title + ' · Toko Cece',
       description,
+      pageType: 'CollectionPage',
+      breadcrumbs: crumbs,
+      ...extraMeta,
     });
     writeFileSync(target, resolveRelativePaths(shell + main + end, file));
   }
@@ -96,12 +102,24 @@ export function writeStorefront({ start, end, products, categories, pages }) {
       ? grid(items) + assist(name)
       : assist(name) +
         (related.length ? `<h2>Alternatif dari merek lain</h2>${grid(related)}` : '');
+    const brandFile = 'brands/' + slug + '.html';
+    const brandListNode = items.length
+      ? itemListSchema({
+          url: publicPageUrl(brandFile),
+          name: `Produk ${name} di Toko Cece`,
+          items,
+        })
+      : null;
     write(
-      'brands/' + slug + '.html',
+      brandFile,
       name,
       summary,
       `<div class="tc-brand-lead">${logo}<p>${items.length ? items.length + ' produk ' + escapeHtml(name) : 'Produk ' + escapeHtml(name) + ' belum tersedia di katalog.'}</p></div>${body}`,
       [...baseTrail, ['Semua merek', '../pages/brands/index.html']],
+      {
+        keywords: `${name}, produk ${name}, harga ${name}, Toko Cece, komputer Malang`,
+        schemaNodes: brandListNode ? [brandListNode] : [],
+      },
     );
   }
 
@@ -124,7 +142,14 @@ export function writeStorefront({ start, end, products, categories, pages }) {
   const lists = shoppingLists(products, categories);
   for (const [key, [title, description, content]] of Object.entries(lists)) {
     const name = key.split('/')[1];
-    write(name + '.html', title, description, invitation(name) + content);
+    write(
+      name + '.html',
+      title,
+      description,
+      invitation(name) + content,
+      baseTrail,
+      name === 'wishlist' ? { robots: 'noindex, follow' } : {},
+    );
   }
   return lists;
 }

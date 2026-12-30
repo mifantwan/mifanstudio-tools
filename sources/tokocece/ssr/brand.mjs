@@ -13,9 +13,15 @@ export function renderBrandWordmark() {
   </svg>`.replace(/\s+</g, '<');
 }
 
-export function renderHeaderBrand({ assetsPrefix = 'assets/', href = '', logoSrc = '' } = {}) {
+export function renderHeaderBrand({
+  assetsPrefix = 'assets/',
+  href = '',
+  logoSrc = '',
+  tag = 'Komputer &amp; Layanan',
+  size = 44,
+} = {}) {
   const src = logoSrc || `${assetsPrefix}images/brand/tokocece.jpg`;
-  const inner = `<img class="tc-brand-mark" src="${src}" width="44" height="44" alt=""><span class="tc-brand-copy">${renderBrandWordmark()}<small class="tc-brand-tag">Komputer &amp; Layanan</small></span>`;
+  const inner = `<img class="tc-brand-mark" src="${src}" width="${size}" height="${size}" alt=""><span class="tc-brand-copy">${renderBrandWordmark()}<small class="tc-brand-tag">${tag}</small></span>`;
   return href
     ? `<a class="brand tc-brand" href="${href}">${inner}</a>`
     : `<div class="brand tc-brand">${inner}</div>`;

@@ -1,43 +1,51 @@
 <form class="tc-request-form" data-service="inspeksi" aria-labelledby="request-form-heading">
-  <h2 id="request-form-heading">Jadwalkan inspeksi COD</h2>
-  <p>{{summary}}</p>
-  <p>Kolom bertanda <b aria-hidden="true">*</b> wajib diisi.</p>
-  <div class="tc-fee-note"><strong>Malang Kota · {{requestPrice}}</strong><p>Di luar Malang Kota, konfirmasikan jangkauan dan biaya dengan tim kami.</p></div>
-  <div class="tc-field-group"><label>Laptop yang ingin diperiksa <b aria-hidden="true">*</b>
-    <input name="product" data-error="error-product" aria-describedby="error-product" required maxlength="120" placeholder="Contoh: MacBook Air M1">
-  </label><span class="tc-field-error" id="error-product" aria-live="polite"></span></div>
-  <div class="tc-field-group"><label>Alamat penjual <b aria-hidden="true">*</b>
-    <textarea name="address" data-error="error-address" aria-describedby="error-address" autocomplete="off" required rows="2" maxlength="400" placeholder="Alamat lengkap, kota, dan patokan lokasi COD"></textarea>
-  </label><span class="tc-field-error" id="error-address" aria-live="polite"></span></div>
-  <label>Waktu COD <small>Opsional</small>
-    <input name="timing" maxlength="100" placeholder="Contoh: Sabtu pukul 14.00">
-  </label>
-  <details>
-    <summary>Detail laptop <small>Opsional</small></summary>
-    <div class="tc-request-pair">
-      <label>Spesifikasi<input name="specs" maxlength="200" placeholder="RAM 8 GB, SSD 256 GB"></label>
-      <div class="tc-field-group"><label>Harga laptop<span class="tc-currency"><span>Rp</span><input name="budget" data-error="error-budget" aria-describedby="error-budget" data-amount inputmode="numeric" maxlength="19" placeholder="9.500.000"></span></label><span class="tc-field-error" id="error-budget" aria-live="polite"></span></div>
-    </div>
-    <label>Catatan atau tautan iklan<input name="notes" maxlength="500" placeholder="Contoh: cek kesehatan baterai"></label>
-  </details>
-  <details>
-    <summary>Kontak pembeli dan penjual <small>Opsional</small></summary>
-    <div class="tc-request-pair">
-      <label>Nama kamu<input name="customer" placeholder="Nama panggilan" autocomplete="given-name" maxlength="70"></label>
-      <label>Telepon kamu<input name="phone" placeholder="0812 3456 7890" type="tel" autocomplete="tel" maxlength="24"></label>
-      <label>Nama penjual<input name="seller" placeholder="Nama penjual" autocomplete="off" maxlength="70"></label>
-      <label>Telepon penjual<input name="sellerPhone" placeholder="0812 3456 7890" type="tel" autocomplete="off" maxlength="24"></label>
-    </div>
-  </details>
+  <h2 id="request-form-heading">Pesan inspeksi</h2>
+  <p>Pratinjau pribadi · Gunakan data contoh. Kolom bertanda * wajib diisi.</p>
+  <fieldset class="tc-venue"><legend>1. Pilih tempat pemeriksaan</legend>
+   <label><input type="radio" name="venue" value="seller" checked><span>Agen · COD<small>Khusus laptop di titik temu dengan penjual</small></span></label>
+   <label><input type="radio" name="venue" value="store"><span>Mitra · Di toko<small>Laptop, komponen PC, atau aksesori</small></span></label>
+  </fieldset>
+  {{area}}
+  <p role="status" data-coverage></p>
+  <fieldset class="tc-venue" data-stores hidden><legend>Pilih toko Mitra *</legend></fieldset>
+  <div data-store-only hidden>{{category}}</div>
+  <h3>2. Perangkat dan jadwal</h3>
+  <p data-cod>Sepakati waktu dan tempat yang aman dengan penjual. Minta izin sebelum membagikan kontaknya.</p>
+  <label><span data-product-label>Model laptop *</span><input name="product" required maxlength="90" placeholder="Merek dan model" data-error="error-product"></label>
+  <span id="error-product" class="tc-field-error"></span>
+  <label data-cod>Titik temu *<textarea required name="address" maxlength="160" rows="2" placeholder="Alamat atau patokan yang disepakati" data-error="error-address"></textarea></label><span id="error-address" class="tc-field-error"></span>
+  <div class="tc-request-pair">{{date}}{{time}}</div>
+  <details><summary>Spesifikasi dan catatan</summary>
+  <label>Spesifikasi<input name="specs" maxlength="200" placeholder="RAM, kapasitas, kondisi"></label>
+  <label>Catatan<input name="notes" maxlength="300" placeholder="Bagian yang perlu dicek"></label></details>
+  <h3>3. Kontak untuk koordinasi</h3>
+  <fieldset class="tc-venue" data-delivery hidden>
+    <legend>Siapa yang membawa perangkat ke toko?</legend>
+    <label><input type="radio" name="bringer" value="buyer" checked><span>Saya sendiri<small>Konfirmasi langsung dengan Mitra</small></span></label>
+    <label><input type="radio" name="bringer" value="seller"><span>Penjual mengantar<small>Mitra mengundang penjual ke toko</small></span></label>
+  </fieldset>
+  <p data-store-seller hidden>Sepakati toko dan jadwal dengan penjual. Minta izin untuk membagikan kontaknya kepada Mitra.</p>
+  <div class="tc-request-pair">
+   <label>Nama pembeli *<input name="customer" required maxlength="70" data-error="error-customer"></label>
+   <label>Email atau WhatsApp pembeli *<input name="phone" required maxlength="100" placeholder="Untuk menerima laporan"></label>
+   <label data-seller-contact>Nama penjual *<input name="seller" required maxlength="70"></label>
+   <label data-seller-contact>WhatsApp penjual *<input name="sellerPhone" type="tel" required maxlength="24" placeholder="08…" autocomplete="off"></label>
+  </div>
+  <small data-seller-contact>Kontak penjual digunakan untuk konfirmasi pertemuan. Jangan masukkan PIN, OTP atau data rekening.</small>
+  <h3>4. Periksa biaya jasa</h3>
+  <p>Agen dipilih sesuai wilayah dan beban kerja. Untuk inspeksi di toko, pesanan masuk ke Mitra pilihanmu setelah pembayaran.</p>
   <label class="tc-call-option"><input type="checkbox" name="video"><span>Ikut lewat panggilan video</span><strong>+{{videoPrice}}</strong></label>
   <div class="tc-estimate"><span>Estimasi biaya inspeksi</span><output aria-live="polite">{{requestPrice}}</output></div>
   <div class="tc-request-actions">
-    <button type="submit" class="tc-button tc-button--primary">Ke keranjang <span aria-hidden="true">→</span></button>
-    <small>Bayar jasa saat checkout sebelum teknisi berangkat. Harga laptop dibayar terpisah ke penjual.</small>
+    <button type="submit" class="tc-button tc-button--primary">Periksa pesanan <span aria-hidden="true">→</span></button>
+    <small data-cod>Harga perangkat dibayar terpisah kepada penjual.</small>
   </div>
+  <small data-cod>{{shipping}}</small>
+  <p data-request-error class="tc-field-error" role="alert"></p>
 </form>
+{{dialogs}}
 <section class="tc-request-steps" id="pemeriksaan" aria-labelledby="checks-title">
-  <h2 id="checks-title">Enam bagian yang diperiksa</h2>
+  <h2 id="checks-title">Contoh pemeriksaan laptop</h2>
   <ul class="tc-service-slides" tabindex="0" aria-labelledby="checks-title">
     <li><img src="../../assets/images/icons/chip.svg" alt=""><strong>Mesin dan suhu</strong><p>Performa prosesor dan suhu laptop saat menjalankan tugas berat.</p></li>
     <li><img src="../../assets/images/icons/ram.svg" alt=""><strong>RAM</strong><p>Kestabilan memori selama pengujian.</p></li>

@@ -4,6 +4,7 @@ export function bindSearchSelect(select, signal) {
   const control = root.querySelector('.tc-search-select-control');
   const label = root.querySelector('label');
   const input = root.querySelector('input');
+  const choiceOnly = root.hasAttribute('data-choice-only');
   const clear = control.querySelector('button');
   const popup = control.querySelector('.tc-search-select-popup');
   const list = popup.querySelector('[role=listbox]');
@@ -35,17 +36,23 @@ export function bindSearchSelect(select, signal) {
   }
   label.htmlFor = input.id;
   select.hidden = true;
-  input.required = select.required;
-  select.required = false;
-  if (input.required) input.dataset.error = select.id + '-error';
+  const required = select.required;
+  // A readonly combobox uses shared form feedback. Its select owns validity.
+  if (choiceOnly && required) input.setAttribute('aria-required', 'true');
+  else if (required) {
+    input.required = true;
+    select.required = false;
+    input.dataset.error = select.id + '-error';
+  }
   control.hidden = false;
   let matches = [],
     active = -1,
     initial = select.value;
   function sync() {
     syncProvince();
-    input.value = select.value ? select.selectedOptions[0].text : '';
-    clear.hidden = !input.value;
+    input.value =
+      select.value || (choiceOnly && !required) ? (select.selectedOptions[0]?.text ?? '') : '';
+    clear.hidden = choiceOnly || !input.value;
   }
   function close() {
     popup.hidden = true;
@@ -60,7 +67,7 @@ export function bindSearchSelect(select, signal) {
     close();
     select.dispatchEvent(new Event('input', { bubbles: true }));
     select.dispatchEvent(new Event('change', { bubbles: true }));
-    input.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!choiceOnly) input.dispatchEvent(new Event('change', { bubbles: true }));
   }
   function highlight(index) {
     list.children[active]?.classList.remove('is-active');
@@ -121,15 +128,22 @@ export function bindSearchSelect(select, signal) {
   function open() {
     if (!popup.hidden) return;
     initial = select.value;
-    render(select.value ? '' : input.value);
-    if (select.value) input.select();
+    render(choiceOnly || select.value ? '' : input.value);
+    if (!choiceOnly && select.value) input.select();
   }
-  on(input, 'focus', open);
-  on(input, 'click', open);
+  if (!choiceOnly) on(input, 'focus', open);
+  else
+    on(input.closest('.tc-search-field'), 'click', event => {
+      if (event.target === input) return;
+      input.focus();
+      if (popup.hidden) open();
+      else close();
+    });
+  on(input, 'click', () => (choiceOnly && !popup.hidden ? close() : open()));
   on(input, 'input', () => {
     select.value = '';
     syncProvince();
-    clear.hidden = !input.value;
+    clear.hidden = choiceOnly || !input.value;
     select.dispatchEvent(new Event('change', { bubbles: true }));
     render(input.value);
   });
@@ -137,7 +151,16 @@ export function bindSearchSelect(select, signal) {
     if (event.isComposing) return;
     if (event.key === 'Escape' && !popup.hidden) {
       event.preventDefault();
-      choose(initial);
+      if (choiceOnly) close();
+      else choose(initial);
+    } else if (choiceOnly && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      if (popup.hidden) open();
+      else if (matches[active]) choose(matches[active].option.value);
+    } else if (choiceOnly && ['Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      open();
+      highlight(event.key === 'Home' ? 0 : matches.length - 1);
     } else if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
       event.preventDefault();
       open();
@@ -156,6 +179,7 @@ export function bindSearchSelect(select, signal) {
   });
   on(input, 'blur', () => {
     if (popup.hidden) return;
+    if (choiceOnly) return close();
     const exact = matches.find(entry => normalize(entry.option.text) === normalize(input.value));
     if (exact && !select.value) choose(exact.option.value);
     else {
@@ -176,7 +200,7 @@ export function bindSearchSelect(select, signal) {
     if (item) choose(item.dataset.value);
   });
   on(select, 'change', () => {
-    if (input !== document.activeElement) {
+    if (choiceOnly || input !== document.activeElement) {
       sync();
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }
@@ -198,7 +222,8 @@ export function bindSearchSelect(select, signal) {
       label.htmlFor = select.id;
       control.hidden = true;
       select.hidden = false;
-      select.required = input.required;
+      select.required = required;
+      input.removeAttribute('aria-required');
       input.required = false;
       close();
     },

@@ -1,3 +1,11 @@
+import { bindCalendar } from '../components/calendar.js';
+import { bindTime } from '../components/time-field.js';
+import { bindSearchSelect } from '../components/search-select.js';
+import { directStore } from '../components/cart-state.js';
+import { readOrders } from '../components/order-store.js';
+import { guestContact } from '../components/guest.js';
+import { appointmentLabel, jakartaNow } from '../../administrator/booking.mjs';
+import { allocate, categories, stores, candidates } from '../../services/dispatch.mjs';
 import { requestFee, videoFee } from '../../services/fees.mjs';
 import { amount, bindAmounts, formatAmount, formatRupiah } from '../components/amount.js';
 import { bindValidation } from '../components/feedback.js';
@@ -14,24 +22,158 @@ function bindInspection(form, signal) {
   video.addEventListener('change', update, { signal });
   window.addEventListener('pageshow', update, { signal });
   update();
-  return data => ({
-    rows: [
-      ['Laptop', data.product],
-      ['Lokasi COD', data.address],
-      ['Usulan waktu', data.timing || 'Belum ditentukan'],
-      ['Spesifikasi', data.specs],
-      ['Harga laptop', data.budget && 'Rp ' + data.budget],
-      ['Catatan', data.notes],
-      ['Pembeli', data.customer],
-      ['Telepon pembeli', data.phone],
-      ['Penjual', data.seller],
-      ['Telepon penjual', data.sellerPhone],
-      ['Panggilan video', video.checked ? `Ya (+${formatRupiah(videoFee)})` : 'Tidak'],
-    ],
-    price: requestFee('inspeksi', video.checked),
-    amount: ['Biaya inspeksi', fee.value],
-    next: 'Teknisi berangkat setelah pembayaran jasa dan jadwal dikonfirmasi. Harga laptop dibayar terpisah kepada penjual.',
-  });
+  const day = form.elements.day;
+  const today = () => jakartaNow().slice(0, 10);
+  day.min = today();
+  const root = form.closest('main');
+  bindCalendar(root, { single: day, today }, signal);
+  bindTime(root, signal);
+  const fields = form.elements;
+  bindSearchSelect(fields.category, signal);
+  const choices = form.querySelector('[data-stores]');
+  const coverage = form.querySelector('[data-coverage]');
+  function updateVenue() {
+    const store = fields.venue.value === 'store';
+    const area = fields.area.value;
+    form.querySelector('[data-product-label]').textContent = store
+      ? 'Merek dan model perangkat *'
+      : 'Model laptop *';
+    if (!store && fields.category.value !== 'laptop') {
+      fields.product.value = fields.specs.value = fields.notes.value = '';
+      fields.category.value = 'laptop';
+      fields.category.dispatchEvent(new Event('change'));
+    }
+    const sellerDelivery = store && fields.bringer.value === 'seller';
+    form.querySelector('[data-delivery]').hidden = !store;
+    form.querySelector('[data-store-seller]').hidden = !sellerDelivery;
+    for (const el of form.querySelectorAll('[data-seller-contact]')) {
+      el.hidden = store && !sellerDelivery;
+      el.querySelectorAll('input').forEach(input => (input.disabled = el.hidden));
+    }
+    for (const el of form.querySelectorAll('[data-cod]')) {
+      el.hidden = store;
+      el.querySelectorAll('input,textarea').forEach(input => (input.disabled = store));
+    }
+    form.querySelector('[data-store-only]').hidden = !store;
+    const selected = fields.store?.value;
+    choices.querySelectorAll('label').forEach(el => el.remove());
+    const matches = stores.filter(s => s.area === area);
+    choices.hidden = !store || !matches.length;
+    if (store)
+      for (const branch of matches) {
+        const label = document.createElement('label');
+        const choice = document.createElement('input');
+        choice.type = 'radio';
+        choice.name = 'store';
+        choice.value = branch.code;
+        choice.checked = branch.code === selected || matches.length === 1;
+        const caption = document.createElement('span'),
+          address = document.createElement('small');
+        address.textContent = branch.address;
+        caption.append(branch.name, address);
+        label.append(choice, caption);
+        choices.append(label);
+      }
+    const available = store
+      ? matches.length
+      : candidates({ area, venue: 'seller', category: 'laptop' }).length;
+    coverage.textContent = !area
+      ? 'Coba cari Kota Malang untuk melihat pilihan contoh.'
+      : !available
+        ? 'Belum ada ' +
+          (store ? 'Mitra' : 'Agen') +
+          ' di wilayah ini. Pilih wilayah atau layanan lain.'
+        : store
+          ? matches.length + ' toko contoh di ' + area + '. Pilih toko dan jadwal kunjungan.'
+          : 'Agen tersedia di ' + area + ' untuk pemeriksaan laptop.';
+    form.querySelector('[data-request-error]').textContent = '';
+    form.querySelector('button[type=submit]').disabled = !!area && !available;
+  }
+  for (const el of [fields.area, ...fields.venue, ...fields.bringer])
+    el.addEventListener('change', updateVenue, { signal });
+  window.addEventListener('pageshow', updateVenue, { signal });
+  updateVenue();
+  return data => {
+    const error = form.querySelector('[data-request-error]');
+    const fail = (message, field) => {
+      error.textContent = message;
+      field.focus();
+      return null;
+    };
+    const inStore = data.venue === 'store';
+    const branch = stores.find(s => s.code === data.store && s.area === data.area);
+    if (inStore && !branch)
+      return fail(
+        'Pilih toko Mitra di wilayah ini.',
+        choices.querySelector('input') || form.querySelector('#request-area-query'),
+      );
+    if (!inStore && data.category !== 'laptop')
+      return fail(
+        'Agen hanya memeriksa laptop. Pilih Mitra untuk perangkat lain.',
+        fields.venue[1],
+      );
+    const slot = data.day + 'T' + data.timing;
+    if (!data.day || data.day < today())
+      return fail('Pilih tanggal pertemuan.', form.querySelector('#visit-date-trigger'));
+    if (!data.timing || slot <= jakartaNow())
+      return fail(
+        'Pilih jam pertemuan yang belum lewat.',
+        form.querySelector('[data-time-trigger]'),
+      );
+    const contact = guestContact(data.phone);
+    if (!contact) return fail('Isi email atau WhatsApp pembeli yang valid.', form.elements.phone);
+    const sellerDelivery = inStore && data.bringer === 'seller';
+    const needsSeller = !inStore || sellerDelivery;
+    if (needsSeller && !data.seller) return fail('Isi nama penjual.', form.elements.seller);
+    const phone = guestContact(data.sellerPhone);
+    if (needsSeller && (phone?.channel !== 'SMS' || phone.value === contact.value))
+      return fail(
+        'Isi nomor WhatsApp penjual yang valid dan berbeda dari nomor pembeli.',
+        form.elements.sellerPhone,
+      );
+    const booking = {
+      slot,
+      venue: data.venue,
+      store: branch?.code,
+      category: inStore ? data.category : 'laptop',
+      area: data.area,
+      sellerDelivery,
+      seller: needsSeller ? data.seller : undefined,
+      sellerPhone: needsSeller ? phone?.value : undefined,
+      buyer: contact.value,
+    };
+    const person = allocate(booking, readOrders());
+    if (!person)
+      return fail(
+        'Semua petugas di wilayah ini sudah memiliki tugas pada jam tersebut. Sepakati waktu lain.',
+        form.querySelector('[data-time-trigger]'),
+      );
+    booking.agentCode = person.code;
+    error.textContent = '';
+    return {
+      booking,
+      name: inStore ? 'Inspeksi toko · ' + branch.name : 'Inspeksi COD',
+      rows: [
+        ['Perangkat', data.product],
+        ['Jenis', categories[booking.category]],
+        ['Wilayah', data.area],
+        inStore
+          ? ['Toko Mitra', branch.name + ' · ' + branch.address]
+          : ['Lokasi COD', data.address],
+        ['Jadwal', appointmentLabel(slot)],
+        ['Pengantar', inStore ? (sellerDelivery ? 'Penjual' : 'Pembeli') : ''],
+        ['Penjual', data.seller],
+        ['Pembeli', data.customer],
+        ['Petugas', person.role + ' · ' + person.area],
+        ['Spesifikasi', data.specs],
+        ['Catatan', data.notes],
+        ['Panggilan video', video.checked ? 'Ya' : 'Tidak'],
+      ].filter(([, value]) => value),
+      price: requestFee('inspeksi', video.checked),
+      amount: ['Biaya inspeksi', fee.value],
+      next: 'Konfirmasi petugas setelah pembayaran jasa.',
+    };
+  };
 }
 
 function bindSourcing(form, signal) {
@@ -54,11 +196,14 @@ function bindSourcing(form, signal) {
       ['Target pencarian', data.timing],
       ['Anggaran maksimal', 'Rp ' + data.budget],
       ['Spesifikasi', data.specs],
+      ['Penjual', data.seller],
+      ['Telepon penjual', data.sellerPhone],
+      ['Lokasi penjual', data.address],
       ['Catatan', data.notes],
     ],
     price: requestFee('titip-cari'),
     amount: ['Biaya Titip Cari', formatRupiah(requestFee('titip-cari'))],
-    next: 'Pencarian dimulai setelah pembayaran jasa terverifikasi. Kamu bisa meninjau perangkat dan harga sebelum membeli.',
+    next: 'Pencarian dimulai setelah pembayaran jasa terverifikasi. Tautan info agen dan jadwal siap dikirim ke penjual kandidat di luar platform.',
   });
 }
 
@@ -68,7 +213,10 @@ function serviceLine(bind) {
     const summarize = bind(form, signal);
     const name =
       form.ownerDocument.querySelector('#request-heading')?.textContent || form.dataset.service;
-    return values => [{ name, service: form.dataset.service, quantity: 1, ...summarize(values) }];
+    return values => {
+      const line = summarize(values);
+      return line ? [{ name, service: form.dataset.service, quantity: 1, ...line }] : [];
+    };
   };
 }
 
@@ -80,7 +228,7 @@ const handlers = {
 
 const requiredMessages = {
   inspeksi: {
-    product: 'Masukkan merek atau model laptop.',
+    product: 'Masukkan merek atau model perangkat.',
     customer: 'Isi nama panggilan.',
     address: 'Masukkan alamat dan kota tempat COD.',
   },
@@ -128,6 +276,15 @@ export default function initRequest(root = document) {
       const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
       const lines = summarize(values);
       if (!lines?.length) return;
+      if (serviceKey === 'inspeksi') {
+        if (!directStore.write(lines)) {
+          form.querySelector('[data-request-error]').textContent =
+            'Gagal menyimpan permintaan di sesi ini.';
+          return;
+        }
+        location.assign('../checkout.html?buy=now');
+        return;
+      }
       const button = event.submitter || form.querySelector('button[type="submit"]');
       button.dispatchEvent(new CustomEvent('tc:add-to-cart', { bubbles: true, detail: lines }));
     },

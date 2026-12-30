@@ -1,0 +1,78 @@
+# Toko Cece
+
+> Toko Cece berkantor pusat di Malang dan melayani semua kota di Indonesia. Belanja laptop, komponen PC, elektronik, dan aksesori atau gunakan layanan cek COD, titip cari, dan rakit PC.
+
+Kantor pusat Toko Cece berlokasi di Perum Graha Mulia Blok I No. 5, Malang, Jawa Timur. Seluruh harga menggunakan Rupiah (IDR). Pembeli dapat berbelanja langsung tanpa wajib membuat akun, memilih pengiriman ekspedisi ke 514 kota/kabupaten di 38 provinsi Indonesia atau ambil pesanan gratis di Malang, serta membayar melalui Transfer Bank (Virtual Account), QRIS, Dompet Digital, atau Kartu Hadiah.
+
+## Katalog & Belanja
+
+- [Beranda Toko Cece](https://tokocece.com/): Ringkasan produk pilihan, komponen PC, layanan, dan ulasan pembeli.
+- [Semua produk](https://tokocece.com/collection/index.html): Katalog lengkap 24 perangkat contoh dalam 11 kategori.
+- [Komponen PC](https://tokocece.com/collection/category/index.html): Prosesor, kartu grafis, motherboard, RAM, serta SSD & HDD.
+- [Promo pilihan](https://tokocece.com/promotions.html): Perbandingan harga awal dan harga promo perangkat pilihan.
+- [Semua kategori](https://tokocece.com/collection/categories.html): Direktori seluruh kategori perangkat keras dan elektronik.
+- [Semua merek](https://tokocece.com/brands/index.html): Direktori 30 merek perangkat keras, komponen PC, audio, dan jaringan.
+- [Bandingkan produk](https://tokocece.com/compare.html): Perbandingan harga dan spesifikasi hingga tiga perangkat berdampingan.
+- [Laptop](https://tokocece.com/collection/category/laptop.html): Katalog laptop di Toko Cece.
+- [Komputer & PC](https://tokocece.com/collection/category/komputer.html): Katalog komputer & pc di Toko Cece.
+- [Prosesor](https://tokocece.com/collection/category/prosesor.html): Katalog prosesor di Toko Cece.
+- [Kartu grafis](https://tokocece.com/collection/category/kartu-grafis.html): Katalog kartu grafis di Toko Cece.
+- [Motherboard](https://tokocece.com/collection/category/motherboard.html): Katalog motherboard di Toko Cece.
+- [RAM](https://tokocece.com/collection/category/ram.html): Katalog ram di Toko Cece.
+- [SSD & HDD](https://tokocece.com/collection/category/ssd-hdd.html): Katalog ssd & hdd di Toko Cece.
+- [Monitor](https://tokocece.com/collection/category/monitor.html): Katalog monitor di Toko Cece.
+- [Elektronik](https://tokocece.com/collection/category/elektronik.html): Katalog elektronik di Toko Cece.
+- [Audio](https://tokocece.com/collection/category/audio.html): Katalog audio di Toko Cece.
+- [Aksesori](https://tokocece.com/collection/category/aksesori.html): Katalog aksesori di Toko Cece.
+
+## Layanan
+
+- [Semua layanan](https://tokocece.com/services/index.html): Ringkasan alur Titip Cari, Inspeksi sebelum COD, dan Rakit PC.
+- [Titip Cari](https://tokocece.com/services/titip-cari.html): Belum tahu model yang cocok? Ceritakan kebutuhanmu dan bandingkan pilihan perangkat yang kami carikan. (Jasa pencarian Rp 100.000).
+- [Inspeksi](https://tokocece.com/services/inspeksi.html): Pilih Agen untuk COD laptop di titik temu atau Mitra untuk mengecek laptop, komponen PC, dan aksesori di toko. (Rp 100.000 per inspeksi).
+- [Rakit PC](https://tokocece.com/services/rakit-pc.html): Pilih rakitan untuk kerja atau bermain gim. Ganti komponen dan lihat perubahan biaya serta perkiraan daya. (Jasa rakit Rp 200.000 per PC).
+
+## Bantuan & Pelacakan
+
+- [Pusat bantuan](https://tokocece.com/support/index.html): Temukan jawaban tentang pesanan, pengiriman, dan layanan Toko Cece.
+- [Cara belanja](https://tokocece.com/support/guide.html): Pilih perangkat atau layanan, lalu selesaikan pesanan tanpa membuat akun.
+- [Pengiriman](https://tokocece.com/support/shipping.html): Cek estimasi ongkir dari Malang ke alamat tujuanmu.
+- [Ambil di Malang](https://tokocece.com/support/pickup.html): Pilih pengambilan gratis saat checkout dan tunggu konfirmasi sebelum datang.
+- [Jangkauan COD](https://tokocece.com/support/cod.html): Cek rencana pertemuan dengan penjual dan kebutuhan inspeksi.
+- [Cara pembayaran](https://tokocece.com/support/payment.html): Pilih metode pembayaran dan periksa status transaksi.
+- [Garansi & klaim](https://tokocece.com/support/warranty.html): Siapkan nomor pesanan dan rincian kendala perangkat.
+- [Retur, penukaran & pengembalian dana](https://tokocece.com/support/returns.html): Siapkan rincian barang untuk meminta penukaran, retur, atau pengembalian dana.
+- [Hubungi kami](https://tokocece.com/support/contact.html): Tanyakan produk atau layanan tanpa membuat akun.
+- [Lacak pesanan](https://tokocece.com/tracking.html): Lacak status pesanan tanpa akun menggunakan nomor pesanan dan kontak checkout.
+- [Kartu hadiah](https://tokocece.com/gift-card.html): Informasi saldo dan pemakaian kode kartu hadiah saat checkout.
+- [Ulasan pembeli](https://tokocece.com/reviews/index.html): Pengalaman pembeli laptop, komponen PC, inspeksi COD, dan rakit PC.
+
+## Perusahaan & Kebijakan
+
+- [Profil Toko Cece](https://tokocece.com/company/about.html): Dari Malang, kami membantu pelanggan di seluruh Indonesia memilih laptop, komponen PC, elektronik, dan aksesori sesuai kebutuhan dan anggaran.
+- [Lokasi toko](https://tokocece.com/company/location.html): Belanja dari seluruh Indonesia atau pilih pengambilan di Malang saat checkout. Konfirmasikan titik temu dan waktu sebelum berangkat.
+- [Kemitraan](https://tokocece.com/company/partnership.html): Bantu pembeli memeriksa laptop, kelola stok toko, atau dukung jaringan layanan di wilayahmu.
+- [Karier](https://tokocece.com/company/careers.html): Kenali pekerjaan di balik pemilihan perangkat, pemeriksaan laptop, dan pendampingan pelanggan.
+- [Kebijakan privasi](https://tokocece.com/policies/privacy.html): Kenali informasi yang digunakan saat kamu berbelanja tanpa akun atau meminta bantuan.
+- [Syarat dan ketentuan](https://tokocece.com/policies/terms.html): Periksa rincian produk, layanan, dan total pesanan sebelum melanjutkan pembayaran.
+- [Kebijakan pengiriman](https://tokocece.com/policies/shipping.html): Pesanan fisik dikirim dari Malang ke berbagai kota di Indonesia. Kamu juga bisa memilih pengambilan di Malang.
+- [Retur dan pengembalian dana](https://tokocece.com/policies/refunds.html): Periksa barang saat diterima dan simpan kemasan beserta kelengkapannya sampai kondisi produk dipastikan.
+- [Pembatalan langganan](https://tokocece.com/policies/subscriptions.html): Periksa jadwal pembelian berulang sebelum mengubah atau menghentikan pengiriman berikutnya.
+- [Preferensi cookie](https://tokocece.com/policies/cookies.html): Pilih penggunaan data opsional untuk browser ini. Kamu dapat mengubah pilihan kapan saja.
+
+## Jurnal & Panduan
+
+- [Jurnal Toko Cece](https://tokocece.com/blogs/jurnal.html): Panduan belanja, komparasi perangkat, tips inspeksi COD, dan inspirasi rakit PC.
+- [Tim Toko Cece](https://tokocece.com/pages/author/tim-toko-cece.html): Dari Malang, kami menulis panduan memilih laptop, memeriksa unit bekas, dan merakit PC untuk pembaca di seluruh Indonesia.
+- [SSD atau RAM, mana yang perlu kamu upgrade dulu?](https://tokocece.com/blogs/jurnal/upgrade-ssd-atau-ram.html): Perhatikan kapan laptop melambat. Waktu mulai yang lama dan aplikasi yang macet bisa punya penyebab berbeda.
+- [Mencoba headphone nirkabel untuk rapat seharian](https://tokocece.com/blogs/jurnal/uji-headphone-nirkabel-untuk-rapat.html): Kami menguji kenyamanan, mikrofon, dan baterai selama tiga sesi rapat.
+- [ThinkPad atau Latitude untuk kerja di luar kantor?](https://tokocece.com/blogs/jurnal/thinkpad-atau-latitude-untuk-kerja.html): Kami membawa dua laptop bisnis bekas untuk mencoba keyboard, port, dan bobotnya saat bepergian.
+- [Cara membersihkan keyboard mekanis tanpa melepas semua tombol](https://tokocece.com/blogs/jurnal/cara-membersihkan-keyboard-mekanis.html): Tiga langkah untuk mengangkat debu dan remah tanpa membongkar keyboard.
+- [Laptop kuliah Rp5 jutaan, pilih spek apa?](https://tokocece.com/blogs/jurnal/spek-laptop-kuliah-5-jutaan.html): Pilih laptop berdasarkan aplikasi kuliah dan sisakan anggaran untuk aksesori.
+- [Memilih ukuran monitor untuk meja kerja kecil](https://tokocece.com/blogs/jurnal/ukuran-monitor-untuk-meja-kecil.html): Bandingkan lebar panel dan kedalaman dudukan sebelum memilih layar 24 atau 27 inci.
+
+## Optional
+
+- [Konteks lengkap Toko Cece (llms-full.txt)](https://tokocece.com/llms-full.txt): Spesifikasi katalog lengkap, rincian biaya layanan, daftar FAQ bantuan, dan ringkasan seluruh artikel Jurnal.
+- [Umpan Atom Jurnal Toko Cece](https://tokocece.com/blogs/jurnal.atom): Umpan sindikasi artikel (application/atom+xml).
+- [Umpan RSS Jurnal Toko Cece](https://tokocece.com/blogs/jurnal.rss): Umpan sindikasi artikel (application/rss+xml).

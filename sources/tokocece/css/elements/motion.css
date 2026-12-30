@@ -18,8 +18,14 @@
       animation: tc-content-enter var(--tc-normal) var(--tc-ease);
     }
 
-    :where(details[open] > :not(summary), dialog[open]) {
+    :where(dialog[open]) {
       animation: tc-content-enter var(--tc-fast) var(--tc-ease-in-out);
+    }
+
+    @supports not selector(details::details-content) {
+      :where(details[open] > :not(summary)) {
+        animation: tc-content-enter var(--tc-fast) var(--tc-ease-in-out);
+      }
     }
   }
 

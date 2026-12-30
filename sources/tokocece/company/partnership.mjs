@@ -23,7 +23,7 @@ export function partnership(form, icon) {
     [
       'shield',
       agent[0],
-      'Periksa laptop saat COD, dokumentasikan kondisi unit, dan jelaskan hasilnya kepada pembeli.',
+      'Periksa khusus laptop saat COD di lokasi penjual, dokumentasikan kondisi unit, dan jelaskan hasilnya kepada pembeli.',
       '70% dari jasa inspeksi',
       agent[1] + ' biaya awal',
       '5 agen',
@@ -31,7 +31,7 @@ export function partnership(form, icon) {
     [
       'box',
       shop[0],
-      'Kelola stok dan pesanan toko. Kamu juga bisa memeriksa perangkat saat mendapat tugas.',
+      'Periksa laptop, komponen PC dan aksesori di toko. Layani titip beli sesuai persetujuan pelanggan.',
       '50% dari margin kotor konsinyasi dengan partner',
       shop[1] + ' biaya awal',
       '1 mitra toko',

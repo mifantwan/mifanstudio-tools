@@ -1,3 +1,5 @@
+import { pageWindow } from '../components/page-window.js';
+
 // The preview uses local HTML entries. A CMS can render the same links server-side.
 function pagination(nav, current, total, filters) {
   nav.hidden = total < 2;
@@ -58,8 +60,7 @@ export default function initJournal(root = document) {
         (title.includes(query) || topic.toLowerCase().includes(query)),
     );
     const count = matches.length;
-    const total = Math.ceil(count / size);
-    const current = Math.max(1, Math.min(number, total));
+    const { page: current, pages: total, start, end } = pageWindow(count, number, size);
     // The preview uses one file per archive. Rust can emit this URL in the head.
     const canonical = doc.querySelector('link[rel="canonical"]');
     const social = doc.querySelector('meta[property="og:url"]');
@@ -69,8 +70,7 @@ export default function initJournal(root = document) {
       canonical.href = url.href;
       if (social) social.content = url.href;
     }
-    const start = (current - 1) * size;
-    const visible = new Set(matches.slice(start, start + size));
+    const visible = new Set(matches.slice(start, end));
     for (const story of stories) story.node.hidden = !visible.has(story);
     find('output').textContent =
       total > 1 ? start + 1 + '–' + (start + visible.size) + ' dari ' + count : count + ' artikel';

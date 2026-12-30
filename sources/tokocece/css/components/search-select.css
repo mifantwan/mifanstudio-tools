@@ -9,6 +9,11 @@
   .tc-search-select > label {
     font-weight: 600;
   }
+  .tc-search-select[data-choice-only] :is(.tc-search-field, input) {
+    cursor: pointer;
+    text-overflow: ellipsis;
+    caret-color: transparent;
+  }
   .tc-search-select > select {
     width: 100%;
   }

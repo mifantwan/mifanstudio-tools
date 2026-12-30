@@ -1,0 +1,351 @@
+# Toko Cece — Dokumentasi Konteks Lengkap (llms-full.txt)
+
+> Toko Cece berkantor pusat di Malang dan melayani semua kota di Indonesia. Belanja laptop, komponen PC, elektronik, dan aksesori atau gunakan layanan cek COD, titip cari, dan rakit PC.
+
+- Indeks ringkas: https://tokocece.com/llms.txt
+- Situs utama: https://tokocece.com/
+- Kantor pusat: Perum Graha Mulia Blok I No. 5, Malang, Jawa Timur
+- Bahasa utama: Indonesia (id-ID)
+- Mata uang: Rupiah (IDR)
+- Jangkauan pengiriman: 514 kota/kabupaten di 38 provinsi Indonesia, ditambah opsi Ambil di Malang gratis.
+- Jangkauan Inspeksi COD: Malang Raya (dan konfirmasi jadwal/biaya untuk lokasi lain atau via panggilan video).
+- Metode pembayaran: Transfer Bank (Virtual Account BCA, Mandiri, BNI, BRI), QRIS, Dompet Digital (GoPay, OVO, DANA, ShopeePay), dan Kartu Hadiah.
+
+## 1. Layanan Utama & Tanya Jawab Layanan
+
+### Titip Cari
+- URL: https://tokocece.com/services/titip-cari.html
+- Biaya & Ketentuan: Jasa pencarian Rp 100.000 (Bayar jasa sebelum pencarian dimulai)
+- Ringkasan: Belum tahu model yang cocok? Ceritakan kebutuhanmu dan bandingkan pilihan perangkat yang kami carikan.
+- Tahapan:
+  1. Tentukan kebutuhan: Tentukan kebutuhan dan anggaran perangkat. Bayar jasa di checkout agar tim mulai mencari.
+  2. Bandingkan pilihan: Tinjau kondisi dan harga perangkat yang ditemukan. Kamu yang memilih unitnya.
+  3. Cek sebelum dikirim: Tim memeriksa perangkat pilihanmu sebelum mengatur pengiriman atau serah terima.
+- Tanya Jawab:
+  - **Bagaimana kalau belum tahu modelnya?** Sebutkan aplikasi atau pekerjaan yang paling sering kamu lakukan. Misalnya, laptop untuk kelas daring dan mengolah laporan.
+  - **Apakah anggaran langsung ditagihkan?** Tidak. Kamu hanya membayar jasa pencarian di awal. Harga perangkat dibayar terpisah jika kamu memilih untuk membeli.
+  - **Apa yang dicek pada laptop bekas?** Tim mengecek kondisi fisik, performa, baterai, dan fungsi port sebelum serah terima.
+
+### Inspeksi
+- URL: https://tokocece.com/services/inspeksi.html
+- Biaya & Ketentuan: Rp 100.000 per inspeksi (Tarif contoh · perangkat dibayar terpisah)
+- Ringkasan: Pilih Agen untuk COD laptop di titik temu atau Mitra untuk mengecek laptop, komponen PC, dan aksesori di toko.
+- Tahapan:
+  1. Sepakati jadwal: Sepakati pertemuan dengan penjual atau pilih toko Mitra.
+  2. Bayar jasa inspeksi: Agen menghubungi penjual untuk COD. Di toko, kamu bisa membawa perangkat sendiri atau meminta Mitra mengundang penjual.
+  3. Putuskan setelah melihat hasil: Baca laporan lewat akun, email, atau WhatsApp. Bayar perangkat langsung kepada penjual jika jadi membeli.
+- Tanya Jawab:
+  - **Apakah teknisi bisa datang ke kotaku?** Cari kota atau kabupaten di Wilayah. Agen hanya memeriksa laptop di titik temu yang disepakati dengan penjual. Untuk laptop, komponen PC, atau aksesori di toko, pilih Mitra.
+  - **Kapan saya membayar jasa inspeksi?** Periksa rincian lalu bayar jasa saat checkout. Tugas dikirim ke Agen atau Mitra setelah pembayaran terverifikasi.
+  - **Bagaimana kalau saya tidak bisa hadir?** Pilih panggilan video dengan tambahan Rp 20.000 untuk mengikuti pemeriksaan dari jarak jauh.
+
+### Rakit PC
+- URL: https://tokocece.com/services/rakit-pc.html
+- Biaya & Ketentuan: Jasa rakit Rp 200.000 per PC (Stok dan kecocokan dicek tim)
+- Ringkasan: Pilih rakitan untuk kerja atau bermain gim. Ganti komponen dan lihat perubahan biaya serta perkiraan daya.
+- Tahapan:
+  1. Pilih titik awal: Gunakan contoh sesuai kebutuhan atau tentukan komponen sendiri.
+  2. Sesuaikan biaya: Bandingkan harga komponen dan cek perkiraan kebutuhan daya.
+  3. Konfirmasi rakitan: Tim memeriksa stok dan kecocokan. Perakitan dimulai setelah pembayaran terverifikasi.
+- Tanya Jawab:
+  - **Apakah total yang muncul sudah final?** Estimasi mencakup komponen pilihan dan jasa rakit Rp 200.000 per PC. Tim akan mengonfirmasi stok dan harga akhir.
+  - **Apakah semua komponen pasti cocok?** Pilihan di formulir belum menjamin kompatibilitas. Tim akan mengecek kembali soket, jenis memori, daya, dan ukuran komponen.
+  - **Apa saja yang termasuk dalam estimasi?** Setiap komponen dan jasa rakit dicantumkan terpisah di keranjang. Monitor, aksesori, dan sistem operasi hanya dihitung jika dipilih. Estimasi daya hanya mencakup komponen internal PC.
+
+## 2. Katalog Produk & Spesifikasi
+
+### MacBook Air M1 (Apple)
+- URL: https://tokocece.com/products/macbook-air-m1.html
+- Kategori: Laptop · Status: Garansi 7 hari
+- Harga: Rp 9.500.000 (harga sebelumnya Rp 10.930.000) · Nilai: 4,9 (128 ulasan)
+- Ringkasan: MacBook Air M1 bisa menemani kamu bekerja atau belajar di berbagai tempat. Dengan RAM 8 GB, kamu bisa membuka dokumen, menjelajah web, dan mengikuti rapat video dari satu perangkat. Tersedia ruang penyimpanan 256 GB untuk aplikasi dan berkas.
+- Spesifikasi: Merek: Apple · Model: MacBook Air M1 · RAM: 8 GB · Penyimpanan: 256 GB
+
+### ThinkPad T14s Touch (Lenovo)
+- URL: https://tokocece.com/products/thinkpad-t14s-touch.html
+- Kategori: Laptop · Status: Garansi 7 hari
+- Harga: Rp 8.500.000 · Nilai: 4,8 (86 ulasan)
+- Ringkasan: ThinkPad T14s Touch bisa menemani kamu bekerja atau belajar di berbagai tempat. Dengan RAM 32 GB, kamu bisa membuka dokumen, menjelajah web, dan mengikuti rapat video dari satu perangkat. Tersedia ruang penyimpanan 256 GB untuk aplikasi dan berkas.
+- Spesifikasi: Merek: Lenovo · Model: ThinkPad T14s Touch · RAM: 32 GB · Penyimpanan: 256 GB
+
+### Dell Latitude 7320 (Dell)
+- URL: https://tokocece.com/products/dell-latitude-7320.html
+- Kategori: Laptop · Status: Garansi 7 hari
+- Harga: Rp 7.500.000 · Nilai: 4,7 (42 ulasan)
+- Ringkasan: Dell Latitude 7320 bisa menemani kamu bekerja atau belajar di berbagai tempat. Dengan RAM 16 GB, kamu bisa membuka dokumen, menjelajah web, dan mengikuti rapat video dari satu perangkat. Tersedia ruang penyimpanan 512 GB untuk aplikasi dan berkas.
+- Spesifikasi: Merek: Dell · Model: Dell Latitude 7320 · RAM: 16 GB · Penyimpanan: 512 GB
+
+### Mac mini M4 (Apple)
+- URL: https://tokocece.com/products/mac-mini-m4.html
+- Kategori: Komputer & PC · Status: Garansi 7 hari
+- Harga: Rp 13.500.000 (harga sebelumnya Rp 15.530.000) · Nilai: 4,9 (65 ulasan)
+- Ringkasan: Mac mini M4 cocok untuk meja kerja dengan ruang terbatas. Padukan dengan monitor, keyboard, dan mouse pilihanmu untuk mengolah dokumen atau mengikuti rapat daring. Tersedia ruang penyimpanan 256 GB untuk aplikasi dan berkas.
+- Spesifikasi: Merek: Apple · Model: Mac mini M4 · RAM: 16 GB · Penyimpanan: 256 GB
+
+### AMD Ryzen 5 5600G (AMD)
+- URL: https://tokocece.com/products/amd-ryzen-5-5600g.html
+- Kategori: Prosesor · Status: Harga acuan
+- Harga: Rp 2.000.000 (harga sebelumnya Rp 2.250.000) · Nilai: 4,8 (94 ulasan)
+- Ringkasan: AMD Ryzen 5 5600G memiliki grafis terintegrasi untuk penggunaan sehari-hari tanpa kartu grafis terpisah. Pilih motherboard bersoket AM4 yang mendukung prosesor ini dan memiliki keluaran layar yang sesuai dengan monitormu.
+- Spesifikasi: Merek: AMD · Model: AMD Ryzen 5 5600G · Soket: AM4 · Grafis: Terintegrasi
+
+### Intel Core i5-12400 (Intel)
+- URL: https://tokocece.com/products/intel-core-i5-12400.html
+- Kategori: Prosesor · Status: Harga acuan
+- Harga: Rp 3.000.000 · Nilai: 4,9 (72 ulasan)
+- Ringkasan: Intel Core i5-12400 memiliki grafis terintegrasi untuk penggunaan sehari-hari tanpa kartu grafis terpisah. Pilih motherboard bersoket FCLGA1700 yang mendukung prosesor ini dan memiliki keluaran layar yang sesuai dengan monitormu.
+- Spesifikasi: Merek: Intel · Model: Intel Core i5-12400 · Soket: FCLGA1700 · Grafis: Terintegrasi
+
+### Intel Core i9-10900X (Intel)
+- URL: https://tokocece.com/products/intel-core-i9-10900x.html
+- Kategori: Prosesor · Status: Prapesan
+- Harga: Rp 5.000.000 · Nilai: 4,7 (18 ulasan)
+- Ringkasan: Intel Core i9-10900X ditujukan untuk rakitan desktop kelas atas. Sebelum merakit, cek dukungan prosesor pada motherboard bersoket FCLGA2066 dan versi BIOS yang diperlukan.
+- Spesifikasi: Merek: Intel · Model: Intel Core i9-10900X · Soket: FCLGA2066 · Platform: HEDT
+
+### Intel Core i9-10920X (Intel)
+- URL: https://tokocece.com/products/intel-core-i9-10920x.html
+- Kategori: Prosesor · Status: Prapesan
+- Harga: Rp 6.000.000 (harga sebelumnya Rp 6.610.000) · Nilai: 4,8 (24 ulasan)
+- Ringkasan: Intel Core i9-10920X ditujukan untuk rakitan desktop kelas atas. Sebelum merakit, cek dukungan prosesor pada motherboard bersoket FCLGA2066 dan versi BIOS yang diperlukan.
+- Spesifikasi: Merek: Intel · Model: Intel Core i9-10920X · Soket: FCLGA2066 · Platform: HEDT
+
+### ASUS Dual RTX 4060 (ASUS)
+- URL: https://tokocece.com/products/asus-dual-rtx-4060.html
+- Kategori: Kartu grafis · Status: Harga acuan
+- Harga: Rp 5.150.000 (harga sebelumnya Rp 5.930.000)
+- Ringkasan: ASUS Dual RTX 4060 menyediakan memori grafis GDDR6 berkapasitas 8 GB untuk gim dan pengolahan visual. Cek ruang di dalam casing serta konektor daya sebelum memasang kartu grafis ini.
+- Spesifikasi: Merek: ASUS · Model: ASUS Dual RTX 4060 · VRAM: 8 GB · Jenis memori: GDDR6
+
+### LG UltraGear 24GN60R (LG)
+- URL: https://tokocece.com/products/lg-ultragear-24gn60r.html
+- Kategori: Monitor · Status: Harga acuan
+- Harga: Rp 2.199.000
+- Ringkasan: LG UltraGear 24GN60R menggunakan panel IPS berukuran 24 inci. Untuk menikmati tampilan 144 Hz, gunakan koneksi layar yang mendukung frekuensi tersebut dan pilih pengaturan yang sesuai di perangkatmu.
+- Spesifikasi: Merek: LG · Model: LG UltraGear 24GN60R · Ukuran layar: 24 inci · Panel: IPS · Refresh rate: 144 Hz
+
+### Kingston Fury Beast (Kingston)
+- URL: https://tokocece.com/products/kingston-fury-beast.html
+- Kategori: RAM · Status: Harga acuan
+- Harga: Rp 650.000
+- Ringkasan: Kingston Fury Beast menambah ruang kerja untuk aplikasi yang berjalan bersamaan. Sebelum membeli modul DDR4 3200 berkapasitas 16 GB ini, periksa jenis slot dan batas kapasitas memori perangkatmu.
+- Spesifikasi: Merek: Kingston · Model: Kingston Fury Beast · Kapasitas: 16 GB · Jenis memori: DDR4 3200
+
+### Samsung 980 (Samsung)
+- URL: https://tokocece.com/products/samsung-980.html
+- Kategori: SSD & HDD · Status: Harga acuan
+- Harga: Rp 1.250.000 (harga sebelumnya Rp 1.380.000)
+- Ringkasan: Samsung 980 menyediakan ruang 1 TB untuk aplikasi, dokumen, dan koleksi media. Pastikan perangkatmu mendukung penyimpanan NVMe dan memiliki ruang pemasangan yang sesuai.
+- Spesifikasi: Merek: Samsung · Model: Samsung 980 · Kapasitas: 1 TB · Antarmuka: NVMe
+
+### MSI B550M PRO-VDH (MSI)
+- URL: https://tokocece.com/products/msi-b550m-pro-vdh.html
+- Kategori: Motherboard · Status: Harga acuan
+- Harga: Rp 1.650.000
+- Ringkasan: MSI B550M PRO-VDH menjadi dasar rakitan PC dengan prosesor bersoket AM4 dan RAM DDR4. Cek daftar prosesor yang didukung serta versi BIOS sebelum memilih komponen lainnya.
+- Spesifikasi: Merek: MSI · Model: MSI B550M PRO-VDH · Soket prosesor: AM4 · Jenis RAM: DDR4
+
+### Sony WH-CH520 (Sony)
+- URL: https://tokocece.com/products/sony-wh-ch520.html
+- Kategori: Audio · Status: Harga acuan
+- Harga: Rp 699.000
+- Ringkasan: Sony WH-CH520 cocok untuk mendengarkan musik secara pribadi dengan bantalan yang menempel di telinga. Pasangkan dengan perangkat yang mendukung Bluetooth untuk mulai menggunakannya.
+- Spesifikasi: Merek: Sony · Model: Sony WH-CH520 · Jenis: Headphone on-ear · Koneksi: Bluetooth
+
+### Logitech M331 (Logitech)
+- URL: https://tokocece.com/products/logitech-m331.html
+- Kategori: Aksesori · Status: Harga acuan
+- Harga: Rp 185.000 (harga sebelumnya Rp 210.000)
+- Ringkasan: Logitech M331 cocok untuk menggerakkan kursor tanpa kabel melintang di meja. Periksa kompatibilitas koneksi nirkabel dengan komputer atau laptopmu.
+- Spesifikasi: Merek: Logitech · Model: Logitech M331 · Jenis: Mouse · Koneksi: Nirkabel
+
+### Xiaomi Smart Band 9 (Xiaomi)
+- URL: https://tokocece.com/products/xiaomi-smart-band-9.html
+- Kategori: Elektronik · Status: Harga acuan
+- Harga: Rp 499.000
+- Ringkasan: Xiaomi Smart Band 9 memadukan layar AMOLED dan koneksi Bluetooth. Hubungkan gelang pintar ini dengan ponsel yang kompatibel untuk melihat informasi langsung dari pergelangan tangan.
+- Spesifikasi: Merek: Xiaomi · Model: Xiaomi Smart Band 9 · Layar: AMOLED · Koneksi: Bluetooth
+
+### ASUS Mini PC PN64 (ASUS)
+- URL: https://tokocece.com/products/asus-mini-pc-pn64.html
+- Kategori: Komputer & PC · Status: Harga acuan
+- Harga: Rp 7.900.000
+- Ringkasan: ASUS Mini PC PN64 cocok untuk meja kerja dengan ruang terbatas. Padukan dengan monitor, keyboard, dan mouse pilihanmu untuk mengolah dokumen atau mengikuti rapat daring. Tersedia ruang penyimpanan 512 GB untuk aplikasi dan berkas.
+- Spesifikasi: Merek: ASUS · Model: ASUS Mini PC PN64 · RAM: 16 GB · Penyimpanan: 512 GB
+
+### ThinkPad T16 Touch (Lenovo)
+- URL: https://tokocece.com/products/thinkpad-t16-touch.html
+- Kategori: Laptop · Status: Harga acuan
+- Harga: Rp 7.100.000
+- Ringkasan: ThinkPad T16 Touch bisa menemani kamu bekerja atau belajar di berbagai tempat. Dengan RAM 16 GB, kamu bisa membuka dokumen, menjelajah web, dan mengikuti rapat video dari satu perangkat. Tersedia ruang penyimpanan 256 GB untuk aplikasi dan berkas.
+- Spesifikasi: Merek: Lenovo · Model: ThinkPad T16 Touch · RAM: 16 GB · Penyimpanan: 256 GB
+
+### Seagate BarraCuda (Seagate)
+- URL: https://tokocece.com/products/seagate-barracuda.html
+- Kategori: SSD & HDD · Status: Harga acuan
+- Harga: Rp 995.000
+- Ringkasan: Seagate BarraCuda menyediakan ruang 2 TB untuk aplikasi, dokumen, dan koleksi media. Pastikan perangkatmu mendukung penyimpanan SATA dan memiliki ruang pemasangan yang sesuai.
+- Spesifikasi: Merek: Seagate · Model: Seagate BarraCuda · Kapasitas: 2 TB · Antarmuka: SATA
+
+### Logitech K380 (Logitech)
+- URL: https://tokocece.com/products/logitech-k380.html
+- Kategori: Aksesori · Status: Harga acuan
+- Harga: Rp 459.000
+- Ringkasan: Logitech K380 cocok untuk mengetik dokumen dengan meja kerja yang lebih rapi. Pasangkan dengan perangkat yang mendukung Bluetooth untuk mulai menggunakannya.
+- Spesifikasi: Merek: Logitech · Model: Logitech K380 · Jenis: Keyboard · Koneksi: Bluetooth
+
+### Kingston Fury Impact (Kingston)
+- URL: https://tokocece.com/products/kingston-fury-impact.html
+- Kategori: RAM · Status: Harga acuan
+- Harga: Rp 360.000
+- Ringkasan: Kingston Fury Impact menambah ruang kerja untuk aplikasi yang berjalan bersamaan. Sebelum membeli modul DDR4 3200 berkapasitas 8 GB ini, periksa jenis slot dan batas kapasitas memori perangkatmu.
+- Spesifikasi: Merek: Kingston · Model: Kingston Fury Impact · Kapasitas: 8 GB · Jenis memori: DDR4 3200
+
+### JBL Go 4 (JBL)
+- URL: https://tokocece.com/products/jbl-go-4.html
+- Kategori: Audio · Status: Harga acuan
+- Harga: Rp 585.000 (harga sebelumnya Rp 640.000)
+- Ringkasan: JBL Go 4 cocok untuk memutar musik dari ponsel untuk dinikmati bersama. Pasangkan dengan perangkat yang mendukung Bluetooth untuk mulai menggunakannya.
+- Spesifikasi: Merek: JBL · Model: JBL Go 4 · Jenis: Speaker · Koneksi: Bluetooth
+
+### MSI GeForce RTX 3060 (MSI)
+- URL: https://tokocece.com/products/msi-geforce-rtx-3060.html
+- Kategori: Kartu grafis · Status: Harga acuan
+- Harga: Rp 4.250.000 (harga sebelumnya Rp 4.770.000)
+- Ringkasan: MSI GeForce RTX 3060 menyediakan memori grafis GDDR6 berkapasitas 12 GB untuk gim dan pengolahan visual. Cek ruang di dalam casing serta konektor daya sebelum memasang kartu grafis ini.
+- Spesifikasi: Merek: MSI · Model: MSI GeForce RTX 3060 · VRAM: 12 GB · Jenis memori: GDDR6
+
+### Samsung Essential S3 (Samsung)
+- URL: https://tokocece.com/products/samsung-essential-s3.html
+- Kategori: Monitor · Status: Harga acuan
+- Harga: Rp 1.599.000
+- Ringkasan: Samsung Essential S3 menggunakan panel IPS berukuran 24 inci. Untuk menikmati tampilan 100 Hz, gunakan koneksi layar yang mendukung frekuensi tersebut dan pilih pengaturan yang sesuai di perangkatmu.
+- Spesifikasi: Merek: Samsung · Model: Samsung Essential S3 · Ukuran layar: 24 inci · Panel: IPS · Refresh rate: 100 Hz
+
+## 3. Tanya Jawab Pusat Bantuan (AEO Knowledge Base)
+
+- **[Ambil di Malang] Kapan pesanan bisa diambil di Malang?**
+  Tunggu konfirmasi melalui email atau SMS yang berisi waktu dan lokasi pengambilan. Periksa kembali lokasi sebelum berangkat.
+- **[Ambil di Malang] Bagaimana jika saya perlu mengubah jadwal pengambilan?**
+  Hubungi tim dengan nomor pesanan dan waktu pengganti yang kamu inginkan. Tunggu konfirmasi jadwal baru.
+- **[Kendala pengiriman] Paket terlambat atau resi belum diperbarui, apa yang perlu saya cek?**
+  Periksa estimasi kedatangan dan status terakhir di pelacakan pesanan. Jika estimasi sudah terlewati, sertakan nomor resi jika tersedia dan tanggal pembaruan terakhir.
+- **[Kendala pengiriman] Status paket sudah diterima, tetapi barang belum sampai. Bagaimana?**
+  Periksa alamat pada pesanan dan tanyakan kepada orang di lokasi penerima. Jika paket belum ditemukan, pilih Paket belum diterima dan jelaskan hasil pengecekanmu.
+- **[Kendala pengiriman] Bagaimana jika kemasan rusak saat paket tiba?**
+  Simpan kemasan dan dokumentasikan kondisi paket serta isinya. Jika produk rusak atau tidak lengkap, buka panduan retur dan penukaran.
+- **[Cara belanja] Bagaimana cara memesan layanan?**
+  Pilih Titip Cari, Inspeksi, atau Rakit PC. Lengkapi rincian kebutuhan, masukkan layanan ke keranjang, lalu periksa biaya saat checkout.
+- **[Ubah atau batalkan pesanan] Bisakah saya mengubah alamat atau produk?**
+  Sebelum checkout, ubah isi keranjang atau alamat langsung. Setelah memesan, cantumkan nomor pesanan dan rincian yang ingin diubah. Tim perlu memeriksa apakah pesanan sudah diproses.
+- **[Ubah atau batalkan pesanan] Bagaimana cara membatalkan pesanan?**
+  Sebelum membayar, pilih Batalkan pesanan di halaman pembayaran, detail pesanan, atau hasil pelacakan. Konfirmasi untuk menyimpan pembatalan di riwayat. Jika saldo sudah terpotong, hubungi tim. Untuk paket yang sudah diterima, gunakan pengajuan retur.
+- **[Langganan] Apa bedanya sekali beli dan berlangganan?**
+  Sekali beli berlaku untuk satu pesanan. Untuk produk berlangganan, pilih pengiriman setiap 2 minggu, 1 bulan, atau 4 bulan. Ringkasan checkout menampilkan biaya pengiriman pertama.
+- **[Langganan] Bagaimana cara mengubah jadwal atau berhenti berlangganan?**
+  Cantumkan nomor pesanan dan kontak yang digunakan saat checkout. Sebutkan produk serta jadwal baru atau tanggal berhenti yang diinginkan. Tunggu konfirmasi sebelum pengiriman berikutnya.
+- **[Retur, penukaran & pengembalian dana] Bisakah saya menukar barang dengan varian lain?**
+  Pilih Tukar barang, lalu tuliskan varian yang diterima dan pengganti yang diinginkan. Tunggu konfirmasi stok, selisih harga, serta petunjuk pengiriman dari tim.
+- **[Hubungi kami] Apa yang perlu saya sertakan dalam pertanyaan?**
+  Untuk konsultasi, sertakan kebutuhan dan anggaran. Untuk bantuan pesanan, gunakan kontak saat checkout dan sertakan nomor pesanan.
+- **[Cara belanja] Bisakah saya belanja tanpa akun?**
+  Bisa. Isi nama dan satu kontak aktif, yaitu email atau nomor ponsel. Untuk pengiriman, masukkan alamat lengkap sebelum memilih tarif.
+- **[Ubah atau batalkan pesanan] Bagaimana cara melacak pesanan?**
+  Gunakan nomor pesanan dan kontak yang sama dengan saat checkout. Pembaruan mengikuti kontak tersebut melalui email atau SMS.
+- **[Pengiriman] Kapan ongkir dihitung?**
+  Lengkapi provinsi, kota atau kabupaten, kecamatan, kode pos, serta jalan dan nomor rumah. Estimasi akan muncul sebelum kamu melanjutkan ke pembayaran.
+- **[Pengiriman] Bisa ambil sendiri di Malang?**
+  Pilih Ambil di Malang saat checkout. Tunggu konfirmasi lokasi dan waktu sebelum berangkat.
+- **[Pengiriman] Apakah semua layanan perlu alamat kirim?**
+  Titip Cari dan Inspeksi tidak memerlukan pengiriman produk saat dipesan. Untuk Rakit PC, pilih pengiriman atau pengambilan di Malang.
+- **[Cara pembayaran] Metode pembayaran apa saja yang tersedia?**
+  Saat checkout, pilih transfer bank, QRIS, atau dompet digital.
+- **[Cara pembayaran] Apa yang perlu dilakukan jika pembayaran tertunda?**
+  Periksa status di aplikasi pembayaran sebelum mencoba lagi. Jika saldo sudah terpotong, catat nomor transaksi dan hubungi tim kami.
+- **[Cara pembayaran] Bagaimana menggunakan kartu hadiah?**
+  Masukkan kode kartu di checkout. Periksa potongan di ringkasan pesanan sebelum melanjutkan.
+- **[Jangkauan COD] Apakah COD tersedia di semua kota?**
+  Pengiriman nasional dan inspeksi saat COD berbeda. Jadwal inspeksi bergantung pada lokasi pertemuan dan ketersediaan teknisi.
+- **[Jangkauan COD] Apakah biaya inspeksi termasuk harga laptop?**
+  Bayar jasa sebelum teknisi berangkat. Biaya hanya untuk pemeriksaan. Pembayaran laptop dilakukan secara terpisah kepada penjual.
+- **[Garansi & klaim] Produk mana yang memiliki garansi toko?**
+  Periksa label Garansi 7 hari pada stok Toko Cece dan rincian produk di pesananmu. Untuk barang dari penjual lain, cek ketentuan penjual tersebut.
+- **[Garansi & klaim] Apa yang perlu saya siapkan untuk klaim?**
+  Catat nomor pesanan, model perangkat, kapan masalah muncul, dan langkah yang sudah dicoba. Siapkan foto atau video jika diminta.
+- **[Retur, penukaran & pengembalian dana] Bagaimana jika barang yang diterima berbeda?**
+  Simpan kemasan, dokumentasikan kondisi barang, lalu jelaskan perbedaannya. Tunggu petunjuk pengembalian sebelum mengirim barang.
+- **[Retur, penukaran & pengembalian dana] Kapan dana dikembalikan?**
+  Tim perlu meninjau permintaan terlebih dahulu. Jika disetujui, waktu penerimaan dana bergantung pada metode pembayaran.
+
+## 4. Ringkasan Kebijakan Toko
+
+### Kebijakan privasi
+- URL: https://tokocece.com/policies/privacy.html
+- Ringkasan: Kenali informasi yang digunakan saat kamu berbelanja tanpa akun atau meminta bantuan.
+  - Data pesanan: Nama dan email atau nomor ponsel digunakan untuk mengenali pesanan dan menyampaikan perkembangannya. Alamat lengkap digunakan untuk menghitung ongkir dan menentukan tujuan pengiriman.
+  - Informasi layanan: Untuk Titip Cari, Inspeksi, dan Rakit PC, sertakan kebutuhan perangkat, anggaran, atau lokasi pertemuan yang berkaitan dengan permintaanmu. Jangan cantumkan kata sandi, PIN, atau kode OTP.
+  - Data di perangkat: Keranjang dan riwayat pesanan menggunakan penyimpanan sesi browser. Favorit, perbandingan produk, dan preferensi tampilan dapat tersimpan setelah tab ditutup. Kamu bisa menghapusnya melalui pengaturan data situs di browser.
+  - Pertanyaan tentang data: Untuk meninjau atau memperbaiki data pesanan, hubungi tim dengan nomor pesanan dan kontak yang kamu gunakan saat checkout.
+
+### Syarat dan ketentuan
+- URL: https://tokocece.com/policies/terms.html
+- Ringkasan: Periksa rincian produk, layanan, dan total pesanan sebelum melanjutkan pembayaran.
+  - Produk dan varian: Cocokkan model, kapasitas, warna, kondisi, dan garansi dengan kebutuhanmu. Perubahan varian dapat memengaruhi harga dan ketersediaan.
+  - Pesanan tanpa akun: Berikan nama dan satu kontak aktif. Simpan nomor pesanan dan gunakan kontak yang sama untuk melihat status atau mengajukan perubahan.
+  - Biaya layanan: Lunasi biaya jasa sebelum tim mulai bekerja. Anggaran Titip Cari adalah batas harga perangkat yang kamu cari. Biaya inspeksi terpisah dari harga barang yang dibayar kepada penjual. Untuk Rakit PC, periksa daftar komponen dan estimasi biaya rakitan.
+  - Pembayaran dan perubahan: Periksa potongan harga, ongkir, dan jumlah akhir. Jika pembayaran tertunda, periksa status transaksi sebelum mengulang pembayaran. Perubahan pesanan memerlukan konfirmasi tim.
+
+### Kebijakan pengiriman
+- URL: https://tokocece.com/policies/shipping.html
+- Ringkasan: Pesanan fisik dikirim dari Malang ke berbagai kota di Indonesia. Kamu juga bisa memilih pengambilan di Malang.
+  - Alamat dan ongkir: Isi provinsi, kota atau kabupaten, kecamatan, kode pos, jalan, dan nomor rumah. Periksa tarif setelah alamat lengkap, terutama jika kamu mengubah tujuan.
+  - Estimasi pengiriman: Pilihan reguler menampilkan estimasi 3–5 hari kerja dan ekspres 1–2 hari kerja. Waktu persiapan rakitan atau produk prapesan dapat berbeda. Periksa jadwal setiap produk sebelum membayar.
+  - Ambil di Malang: Pilih pengambilan gratis saat checkout. Tunggu konfirmasi lokasi dan waktu sebelum datang, lalu siapkan nomor pesanan.
+  - Kendala pengiriman: Jika paket melewati estimasi atau tercatat diterima tetapi belum ditemukan, siapkan status pengiriman terakhir dan nomor resi jika tersedia.
+
+### Retur dan pengembalian dana
+- URL: https://tokocece.com/policies/refunds.html
+- Ringkasan: Periksa barang saat diterima dan simpan kemasan beserta kelengkapannya sampai kondisi produk dipastikan.
+  - Barang rusak atau tidak sesuai: Catat nomor pesanan, model, dan varian. Dokumentasikan kemasan, kondisi perangkat, dan bagian yang berbeda dari pesanan.
+  - Retur atau penukaran: Jelaskan kendala dan hasil yang kamu inginkan. Untuk penukaran, sebutkan varian pengganti. Tunggu konfirmasi stok, selisih harga, alamat retur, dan biaya pengiriman sebelum mengirim barang.
+  - Pengembalian dana: Jika pengajuan disetujui, periksa nominal dan metode pengembalian yang dikonfirmasi tim. Waktu dana masuk dapat berbeda menurut metode pembayaran.
+  - Garansi perangkat: Periksa cakupan garansi pada detail produk. Untuk kendala pemakaian, sertakan waktu munculnya masalah dan langkah yang sudah dicoba.
+
+### Pembatalan langganan
+- URL: https://tokocece.com/policies/subscriptions.html
+- Ringkasan: Periksa jadwal pembelian berulang sebelum mengubah atau menghentikan pengiriman berikutnya.
+  - Jadwal pengiriman: Produk dengan pilihan berlangganan dapat dijadwalkan setiap 2 minggu, 1 bulan, atau 4 bulan. Sekali beli hanya berlaku untuk satu pesanan.
+  - Mengubah atau berhenti: Gunakan nomor pesanan dan kontak saat checkout. Sebutkan produk, jadwal yang berlaku, dan perubahan atau tanggal berhenti yang diinginkan.
+  - Pesanan yang sudah diproses: Tunggu konfirmasi untuk mengetahui pengiriman mana yang masih berjalan. Untuk paket yang telah diterima, gunakan pengajuan retur jika diperlukan.
+
+### Preferensi cookie
+- URL: https://tokocece.com/policies/cookies.html
+- Ringkasan: Pilih penggunaan data opsional untuk browser ini. Kamu dapat mengubah pilihan kapan saja.
+  - Penyimpanan yang diperlukan: Keranjang, proses checkout, dan pilihan privasi menggunakan penyimpanan browser. Menghapus data situs dapat menghapus pilihan ini.
+
+## 5. Arsip Artikel Jurnal & Panduan Belanja
+
+- **[SSD atau RAM, mana yang perlu kamu upgrade dulu?](https://tokocece.com/blogs/jurnal/upgrade-ssd-atau-ram.html)** (Komponen PC · 2026-12-22 · 5 menit baca): Perhatikan kapan laptop melambat. Waktu mulai yang lama dan aplikasi yang macet bisa punya penyebab berbeda.
+- **[Mencoba headphone nirkabel untuk rapat seharian](https://tokocece.com/blogs/jurnal/uji-headphone-nirkabel-untuk-rapat.html)** (Review Produk · 2026-12-21 · 4 menit baca): Kami menguji kenyamanan, mikrofon, dan baterai selama tiga sesi rapat.
+- **[ThinkPad atau Latitude untuk kerja di luar kantor?](https://tokocece.com/blogs/jurnal/thinkpad-atau-latitude-untuk-kerja.html)** (Komparasi · 2026-12-20 · 6 menit baca): Kami membawa dua laptop bisnis bekas untuk mencoba keyboard, port, dan bobotnya saat bepergian.
+- **[Cara membersihkan keyboard mekanis tanpa melepas semua tombol](https://tokocece.com/blogs/jurnal/cara-membersihkan-keyboard-mekanis.html)** (Tips & Tutorial · 2026-12-19 · 3 menit baca): Tiga langkah untuk mengangkat debu dan remah tanpa membongkar keyboard.
+- **[Laptop kuliah Rp5 jutaan, pilih spek apa?](https://tokocece.com/blogs/jurnal/spek-laptop-kuliah-5-jutaan.html)** (Panduan Belanja · 2026-12-18 · 6 menit baca): Pilih laptop berdasarkan aplikasi kuliah dan sisakan anggaran untuk aksesori.
+- **[Memilih ukuran monitor untuk meja kerja kecil](https://tokocece.com/blogs/jurnal/ukuran-monitor-untuk-meja-kecil.html)** (Elektronik & Aksesori · 2026-12-17 · 4 menit baca): Bandingkan lebar panel dan kedalaman dudukan sebelum memilih layar 24 atau 27 inci.
+- **[Rakit PC gaming dengan anggaran Rp7 juta](https://tokocece.com/blogs/jurnal/rakit-pc-gaming-7-juta.html)** (Rakit PC · 2026-12-16 · 7 menit baca): Lihat pembagian biaya untuk bermain di 1080p dengan monitor yang sudah kamu punya.
+- **[6 hal yang perlu dicek saat COD laptop bekas](https://tokocece.com/blogs/jurnal/enam-cek-cod-laptop-bekas.html)** (Inspeksi & Keamanan · 2026-12-15 · 5 menit baca): Pakai daftar ini saat bertemu penjual. Centang setiap bagian sebelum membayar.
+- **[Dari Malang ke Makassar, perjalanan satu paket laptop](https://tokocece.com/blogs/jurnal/perjalanan-laptop-malang-makassar.html)** (Cerita Toko Cece · 2026-12-14 · 3 menit baca): Ikuti satu pesanan dari meja pemeriksaan di Malang sampai ke ruang kelas di Makassar.
+- **[Mengenal headset VR yang bisa dipakai tanpa PC](https://tokocece.com/blogs/jurnal/headset-vr-tanpa-pc.html)** (Berita Teknologi · 2026-12-13 · 4 menit baca): Kami mencoba headset yang menjalankan aplikasi langsung di perangkat.
+- **[Mengapa harga dua laptop dengan spek sama bisa berbeda?](https://tokocece.com/blogs/jurnal/perbedaan-harga-laptop-spek-sama.html)** (Harga & Tren Pasar · 2026-12-12 · 5 menit baca): Selisih harga awal bisa hilang setelah biaya penggantian baterai ikut dihitung.
+- **[Mencari laptop ringan untuk perjalanan dinas lewat Titip Cari](https://tokocece.com/blogs/jurnal/titip-cari-laptop-perjalanan-dinas.html)** (Laptop & Komputer · 2026-12-11 · 4 menit baca): Lewat Titip Cari, seorang pelanggan mencari laptop yang muat di tas dan siap untuk presentasi.
+- **[Satu kabel dari laptop ke monitor, apa yang perlu dicek?](https://tokocece.com/blogs/jurnal/sambungan-laptop-ke-monitor.html)** (Elektronik & Aksesori · 2026-12-10 · 2 menit baca): Port USB-C yang bentuknya sama bisa mendukung fungsi berbeda.
+- **[Menguji mikrofon headset di ruang kelas daring](https://tokocece.com/blogs/jurnal/uji-mikrofon-headset-kelas-daring.html)** (Review Produk · 2026-12-09 · 2 menit baca): Kami merekam suara dari dua posisi untuk melihat pengaruh jarak mikrofon.
+- **[Merawat tombol keyboard yang sering dipakai](https://tokocece.com/blogs/jurnal/merawat-tombol-keyboard.html)** (Tips & Tutorial · 2026-12-08 · 2 menit baca): Tombol spasi dan Enter sering jadi tempat berkumpulnya debu.
+- **[Laptop 13 inci untuk kerja berpindah tempat](https://tokocece.com/blogs/jurnal/laptop-13-inci-untuk-kerja-mobile.html)** (Laptop & Komputer · 2026-12-07 · 2 menit baca): Ukuran layar saja belum cukup untuk memastikan laptop masuk ke tas.
+- **[Cek slot penyimpanan sebelum menambah SSD](https://tokocece.com/blogs/jurnal/cek-slot-sebelum-menambah-ssd.html)** (Komponen PC · 2026-12-06 · 2 menit baca): Menambah kapasitas belum tentu mengharuskanmu mengganti drive utama.
+- **[Apa saja yang ikut masuk ke paket laptop?](https://tokocece.com/blogs/jurnal/isi-paket-pengiriman-laptop.html)** (Cerita Toko Cece · 2026-12-05 · 2 menit baca): Sebelum menutup kardus, tim kami mencocokkan aksesori dengan catatan pesanan.
+- **[Bagaimana headset VR membaca ruang di sekitarnya?](https://tokocece.com/blogs/jurnal/cara-headset-vr-membaca-ruangan.html)** (Berita Teknologi · 2026-12-04 · 2 menit baca): Saat mencoba headset, kami diminta menandai batas area bermain.
+- **[Merancang PC kantor yang mudah ditingkatkan](https://tokocece.com/blogs/jurnal/merancang-pc-kantor-mudah-diupgrade.html)** (Rakit PC · 2026-12-03 · 2 menit baca): Mulai dari kebutuhan hari ini dan sisakan ruang untuk penambahan komponen.
+- **[Cara memeriksa layar laptop saat bertemu penjual](https://tokocece.com/blogs/jurnal/cara-memeriksa-layar-laptop.html)** (Inspeksi & Keamanan · 2026-12-02 · 2 menit baca): Layar perlu dicoba dengan beberapa latar dan tingkat kecerahan.
+- **[Menghitung anggaran laptop beserta aksesorinya](https://tokocece.com/blogs/jurnal/anggaran-laptop-dan-aksesori.html)** (Harga & Tren Pasar · 2026-12-01 · 2 menit baca): Tas, adaptor, dan pengiriman dapat mengubah total belanja.
+- **[Layar 13 atau 15 inci untuk kerja dengan spreadsheet?](https://tokocece.com/blogs/jurnal/layar-13-atau-15-inci-untuk-spreadsheet.html)** (Komparasi · 2026-11-30 · 2 menit baca): Kami membuka dokumen yang sama pada dua ukuran layar.
+- **[Menulis permintaan Titip Cari yang jelas](https://tokocece.com/blogs/jurnal/cara-menulis-permintaan-titip-cari.html)** (Panduan Belanja · 2026-11-29 · 2 menit baca): Tiga informasi membantu tim memilih perangkat yang sesuai kebutuhanmu.

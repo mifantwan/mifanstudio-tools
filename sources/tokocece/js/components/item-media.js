@@ -8,7 +8,10 @@ export function itemMedia(line) {
   el.setAttribute('aria-hidden', 'true');
   if (key) {
     el.alt = '';
-    el.src = new URL(key + '.svg', document.querySelector('.tc-header .account img').src).href;
+    el.src = new URL(
+      key + '.svg',
+      document.querySelector('.tc-header .account img, .tc-admin-item img').src,
+    ).href;
   }
   return el;
 }

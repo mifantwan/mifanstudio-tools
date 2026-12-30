@@ -1,0 +1,169 @@
+@layer pages {
+  .tc-monthly {
+    container-type: inline-size;
+    --tc-chart-height: 9rem;
+    --tc-chart-caption: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--tc-md);
+    padding: var(--tc-space-20);
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    box-shadow: var(--tc-shadow-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .tc-monthly .tc-member-heading {
+    margin: 0;
+    gap: var(--tc-sm);
+  }
+  .tc-month-nav,
+  .tc-month-footer,
+  .tc-month-totals dt {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+  }
+  .tc-month-nav {
+    justify-content: space-between;
+    color: var(--tc-action);
+  }
+  .tc-month-nav strong {
+    text-align: center;
+    min-width: 10rem;
+  }
+  .tc-month-nav button {
+    width: var(--tc-control);
+    height: var(--tc-control);
+    padding: 0;
+    font-size: var(--tc-title);
+  }
+  .tc-monthly button:disabled {
+    opacity: 0.55;
+  }
+  .tc-month-totals {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tc-sm);
+  }
+  .tc-month-totals dt,
+  .tc-month-footer p,
+  .tc-month-plot,
+  .tc-monthly [data-empty-month] {
+    color: var(--tc-muted);
+    font-size: var(--tc-text-caption);
+  }
+  .tc-month-totals dd {
+    margin: var(--tc-xs) 0 0;
+    font-weight: 700;
+    color: var(--tc-action);
+    font-size: var(--tc-title);
+    overflow-wrap: anywhere;
+  }
+  .tc-month-totals i {
+    width: var(--tc-space-10);
+    aspect-ratio: 1;
+    border-radius: var(--tc-radius-xs);
+  }
+  .tc-month-totals div:first-child i,
+  .tc-month-bars i:first-child {
+    background: var(--tc-positive);
+  }
+  .tc-month-totals div:nth-child(2) i,
+  .tc-month-bars i:last-child {
+    background: var(--tc-accent-text);
+  }
+  .tc-month-plot {
+    display: flex;
+    margin-top: var(--tc-xs);
+  }
+  .tc-month-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--tc-chart-height);
+    padding-right: var(--tc-sm);
+    line-height: 0;
+    white-space: nowrap;
+  }
+  .tc-month-plot button {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    grid-template-rows: var(--tc-chart-height) var(--tc-chart-caption);
+    align-items: center;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: var(--tc-radius-sm);
+  }
+  .tc-month-plot button:is(:hover, [aria-pressed="true"]) {
+    background: var(--tc-soft);
+    color: var(--tc-action);
+    font-weight: 700;
+  }
+  .tc-month-bars {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: var(--tc-xs);
+    height: 100%;
+    background:
+      linear-gradient(var(--tc-line), var(--tc-line)) top/100% 1px no-repeat,
+      linear-gradient(var(--tc-line), var(--tc-line)) center/100% 1px no-repeat,
+      linear-gradient(var(--tc-line), var(--tc-line)) bottom/100% 1px no-repeat;
+  }
+  .tc-month-bars i {
+    width: min(30%, 2rem);
+    border-radius: var(--tc-radius-xs) var(--tc-radius-xs) 0 0;
+  }
+  .tc-month-footer {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    line-height: 1.6;
+  }
+  .tc-month-footer > div {
+    flex: 1 1 18rem;
+  }
+  .tc-month-footer output {
+    font-weight: 700;
+    color: var(--tc-action);
+  }
+  .tc-monthly [data-empty-month] {
+    text-align: center;
+    padding: var(--tc-lg);
+  }
+  @container (max-width:40rem) {
+    .tc-monthly {
+      padding: var(--tc-md);
+    }
+  }
+  @container (max-width:31rem) {
+    .tc-monthly .tc-member-heading,
+    .tc-month-nav {
+      width: 100%;
+    }
+    .tc-month-totals {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tc-month-totals dd {
+      font-size: var(--tc-body);
+    }
+    .tc-month-totals div:last-child {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      gap: var(--tc-sm);
+    }
+    .tc-month-totals div:last-child dd {
+      margin: 0;
+    }
+    .tc-month-plot button {
+      font-size: var(--tc-text-caption);
+    }
+  }
+}

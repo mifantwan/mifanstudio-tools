@@ -132,8 +132,11 @@ export function writeCompany({ start, end, pages, guide, read }) {
   </main>`;
     const shell = applyPageShell(start, {
       bodyClass: 'tc-page-company',
+      file: url(key),
       title: label + ' · Toko Cece',
       description: copy,
+      pageType: key === 'about' ? 'AboutPage' : 'WebPage',
+      breadcrumbs: [['Beranda', 'index.html'], [label]],
     });
     const html = (shell + main + end)
       .replaceAll('../../assets/', '../../../assets/')

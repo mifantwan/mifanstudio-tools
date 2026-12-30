@@ -3,6 +3,7 @@
 @import "./pages/catalog.css";
 @import "./pages/product.css";
 @import "./pages/services.css";
+@import "./pages/seller-visit.css";
 @import "./pages/request.css";
 @import "./pages/builder.css";
 @import "./pages/service-slides.css";
@@ -21,3 +22,8 @@
 @import "./pages/profile-photo.css";
 @import "./pages/account-features.css";
 @import "./pages/account-orders.css";
+@import "./pages/administrator.css";
+@import "./pages/admin-orders.css";
+@import "./pages/admin-overview.css";
+@import "./pages/admin-monthly.css";
+@import "./pages/admin-payments.css";

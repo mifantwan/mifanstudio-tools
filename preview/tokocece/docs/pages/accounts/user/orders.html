@@ -3,8 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Toko Cece berkantor pusat di Malang dan melayani semua kota di Indonesia. Belanja laptop, komponen PC, elektronik, dan aksesori atau gunakan layanan cek COD, titip cari, dan rakit PC.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18191b">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../../../../assets/images/brand/favicon.ico" media="(prefers-color-scheme: light)" sizes="48x48">
+  <link rel="icon" href="../../../../assets/images/brand/favicon-dark.ico" media="(prefers-color-scheme: dark)" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/images/brand/favicon-32x32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/images/brand/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../../assets/images/brand/favicon-192x192.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../../assets/images/brand/favicon-dark-192x192.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../../assets/images/brand/apple-touch-icon.png">
   <title>Pesanan dan layanan · Toko Cece</title>
+  <meta name="description" content="Toko Cece berkantor pusat di Malang dan melayani semua kota di Indonesia. Belanja laptop, komponen PC, elektronik, dan aksesori atau gunakan layanan cek COD, titip cari, dan rakit PC.">
+  <meta name="author" content="Toko Cece">
+  <meta name="publisher" content="Toko Cece">
+  <meta name="application-name" content="Toko Cece">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
   <link rel="stylesheet" href="../../../../assets/tokocece-tokens.css">
   <link rel="stylesheet" href="../../../../assets/tokocece-elements.css">
   <link rel="stylesheet" href="../../../../assets/tokocece-components.css">
@@ -14,7 +30,6 @@
   <script defer src="../../../../assets/tokocece-components.js"></script>
   <script defer src="../../../../assets/tokocece-sections.js"></script>
   <script defer src="../../../../assets/tokocece-pages.js"></script>
-  <meta name="robots" content="noindex">
 </head>
 <body class="tc-page-member">
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -149,7 +164,7 @@
  <search class="tc-order-tools" data-order-tools aria-label="Pesanan dan layanan" hidden>
  <label class="tc-search-field"><img class="tc-icon" src="../../../../assets/images/icons/search.svg" alt=""><input type="search" enterkeyhint="search" aria-label="Cari pesanan dan layanan" placeholder="Cari nama atau nomor pesanan"></label>
  <div role="group" aria-label="Filter pesanan"><button type="button" data-order-filter="all" aria-pressed="true">Semua</button><button type="button" data-order-filter="product" aria-pressed="false">Produk</button><button type="button" data-order-filter="service" aria-pressed="false">Layanan</button><button type="button" data-order-filter="payment" aria-pressed="false">Belum lunas</button><button type="button" data-order-filter="cancelled" hidden aria-pressed="false">Dibatalkan</button></div>
- <output class="tc-order-count" aria-live="polite" aria-atomic="true"></output></search>
+ <output tabindex="-1" class="tc-order-count" aria-live="polite" aria-atomic="true"></output></search>
  <div data-order-rows><article class="tc-member-order" data-kind="product payment" data-recent-order hidden>
   <a class="tc-order-link" href="../../accounts/user/orders/recent/details.html">
    <span class="tc-product-placeholder" aria-hidden="true"></span>
@@ -187,7 +202,12 @@
   </a>
  </article></div>
  <div data-order-empty hidden><p>Tidak ada pesanan yang cocok.</p><button type="button" class="tc-button" data-reset-orders>Atur ulang pencarian dan filter</button></div>
- <details class="tc-order-help-links"><summary><img class="tc-icon" src="../../../../assets/images/icons/chat.svg" alt=""> Bantuan pesanan <img class="tc-icon" src="../../../../assets/images/icons/down.svg" alt=""></summary><nav class="tc-shop-actions" aria-label="Bantuan pesanan">
+ <nav hidden class="tc-pagination tc-pagination--floating" aria-label="Halaman riwayat pesanan">
+    <button class="tc-button tc-button--outline" type="button" data-prev aria-label="Halaman sebelumnya">‹</button>
+    <label class="tc-page-position"><input type="number" inputmode="numeric" enterkeyhint="go" min="1" aria-current="page" aria-label="Ke halaman" title="Ketik nomor halaman" data-page-jump><span data-page-count></span></label>
+    <button class="tc-button tc-button--outline" type="button" data-next aria-label="Halaman berikutnya">›</button>
+  </nav>
+ <details class="tc-order-help-links"><summary><img class="tc-icon" src="../../../../assets/images/icons/chat.svg" alt=""> Bantuan pesanan</summary><nav class="tc-shop-actions" aria-label="Bantuan pesanan">
  <a href="../../tracking.html">Lacak pesanan lain →</a><a href="../../support/subscriptions.html">Kelola langganan →</a><a href="../../support/returns.html">Retur dan penukaran →</a><a href="../../support/warranty.html">Klaim garansi →</a>
  </nav></details>
  </section>

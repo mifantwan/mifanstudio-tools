@@ -8,9 +8,9 @@ const roles = {
   mitra: {
     label: 'Mitra',
     profile: 'Profil mitra',
-    title: 'Agen Pemeriksa',
+    title: 'Mitra toko',
     icon: 'shield',
-    description: 'Inspeksi COD dan layanan toko',
+    description: 'Inspeksi di toko dan jasa titip beli',
     area: 'Kota Malang',
     details: 'Perbarui kontak untuk koordinasi inspeksi dan layanan toko.',
     fields: field('work-base', 'Titik layanan', { value: 'Lowokwaru, Kota Malang' }),
@@ -37,6 +37,7 @@ function workPages(key, role) {
       role.label,
       role.description,
       workDetails +
+        `<a class="tc-button tc-button--primary" href="${page('administrator/index.html')}">Dasbor kerja</a>` +
         `<nav class="tc-account-list" aria-label="Pengaturan peran">
       ${row(account(key + '/profile-address'), 'user', role.profile, 'Kontak dan wilayah penugasan')}
       ${row(page(role.guide), 'document', 'Panduan peran', 'Ketentuan dan tanggung jawab')}
@@ -113,11 +114,15 @@ export const rolePages = {
     'Pilih peran yang sudah aktif di akunmu. Kamu tidak perlu masuk lagi.',
     `<nav aria-label="Peran aktif">
     ${row(account('user/index'), 'user', 'Pelanggan', 'Belanja produk dan pesan layanan', { role: 'user', active: true })}
+    ${row(page('administrator/index.html'), 'shield', 'Agen', 'Inspeksi COD khusus laptop di lokasi penjual', { role: 'agen' })}
     ${Object.entries(roles)
       .map(([key, role]) =>
-        row(account(key + '/index'), role.icon, role.label, role.description, { role: key }),
+        row(page('administrator/index.html'), role.icon, role.label, role.description, {
+          role: key,
+        }),
       )
       .join('')}
+    ${row(page('administrator/index.html'), 'desktop', 'Administrator', 'Kelola pesanan dan pantau laporan inspeksi', { role: 'administrator' })}
     </nav>${back}`,
   ],
   ...workPages('mitra', roles.mitra),

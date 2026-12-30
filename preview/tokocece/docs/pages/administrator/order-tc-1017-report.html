@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18191b">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../../../assets/images/brand/favicon.ico" media="(prefers-color-scheme: light)" sizes="48x48">
+  <link rel="icon" href="../../../assets/images/brand/favicon-dark.ico" media="(prefers-color-scheme: dark)" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/images/brand/favicon-32x32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/images/brand/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../assets/images/brand/favicon-192x192.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../assets/images/brand/favicon-dark-192x192.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/images/brand/apple-touch-icon.png">
+  <title>Laporan · TC-1017 · Administrator · Toko Cece</title>
+  <meta name="description" content="Tinjau pesanan masuk, konfirmasi stok, jadwal inspeksi, dan status pengiriman Toko Cece.">
+  <meta name="author" content="Toko Cece">
+  <meta name="publisher" content="Toko Cece">
+  <meta name="application-name" content="Toko Cece">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <link rel="stylesheet" href="../../../assets/tokocece-tokens.css">
+  <link rel="stylesheet" href="../../../assets/tokocece-elements.css">
+  <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=dashboard-14">
+  <link rel="stylesheet" href="../../../assets/tokocece-sections.css">
+  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=dashboard-14">
+  <script defer src="../../../assets/tokocece-elements.js"></script>
+  <script defer src="../../../assets/tokocece-components.js"></script>
+  <script defer src="../../../assets/tokocece-sections.js"></script>
+  <script defer src="../../../assets/tokocece-pages.js?v=dashboard-14"></script>
+</head>
+<body class="tc-page-admin tc-admin" data-expanded="false">
+  <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
+  <button class="tc-theme-switch" type="button" aria-label="Tema tampilan" hidden>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <g class="tc-theme-system">
+      <path fill="currentColor" d="M13 22h6v4h5v2H8v-2h5Z"/>
+      <rect x="2" y="4" width="28" height="19" rx="3" fill="currentColor"/>
+      <rect x="4.5" y="6.5" width="23" height="14" rx="1.5" fill="#23395b"/>
+      <path fill="#ffae32" d="M6 6.5h10v14H6A1.5 1.5 0 0 1 4.5 19V8A1.5 1.5 0 0 1 6 6.5Z"/>
+    </g>
+    <g class="tc-theme-moon">
+      <path fill="#ffc572" d="M17 3a13 13 0 1 0 12 17A12 12 0 0 1 17 3Z"/>
+      <path fill="#ff9138" d="M4 11a13 13 0 0 0 25 9C21 29 5 24 4 11Z"/>
+      <path fill="currentColor" d="m24 3 1.4 4.6L30 9l-4.6 1.4L24 15l-1.4-4.6L18 9l4.6-1.4Z"/>
+    </g>
+    <g class="tc-theme-sun">
+      <path fill="currentColor" d="M14 6 16 0l2 6Zm0 20 2 6 2-6ZM6 14l-6 2 6 2Zm20 0 6 2-6 2ZM7.5 10 4.7 4.7 10 7.5Zm17 12 2.8 5.3-5.3-2.8Zm-17 0-2.8 5.3 5.3-2.8Zm17-12 2.8-5.3L22 7.5Z"/>
+      <circle cx="16" cy="16" r="8" fill="#ef7121"/>
+      <circle cx="15" cy="14.5" r="6.5" fill="#ffae32"/>
+    </g>
+  </svg>
+</button>
+  <button type="button" class="tc-floating-action tc-role-switch" hidden></button>
+  <aside class="tc-admin-sidebar" aria-label="Administrator Toko Cece">
+    <header>
+      <a class="brand tc-brand" href="../index.html"><img class="tc-brand-mark" src="../../../assets/images/brand/tokocece.jpg" width="48" height="48" alt=""><span class="tc-brand-copy"><svg class="tc-brand-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 44" role="img" aria-label="Toko Cece" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6H28M16.5 6V38M61 5V38M62 29L78 15M68 24L79 38"/><circle cx="39" cy="26.5" r="11.5"/><path d="M92 18A12 12 0 1 0 109 18"/><g class="tc-brand-cece"><path d="M100.5 9V24M155 10A16.5 16.5 0 1 0 155 34M216 18A11.5 11.5 0 1 0 216 35"/><path transform="translate(176 26.5)" stroke-width="7.25" d="M-11 0H10C10 -6 6 -11 0 -11C-6.5 -11 -11 -6 -11 0C-11 10 -1 14 8 9"/><path transform="translate(239 26.5)" stroke-width="7.25" d="M-11 0H10C10 -6 6 -11 0 -11C-6.5 -11 -11 -6 -11 0C-11 10 -1 14 8 9"/></g></svg><small class="tc-brand-tag">Administrator</small></span></a>
+      <button type="button" class="tc-admin-toggle tc-disclosure-icon" aria-expanded="false" aria-controls="admin-menu" aria-label="Perluas menu"></button>
+    </header>
+    <nav id="admin-menu" aria-label="Menu administrator">
+      <button type="button" class="tc-admin-item" aria-label="Ringkasan" aria-pressed="false"
+        data-item="index" data-heading="Dasbor administrator">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Ringkasan</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Pesanan" aria-pressed="true"
+        data-item="order" data-heading="Semua pesanan">
+        <img class="tc-icon" src="../../../assets/images/icons/cart.svg" width="24" height="24" alt="">
+        <span>Pesanan</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Pembayaran" aria-pressed="false"
+        data-item="payments" data-heading="Laporan pembayaran">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Pembayaran</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Produk" aria-pressed="false"
+        data-item="product" data-heading="Kelola produk">
+        <img class="tc-icon" src="../../../assets/images/icons/box.svg" width="24" height="24" alt="">
+        <span>Produk</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Artikel" aria-pressed="false"
+        data-item="post" data-heading="Kelola artikel jurnal">
+        <img class="tc-icon" src="../../../assets/images/icons/document.svg" width="24" height="24" alt="">
+        <span>Artikel</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Generator templat" aria-pressed="false"
+        data-item="template-generator" data-heading="Generator templat">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Generator templat</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Jaringan" aria-pressed="false"
+        data-item="network" data-heading="Kelola jaringan">
+        <img class="tc-icon" src="../../../assets/images/icons/people.svg" width="24" height="24" alt="">
+        <span>Jaringan</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Konfigurasi" aria-pressed="false"
+        data-item="config" data-heading="Konfigurasi toko">
+        <img class="tc-icon" src="../../../assets/images/icons/config.svg" width="24" height="24" alt="">
+        <span>Konfigurasi</span>
+      </button>
+    </nav>
+    <footer>
+      <button type="button" class="tc-admin-item" aria-label="Profil" aria-pressed="false"
+        data-item="profile" data-heading="Profil administrator">
+        <img class="tc-icon" src="../../../assets/images/icons/user.svg" width="24" height="24" alt="">
+        <span>Profil<small>Administrator</small></span>
+      </button>
+    </footer>
+  </aside>
+  <main id="main-content" class="tc-admin-workspace">
+    <div class="tc-admin-rail">
+      <div class="tc-admin-shortcuts">
+        <div class="tc-admin-subhead">
+          <h2 id="admin-drawer-title">Pesanan</h2>
+          <button type="button" class="tc-close" aria-label="Tutup menu">×</button>
+        </div>
+
+    <nav class="tc-admin-subnav" data-section="order" aria-label="Pilihan Pesanan">
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Pesanan kerja" title="Pesanan kerja"
+        data-view="0" data-heading="Pesanan kerja" data-order-list-link>
+        <img class="tc-icon" src="../../../assets/images/icons/cart.svg" width="24" height="24" alt="">
+        <span>Pesanan kerja</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Belanja pribadi" title="Belanja pribadi"
+        data-view="1" data-heading="Belanja pribadi">
+        <img class="tc-icon" src="../../../assets/images/icons/box.svg" width="24" height="24" alt="">
+        <span>Belanja pribadi</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="payments" aria-label="Pilihan Pembayaran" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Penghasilan saya" title="Penghasilan saya"
+        data-view="0" data-scope="work" data-heading="Penghasilan saya">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Penghasilan saya</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Belanja pribadi" title="Belanja pribadi"
+        data-view="1" data-scope="personal" data-heading="Belanja pribadi">
+        <img class="tc-icon" src="../../../assets/images/icons/cart.svg" width="24" height="24" alt="">
+        <span>Belanja pribadi</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="product" aria-label="Pilihan Produk" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Kelola produk" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Varian" title="Varian"
+        data-view="1" data-heading="Varian produk">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Varian</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Harga" title="Harga"
+        data-view="2" data-heading="Harga produk">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Harga</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Stok" title="Stok"
+        data-view="3" data-heading="Stok produk">
+        <img class="tc-icon" src="../../../assets/images/icons/box.svg" width="24" height="24" alt="">
+        <span>Stok</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="post" aria-label="Pilihan Artikel" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Kelola artikel jurnal" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Draf" title="Draf"
+        data-view="1" data-heading="Draf artikel">
+        <img class="tc-icon" src="../../../assets/images/icons/document.svg" width="24" height="24" alt="">
+        <span>Draf</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Terbit" title="Terbit"
+        data-view="2" data-heading="Artikel terbit">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Terbit</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Kategori" title="Kategori"
+        data-view="3" data-heading="Kategori artikel">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Kategori</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="template-generator" aria-label="Pilihan Generator templat" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Generator templat" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Halaman" title="Halaman"
+        data-view="1" data-heading="Templat halaman">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Halaman</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Katalog" title="Katalog"
+        data-view="2" data-heading="Templat katalog">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Katalog</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="network" aria-label="Pilihan Jaringan" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Partner" title="Partner"
+        data-view="0" data-heading="Kelola Partner">
+        <img class="tc-icon" src="../../../assets/images/icons/pin.svg" width="24" height="24" alt="">
+        <span>Partner</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Mitra" title="Mitra"
+        data-view="1" data-heading="Kelola Mitra">
+        <img class="tc-icon" src="../../../assets/images/icons/shield.svg" width="24" height="24" alt="">
+        <span>Mitra</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Agen" title="Agen"
+        data-view="2" data-heading="Kelola Agen">
+        <img class="tc-icon" src="../../../assets/images/icons/user.svg" width="24" height="24" alt="">
+        <span>Agen</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="config" aria-label="Pilihan Konfigurasi" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Profil toko" title="Profil toko"
+        data-view="0" data-heading="Profil toko">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Profil toko</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Notifikasi" title="Notifikasi"
+        data-view="1" data-heading="Notifikasi">
+        <img class="tc-icon" src="../../../assets/images/icons/bell.svg" width="24" height="24" alt="">
+        <span>Notifikasi</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Metode pembayaran" title="Metode pembayaran"
+        data-view="2" data-heading="Metode pembayaran">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Metode pembayaran</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Penyimpanan media" title="Penyimpanan media"
+        data-view="3" data-heading="Penyimpanan media">
+        <img class="tc-icon" src="../../../assets/images/icons/disk.svg" width="24" height="24" alt="">
+        <span>Penyimpanan media</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="profile" aria-label="Pilihan Profil" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Profil administrator" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Kontak" title="Kontak"
+        data-view="1" data-heading="Informasi kontak">
+        <img class="tc-icon" src="../../../assets/images/icons/phone.svg" width="24" height="24" alt="">
+        <span>Kontak</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Akses" title="Akses"
+        data-view="2" data-heading="Keamanan akun">
+        <img class="tc-icon" src="../../../assets/images/icons/shield.svg" width="24" height="24" alt="">
+        <span>Akses</span>
+      </button>
+    </nav>
+        <div class="tc-admin-signout">
+          <a class="tc-account-logout" href="../accounts/login.html" data-admin-signout><img class="tc-icon" src="../../../assets/images/icons/logout.svg" alt="">Keluar</a>
+        </div>
+      </div>
+    </div>
+    <dialog id="admin-shortcuts" class="tc-drawer tc-drawer--start tc-admin-drawer" aria-labelledby="admin-drawer-title">
+    </dialog>
+    <div class="tc-admin-main"><div class="tc-admin-orders" data-orders><article data-record="{&quot;id&quot;:&quot;TC-1017&quot;,&quot;date&quot;:&quot;12 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · JBL Go 4&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;12 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-12T05:00&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;audio&quot;,&quot;customer&quot;:&quot;Arif Wijaya&quot;,&quot;status&quot;:&quot;Inspeksi selesai&quot;,&quot;source&quot;:&quot;Operator&quot;}" data-order-detail="TC-1017" data-report-page>
+  <nav class="tc-crumbs" aria-label="Lokasi"><a href="order.html">Pesanan kerja</a> <span aria-hidden="true">/</span> <a href="order-tc-1017.html">TC-1017</a> <span aria-hidden="true">/</span> <span aria-current="page">Laporan</span></nav>
+  <a class="tc-button tc-button--outline" href="order-tc-1017.html">← Kembali ke TC-1017</a>
+  <p data-report-status role="status"></p>
+  <section class="tc-report" data-report hidden>
+ <h1>Inspeksi · Aksesori</h1>
+ <p data-recipient></p>
+ <p>Inspeksi toko · JBL Go 4 · Di toko mitra</p>
+ <form autocomplete="off">
+ 
+ <nav class="tc-inspection-parts" aria-label="Bagian inspeksi"><a href="?part=1">1. Perangkat</a><a href="?part=2">2. Kondisi fisik</a><a href="?part=3">3. Koneksi</a><a href="?part=4">4. Kualitas suara</a><a href="?part=5">5. Daya dan kelengkapan</a><a href="?part=6">6. Ringkasan</a></nav>
+ <small data-progress></small>
+ <div data-part tabindex="-1">
+ <p>Semua hasil akan dibaca pelanggan. Catat yang kamu lihat dan jelaskan dampak setiap masalah.</p>
+ <label>Perangkat yang diperiksa<input required maxlength="90" name="device" placeholder="Merek dan model perangkat"></label>
+ </div>
+ 
+ <fieldset data-part tabindex="-1"><legend>Kondisi fisik</legend>
+ <small>Periksa bodi, kabel, tombol dan bekas kerusakan</small>
+ <div class="tc-search-select" data-choice-only>
+    <label id="inspection-status-0-label" for="inspection-status-0">Hasil Kondisi fisik</label>
+    <select class="tc-select" id="inspection-status-0" required name="status0">
+    <option value="">Pilih hasil</option><option>Tidak ditemukan masalah</option><option>Perlu perhatian</option><option>Belum diuji</option>
+   </select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="inspection-status-0-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="inspection-status-0-error" aria-expanded="false" aria-controls="inspection-status-0-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Pilih hasil">
+        <button type="button" aria-label="Hapus pilihan hasil kondisi fisik" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="inspection-status-0-options" role="listbox" aria-labelledby="inspection-status-0-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="inspection-status-0-error" class="tc-field-error" aria-live="polite"></span>
+  </div>
+ <label>Temuan atau alasan<input maxlength="180" name="note0" placeholder="Opsional jika normal"></label>
+ </fieldset>
+ <fieldset data-part tabindex="-1"><legend>Koneksi</legend>
+ <small>Uji kabel, penerima USB atau pemasangan Bluetooth sesuai perangkat</small>
+ <div class="tc-search-select" data-choice-only>
+    <label id="inspection-status-1-label" for="inspection-status-1">Hasil Koneksi</label>
+    <select class="tc-select" id="inspection-status-1" required name="status1">
+    <option value="">Pilih hasil</option><option>Tidak ditemukan masalah</option><option>Perlu perhatian</option><option>Belum diuji</option>
+   </select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="inspection-status-1-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="inspection-status-1-error" aria-expanded="false" aria-controls="inspection-status-1-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Pilih hasil">
+        <button type="button" aria-label="Hapus pilihan hasil koneksi" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="inspection-status-1-options" role="listbox" aria-labelledby="inspection-status-1-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="inspection-status-1-error" class="tc-field-error" aria-live="polite"></span>
+  </div>
+ <label>Temuan atau alasan<input maxlength="180" name="note1" placeholder="Opsional jika normal"></label>
+ </fieldset>
+ <fieldset data-part tabindex="-1"><legend>Kualitas suara</legend>
+ <small>Uji suara, distorsi dan respons tombol volume</small>
+ <div class="tc-search-select" data-choice-only>
+    <label id="inspection-status-2-label" for="inspection-status-2">Hasil Kualitas suara</label>
+    <select class="tc-select" id="inspection-status-2" required name="status2">
+    <option value="">Pilih hasil</option><option>Tidak ditemukan masalah</option><option>Perlu perhatian</option><option>Belum diuji</option>
+   </select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="inspection-status-2-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="inspection-status-2-error" aria-expanded="false" aria-controls="inspection-status-2-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Pilih hasil">
+        <button type="button" aria-label="Hapus pilihan hasil kualitas suara" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="inspection-status-2-options" role="listbox" aria-labelledby="inspection-status-2-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="inspection-status-2-error" class="tc-field-error" aria-live="polite"></span>
+  </div>
+ <label>Temuan atau alasan<input maxlength="180" name="note2" placeholder="Opsional jika normal"></label>
+ </fieldset>
+ <fieldset data-part tabindex="-1"><legend>Daya dan kelengkapan</legend>
+ <small>Sumber daya, adaptor dan aksesori bawaan yang dijanjikan</small>
+ <div class="tc-search-select" data-choice-only>
+    <label id="inspection-status-3-label" for="inspection-status-3">Hasil Daya dan kelengkapan</label>
+    <select class="tc-select" id="inspection-status-3" required name="status3">
+    <option value="">Pilih hasil</option><option>Tidak ditemukan masalah</option><option>Perlu perhatian</option><option>Belum diuji</option>
+   </select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="inspection-status-3-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="inspection-status-3-error" aria-expanded="false" aria-controls="inspection-status-3-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Pilih hasil">
+        <button type="button" aria-label="Hapus pilihan hasil daya dan kelengkapan" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="inspection-status-3-options" role="listbox" aria-labelledby="inspection-status-3-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="inspection-status-3-error" class="tc-field-error" aria-live="polite"></span>
+  </div>
+ <label>Temuan atau alasan<input maxlength="180" name="note3" placeholder="Opsional jika normal"></label>
+ </fieldset>
+ <div data-part tabindex="-1">
+ <label>Ringkasan untuk pelanggan<textarea required name="summary" maxlength="300" rows="2" placeholder="Temuan penting dan dampaknya bagi pelanggan"></textarea></label>
+ <label>Langkah berikutnya<textarea required name="advice" maxlength="240" rows="2" placeholder="Apa yang sebaiknya dilakukan pelanggan?"></textarea></label>
+ </div>
+ <button type="button" class="tc-button tc-button--outline" data-previous>Sebelumnya</button>
+ <small data-draft></small>
+ <button class="tc-button tc-button--primary" type="submit">Pratinjau laporan</button>
+ </form>
+ <div data-preview hidden>
+ <div tabindex="-1" data-message></div>
+ <p>Periksa nama dan nomor pesanan. Pilih kontak pelanggan yang sesuai di aplikasi pesan, lalu tekan Kirim di sana.</p>
+ <div class="tc-report-buttons">
+ <button class="tc-button tc-button--outline" data-edit>Ubah laporan</button>
+ <button class="tc-button tc-button--primary" data-share>Bagikan laporan</button>
+ <a class="tc-button tc-button--outline" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a>
+ <a class="tc-button tc-button--outline" data-email>Buka email</a>
+ <button class="tc-button tc-button--outline" data-copy>Salin laporan</button>
+ </div>
+ <button class="tc-button tc-button--outline" data-sent>Saya sudah mengirim laporan</button>
+ </div>
+ <output aria-live="polite"></output>
+ </section><dialog class="tc-dialog tc-work-dialog" data-check aria-labelledby="check-title">
+ <div class="tc-dialog-top"><h2 id="check-title">Periksa tindakan</h2><button class="tc-close" type="button" data-close aria-label="Tutup">×</button></div>
+ <div class="tc-work-body"><strong data-check-order>TC-1017 · Arif Wijaya</strong><p data-check-text></p><p data-check-impact></p></div>
+ <footer><button type="button" data-close class="tc-button tc-button--ghost">Batal</button><button class="tc-button tc-button--primary" type="button" data-confirm></button></footer></dialog></article></div></div>
+  </main>
+</body>
+</html>

@@ -1,13 +1,15 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { journalArchives, journalPage, journalPosts } from '../render-journal.mjs';
+import { applyPageShell } from '../ssr/format.mjs';
 import { feeds, journalFile, publicUrl } from './routes.mjs';
-import { metadata, feedXml } from './metadata.mjs';
+import { journalHeadOptions, feedXml } from './metadata.mjs';
 
 function redirect({ file, legacy }) {
   const dest = posix.relative(posix.dirname(legacy), file);
   return `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
 <title>Jurnal Toko Cece</title><link rel="canonical" href="${publicUrl(file)}">
 <script>location.replace('${dest}'+location.search+location.hash)</script>
 </head><body><a href="${dest}">Buka artikel</a></body></html>\n`;
@@ -26,9 +28,7 @@ export function writePublications({ pages, guide, start, end, support }) {
   const entries = [home, ...journalPosts(support), ...journalArchives(support)];
   if (new Set(entries.map(e => e.file)).size !== entries.length)
     throw new Error('Duplicate journal path');
-  const baseShell = start
-    .replace('tc-page-catalog', 'tc-page-journal')
-    .replace(/\n[ \t]*<title>.*?<\/title>/, '');
+  const baseShell = start.replace('tc-page-catalog', 'tc-page-journal');
   let docs = readFileSync(guide, 'utf8');
   for (const entry of entries) {
     const { file, legacy, html } = entry;
@@ -36,12 +36,13 @@ export function writePublications({ pages, guide, start, end, support }) {
     mkdirSync(new URL('.', target), { recursive: true });
     const prefix = '../'.repeat(file.split('/').length - 1);
     const currentAttr = file === journalFile ? ' aria-current="page"' : ' aria-current="true"';
-    const head = baseShell
-      .replace(
-        'href="../pages/' + journalFile + '">Artikel',
-        'href="../pages/' + journalFile + '"' + currentAttr + '>Artikel',
-      )
-      .replace(/<meta name="description".*?>/, () => metadata(entry));
+    const head = applyPageShell(baseShell, {
+      bodyClass: 'tc-page-journal',
+      ...journalHeadOptions(entry),
+    }).replace(
+      'href="../pages/' + journalFile + '">Artikel',
+      'href="../pages/' + journalFile + '"' + currentAttr + '>Artikel',
+    );
     const output = (head + html + end)
       .replaceAll('../../assets/', prefix + '../../assets/')
       .replaceAll('../pages/', prefix);

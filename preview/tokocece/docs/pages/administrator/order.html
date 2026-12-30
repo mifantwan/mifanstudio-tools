@@ -2,34 +2,367 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18191b">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../../../assets/images/brand/favicon.ico" media="(prefers-color-scheme: light)" sizes="48x48">
+  <link rel="icon" href="../../../assets/images/brand/favicon-dark.ico" media="(prefers-color-scheme: dark)" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/images/brand/favicon-32x32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/images/brand/favicon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../assets/images/brand/favicon-192x192.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../assets/images/brand/favicon-dark-192x192.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/images/brand/apple-touch-icon.png">
+  <title>Semua pesanan · Administrator · Toko Cece</title>
   <meta name="description" content="Tinjau pesanan masuk, konfirmasi stok, jadwal inspeksi, dan status pengiriman Toko Cece.">
-  <meta name="robots" content="noindex">
-  <title>Kelola pesanan · Administrator · Toko Cece</title>
+  <meta name="author" content="Toko Cece">
+  <meta name="publisher" content="Toko Cece">
+  <meta name="application-name" content="Toko Cece">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
   <link rel="stylesheet" href="../../../assets/tokocece-tokens.css">
   <link rel="stylesheet" href="../../../assets/tokocece-elements.css">
+  <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=dashboard-14">
+  <link rel="stylesheet" href="../../../assets/tokocece-sections.css">
+  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=dashboard-14">
   <script defer src="../../../assets/tokocece-elements.js"></script>
+  <script defer src="../../../assets/tokocece-components.js"></script>
+  <script defer src="../../../assets/tokocece-sections.js"></script>
+  <script defer src="../../../assets/tokocece-pages.js?v=dashboard-14"></script>
 </head>
-<body>
+<body class="tc-page-admin tc-admin" data-expanded="false">
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
-  <header class="tc-container">
-    <p><a class="tc-brand" href="../index.html"><img class="tc-brand-mark" src="../../../assets/images/brand/tokocece.jpg" width="40" height="40" alt=""><span class="tc-brand-copy"><strong>Toko Cece</strong><small class="tc-brand-tag">Administrator</small></span></a></p>
-  </header>
-  <main id="main-content" class="tc-container">
-    <p><span class="tc-badge tc-badge--neutral">Administrator · Wireframe dasar</span></p>
-    <h1>Kelola pesanan</h1>
-    <p>Tinjau pesanan masuk, konfirmasi stok, jadwal inspeksi, dan status pengiriman Toko Cece.</p>
-    <p>Halaman ini sengaja hanya memuat layer <code>tokens</code> dan <code>elements</code> agar terpisah dari aset storefront publik.</p>
-    <nav aria-label="Navigasi Administrator">
-      <p>
-        <a class="tc-button tc-button--outline" href="index.html">Ringkasan</a>
-        <a class="tc-button tc-button--primary" href="order.html" aria-current="page">Pesanan</a>
-        <a class="tc-button tc-button--outline" href="product.html">Produk</a>
-        <a class="tc-button tc-button--outline" href="post.html">Artikel</a>
-        <a class="tc-button tc-button--outline" href="template-generator.html">Generator templat</a>
-      </p>
+  <button class="tc-theme-switch" type="button" aria-label="Tema tampilan" hidden>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <g class="tc-theme-system">
+      <path fill="currentColor" d="M13 22h6v4h5v2H8v-2h5Z"/>
+      <rect x="2" y="4" width="28" height="19" rx="3" fill="currentColor"/>
+      <rect x="4.5" y="6.5" width="23" height="14" rx="1.5" fill="#23395b"/>
+      <path fill="#ffae32" d="M6 6.5h10v14H6A1.5 1.5 0 0 1 4.5 19V8A1.5 1.5 0 0 1 6 6.5Z"/>
+    </g>
+    <g class="tc-theme-moon">
+      <path fill="#ffc572" d="M17 3a13 13 0 1 0 12 17A12 12 0 0 1 17 3Z"/>
+      <path fill="#ff9138" d="M4 11a13 13 0 0 0 25 9C21 29 5 24 4 11Z"/>
+      <path fill="currentColor" d="m24 3 1.4 4.6L30 9l-4.6 1.4L24 15l-1.4-4.6L18 9l4.6-1.4Z"/>
+    </g>
+    <g class="tc-theme-sun">
+      <path fill="currentColor" d="M14 6 16 0l2 6Zm0 20 2 6 2-6ZM6 14l-6 2 6 2Zm20 0 6 2-6 2ZM7.5 10 4.7 4.7 10 7.5Zm17 12 2.8 5.3-5.3-2.8Zm-17 0-2.8 5.3 5.3-2.8Zm17-12 2.8-5.3L22 7.5Z"/>
+      <circle cx="16" cy="16" r="8" fill="#ef7121"/>
+      <circle cx="15" cy="14.5" r="6.5" fill="#ffae32"/>
+    </g>
+  </svg>
+</button>
+  <button type="button" class="tc-floating-action tc-role-switch" hidden></button>
+  <aside class="tc-admin-sidebar" aria-label="Administrator Toko Cece">
+    <header>
+      <a class="brand tc-brand" href="../index.html"><img class="tc-brand-mark" src="../../../assets/images/brand/tokocece.jpg" width="48" height="48" alt=""><span class="tc-brand-copy"><svg class="tc-brand-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 44" role="img" aria-label="Toko Cece" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6H28M16.5 6V38M61 5V38M62 29L78 15M68 24L79 38"/><circle cx="39" cy="26.5" r="11.5"/><path d="M92 18A12 12 0 1 0 109 18"/><g class="tc-brand-cece"><path d="M100.5 9V24M155 10A16.5 16.5 0 1 0 155 34M216 18A11.5 11.5 0 1 0 216 35"/><path transform="translate(176 26.5)" stroke-width="7.25" d="M-11 0H10C10 -6 6 -11 0 -11C-6.5 -11 -11 -6 -11 0C-11 10 -1 14 8 9"/><path transform="translate(239 26.5)" stroke-width="7.25" d="M-11 0H10C10 -6 6 -11 0 -11C-6.5 -11 -11 -6 -11 0C-11 10 -1 14 8 9"/></g></svg><small class="tc-brand-tag">Administrator</small></span></a>
+      <button type="button" class="tc-admin-toggle tc-disclosure-icon" aria-expanded="false" aria-controls="admin-menu" aria-label="Perluas menu"></button>
+    </header>
+    <nav id="admin-menu" aria-label="Menu administrator">
+      <button type="button" class="tc-admin-item" aria-label="Ringkasan" aria-pressed="false"
+        data-item="index" data-heading="Dasbor administrator">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Ringkasan</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Pesanan" aria-pressed="true"
+        data-item="order" data-heading="Semua pesanan">
+        <img class="tc-icon" src="../../../assets/images/icons/cart.svg" width="24" height="24" alt="">
+        <span>Pesanan</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Pembayaran" aria-pressed="false"
+        data-item="payments" data-heading="Laporan pembayaran">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Pembayaran</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Produk" aria-pressed="false"
+        data-item="product" data-heading="Kelola produk">
+        <img class="tc-icon" src="../../../assets/images/icons/box.svg" width="24" height="24" alt="">
+        <span>Produk</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Artikel" aria-pressed="false"
+        data-item="post" data-heading="Kelola artikel jurnal">
+        <img class="tc-icon" src="../../../assets/images/icons/document.svg" width="24" height="24" alt="">
+        <span>Artikel</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Generator templat" aria-pressed="false"
+        data-item="template-generator" data-heading="Generator templat">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Generator templat</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Jaringan" aria-pressed="false"
+        data-item="network" data-heading="Kelola jaringan">
+        <img class="tc-icon" src="../../../assets/images/icons/people.svg" width="24" height="24" alt="">
+        <span>Jaringan</span>
+      </button>
+      <button type="button" class="tc-admin-item" aria-label="Konfigurasi" aria-pressed="false"
+        data-item="config" data-heading="Konfigurasi toko">
+        <img class="tc-icon" src="../../../assets/images/icons/config.svg" width="24" height="24" alt="">
+        <span>Konfigurasi</span>
+      </button>
     </nav>
-    <p><a href="../index.html">← Kembali ke beranda toko</a> · <a href="../../index.html">Buka pustaka desain</a></p>
+    <footer>
+      <button type="button" class="tc-admin-item" aria-label="Profil" aria-pressed="false"
+        data-item="profile" data-heading="Profil administrator">
+        <img class="tc-icon" src="../../../assets/images/icons/user.svg" width="24" height="24" alt="">
+        <span>Profil<small>Administrator</small></span>
+      </button>
+    </footer>
+  </aside>
+  <main id="main-content" class="tc-admin-workspace">
+    <div class="tc-admin-rail">
+      <div class="tc-admin-shortcuts">
+        <div class="tc-admin-subhead">
+          <h2 id="admin-drawer-title">Pesanan</h2>
+          <button type="button" class="tc-close" aria-label="Tutup menu">×</button>
+        </div>
+
+    <nav class="tc-admin-subnav" data-section="order" aria-label="Pilihan Pesanan">
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Pesanan kerja" title="Pesanan kerja"
+        data-view="0" data-heading="Pesanan kerja" data-order-list-link>
+        <img class="tc-icon" src="../../../assets/images/icons/cart.svg" width="24" height="24" alt="">
+        <span>Pesanan kerja</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Belanja pribadi" title="Belanja pribadi"
+        data-view="1" data-heading="Belanja pribadi">
+        <img class="tc-icon" src="../../../assets/images/icons/box.svg" width="24" height="24" alt="">
+        <span>Belanja pribadi</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="payments" aria-label="Pilihan Pembayaran" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Penghasilan saya" title="Penghasilan saya"
+        data-view="0" data-scope="work" data-heading="Penghasilan saya">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Penghasilan saya</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Belanja pribadi" title="Belanja pribadi"
+        data-view="1" data-scope="personal" data-heading="Belanja pribadi">
+        <img class="tc-icon" src="../../../assets/images/icons/cart.svg" width="24" height="24" alt="">
+        <span>Belanja pribadi</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="product" aria-label="Pilihan Produk" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Kelola produk" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Varian" title="Varian"
+        data-view="1" data-heading="Varian produk">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Varian</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Harga" title="Harga"
+        data-view="2" data-heading="Harga produk">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Harga</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Stok" title="Stok"
+        data-view="3" data-heading="Stok produk">
+        <img class="tc-icon" src="../../../assets/images/icons/box.svg" width="24" height="24" alt="">
+        <span>Stok</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="post" aria-label="Pilihan Artikel" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Kelola artikel jurnal" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Draf" title="Draf"
+        data-view="1" data-heading="Draf artikel">
+        <img class="tc-icon" src="../../../assets/images/icons/document.svg" width="24" height="24" alt="">
+        <span>Draf</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Terbit" title="Terbit"
+        data-view="2" data-heading="Artikel terbit">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Terbit</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Kategori" title="Kategori"
+        data-view="3" data-heading="Kategori artikel">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Kategori</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="template-generator" aria-label="Pilihan Generator templat" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Generator templat" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Halaman" title="Halaman"
+        data-view="1" data-heading="Templat halaman">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Halaman</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Katalog" title="Katalog"
+        data-view="2" data-heading="Templat katalog">
+        <img class="tc-icon" src="../../../assets/images/icons/grid.svg" width="24" height="24" alt="">
+        <span>Katalog</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="network" aria-label="Pilihan Jaringan" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Partner" title="Partner"
+        data-view="0" data-heading="Kelola Partner">
+        <img class="tc-icon" src="../../../assets/images/icons/pin.svg" width="24" height="24" alt="">
+        <span>Partner</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Mitra" title="Mitra"
+        data-view="1" data-heading="Kelola Mitra">
+        <img class="tc-icon" src="../../../assets/images/icons/shield.svg" width="24" height="24" alt="">
+        <span>Mitra</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Agen" title="Agen"
+        data-view="2" data-heading="Kelola Agen">
+        <img class="tc-icon" src="../../../assets/images/icons/user.svg" width="24" height="24" alt="">
+        <span>Agen</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="config" aria-label="Pilihan Konfigurasi" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Profil toko" title="Profil toko"
+        data-view="0" data-heading="Profil toko">
+        <img class="tc-icon" src="../../../assets/images/icons/desktop.svg" width="24" height="24" alt="">
+        <span>Profil toko</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Notifikasi" title="Notifikasi"
+        data-view="1" data-heading="Notifikasi">
+        <img class="tc-icon" src="../../../assets/images/icons/bell.svg" width="24" height="24" alt="">
+        <span>Notifikasi</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Metode pembayaran" title="Metode pembayaran"
+        data-view="2" data-heading="Metode pembayaran">
+        <img class="tc-icon" src="../../../assets/images/icons/payment.svg" width="24" height="24" alt="">
+        <span>Metode pembayaran</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Penyimpanan media" title="Penyimpanan media"
+        data-view="3" data-heading="Penyimpanan media">
+        <img class="tc-icon" src="../../../assets/images/icons/disk.svg" width="24" height="24" alt="">
+        <span>Penyimpanan media</span>
+      </button>
+    </nav>
+    <nav class="tc-admin-subnav" data-section="profile" aria-label="Pilihan Profil" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
+        data-view="0" data-heading="Profil administrator" data-overview>
+        <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
+        <span>Utama</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Kontak" title="Kontak"
+        data-view="1" data-heading="Informasi kontak">
+        <img class="tc-icon" src="../../../assets/images/icons/phone.svg" width="24" height="24" alt="">
+        <span>Kontak</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Akses" title="Akses"
+        data-view="2" data-heading="Keamanan akun">
+        <img class="tc-icon" src="../../../assets/images/icons/shield.svg" width="24" height="24" alt="">
+        <span>Akses</span>
+      </button>
+    </nav>
+        <div class="tc-admin-signout">
+          <a class="tc-account-logout" href="../accounts/login.html" data-admin-signout><img class="tc-icon" src="../../../assets/images/icons/logout.svg" alt="">Keluar</a>
+        </div>
+      </div>
+    </div>
+    <dialog id="admin-shortcuts" class="tc-drawer tc-drawer--start tc-admin-drawer" aria-labelledby="admin-drawer-title">
+    </dialog>
+    <div class="tc-admin-main"><div class="tc-admin-orders" data-orders>
+ <section id="orders" data-order-list>
+ <header class="tc-image-heading tc-orders-hero">
+ <span class="tc-work-identity">Toko Cece <span aria-hidden="true">/</span> <strong data-work-role>Administrator</strong></span>
+ <div class="tc-orders-hero-row"><h1>Pesanan kerja</h1><output aria-live="polite">53 pesanan</output></div>
+ <p>Kelola pesanan produk, penugasan agen inspeksi, dan jadwal layanan dari satu antrean kerja.</p>
+ </header>
+ <nav class="tc-work-queues" aria-label="Antrean pesanan kerja"><button type="button" data-queue="all" aria-pressed="true">Semua <span></span></button><button type="button" data-queue="active" aria-pressed="false">Perlu tindakan <span></span></button><button type="button" data-queue="assigned" aria-pressed="false">Tugas baru <span></span></button><button type="button" data-queue="sellerAlert" aria-pressed="false">Balasan penjual <span></span></button><button type="button" data-queue="unscheduled" aria-pressed="false">Atur jadwal <span></span></button><button type="button" data-queue="today" aria-pressed="false">Hari ini <span></span></button><button type="button" data-queue="upcoming" aria-pressed="false">Mendatang <span></span></button><button type="button" data-queue="late" aria-pressed="false">Lewat jadwal <span></span></button><button type="button" data-queue="report" aria-pressed="false">Menunggu laporan <span></span></button><button type="button" data-queue="ship" aria-pressed="false">Siap kirim <span></span></button><button type="button" data-queue="review" aria-pressed="false">Perlu ditinjau <span></span></button><button type="button" data-queue="done" aria-pressed="false">Selesai <span></span></button></nav>
+ <div class="tc-work-toolbar"><div class="tc-admin-orders-filters">
+ <div><span class="tc-order-search-label">Pencarian<button type="button" data-reset hidden>Atur ulang</button></span><label class="tc-search-field"><img class="tc-icon" src="../../../assets/images/icons/search.svg" alt=""><input type="search" enterkeyhint="search" aria-label="Cari pesanan kerja" placeholder="Cari pesanan, jadwal, agen, atau resi"></label></div>
+ <div class="tc-search-select" data-choice-only>
+    <label id="order-filter-label" for="order-filter">Filter</label>
+    <select class="tc-select" id="order-filter" data-filter><option value="">Semua</option>
+ <optgroup label="Jenis"><option value="service">Semua layanan</option><option value="product">Produk</option><option value="inspection">Inspeksi</option><option value="sourcing">Titip Cari</option><option value="purchase">Titip Beli</option></optgroup>
+ <optgroup label="Lokasi inspeksi"><option value="seller">Lokasi penjual</option><option value="store">Toko mitra</option></optgroup>
+ <optgroup label="Pembayaran"><option value="true">Lunas</option><option value="false">Belum lunas</option></optgroup><optgroup label="Aktivitas terakhir"><option value="Operator">Operator</option><option value="Otomatis">Otomatis</option><option value="Pelanggan">Pelanggan</option></optgroup></select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="order-filter-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="order-filter-error" aria-expanded="false" aria-controls="order-filter-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Filter">
+        <button type="button" aria-label="Hapus pilihan filter" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="order-filter-options" role="listbox" aria-labelledby="order-filter-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="order-filter-error" class="tc-field-error" aria-live="polite"></span>
+  </div>
+ <div class="tc-search-select" data-choice-only>
+    <label id="order-progress-label" for="order-progress">Progres</label>
+    <select class="tc-select" id="order-progress" data-progress><option value="">Semua tahap</option><optgroup label="Produk"><option data-types="Produk" value="Pesanan diterima">Pesanan diterima</option><option data-types="Produk" value="Paket disiapkan">Paket disiapkan</option><option data-types="Produk" value="Dalam pengiriman">Dalam pengiriman</option><option data-types="Produk" value="Paket diterima">Paket diterima</option><option data-types="Produk" value="Selesai">Selesai</option></optgroup><optgroup label="Inspeksi / Titip Cari"><option data-types="Inspeksi|Titip Cari" value="Permintaan diterima">Permintaan diterima</option></optgroup><optgroup label="Inspeksi / Titip Cari / Produk / Titip Beli"><option data-types="Inspeksi|Titip Cari|Produk|Titip Beli" value="Pembayaran diterima">Pembayaran diterima</option></optgroup><optgroup label="Inspeksi"><option data-types="Inspeksi" value="Terjadwal">Terjadwal</option><option data-types="Inspeksi" value="Inspeksi berlangsung">Inspeksi berlangsung</option><option data-types="Inspeksi" value="Inspeksi selesai">Inspeksi selesai</option></optgroup><optgroup label="Titip Cari"><option data-types="Titip Cari" value="Menunggu verifikasi">Menunggu verifikasi</option><option data-types="Titip Cari" value="Dalam pencarian">Dalam pencarian</option><option data-types="Titip Cari" value="Pilihan terkirim">Pilihan terkirim</option></optgroup><optgroup label="Titip Beli"><option data-types="Titip Beli" value="Permintaan titip beli">Permintaan titip beli</option><option data-types="Titip Beli" value="Harga disetujui">Harga disetujui</option><option data-types="Titip Beli" value="Barang dibeli">Barang dibeli</option><option data-types="Titip Beli" value="Laporan pembelian selesai">Laporan pembelian selesai</option></optgroup></select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="order-progress-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="order-progress-error" aria-expanded="false" aria-controls="order-progress-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Progres">
+        <button type="button" aria-label="Hapus pilihan progres" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="order-progress-options" role="listbox" aria-labelledby="order-progress-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="order-progress-error" class="tc-field-error" aria-live="polite"></span>
+  </div>
+ <div class="tc-search-select" data-choice-only>
+    <label id="order-sort-label" for="order-sort">Urutkan</label>
+    <select class="tc-select" id="order-sort" data-sort><option value="new">Terbaru</option><option value="schedule">Jadwal terdekat</option><option value="old">Terlama</option><option value="high">Total tertinggi</option><option value="low">Total terendah</option></select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="order-sort-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="order-sort-error" aria-expanded="false" aria-controls="order-sort-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Urutkan">
+        <button type="button" aria-label="Hapus pilihan urutkan" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="order-sort-options" role="listbox" aria-labelledby="order-sort-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="order-sort-error" class="tc-field-error" aria-live="polite"></span>
+  </div>
+ <button type="button" class="tc-button tc-button--outline tc-order-filter-trigger" aria-haspopup="dialog" aria-controls="order-options" aria-expanded="false" aria-label="Filter dan urutkan">
+ <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m6 0h8M3 18h8m6 0h4"/><circle cx="10" cy="6" r="3"/><circle cx="14" cy="18" r="3"/></svg>
+ Filter<span hidden></span></button>
+ <dialog class="tc-drawer tc-order-filter-drawer" id="order-options" aria-labelledby="order-options-title">
+ <div class="tc-dialog-top"><h2 id="order-options-title">Filter dan urutkan</h2><button class="tc-close" aria-label="Tutup" data-dialog-close type="button">×</button></div>
+ <div class="tc-order-options"></div>
+ <footer><button type="button" class="tc-button tc-button--ghost" data-clear-options>Atur ulang</button>
+ <button type="button" class="tc-button tc-button--primary" data-dialog-close data-show-results>Lihat hasil</button></footer>
+ </dialog>
+ </div>
+ <div class="tc-work-batch">
+<label><input type="checkbox" data-select-page><span>Pilih halaman ini</span></label>
+<button type="button" class="tc-button tc-button--ghost" data-clear-batch hidden>Batal</button>
+<button class="tc-button tc-button--outline" data-documents type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>Cetak</button></div></div>
+ <div class="tc-admin-orders-table"><div class="tc-admin-orders-row" aria-hidden="true"><span>Pesanan</span><span>Pesanan / pelanggan</span><span>Status &amp; jadwal</span><span>Total</span><span>Berikutnya</span></div>
+ <ul data-order-records="[{&quot;id&quot;:&quot;TC-1042&quot;,&quot;date&quot;:&quot;27 Des 2026&quot;,&quot;name&quot;:&quot;MacBook Air M1&quot;,&quot;spec&quot;:&quot;8 GB RAM · 256 GB · Silver&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:9500000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Lowokwaru, Kota Malang&quot;,&quot;number&quot;:&quot;MLG1042002612&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;27 Des 2026 · 10.20 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;customer&quot;:&quot;Ayu Lestari&quot;,&quot;status&quot;:&quot;Dalam pengiriman&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1042.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1041&quot;,&quot;date&quot;:&quot;26 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi laptop&quot;,&quot;spec&quot;:&quot;COD di lokasi penjual&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;address&quot;:&quot;Lowokwaru, Kota Malang&quot;,&quot;delivery&quot;:&quot;Pertemuan langsung&quot;,&quot;paid&quot;:&quot;26 Des 2026 · 15.45 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-29T14:00&quot;,&quot;venue&quot;:&quot;seller&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Bima Yusuf&quot;,&quot;status&quot;:&quot;Terjadwal&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;agentCode&quot;:&quot;AG-104&quot;,&quot;sellerName&quot;:&quot;Rizal Mahendra&quot;,&quot;file&quot;:&quot;order-tc-1041.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1039&quot;,&quot;date&quot;:&quot;25 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Laptop untuk kuliah · RAM 16 GB&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;customer&quot;:&quot;Eka Setiawan&quot;,&quot;status&quot;:&quot;Menunggu verifikasi&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;agentCode&quot;:&quot;AG-108&quot;,&quot;sellerName&quot;:&quot;Bayu Setiawan&quot;,&quot;file&quot;:&quot;order-tc-1039.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1035&quot;,&quot;date&quot;:&quot;18 Des 2026&quot;,&quot;name&quot;:&quot;Logitech M331&quot;,&quot;spec&quot;:&quot;Mouse nirkabel · Hitam&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:185000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Lowokwaru, Kota Malang&quot;,&quot;number&quot;:&quot;MLG1035002612&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;18 Des 2026 · 08.52 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;customer&quot;:&quot;Tari Pratiwi&quot;,&quot;status&quot;:&quot;Paket diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1035.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1034&quot;,&quot;date&quot;:&quot;17 Des 2026&quot;,&quot;name&quot;:&quot;MacBook Air M1&quot;,&quot;spec&quot;:&quot;8 GB RAM · 256 GB&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:9500000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Kota Malang&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Fajar Saputra&quot;,&quot;status&quot;:&quot;Pesanan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;file&quot;:&quot;order-tc-1034.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1033&quot;,&quot;date&quot;:&quot;17 Des 2026&quot;,&quot;name&quot;:&quot;COD · ThinkPad T14s Touch&quot;,&quot;spec&quot;:&quot;COD di lokasi penjual&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kota Batu&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;&quot;,&quot;venue&quot;:&quot;seller&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Citra Dewi&quot;,&quot;status&quot;:&quot;Permintaan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;agentCode&quot;:&quot;AG-108&quot;,&quot;sellerName&quot;:&quot;Rizal Mahendra&quot;,&quot;file&quot;:&quot;order-tc-1033.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1032&quot;,&quot;date&quot;:&quot;17 Des 2026&quot;,&quot;name&quot;:&quot;ThinkPad T14s Touch&quot;,&quot;spec&quot;:&quot;32 GB RAM · 256 GB&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:8500000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Surabaya&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;17 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Adit Nugraha&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1032.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1031&quot;,&quot;date&quot;:&quot;16 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Mac mini M4 · 16 GB RAM · 256 GB&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;komputer&quot;,&quot;customer&quot;:&quot;Sinta Utami&quot;,&quot;status&quot;:&quot;Permintaan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;agentCode&quot;:&quot;AG-112&quot;,&quot;sellerName&quot;:&quot;Bayu Setiawan&quot;,&quot;file&quot;:&quot;order-tc-1031.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1030&quot;,&quot;date&quot;:&quot;16 Des 2026&quot;,&quot;name&quot;:&quot;Dell Latitude 7320&quot;,&quot;spec&quot;:&quot;16 GB RAM · 512 GB&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:7500000,&quot;fee&quot;:25000,&quot;carrier&quot;:&quot;SiCepat&quot;,&quot;address&quot;:&quot;Blitar&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;16 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Arif Wijaya&quot;,&quot;status&quot;:&quot;Paket disiapkan&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1030.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1029&quot;,&quot;date&quot;:&quot;16 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · Intel Core i9-10900X&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kediri&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;16 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;prosesor&quot;,&quot;customer&quot;:&quot;Ayu Lestari&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1029.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1028&quot;,&quot;date&quot;:&quot;15 Des 2026&quot;,&quot;name&quot;:&quot;Mac mini M4&quot;,&quot;spec&quot;:&quot;16 GB RAM · 256 GB&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:13500000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Pasuruan&quot;,&quot;number&quot;:&quot;MLG10281226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;15 Des 2026 · 18.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;komputer&quot;,&quot;customer&quot;:&quot;Bima Yusuf&quot;,&quot;status&quot;:&quot;Dalam pengiriman&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1028.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1027&quot;,&quot;date&quot;:&quot;15 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;ASUS Dual RTX 4060 · 8 GB · GDDR6&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kota Malang&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;kartu-grafis&quot;,&quot;customer&quot;:&quot;Rani Putri&quot;,&quot;status&quot;:&quot;Menunggu verifikasi&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;agentCode&quot;:&quot;AG-104&quot;,&quot;sellerName&quot;:&quot;Deni Kurnia&quot;,&quot;file&quot;:&quot;order-tc-1027.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1026&quot;,&quot;date&quot;:&quot;15 Des 2026&quot;,&quot;name&quot;:&quot;AMD Ryzen 5 5600G&quot;,&quot;spec&quot;:&quot;AM4 · Grafis terintegrasi&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:2000000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Kota Batu&quot;,&quot;number&quot;:&quot;MLG10261226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;15 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;prosesor&quot;,&quot;customer&quot;:&quot;Eka Setiawan&quot;,&quot;status&quot;:&quot;Paket diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1026.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1025&quot;,&quot;date&quot;:&quot;14 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · Samsung 980&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Surabaya&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;14 Des 2026 · 18.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-14T21:00&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;ssd-hdd&quot;,&quot;customer&quot;:&quot;Farah Sari&quot;,&quot;status&quot;:&quot;Terjadwal&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1025.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1024&quot;,&quot;date&quot;:&quot;14 Des 2026&quot;,&quot;name&quot;:&quot;Intel Core i5-12400&quot;,&quot;spec&quot;:&quot;FCLGA1700 · iGPU&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:3000000,&quot;fee&quot;:25000,&quot;carrier&quot;:&quot;SiCepat&quot;,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:&quot;MLG10241226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;14 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;prosesor&quot;,&quot;customer&quot;:&quot;Dimas Hadi&quot;,&quot;status&quot;:&quot;Selesai&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1024.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1023&quot;,&quot;date&quot;:&quot;14 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Sony WH-CH520 · Bluetooth · On-ear&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Blitar&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;14 Des 2026 · 03.00 WIB&quot;,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;audio&quot;,&quot;customer&quot;:&quot;Nadia Anwar&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;agentCode&quot;:&quot;AG-119&quot;,&quot;sellerName&quot;:&quot;Bayu Setiawan&quot;,&quot;file&quot;:&quot;order-tc-1023.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1022&quot;,&quot;date&quot;:&quot;13 Des 2026&quot;,&quot;name&quot;:&quot;Intel Core i9-10900X&quot;,&quot;spec&quot;:&quot;FCLGA2066 · HEDT&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:5000000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Kediri&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;prosesor&quot;,&quot;customer&quot;:&quot;Tari Pratiwi&quot;,&quot;status&quot;:&quot;Pesanan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;file&quot;:&quot;order-tc-1022.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1021&quot;,&quot;date&quot;:&quot;13 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · ASUS Mini PC PN64&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Pasuruan&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;13 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-13T13:00&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;komputer&quot;,&quot;customer&quot;:&quot;Fajar Saputra&quot;,&quot;status&quot;:&quot;Inspeksi berlangsung&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1021.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1020&quot;,&quot;date&quot;:&quot;13 Des 2026&quot;,&quot;name&quot;:&quot;Intel Core i9-10920X&quot;,&quot;spec&quot;:&quot;FCLGA2066 · HEDT&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:6000000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Kota Malang&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;13 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;prosesor&quot;,&quot;customer&quot;:&quot;Citra Dewi&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1020.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1019&quot;,&quot;date&quot;:&quot;12 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Seagate BarraCuda · 2 TB · SATA&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kota Batu&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;12 Des 2026 · 19.00 WIB&quot;,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;ssd-hdd&quot;,&quot;customer&quot;:&quot;Adit Nugraha&quot;,&quot;status&quot;:&quot;Dalam pencarian&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;agentCode&quot;:&quot;AG-108&quot;,&quot;sellerName&quot;:&quot;Deni Kurnia&quot;,&quot;file&quot;:&quot;order-tc-1019.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1018&quot;,&quot;date&quot;:&quot;12 Des 2026&quot;,&quot;name&quot;:&quot;ASUS Dual RTX 4060&quot;,&quot;spec&quot;:&quot;8 GB · GDDR6&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:5150000,&quot;fee&quot;:25000,&quot;carrier&quot;:&quot;SiCepat&quot;,&quot;address&quot;:&quot;Surabaya&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;12 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;kartu-grafis&quot;,&quot;customer&quot;:&quot;Sinta Utami&quot;,&quot;status&quot;:&quot;Paket disiapkan&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1018.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1017&quot;,&quot;date&quot;:&quot;12 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · JBL Go 4&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;12 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-12T05:00&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;audio&quot;,&quot;customer&quot;:&quot;Arif Wijaya&quot;,&quot;status&quot;:&quot;Inspeksi selesai&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1017.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1016&quot;,&quot;date&quot;:&quot;11 Des 2026&quot;,&quot;name&quot;:&quot;LG UltraGear 24GN60R&quot;,&quot;spec&quot;:&quot;24 inci · IPS 144 Hz&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:2199000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Blitar&quot;,&quot;number&quot;:&quot;MLG10161226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;11 Des 2026 · 18.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;monitor&quot;,&quot;customer&quot;:&quot;Ayu Lestari&quot;,&quot;status&quot;:&quot;Dalam pengiriman&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1016.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1015&quot;,&quot;date&quot;:&quot;11 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Samsung Essential S3 · 24 inci · IPS 100 Hz&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kediri&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;11 Des 2026 · 11.00 WIB&quot;,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;monitor&quot;,&quot;customer&quot;:&quot;Bima Yusuf&quot;,&quot;status&quot;:&quot;Pilihan terkirim&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;agentCode&quot;:&quot;AG-119&quot;,&quot;sellerName&quot;:&quot;Bayu Setiawan&quot;,&quot;file&quot;:&quot;order-tc-1015.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1014&quot;,&quot;date&quot;:&quot;11 Des 2026&quot;,&quot;name&quot;:&quot;Kingston Fury Beast&quot;,&quot;spec&quot;:&quot;16 GB · DDR4 3200&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:650000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Pasuruan&quot;,&quot;number&quot;:&quot;MLG10141226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;11 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;ram&quot;,&quot;customer&quot;:&quot;Rani Putri&quot;,&quot;status&quot;:&quot;Paket diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1014.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1013&quot;,&quot;date&quot;:&quot;10 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · Dell Latitude 7320&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kota Malang&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Eka Setiawan&quot;,&quot;status&quot;:&quot;Permintaan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;file&quot;:&quot;order-tc-1013.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1012&quot;,&quot;date&quot;:&quot;10 Des 2026&quot;,&quot;name&quot;:&quot;Samsung 980&quot;,&quot;spec&quot;:&quot;1 TB · NVMe&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:1250000,&quot;fee&quot;:25000,&quot;carrier&quot;:&quot;SiCepat&quot;,&quot;address&quot;:&quot;Kota Batu&quot;,&quot;number&quot;:&quot;MLG10121226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;10 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;ssd-hdd&quot;,&quot;customer&quot;:&quot;Farah Sari&quot;,&quot;status&quot;:&quot;Selesai&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1012.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1011&quot;,&quot;date&quot;:&quot;10 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;AMD Ryzen 5 5600G · AM4 · Grafis terintegrasi&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Surabaya&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;prosesor&quot;,&quot;customer&quot;:&quot;Dimas Hadi&quot;,&quot;status&quot;:&quot;Permintaan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;agentCode&quot;:&quot;AG-112&quot;,&quot;sellerName&quot;:&quot;Deni Kurnia&quot;,&quot;file&quot;:&quot;order-tc-1011.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1010&quot;,&quot;date&quot;:&quot;9 Des 2026&quot;,&quot;name&quot;:&quot;MSI B550M PRO-VDH&quot;,&quot;spec&quot;:&quot;AM4 · DDR4&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:1650000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;motherboard&quot;,&quot;customer&quot;:&quot;Nadia Anwar&quot;,&quot;status&quot;:&quot;Pesanan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;file&quot;:&quot;order-tc-1010.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1009&quot;,&quot;date&quot;:&quot;9 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · Kingston Fury Beast&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Blitar&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;9 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;ram&quot;,&quot;customer&quot;:&quot;Tari Pratiwi&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1009.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1008&quot;,&quot;date&quot;:&quot;9 Des 2026&quot;,&quot;name&quot;:&quot;Sony WH-CH520&quot;,&quot;spec&quot;:&quot;Bluetooth · On-ear&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:699000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Kediri&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;9 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;audio&quot;,&quot;customer&quot;:&quot;Fajar Saputra&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1008.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1007&quot;,&quot;date&quot;:&quot;8 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;LG UltraGear 24GN60R · 24 inci · IPS 144 Hz&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Pasuruan&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;monitor&quot;,&quot;customer&quot;:&quot;Citra Dewi&quot;,&quot;status&quot;:&quot;Menunggu verifikasi&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;agentCode&quot;:&quot;AG-119&quot;,&quot;sellerName&quot;:&quot;Bayu Setiawan&quot;,&quot;file&quot;:&quot;order-tc-1007.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1006&quot;,&quot;date&quot;:&quot;8 Des 2026&quot;,&quot;name&quot;:&quot;Logitech M331&quot;,&quot;spec&quot;:&quot;Mouse · Nirkabel&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:185000,&quot;fee&quot;:25000,&quot;carrier&quot;:&quot;SiCepat&quot;,&quot;address&quot;:&quot;Kota Malang&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;8 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;aksesori&quot;,&quot;customer&quot;:&quot;Adit Nugraha&quot;,&quot;status&quot;:&quot;Paket disiapkan&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1006.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1005&quot;,&quot;date&quot;:&quot;8 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · MSI B550M PRO-VDH&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kota Batu&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;8 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-08T05:00&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;motherboard&quot;,&quot;customer&quot;:&quot;Sinta Utami&quot;,&quot;status&quot;:&quot;Terjadwal&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1005.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1004&quot;,&quot;date&quot;:&quot;7 Des 2026&quot;,&quot;name&quot;:&quot;Xiaomi Smart Band 9&quot;,&quot;spec&quot;:&quot;AMOLED · Bluetooth&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:499000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Surabaya&quot;,&quot;number&quot;:&quot;MLG10041226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;7 Des 2026 · 18.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;elektronik&quot;,&quot;customer&quot;:&quot;Arif Wijaya&quot;,&quot;status&quot;:&quot;Dalam pengiriman&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1004.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1003&quot;,&quot;date&quot;:&quot;7 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Logitech M331 · Mouse · Nirkabel&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;7 Des 2026 · 11.00 WIB&quot;,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;aksesori&quot;,&quot;customer&quot;:&quot;Ayu Lestari&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;agentCode&quot;:&quot;AG-112&quot;,&quot;sellerName&quot;:&quot;Deni Kurnia&quot;,&quot;file&quot;:&quot;order-tc-1003.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-1002&quot;,&quot;date&quot;:&quot;7 Des 2026&quot;,&quot;name&quot;:&quot;ASUS Mini PC PN64&quot;,&quot;spec&quot;:&quot;16 GB RAM · 512 GB&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:7900000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Blitar&quot;,&quot;number&quot;:&quot;MLG10021226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;7 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;komputer&quot;,&quot;customer&quot;:&quot;Bima Yusuf&quot;,&quot;status&quot;:&quot;Paket diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-1002.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-1001&quot;,&quot;date&quot;:&quot;6 Des 2026&quot;,&quot;name&quot;:&quot;COD · ThinkPad T16 Touch&quot;,&quot;spec&quot;:&quot;COD di lokasi penjual&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kediri&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;6 Des 2026 · 18.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-06T21:00&quot;,&quot;venue&quot;:&quot;seller&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Rani Putri&quot;,&quot;status&quot;:&quot;Inspeksi berlangsung&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;agentCode&quot;:&quot;AG-119&quot;,&quot;sellerName&quot;:&quot;Rizal Mahendra&quot;,&quot;file&quot;:&quot;order-tc-1001.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-1000&quot;,&quot;date&quot;:&quot;6 Des 2026&quot;,&quot;name&quot;:&quot;ThinkPad T16 Touch&quot;,&quot;spec&quot;:&quot;16 GB RAM · 256 GB&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:7100000,&quot;fee&quot;:25000,&quot;carrier&quot;:&quot;SiCepat&quot;,&quot;address&quot;:&quot;Pasuruan&quot;,&quot;number&quot;:&quot;MLG10001226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;6 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Eka Setiawan&quot;,&quot;status&quot;:&quot;Selesai&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-1000.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-999&quot;,&quot;date&quot;:&quot;6 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Logitech K380 · Keyboard · Bluetooth&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kota Malang&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;6 Des 2026 · 03.00 WIB&quot;,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;aksesori&quot;,&quot;customer&quot;:&quot;Farah Sari&quot;,&quot;status&quot;:&quot;Dalam pencarian&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;agentCode&quot;:&quot;AG-104&quot;,&quot;sellerName&quot;:&quot;Bayu Setiawan&quot;,&quot;file&quot;:&quot;order-tc-999.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-998&quot;,&quot;date&quot;:&quot;5 Des 2026&quot;,&quot;name&quot;:&quot;Seagate BarraCuda&quot;,&quot;spec&quot;:&quot;2 TB · SATA&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:995000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Kota Batu&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;ssd-hdd&quot;,&quot;customer&quot;:&quot;Dimas Hadi&quot;,&quot;status&quot;:&quot;Pesanan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;file&quot;:&quot;order-tc-998.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-997&quot;,&quot;date&quot;:&quot;5 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · MSI GeForce RTX 3060&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Surabaya&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;5 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;2026-12-05T13:00&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;kartu-grafis&quot;,&quot;customer&quot;:&quot;Nadia Anwar&quot;,&quot;status&quot;:&quot;Inspeksi selesai&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-997.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-996&quot;,&quot;date&quot;:&quot;5 Des 2026&quot;,&quot;name&quot;:&quot;Logitech K380&quot;,&quot;spec&quot;:&quot;Keyboard · Bluetooth&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:459000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;5 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;aksesori&quot;,&quot;customer&quot;:&quot;Tari Pratiwi&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-996.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-995&quot;,&quot;date&quot;:&quot;4 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;MacBook Air M1 · 8 GB RAM · 256 GB&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Blitar&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;4 Des 2026 · 19.00 WIB&quot;,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Fajar Saputra&quot;,&quot;status&quot;:&quot;Pilihan terkirim&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;agentCode&quot;:&quot;AG-119&quot;,&quot;sellerName&quot;:&quot;Deni Kurnia&quot;,&quot;file&quot;:&quot;order-tc-995.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-994&quot;,&quot;date&quot;:&quot;4 Des 2026&quot;,&quot;name&quot;:&quot;Kingston Fury Impact&quot;,&quot;spec&quot;:&quot;8 GB · DDR4 3200&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:360000,&quot;fee&quot;:25000,&quot;carrier&quot;:&quot;SiCepat&quot;,&quot;address&quot;:&quot;Kediri&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;4 Des 2026 · 10.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;ram&quot;,&quot;customer&quot;:&quot;Citra Dewi&quot;,&quot;status&quot;:&quot;Paket disiapkan&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-994.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-993&quot;,&quot;date&quot;:&quot;4 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · Mac mini M4&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Pasuruan&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;komputer&quot;,&quot;customer&quot;:&quot;Adit Nugraha&quot;,&quot;status&quot;:&quot;Permintaan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;file&quot;:&quot;order-tc-993.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-992&quot;,&quot;date&quot;:&quot;3 Des 2026&quot;,&quot;name&quot;:&quot;JBL Go 4&quot;,&quot;spec&quot;:&quot;Speaker · Bluetooth&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:585000,&quot;fee&quot;:15000,&quot;carrier&quot;:&quot;JNE&quot;,&quot;address&quot;:&quot;Kota Malang&quot;,&quot;number&quot;:&quot;MLG9921226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;3 Des 2026 · 18.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;audio&quot;,&quot;customer&quot;:&quot;Sinta Utami&quot;,&quot;status&quot;:&quot;Dalam pengiriman&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-992.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-991&quot;,&quot;date&quot;:&quot;3 Des 2026&quot;,&quot;name&quot;:&quot;Titip Cari&quot;,&quot;spec&quot;:&quot;Intel Core i5-12400 · FCLGA1700 · iGPU&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kota Batu&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;sourcing&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;prosesor&quot;,&quot;customer&quot;:&quot;Arif Wijaya&quot;,&quot;status&quot;:&quot;Permintaan diterima&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;agentCode&quot;:&quot;AG-108&quot;,&quot;sellerName&quot;:&quot;Bayu Setiawan&quot;,&quot;file&quot;:&quot;order-tc-991.html&quot;,&quot;typeLabel&quot;:&quot;Titip Cari&quot;},{&quot;id&quot;:&quot;TC-990&quot;,&quot;date&quot;:&quot;3 Des 2026&quot;,&quot;name&quot;:&quot;MSI GeForce RTX 3060&quot;,&quot;spec&quot;:&quot;12 GB · GDDR6&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:4250000,&quot;fee&quot;:20000,&quot;carrier&quot;:&quot;J&amp;T&quot;,&quot;address&quot;:&quot;Surabaya&quot;,&quot;number&quot;:&quot;MLG9901226&quot;,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;3 Des 2026 · 02.15 WIB&quot;,&quot;type&quot;:&quot;product&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;kartu-grafis&quot;,&quot;customer&quot;:&quot;Ayu Lestari&quot;,&quot;status&quot;:&quot;Paket diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-990.html&quot;,&quot;typeLabel&quot;:&quot;Produk&quot;},{&quot;id&quot;:&quot;TC-989&quot;,&quot;date&quot;:&quot;2 Des 2026&quot;,&quot;name&quot;:&quot;Inspeksi toko · Logitech M331&quot;,&quot;spec&quot;:&quot;Pemeriksaan di toko mitra&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:100000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Sidoarjo&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;2 Des 2026 · 18.15 WIB&quot;,&quot;type&quot;:&quot;inspection&quot;,&quot;slot&quot;:&quot;&quot;,&quot;venue&quot;:&quot;store&quot;,&quot;category&quot;:&quot;aksesori&quot;,&quot;customer&quot;:&quot;Bima Yusuf&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-989.html&quot;,&quot;typeLabel&quot;:&quot;Inspeksi&quot;},{&quot;id&quot;:&quot;TC-988&quot;,&quot;date&quot;:&quot;2 Des 2026&quot;,&quot;name&quot;:&quot;Titip Beli · Logitech M331&quot;,&quot;spec&quot;:&quot;Mouse · Nirkabel&quot;,&quot;method&quot;:&quot;Transfer bank&quot;,&quot;price&quot;:185000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Blitar&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:null,&quot;type&quot;:&quot;purchase&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;aksesori&quot;,&quot;customer&quot;:&quot;Rani Putri&quot;,&quot;status&quot;:&quot;Permintaan titip beli&quot;,&quot;source&quot;:&quot;Pelanggan&quot;,&quot;file&quot;:&quot;order-tc-988.html&quot;,&quot;typeLabel&quot;:&quot;Titip Beli&quot;},{&quot;id&quot;:&quot;TC-987&quot;,&quot;date&quot;:&quot;2 Des 2026&quot;,&quot;name&quot;:&quot;Titip Beli · Kingston Fury Beast&quot;,&quot;spec&quot;:&quot;16 GB · DDR4 3200&quot;,&quot;method&quot;:&quot;Virtual account&quot;,&quot;price&quot;:650000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Kediri&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;2 Des 2026 · 03.00 WIB&quot;,&quot;type&quot;:&quot;purchase&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;ram&quot;,&quot;customer&quot;:&quot;Eka Setiawan&quot;,&quot;status&quot;:&quot;Pembayaran diterima&quot;,&quot;source&quot;:&quot;Otomatis&quot;,&quot;file&quot;:&quot;order-tc-987.html&quot;,&quot;typeLabel&quot;:&quot;Titip Beli&quot;},{&quot;id&quot;:&quot;TC-986&quot;,&quot;date&quot;:&quot;1 Des 2026&quot;,&quot;name&quot;:&quot;Titip Beli · Dell Latitude 7320&quot;,&quot;spec&quot;:&quot;16 GB RAM · 512 GB&quot;,&quot;method&quot;:&quot;QRIS&quot;,&quot;price&quot;:7500000,&quot;fee&quot;:0,&quot;carrier&quot;:null,&quot;address&quot;:&quot;Pasuruan&quot;,&quot;number&quot;:null,&quot;delivery&quot;:&quot;Reguler&quot;,&quot;paid&quot;:&quot;1 Des 2026 · 19.00 WIB&quot;,&quot;type&quot;:&quot;purchase&quot;,&quot;slot&quot;:&quot;&quot;,&quot;category&quot;:&quot;laptop&quot;,&quot;customer&quot;:&quot;Farah Sari&quot;,&quot;status&quot;:&quot;Barang dibeli&quot;,&quot;source&quot;:&quot;Operator&quot;,&quot;file&quot;:&quot;order-tc-986.html&quot;,&quot;typeLabel&quot;:&quot;Titip Beli&quot;}]"></ul>
+ <template data-order-template><li>
+ <label class="tc-select-order"><input type="checkbox" data-pick></label>
+ <a class="tc-admin-orders-row">
+ <span><strong data-number></strong><small data-created></small></span>
+ <span class="tc-order-product"><span data-order-media></span><span><strong data-item-title></strong><small data-customer></small></span></span>
+ <span><span class="tc-badge"></span><small data-source></small></span>
+ <span class="tc-order-total"><strong data-value></strong><small data-paid-label></small></span><span class="tc-work-next" data-task></span>
+ </a></li></template>
+ <p data-empty hidden><strong>Tidak ada pesanan yang cocok.</strong><br><button type="button" class="tc-button tc-button--ghost">Hapus pencarian dan filter</button></p></div>
+ <nav hidden class="tc-pagination tc-pagination--floating" aria-label="Halaman pesanan">
+    <button class="tc-button tc-button--outline" type="button" data-prev aria-label="Halaman sebelumnya">‹</button>
+    <label class="tc-page-position"><input type="number" inputmode="numeric" enterkeyhint="go" min="1" aria-current="page" aria-label="Ke halaman" title="Ketik nomor halaman" data-page-jump><span data-page-count></span></label>
+    <button class="tc-button tc-button--outline" type="button" data-next aria-label="Halaman berikutnya">›</button>
+  </nav></section><dialog class="tc-dialog tc-work-dialog" aria-labelledby="print-heading" data-print-dialog>
+<div class="tc-dialog-top"><h2 id="print-heading">Cetak dokumen</h2><button type="button" class="tc-close" aria-label="Tutup" data-close>×</button></div>
+<div class="tc-work-body"><fieldset><legend>Pilih dokumen</legend>
+<label><input type="radio" name="doc" value="invoice" checked>Faktur</label>
+<label><input type="radio" name="doc" value="tracking">Resi</label>
+<label><input type="radio" name="doc" value="pack">Slip kemas</label></fieldset>
+<p role="status" data-print-summary></p><div data-doc-preview></div></div>
+<footer><button type="button" class="tc-button tc-button--ghost" data-close>Batal</button><button type="button" class="tc-button tc-button--primary" data-print-now>Cetak</button></footer></dialog></div></div>
   </main>
 </body>
 </html>

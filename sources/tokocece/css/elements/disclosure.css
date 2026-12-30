@@ -1,0 +1,105 @@
+@layer elements {
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::marker {
+    content: "";
+  }
+
+  /* Shared geometric +/- disclosure indicator across <details>, accordions, and rail toggles. */
+  :where(summary, [data-disclosure], .tc-footer h2 button)::after,
+  .tc-disclosure-icon::before {
+    content: "";
+    flex: none;
+    width: var(--tc-disclosure-size, 0.875rem);
+    height: var(--tc-disclosure-size, 0.875rem);
+    color: var(--tc-disclosure-color, var(--tc-muted));
+    background:
+      linear-gradient(currentcolor, currentcolor) center / 100%
+        var(--tc-disclosure-stroke, 0.125rem) no-repeat,
+      linear-gradient(currentcolor, currentcolor) center / var(--tc-disclosure-stroke, 0.125rem)
+        100% no-repeat;
+    transition:
+      transform var(--tc-normal) var(--tc-ease),
+      background-size var(--tc-normal) var(--tc-ease),
+      color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  :where(summary, [data-disclosure], .tc-footer h2 button)::after {
+    margin-inline-start: auto;
+  }
+
+  :where(summary, [data-disclosure], .tc-footer h2 button):is(:hover, :focus-visible)::after,
+  .tc-disclosure-icon:is(:hover, :focus-visible)::before {
+    color: var(--tc-disclosure-open-color, var(--tc-accent-text));
+  }
+
+  :where(
+    details[open] > summary,
+    [data-disclosure][aria-expanded="true"],
+    .tc-footer h2 button[aria-expanded="true"]
+  )::after,
+  .tc-disclosure-icon[aria-expanded="true"]::before {
+    color: var(--tc-disclosure-open-color, var(--tc-accent-text));
+    background-size:
+      100% var(--tc-disclosure-stroke, 0.125rem),
+      var(--tc-disclosure-stroke, 0.125rem) 0%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+      details[open] > summary,
+      [data-disclosure][aria-expanded="true"],
+      .tc-footer h2 button[aria-expanded="true"]
+    )::after,
+    .tc-disclosure-icon[aria-expanded="true"]::before {
+      background-size:
+        0% var(--tc-disclosure-stroke, 0.125rem),
+        var(--tc-disclosure-stroke, 0.125rem) 100%;
+      transform: rotate(90deg);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(summary, [data-disclosure], .tc-footer h2 button)::after,
+    .tc-disclosure-icon::before {
+      forced-color-adjust: none;
+      color: ButtonText;
+    }
+  }
+
+  @supports selector(details::details-content) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--tc-normal) var(--tc-ease),
+        opacity var(--tc-fast) var(--tc-ease-in-out),
+        content-visibility var(--tc-normal) allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    /* Keep focus rings visible inside expanded panels without affecting collapse clipping. */
+    details[open]:has(> :not(summary):is(:focus, :focus-within))::details-content {
+      overflow: visible;
+    }
+  }
+}

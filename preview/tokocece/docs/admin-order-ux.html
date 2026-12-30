@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order operations · Toko Cece</title>
+<link rel="stylesheet" href="../assets/tokocece-tokens.css">
+<link rel="stylesheet" href="../assets/tokocece-elements.css">
+<style>
+main{max-width:68ch;margin:auto;padding:var(--tc-lg);font-family:var(--tc-font);line-height:1.65}
+h1,h2{font-family:var(--tc-font-title);line-height:1.2}
+h1{font-size:var(--tc-page)}
+h2{margin-top:1.6em;font-size:var(--tc-heading)}
+p,li{margin-block:1em}
+ol{list-style:decimal;padding-left:1.5em}
+a{text-decoration:underline;text-underline-offset:.2em}
+small{color:var(--tc-muted)}
+</style>
+</head>
+<body><main>
+<small>Toko Cece · Administrator / Pesanan</small>
+<h1>Working through a busy order queue</h1>
+<p>Start with the decision an operator needs to make. A paid order with a new address request should leave the shipping queue until someone checks the destination. Printing its invoice should leave its shipment status alone.</p>
+<p>This design applies published research to 53 fictional orders. The proposed benefits still need testing with operators. Browser checks cover the interface and document layout only.</p>
+<h2>What changed on the dashboard</h2>
+<p><a href="pages/administrator/index.html">Open the dashboard</a>. The earlier home screen offered two service links. It did not tell the operator which orders were held or which reports were unfinished. Several menu choices updated the title but left the work area empty. These findings come from inspecting the prototype in a browser. We have no field observations or completion-time measurements from staff.</p>
+<h2>Design around the first decision</h2>
+<p>An operator returning to work needs to decide what to open. The <a href="https://www.nngroup.com/articles/dashboards-preattentive/">Nielsen Norman Group dashboard guidance</a> distinguishes time-sensitive operational decisions from analysis. The overview leads with the number of outstanding orders. The four linked counts let people inspect each group. These groups overlap. For example, an inspection with an unfinished report is also an active service. Use the total in the heading for a count of distinct orders.</p>
+<p>The five visible tasks put customer holds first, then reports, other reviews, shipments and remaining tasks. This order is a design assumption. A seller waiting at a COD meeting may make the inspection more urgent than a payment review. Compare this ordering with actual appointment times before introducing deadlines or alert colors.</p>
+<h2>Keep the order recognizable</h2>
+<p>A <a href="https://pubmed.ncbi.nlm.nih.gov/16938050/">laboratory study of interruptions</a> found that changing contextual cues could make a suspended task harder to retrieve. The study used puzzles. Transfer to store work is a hypothesis. In this interface, the same order ID, customer and task label follow the operator from the overview into the order or report. Each inspection part has a URL. Reloading restores the current part and the draft in that tab.</p>
+<p>The <a href="https://design-system.service.gov.uk/components/task-list/">GOV.UK task list pattern</a> pairs a named action with progress. Here, finishing the physical inspection can still leave a report due. That order remains actionable until the operator confirms sending. A held order goes to review first. No badge claims that a customer received or read a message.</p>
+<h2>Navigation, focus and touch</h2>
+<p>The desktop index keeps its icon rail collapsed. Desktop users can expand the labels. The visible shortcuts and named tasks reduce reliance on remembering icons, following the <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">recognition heuristic</a>. On mobile, labels remain visible under the icons across all workspaces. Check whether first-time users can find items that require horizontal scrolling.</p>
+<p>The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">WCAG 2.2 guidance on focus obstruction and target size</a> informs the checks for fixed controls. Clicking a tab marks its selection without a focus outline. Tab and arrow navigation retain a visible cue. Opening a drawer keeps the underlying page in place. Dismissing it restores the previous selection. Pagination now follows the table so it cannot float over an order. Verify with keyboard, touch, zoom and a screen reader before claiming accessibility conformance.</p>
+<h2>Acceptance scenarios for the next staff review</h2>
+<ol>
+<li>Open the order review queue, inspect TC-1032 and return without releasing the hold. Record whether the operator can name the block and identify the next action.</li>
+<li>Interrupt the agent midway through TC-1001. Ask them to resume and explain one untested item. Measure time to resume, wrong-order edits and skipped checks.</li>
+<li>Have a Mitra user distinguish Titip Beli from Titip Cari. Check whether they can find the customer approval step and describe the difference between copying a report and recording its dispatch.</li>
+<li>Counterbalance the old and new designs with equivalent tasks. Record first-click accuracy, completion time, errors and confidence separately. Review any instance where someone was confident about an incorrect action.</li>
+</ol>
+<h2>Find the next task after an interruption</h2>
+<p>Following <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/viewing-orders/searching-orders">Shopify’s order views</a>, one list combines products, inspections, Titip Beli and Titip Cari. Each row gives the current stage and the next action. Operators can recognize “Masukkan resi” without recalling which stages require tracking. This applies the <a href="https://media.nngroup.com/media/articles/attachments/Heuristic_Summary1_Letter-compressed.pdf">Nielsen Norman Group recognition heuristic</a>.</p>
+<p>“Perlu ditinjau” includes unpaid orders and customer holds. “Layanan” includes active service work, so a service awaiting payment can appear in both. Queue counts overlap. “Semua” gives the unique total. An operator packing parcels can use “Siap kirim” to exclude holds.</p>
+<p>On the list, search and filters stay in reach. On a single order, the breadcrumb keeps the order ID visible while the operator reads the history. Check that keyboard focus stays visible around sticky controls, especially in landscape and at high zoom, following <a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/">WCAG 2.2</a>.</p>
+<h2>Make a recommendation easy to question</h2>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/27516495/">Lyell and Coiera’s systematic review</a> links automation bias to the effort required to verify an automated decision. The studies span other domains. The design hypothesis here is that showing the customer event, hold and suggested check together will help operators catch a bad recommendation.</p>
+<p>Open TC-1032. A customer has requested an address change. A rule pauses processing and the example AI suggestion asks for destination and shipping cost checks. The operator must verify the request externally before releasing the hold. Release records the review, leaving the original address and fulfillment stage intact. The preview uses fixed suggestions and browser session history. It has no live customer feed, model or carrier connection.</p>
+<p>The <a href="https://www.microsoft.com/en-us/research/blog/guidelines-for-human-ai-interaction-design/">Microsoft human–AI guidelines</a> emphasize explanation and correction. Here, history identifies the actor. A transfer receipt triggers review. Only the operator can confirm funds. Undo changes the local stage and preserves the activity record. A real shipment would require a separate carrier cancellation process.</p>
+<h2>Catch mistakes before paper leaves the printer</h2>
+<p>Selection applies to the current page of up to 20 orders. Changing pages or filters clears the batch to prevent hidden selections. This limits throughput across pages. For larger batches, provide an explicit scope, a frozen order count and a final review of exclusions.</p>
+<p>Following <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/printing-orders/printing-documents">Shopify’s document guidance</a>, invoices, packing slips and tracking records serve different tasks. The preview lists excluded orders and reasons. Service work, unpaid parcels and held orders cannot produce shipping paperwork. Tracking records also require a number. These records are internal references. Obtain official labels from the carrier.</p>
+<h2>Test before increasing volume</h2>
+<ol>
+<li>Ask experienced and new operators to resume a mixed queue after an interruption. Compare time to the first correct action and wrong-order actions with the previous list.</li>
+<li>Introduce a misleading suggestion and a transfer receipt with a mismatched amount. Observe whether operators check the source before confirming. Record incorrect releases and missed holds separately.</li>
+<li>Print a mixed batch, cancel it, then retry on an iPad and a warehouse printer. Check excluded IDs, duplicate sheets, clipping and whether the operator understands the shipment is unchanged.</li>
+</ol>
+<p>For production, move filtering, queue totals and stable pagination to the server. Check permissions and record versions at confirmation. Recheck holds when a print job starts. Deduplicate retries, record per-order results and keep an audit trail. Test concurrent updates, queue age and slow queries under realistic peak traffic before making capacity claims.</p>
+</main></body></html>

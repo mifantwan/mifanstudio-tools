@@ -26,12 +26,12 @@ export const opportunities = {
     [
       'Agen Pemeriksa',
       'Rp 300.000',
-      'Ceritakan pengalamanmu memeriksa kondisi laptop dan mendampingi pembeli saat COD.',
+      'Ceritakan pengalamanmu memeriksa kondisi laptop dan mendampingi pembeli saat COD di lokasi penjual.',
     ],
     [
       'Mitra Toko',
       'Rp 1.200.000',
-      'Jelaskan lokasi toko, jenis stok laptop, dan cara kamu menangani pesanan.',
+      'Jelaskan lokasi toko, pengalaman inspeksi perangkat di toko, dan cara kamu menangani titip beli.',
     ],
   ],
   careers: [

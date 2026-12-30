@@ -1,5 +1,7 @@
+import { loginDestination } from './login-destination.js';
 import { bindValidation } from './feedback.js';
 import { guestContact } from './guest.js';
+import { bindPasswordReveals } from './password-reveal.js';
 
 function check(field) {
   const value = field.value.trim();
@@ -36,25 +38,12 @@ export default function initAccountFields(root = document) {
       'submit',
       event => {
         event.preventDefault();
-        if (validate()) location.assign(form.action);
+        if (validate()) location.assign(loginDestination(form));
       },
       { signal },
     );
   }
-  for (const button of root.querySelectorAll('.tc-account-form [data-reveal]')) {
-    const input = button.previousElementSibling;
-    button.hidden = false;
-    button.addEventListener(
-      'click',
-      () => {
-        const reveal = input.type === 'password';
-        input.type = reveal ? 'text' : 'password';
-        button.textContent = reveal ? 'Tutup' : 'Lihat';
-        button.setAttribute('aria-pressed', String(reveal));
-      },
-      { signal },
-    );
-  }
+  bindPasswordReveals(root, signal);
   for (const input of root.querySelectorAll('.tc-account-input [data-code]')) {
     input.addEventListener(
       'input',

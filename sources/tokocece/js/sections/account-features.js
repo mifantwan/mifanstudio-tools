@@ -1,4 +1,4 @@
-import { currentRole, lastOrder } from '../components/account-view.js';
+import { currentRole, lastOrder, personalPath } from '../components/account-view.js';
 
 const destinations = new Map([
   ['index', 'Buka ringkasan akunmu.'],
@@ -51,15 +51,18 @@ export default function initAccountFeatures(root = document) {
     const signedIn = !!currentRole() || !!root.querySelector('[data-member]');
     for (const link of tracking) {
       link.href = account.href.replace(
-        /accounts\/.+$/,
-        signedIn ? 'accounts/user/orders.html' : 'tracking.html',
+        /(?:accounts|administrator)\/.+$/,
+        signedIn ? personalPath(currentRole()) : 'tracking.html',
       );
       link.textContent = signedIn ? 'Pesanan dan layanan' : 'Lacak pesanan';
     }
     root.body?.toggleAttribute('data-member-active', signedIn);
     for (const link of links) {
       const file = link.href.split('/').pop();
-      link.href = account.href.replace(/accounts\/.+$/, (signedIn ? 'accounts/user/' : '') + file);
+      link.href = account.href.replace(
+        /(?:accounts|administrator)\/.+$/,
+        (signedIn ? 'accounts/user/' : '') + file,
+      );
     }
     for (const prompt of prompts) prompt.hidden = signedIn;
   }

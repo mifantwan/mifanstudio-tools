@@ -1,0 +1,124 @@
+import { workThumbnail } from '../../ssr/order-thumbnail.mjs';
+import { bindMonthly } from './admin-monthly.js';
+import { visibleOrder, previewStore } from '../components/preview-staff.js';
+import { bookingState, jakartaNow } from '../../administrator/booking.mjs';
+import { workState } from '../../administrator/order-work.mjs';
+import { workflows } from '../../administrator/order-actions.mjs';
+import { orderStore } from './admin-order-state.js';
+import { readOrders } from '../components/order-store.js';
+import {
+  sessionOrderToAdminRecord,
+  sessionOrderWorkflowSteps,
+} from '../../services/seller-visit.mjs';
+
+import { roster } from '../../services/dispatch.mjs';
+function priority(order) {
+  if (order.sellerAlert) return -2;
+  if (order.assigned) return -1;
+  if (order.held) return 0;
+  if (order.late) return 1;
+  if (order.today) return 2;
+  if (order.unscheduled) return 3;
+  if (order.report) return 4;
+  if (order.review) return 5;
+  if (order.ship) return 6;
+  return 7;
+}
+
+export function bindOverview(home, role, signal) {
+  const find = s => home.querySelector(s);
+  const list = find('[data-priorities]');
+  const staticRecords = JSON.parse(list.dataset.records);
+  const constrained = ['agen', 'mitra'].includes(role);
+  if (constrained) {
+    if (role === 'agen') find('[data-preview-staff]').remove();
+    if (role === 'mitra' && previewStore.read()) {
+      const select = find('#preview-operator');
+      find('[data-preview-staff]').hidden = false;
+      for (const person of roster.filter(p => p.operator === role)) {
+        select.add(new Option(person.name + ' · ' + person.code, person.code));
+      }
+      select.value = previewStore.read();
+      select.addEventListener(
+        'change',
+        () => {
+          if (select.value && previewStore.write(select.value)) location.reload();
+        },
+        { signal },
+      );
+    }
+
+    find('h1').textContent = role === 'agen' ? 'Inspeksi COD laptop' : 'Layanan toko';
+    find('[data-inspections] small').textContent =
+      role === 'agen' ? 'Laptop di lokasi penjual' : 'Laptop, komponen PC dan aksesori';
+    find('[data-wide-role]').hidden = true;
+  }
+  find('[data-purchase-link]').hidden = role === 'agen';
+
+  const updateMonth = bindMonthly(find('[data-monthly]'), role, signal);
+  function refresh() {
+    const staticIds = new Set(staticRecords.map(r => r.id));
+    const sessionOrders = readOrders();
+    const sessionRecords = sessionOrders
+      .filter(o => !staticIds.has(o.id))
+      .map(sessionOrderToAdminRecord)
+      .filter(Boolean);
+    const records = [...sessionRecords, ...staticRecords].filter(order =>
+      visibleOrder(role, order),
+    );
+    const now = jakartaNow();
+    const orders = records.map(r => {
+      const steps = r.sessionOrder
+        ? sessionOrderWorkflowSteps(r.type, Boolean(r.paid), r.venue)
+        : workflows[r.id] || [];
+      const order = workState(r, orderStore(r).read(), steps);
+      return Object.assign(order, bookingState(order, now));
+    });
+    updateMonth(orders, sessionOrders);
+    const count = key => orders.filter(row => row[key]).length;
+    find('[data-bookings] small').textContent =
+      count('unscheduled') +
+      ' perlu jadwal · ' +
+      count('today') +
+      ' hari ini · ' +
+      count('late') +
+      ' lewat jadwal';
+    const tasks = orders.filter(order => order.active).sort((a, b) => priority(a) - priority(b));
+    find('[data-summary]').textContent =
+      role === 'agen'
+        ? `${tasks.length} tugas COD tersisa di lokasi penjual.`
+        : role === 'mitra'
+          ? `${tasks.length} pesanan inspeksi di toko dan titip beli perlu tindakan.`
+          : `${tasks.length} dari ${orders.length} pesanan kerja masih perlu tindakan.`;
+    if (role === 'mitra' && count('sellerAlert')) {
+      const link = document.createElement('a');
+      link.href = 'order.html?queue=sellerAlert';
+      link.textContent = count('sellerAlert') + ' balasan penjual →';
+      find('[data-summary]').append(' ', link);
+    }
+    for (const metric of home.querySelectorAll('[data-count]')) {
+      metric.textContent = orders.filter(order => order[metric.dataset.count]).length;
+    }
+    list.replaceChildren();
+    if (!tasks.length) list.textContent = 'Semua pesanan sudah ditangani.';
+    for (const order of tasks.slice(0, 5)) {
+      const row = find('[data-task-template]').content.firstElementChild.cloneNode(true);
+      row.href = order.report ? order.reportFile : order.file;
+      row.querySelector('[data-order-media]').outerHTML = workThumbnail(order);
+      row.querySelector('strong').textContent = order.name;
+      row.querySelector('small').textContent = order.id + ' · ' + order.customer;
+      const badge = row.querySelector('.tc-badge');
+      badge.textContent = order.task;
+      badge.classList.add('tc-badge--' + (order.review || order.late ? 'warning' : 'info'));
+      list.append(row);
+    }
+  }
+  refresh();
+  window.addEventListener(
+    'pageshow',
+    event => {
+      if (event.persisted) refresh();
+    },
+    { signal },
+  );
+}

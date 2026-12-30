@@ -68,9 +68,11 @@ export function writeSystem({ start, pages, guide, read }) {
     const [title, description] = state;
     const shell = applyPageShell(start, {
       bodyClass: 'tc-page-system',
+      file: 'system/' + key + '.html',
       title: title + ' · Toko Cece',
       description,
-    }).replace('</head>', '  <meta name="robots" content="noindex">\n</head>');
+      robots: 'noindex, nofollow',
+    });
     const html = layout(shell, renderState(key, state));
     writeFileSync(
       new URL('system/' + key + '.html', pages),

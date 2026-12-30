@@ -34,3 +34,13 @@ Original SVGs from [Simple Icons 14.15.0](https://www.npmjs.com/package/simple-i
 - [Ubiquiti](https://www.ui.com)
 - [Xiaomi](https://www.mi.com/global)
 - [JBL](https://www.jbl.com)
+- [WhatsApp](https://www.whatsapp.com/brand)
+
+## Installation database marks
+
+The installer embeds the original color SVGs from the Logos collection locally.
+
+- [PostgreSQL](https://github.com/gilbarbara/logos/blob/main/logos/postgresql.svg)
+- [MongoDB](https://github.com/gilbarbara/logos/blob/main/logos/mongodb-icon.svg)
+- [KeyDB](https://github.com/gilbarbara/logos/blob/main/logos/keydb-icon.svg)
+- [Apache CouchDB](https://github.com/gilbarbara/logos/blob/main/logos/couchdb-icon.svg)

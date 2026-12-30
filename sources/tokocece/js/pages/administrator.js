@@ -1,0 +1,195 @@
+import { bindPayments } from './admin-payments.js';
+import { bindDirectory } from './admin-directory.js';
+import { bindDashboardFocus } from '../sections/admin-focus.js';
+import { bindOverview } from './admin-overview.js';
+import { visibleOrder } from '../components/preview-staff.js';
+import { bindSearchSelect } from '../components/search-select.js';
+import { bindOrders } from './admin-orders.js';
+import { bindAdminShortcuts } from '../sections/admin-shortcuts.js';
+import { activeRole, currentRole, pendingRole, workRoles } from '../components/account-view.js';
+import { bindAdminSidebar } from '../sections/admin-sidebar.js';
+
+// Open/Closed + Interface-Segregated workspace view registry:
+// Each binder mounts only on its own matching container element.
+const viewBinders = [
+  ['[data-inspection-home]', (el, { role, signal }) => bindOverview(el, role, signal)],
+  ['[data-orders]', (el, { signal }) => bindOrders(el, signal)],
+  [
+    '[data-payments]',
+    (el, { role, choice, signal }) => {
+      el.querySelector('h1').textContent = choice.dataset.heading;
+      bindPayments(el, role, choice.dataset.scope, signal);
+    },
+  ],
+  ['[data-directory-admin]', (el, { choice, signal }) => bindDirectory(el, choice, signal)],
+];
+
+const mounted = new WeakSet();
+
+function renderIdentity(shell, label) {
+  const brandTag = shell.querySelector('.tc-brand-tag');
+  const footerRole = shell.querySelector('footer small');
+  if (brandTag) brandTag.textContent = label;
+  if (footerRole) footerRole.textContent = label;
+  shell.querySelector('aside')?.setAttribute('aria-label', label + ' Toko Cece');
+  shell.querySelector('aside nav')?.setAttribute('aria-label', 'Menu ' + label);
+}
+
+function bindViews(shell, role, signal) {
+  const label = workRoles[role];
+  const orders = shell.querySelector('[data-orders]');
+  const items = shell.querySelectorAll('.tc-admin-item');
+
+  function updateTitle(item, shortcut) {
+    let title = item.dataset.heading;
+    if (item.dataset.item === 'order')
+      title =
+        (orders?.querySelector('[data-report-page]') ? 'Laporan · ' : '') +
+        (orders?.querySelector('[data-order-detail]')?.dataset.orderDetail ?? title);
+    if (label !== workRoles.administrator) {
+      if (item.dataset.item === 'index') title = 'Dasbor ' + label;
+      if (item.dataset.item === 'profile') title = 'Profil ' + label;
+    }
+    shell.ownerDocument.title =
+      (shortcut?.dataset.heading || title) + ' · ' + label + ' · Toko Cece';
+  }
+
+  const selected = shell.querySelector('.tc-admin-item[aria-pressed="true"]');
+  const name = selected.dataset.item;
+  const menu = shell.querySelector('[data-section="' + name + '"]');
+  const params = new URLSearchParams(location.search);
+  const personal = shell.querySelector('[data-personal-orders]');
+  const index = name === 'order' ? (personal ? 1 : 0) : Number(params.get('view'));
+  const choice = menu?.children[index] || menu?.firstElementChild;
+  function navigate(item, index = '0') {
+    if (item.dataset.item === 'order' && index === '1') return location.assign('./personal.html');
+    const url = './' + item.dataset.item + '.html' + (index === '0' ? '' : '?view=' + index);
+    location.assign(url);
+  }
+  const showShortcuts = bindAdminShortcuts(shell, signal, (item, shortcut) =>
+    navigate(item, shortcut?.dataset.view),
+  );
+  function restore() {
+    showShortcuts(selected, false);
+    if (menu)
+      for (const option of menu.children)
+        option.setAttribute('aria-pressed', String(option === choice));
+  }
+  restore();
+  shell.querySelector('#admin-shortcuts').addEventListener('close', restore, { signal });
+  const roleText = shell.querySelector('[data-work-role]');
+  if (roleText) roleText.textContent = label;
+  if (personal)
+    shell.ownerDocument.title =
+      personal.querySelector('h1').textContent + ' · ' + label + ' · Toko Cece';
+  else updateTitle(selected, choice?.hasAttribute('data-overview') || orders ? null : choice);
+
+  const ctx = { role, choice, signal };
+  for (const [selector, mountView] of viewBinders) {
+    const target = shell.querySelector(selector);
+    if (target) mountView(target, ctx);
+  }
+
+  for (const item of items) {
+    item.addEventListener(
+      'click',
+      () => {
+        if (item.hasAttribute('aria-haspopup')) showShortcuts(item, true);
+        else navigate(item);
+      },
+      { signal },
+    );
+  }
+}
+
+function bindSignOut(shell, signal) {
+  for (const link of shell.querySelectorAll('[data-admin-signout]')) {
+    link.addEventListener(
+      'click',
+      () => {
+        activeRole.write('');
+        pendingRole.write('');
+      },
+      { signal },
+    );
+  }
+}
+
+export default function initAdministrator(root = document) {
+  const shell = root.querySelector('.tc-admin');
+  if (!shell || mounted.has(shell)) return;
+  mounted.add(shell);
+  const events = new AbortController();
+  const role = currentRole() || 'administrator';
+  const label = workRoles[role];
+  const detail = shell.querySelector('[data-order-detail]');
+  const limited = role === 'agen' || role === 'mitra';
+  const selected = shell.querySelector('.tc-admin-item[aria-pressed=true]').dataset.item;
+  const allowed = ['index', 'order', 'payments', 'profile'];
+  const sessionDetail = detail?.hasAttribute('data-session-order');
+  if (
+    !label ||
+    (limited && !allowed.includes(selected)) ||
+    (detail && !sessionDetail && !visibleOrder(role, JSON.parse(detail.dataset.record)))
+  ) {
+    shell.querySelector('.tc-admin-main').replaceChildren();
+    location.replace(
+      !label
+        ? '../accounts/user/index.html'
+        : selected === 'order'
+          ? './order.html'
+          : './index.html',
+    );
+    return;
+  }
+  const switcher = shell.querySelector('.tc-role-switch');
+  const cycle = ['agen', 'mitra', 'partner', 'administrator'];
+  const next = cycle[(cycle.indexOf(role) + 1) % cycle.length];
+  switcher.textContent = { agen: 'AG', mitra: 'MT', partner: 'PW', administrator: 'AD' }[role];
+  switcher.title = label + ' · Ganti ke ' + workRoles[next];
+  switcher.setAttribute('aria-label', switcher.title);
+  switcher.hidden = false;
+  switcher.addEventListener(
+    'click',
+    () => {
+      if (!activeRole.write(next)) {
+        switcher.title = 'Tidak dapat menyimpan peran di browser.';
+        return;
+      }
+      if (detail && !sessionDetail && !visibleOrder(next, JSON.parse(detail.dataset.record)))
+        location.assign('./order.html');
+      else if (['agen', 'mitra'].includes(next) && !allowed.includes(selected))
+        location.assign('./index.html');
+      else if (shell.querySelector('[data-order-list]')) location.assign('./order.html');
+      else location.reload();
+    },
+    { signal: events.signal },
+  );
+  if (limited) {
+    for (const item of shell.querySelectorAll('.tc-admin-item'))
+      if (!allowed.includes(item.dataset.item)) item.remove();
+    for (const menu of shell.querySelectorAll('[data-section]'))
+      if (!allowed.includes(menu.dataset.section)) menu.remove();
+  }
+  if (role === 'administrator') shell.querySelector('[data-scope="work"]')?.remove();
+  window.addEventListener(
+    'pageshow',
+    event => {
+      if (event.persisted && (currentRole() || 'administrator') !== role) location.reload();
+    },
+    { signal: events.signal },
+  );
+  bindDashboardFocus(shell, events.signal);
+  renderIdentity(shell, label);
+  bindAdminSidebar(shell, events.signal);
+  bindViews(shell, role, events.signal);
+  // Bind after each view has restored its filter values or report draft.
+  for (const select of shell.querySelectorAll('.tc-search-select > select')) {
+    bindSearchSelect(select, events.signal);
+  }
+  bindSignOut(shell, events.signal);
+  return () => {
+    events.abort();
+    mounted.delete(shell);
+  };
+}

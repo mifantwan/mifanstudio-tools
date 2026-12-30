@@ -1,5 +1,6 @@
 import { renderHeaderBrand } from '../ssr/brand.mjs';
 import { escapeHtml } from '../ssr/format.mjs';
+import { renderHeadMeta } from '../ssr/metadata.mjs';
 import { themeSwitch } from '../ssr/theme.mjs';
 import { renderQrSvg } from './qr.mjs';
 
@@ -23,7 +24,7 @@ function renderField({
   const errorId = `${id}-error`;
   const describedBy = hintId ? `${hintId} ${errorId}` : errorId;
   return `<div class="tc-field-stack">
-    <label for="${id}">${escapeHtml(label)}${required ? '' : ' <span class="tc-install-optional">(opsional)</span>'}</label>
+    <label for="${id}">${escapeHtml(label)}${required ? '' : ' <small class="tc-install-optional">Opsional</small>'}</label>
     <div class="tc-account-input">
       <input id="${id}" name="${name}" type="${type}" autocomplete="${autocomplete}"${required ? ' required' : ''} data-validate data-error="${errorId}" aria-describedby="${describedBy}"${value !== '' ? ` value="${escapeHtml(value)}"` : ''}${placeholder ? ` placeholder="${escapeHtml(placeholder)}"` : ''}${attrs ? ' ' + attrs : ''}>
       ${secret ? `<button type="button" data-reveal aria-controls="${id}" aria-label="Tampilkan kata sandi" aria-pressed="false" hidden>Lihat</button>` : ''}
@@ -167,7 +168,7 @@ function renderStepPanel(step, index, total, totpConfig, iconAsset) {
   const headingId = `install-title-${step.id}`;
   return `<section id="install-step-${step.id}" aria-labelledby="${headingId}" data-step="${step.id}" data-step-kind="${step.kind}" data-step-title="${escapeHtml(step.stepLabel)}" data-scene="${step.scene}"${index ? ' hidden' : ''}>
     <div class="tc-install-heading">
-      <img class="tc-icon" width="32" height="32" alt="" src="${iconAsset(step.icon)}">
+      <img class="tc-icon" data-install-icon="${step.id}" width="32" height="32" alt="" src="${iconAsset(step.icon)}">
       <h2 id="${headingId}" tabindex="-1">${escapeHtml(step.title)}</h2>
     </div>
     <p>${escapeHtml(step.description)}</p>
@@ -189,21 +190,27 @@ function renderDocument({
   css,
   script,
   logoSrc,
+  faviconHref = '',
+  faviconDarkHref = '',
+  brandHref = '',
   badgeLabel,
   badgeModifier,
   main,
   footerLinks = '',
 }) {
-  const brand = renderHeaderBrand({ logoSrc });
+  const brand = renderHeaderBrand({ logoSrc, href: brandHref });
+  const headMeta = renderHeadMeta({
+    title,
+    description,
+    faviconHref,
+    faviconDarkHref,
+    csp: CSP_INSTALL,
+    privatePage: true,
+  });
   return `<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="description" content="${escapeHtml(description)}">
-  <meta http-equiv="Content-Security-Policy" content="${CSP_INSTALL}">
-  <title>${escapeHtml(title)}</title>
+  ${headMeta}
   <style>${css}</style>
 </head>
 <body class="tc-page-system">
@@ -223,7 +230,16 @@ function renderDocument({
 </html>`;
 }
 
-export function renderInstallPage({ steps, totpConfig, css, script, logoSrc, iconAsset }) {
+export function renderInstallPage({
+  steps,
+  totpConfig,
+  css,
+  script,
+  logoSrc,
+  faviconHref,
+  faviconDarkHref,
+  iconAsset,
+}) {
   const firstStep = steps[0];
   const stepperItems = steps
     .map(
@@ -256,6 +272,16 @@ export function renderInstallPage({ steps, totpConfig, css, script, logoSrc, ico
       </ol>
       <p class="tc-sr-only" data-wizard-live role="status" aria-live="polite"></p>
       ${panels}
+      <details class="tc-install-help">
+        <summary>Bantuan koneksi &amp; uji simulasi galat</summary>
+        <div class="tc-install-help-body">
+          <p>Nilai awal telah disesuaikan untuk layanan lokal standar. Pada mode pratinjau, gunakan nilai berikut untuk menguji validasi galat:</p>
+          <ul>
+            <li>Host <code>invalid.host</code> atau <code>timeout.test</code>, serta port <code>9999</code> untuk menguji kegagalan jaringan.</li>
+            <li>Basis data <code>unknown_db</code>, nama pengguna <code>wrong_user</code>, atau kata sandi <code>wrong_password</code> untuk galat autentikasi.</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </main>`;
 
@@ -265,13 +291,24 @@ export function renderInstallPage({ steps, totpConfig, css, script, logoSrc, ico
     css,
     script,
     logoSrc,
+    faviconHref,
+    faviconDarkHref,
     badgeLabel: 'Instalasi awal',
     badgeModifier: 'tc-badge--info',
     main,
   });
 }
 
-export function renderCompletePage({ steps, totpConfig, css, script, logoSrc, iconAsset }) {
+export function renderCompletePage({
+  steps,
+  totpConfig,
+  css,
+  script,
+  logoSrc,
+  faviconHref,
+  faviconDarkHref,
+  iconAsset,
+}) {
   const dbSteps = steps.filter(step => step.kind === 'database');
   const recoveryText = [
     'Toko Cece — Kode Pemulihan Darurat Administrator (2FA)',
@@ -288,7 +325,7 @@ export function renderCompletePage({ steps, totpConfig, css, script, logoSrc, ic
         step.targetField.mode === 'index' ? `db ${step.defaults.target}` : step.defaults.target;
       const endpoint = `${step.defaults.host}:${step.defaults.port} · ${targetLabel}`;
       return `<div class="tc-install-service">
-        <dt><img class="tc-icon" width="20" height="20" alt="" src="${iconAsset(step.icon)}"><span>${escapeHtml(step.title)}</span></dt>
+        <dt><img class="tc-icon" data-install-icon="${step.id}" width="20" height="20" alt="" src="${iconAsset(step.icon)}"><span>${escapeHtml(step.title)}</span></dt>
         <dd><code data-summary-service="${step.id}">${escapeHtml(endpoint)}</code><span class="tc-badge tc-badge--success">Terhubung</span></dd>
       </div>`;
     })
@@ -310,14 +347,14 @@ export function renderCompletePage({ steps, totpConfig, css, script, logoSrc, ic
         <span class="tc-badge tc-badge--success">Aktif &amp; terlindungi</span>
       </div>
       <div class="tc-install-heading tc-install-complete-head">
-        <img class="tc-icon" width="32" height="32" alt="" src="${iconAsset('shield')}">
+        <img class="tc-icon" width="32" height="32" alt="" src="${iconAsset('icons/shield')}">
         <h2>Instalasi awal selesai</h2>
       </div>
       <p>Simpan kode pemulihan darurat di tempat aman sebelum masuk ke dasbor administrator.</p>
 
       <dl class="tc-install-summary">
         <div class="tc-install-service">
-          <dt><img class="tc-icon" width="20" height="20" alt="" src="${iconAsset('user')}"><span>Administrator</span></dt>
+          <dt><img class="tc-icon" width="20" height="20" alt="" src="${iconAsset('icons/user')}"><span>Administrator</span></dt>
           <dd><code data-summary-admin>${escapeHtml(totpConfig.account)}</code><span class="tc-badge tc-badge--info">2FA aktif</span></dd>
         </div>
         ${serviceRows}
@@ -339,17 +376,28 @@ export function renderCompletePage({ steps, totpConfig, css, script, logoSrc, ic
         </div>
       </section>
 
+      <details class="tc-install-help">
+        <summary>Daftar periksa keamanan pasca-instalasi</summary>
+        <div class="tc-install-help-body">
+          <ul>
+            <li>Simpan salinan kode pemulihan 2FA secara luring di pengelola kata sandi tim inti.</li>
+            <li>Batasi port PostgreSQL, MongoDB, KeyDB, dan CouchDB hanya untuk jaringan privat server aplikasi.</li>
+            <li>Pastikan sertifikat HTTPS aktif sebelum membuka lalu lintas toko dan dasbor administrator.</li>
+          </ul>
+        </div>
+      </details>
+
       <p class="tc-sr-only" data-complete-live role="status" aria-live="polite"></p>
 
       <div class="tc-install-actions tc-install-complete-actions">
         <a class="tc-button tc-button--outline" href="./index.html" data-restart-install>← Ulangi pratinjau</a>
-        <a class="tc-button tc-button--primary" href="../docs/pages/administrator/index.html">Buka dasbor administrator →</a>
+        <a class="tc-button tc-button--primary" href="../docs/pages/administrator/index.html" data-open-admin>Buka dasbor administrator →</a>
       </div>
     </div>
   </main>`;
 
   const footerLinks = `<nav aria-label="Tautan cepat">
-    <a href="../docs/pages/administrator/index.html">Dasbor administrator</a>
+    <a href="../docs/pages/administrator/index.html" data-open-admin>Dasbor administrator</a>
     <a href="../index.html">Beranda toko</a>
     <a href="../docs/index.html">Pustaka desain</a>
   </nav>`;
@@ -361,6 +409,9 @@ export function renderCompletePage({ steps, totpConfig, css, script, logoSrc, ic
     css,
     script,
     logoSrc,
+    faviconHref,
+    faviconDarkHref,
+    brandHref: '../index.html',
     badgeLabel: 'Instalasi selesai',
     badgeModifier: 'tc-badge--success',
     main,

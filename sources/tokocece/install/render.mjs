@@ -27,7 +27,11 @@ export async function writeInstall({ guide, read = file => readFileSync(file, 'u
   const css = bundleCss(CSS_MODULES, import.meta.url);
   const script = await bundleScript(new URL('flow.js', import.meta.url));
   const logoSrc = inlineAsset(new URL('../images/brand/tokocece.jpg', import.meta.url));
-  const iconAsset = name => inlineAsset(new URL(`../images/icons/${name}.svg`, import.meta.url));
+  const faviconHref = inlineAsset(new URL('../images/brand/favicon-32x32.png', import.meta.url));
+  const faviconDarkHref = inlineAsset(
+    new URL('../images/brand/favicon-dark-32x32.png', import.meta.url),
+  );
+  const iconAsset = name => inlineAsset(new URL(`../images/${name}.svg`, import.meta.url));
 
   const dest = new URL('../../../preview/tokocece/install/', import.meta.url);
   mkdirSync(dest, { recursive: true });
@@ -40,6 +44,8 @@ export async function writeInstall({ guide, read = file => readFileSync(file, 'u
       css,
       script,
       logoSrc,
+      faviconHref,
+      faviconDarkHref,
       iconAsset,
     }),
   );
@@ -52,6 +58,8 @@ export async function writeInstall({ guide, read = file => readFileSync(file, 'u
       css,
       script,
       logoSrc,
+      faviconHref,
+      faviconDarkHref,
       iconAsset,
     }),
   );

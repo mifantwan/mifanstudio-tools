@@ -1,6 +1,6 @@
 import { showDetails } from '../../components/details.js';
 import { orderStatus, renderProgress } from './progress.js';
-import { currentRole } from '../../components/account-view.js';
+import { currentRole, personalPath } from '../../components/account-view.js';
 import { formatRupiah as money } from '../../components/amount.js';
 import { cartStore, directStore, updateCart } from '../../components/cart-state.js';
 import { bindCartLineActions, renderCartList } from '../../components/cart-view.js';
@@ -14,6 +14,7 @@ import {
 import { bindValidation, feedback } from '../../components/feedback.js';
 import { contactError, guestContact, guestKey } from '../../components/guest.js';
 import { readOrders, findOrder, canCancel } from '../../components/order-store.js';
+import { renderSellerLinkCard, resolveVisitForSessionOrder } from '../../components/seller-link.js';
 import {
   GIFT_CARD_CODE,
   checkoutDraft,
@@ -87,6 +88,14 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
     for (const [name, value] of Object.entries(defaults))
       if (!fields[name].value) fields[name].value = value;
   }
+  const inspection = direct && source.read()[0];
+  if (inspection?.booking) {
+    const back = page.querySelector('.tc-flow-summary .tc-flow-link');
+    back.textContent = 'Kembali ke formulir';
+    back.href = 'services/inspeksi.html';
+    fields.contact.value = inspection.booking.buyer;
+    fields.recipient.value = new Map(inspection.rows).get('Pembeli');
+  }
   const empty = document.createElement('p');
   empty.textContent = 'Keranjang masih kosong. Tambahkan produk atau layanan terlebih dahulu.';
   const browse = document.createElement('a');
@@ -128,6 +137,12 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
           ? ''
           : 'Masukkan nama penerima.';
       }
+      if (
+        field.name === 'contact' &&
+        inspection?.booking?.sellerPhone &&
+        guestContact(field.value)?.value === inspection.booking.sellerPhone
+      )
+        return 'Gunakan kontak pembeli yang berbeda dari nomor penjual.';
       if (field.name === 'contact') return contactError(field.value);
       if (addressKeys.includes(field.name)) return addressFieldError(field.name, field.value);
       if (field.name === 'gift') {
@@ -232,7 +247,7 @@ function unavailable(page) {
       'Pilih produk atau layanan dan lengkapi checkout untuk melanjutkan pembayaran.';
   }
   const link = document.createElement('a');
-  link.href = currentRole() ? 'accounts/user/orders.html' : 'tracking.html';
+  link.href = currentRole() ? personalPath(currentRole()) : 'tracking.html';
   link.textContent = currentRole() ? 'Pesanan dan layanan →' : 'Lacak pesanan →';
   const cart = document.createElement('a');
   cart.href = 'cart.html';
@@ -304,7 +319,7 @@ export function bindCancellationFlow({ page, root, progress, on }) {
   return sync;
 }
 
-export function bindPaymentOutcomeFlow({ page, root, progress, on }) {
+export function bindPaymentOutcomeFlow({ page, root, progress, on, signal }) {
   const key = page.dataset.flow;
   const params = new URLSearchParams(location.search);
   const id = params.get('id');
@@ -326,7 +341,7 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on }) {
   const account = result?.querySelector('[data-account-order]');
   const guest = result?.querySelector('[data-guest-order]');
   const accountLink = tab =>
-    'accounts/user/orders/recent/' + tab + '.html?id=' + encodeURIComponent(order.id);
+    personalPath(currentRole(), 'recent', tab) + '?id=' + encodeURIComponent(order.id);
   function sync() {
     if (id) {
       const latest = findOrder(id);
@@ -348,7 +363,16 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on }) {
       }
     }
     renderFlowTotals(page, progress, order);
-    if (!form) renderReceiptDetails(page, order);
+    if (!form) {
+      renderReceiptDetails(page, order);
+      renderSellerLinkCard(
+        page.querySelector('[data-seller-handoff]'),
+        key === 'order-cancelled' || key === 'payment-failed'
+          ? null
+          : resolveVisitForSessionOrder(order),
+        { pagesPrefix: './', signal },
+      );
+    }
     if (retry && id) retry.href = 'payment.html?id=' + encodeURIComponent(id);
     if (back && order.direct) back.href = 'checkout.html?buy=now';
     if (back && id && form) {
@@ -388,13 +412,14 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on }) {
     on(form, 'submit', event => {
       event.preventDefault();
       const result = params.get('result');
-      const state = ['failed', 'paid'].includes(result) ? result : 'pending';
+      const state = result === 'failed' ? 'failed' : 'pending';
       placeOrder(page, root, progress, { ...order, method: form.elements.method.value }, state);
     });
   } else if (key === 'payment-pending') {
-    on(page.querySelector('[data-paid]'), 'click', () =>
-      placeOrder(page, root, progress, order, 'paid'),
-    );
+    const paidButton = page.querySelector('[data-paid]');
+    if (order.items.some(line => line.booking))
+      paidButton.textContent = 'Simulasikan pembayaran diterima';
+    on(paidButton, 'click', () => placeOrder(page, root, progress, order, 'paid'));
   }
   return sync;
 }
@@ -407,6 +432,12 @@ export function bindTrackingFlow({ page, on, signal }) {
   const validate = bindValidation(
     form,
     field => {
+      if (
+        field.name === 'contact' &&
+        inspection?.booking?.sellerPhone &&
+        guestContact(field.value)?.value === inspection.booking.sellerPhone
+      )
+        return 'Gunakan kontak pembeli yang berbeda dari nomor penjual.';
       if (field.name === 'contact') return contactError(field.value);
       return field.value.trim() ? '' : 'Masukkan nomor pesanan.';
     },
@@ -432,6 +463,11 @@ export function bindTrackingFlow({ page, on, signal }) {
       : 'Nomor pesanan atau kontak tidak cocok.';
     if (!order) return;
     renderReceiptDetails(page, order);
+    renderSellerLinkCard(
+      page.querySelector('[data-seller-handoff]'),
+      order.status === 'cancelled' ? null : resolveVisitForSessionOrder(order),
+      { pagesPrefix: './', signal },
+    );
     renderProgress(page.querySelector('[data-guest-progress]'), order);
     const retry = page.querySelector('[data-guest-retry]');
     retry.hidden = !canCancel(order);

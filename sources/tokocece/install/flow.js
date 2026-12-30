@@ -1,5 +1,7 @@
+import { activeRole } from '../js/components/account-view.js';
 import { copyText } from '../js/components/clipboard.js';
 import { bindValidation, feedback } from '../js/components/feedback.js';
+import { bindPasswordReveals, resetPasswordReveals } from '../js/components/password-reveal.js';
 import { createJsonStorage } from '../js/components/storage.js';
 import initThemeSwitchers from '../js/components/theme.js';
 import initPagePosition from '../js/elements/page-position.js';
@@ -118,42 +120,6 @@ function errorFor(field) {
   return field.validity.valid ? '' : 'Periksa kembali nilai kolom ini.';
 }
 
-function resetReveals(scope) {
-  for (const button of scope.querySelectorAll('[data-reveal]')) {
-    const input = button.previousElementSibling;
-    if (!input) continue;
-    input.type = 'password';
-    input.removeAttribute('data-reveal-active');
-    button.textContent = 'Lihat';
-    button.setAttribute('aria-label', 'Tampilkan kata sandi');
-    button.setAttribute('aria-pressed', 'false');
-  }
-}
-
-function bindReveals(scope, signal) {
-  for (const button of scope.querySelectorAll('[data-reveal]')) {
-    const input = button.previousElementSibling;
-    if (!input) continue;
-    button.hidden = false;
-    button.addEventListener(
-      'click',
-      () => {
-        const reveal = input.type === 'password';
-        input.type = reveal ? 'text' : 'password';
-        if (reveal) input.setAttribute('data-reveal-active', '');
-        else input.removeAttribute('data-reveal-active');
-        button.textContent = reveal ? 'Tutup' : 'Lihat';
-        button.setAttribute(
-          'aria-label',
-          reveal ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi',
-        );
-        button.setAttribute('aria-pressed', String(reveal));
-      },
-      { signal },
-    );
-  }
-}
-
 function bindCopyButton(button, liveRegion, signal, copiedLabel = '✓ Tersalin') {
   if (!button) return;
   const original = button.textContent;
@@ -213,7 +179,7 @@ function bindSubmit(form, validate, liveRegion, signal, advance) {
       event.preventDefault();
       clearFailure();
       if (button.dataset.submitState) return;
-      resetReveals(form);
+      resetPasswordReveals(form);
       button.dataset.submitState = 'pending';
       button.setAttribute('aria-busy', 'true');
       button.setAttribute('aria-disabled', 'true');
@@ -325,7 +291,7 @@ export function initInstallWizard(root = document) {
 
   function show(index, { focusHeading = true, announce = true } = {}) {
     const clamped = Math.max(0, Math.min(index, panels.length - 1));
-    resetReveals(panels[currentIndex]);
+    resetPasswordReveals(panels[currentIndex]);
     currentIndex = clamped;
     if (currentIndex > unlockedIndex) unlockedIndex = currentIndex;
     syncStepper();
@@ -341,7 +307,7 @@ export function initInstallWizard(root = document) {
     }
   }
 
-  bindReveals(main, signal);
+  bindPasswordReveals(main, signal);
   bindCopyButton(main.querySelector('[data-copy-text]'), liveRegion, signal);
 
   for (const codeInput of main.querySelectorAll('[data-code]')) {
@@ -378,6 +344,7 @@ export function initInstallWizard(root = document) {
       if (i === forms.length - 1) {
         summaryStore.write(collectSummary(panels));
         draftStore.write({ step: 0, unlocked: 0, values: {} });
+        activeRole.write('administrator');
         const destination =
           main.dataset.completeRoute || form.getAttribute('action') || './administrator.html';
         win?.location.assign(destination);
@@ -432,7 +399,7 @@ export function initInstallWizard(root = document) {
     syncStepper();
   }
 
-  win?.addEventListener('pagehide', () => resetReveals(main), { signal });
+  win?.addEventListener('pagehide', () => resetPasswordReveals(main), { signal });
 
   return () => {
     controller.abort();
@@ -473,6 +440,10 @@ export function initInstallComplete(root = document) {
     ?.addEventListener('click', () => draftStore.write({ step: 0, unlocked: 0, values: {} }), {
       signal,
     });
+
+  for (const link of main.ownerDocument.querySelectorAll('[data-open-admin]')) {
+    link.addEventListener('click', () => activeRole.write('administrator'), { signal });
+  }
 
   return () => {
     controller.abort();

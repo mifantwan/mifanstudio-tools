@@ -1,0 +1,71 @@
+import { paymentLedger } from './payments.mjs';
+import { searchSelect } from '../ssr/search-select.mjs';
+import { escapeHtml } from '../ssr/format.mjs';
+import { orderPages } from './orders.mjs';
+
+export const icon = name =>
+  `<img class="tc-icon" src="../../../assets/images/icons/${name}.svg" alt="">`;
+export function workLink(url, image, title, note, attrs = '') {
+  return `<a class="tc-work-link" href="${url}" ${attrs}>${icon(image)}<span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(note)}</small></span>${icon('right')}</a>`;
+}
+export function overview() {
+  const counters = [
+    ['review', 'Perlu ditinjau', 'payment'],
+    ['report', 'Menunggu laporan', 'document'],
+    ['service', 'Layanan aktif', 'shield'],
+    ['done', 'Selesai', 'box'],
+  ];
+  const records = orderPages.map(({ record, file, reportFile }) => ({
+    ...record,
+    file,
+    reportFile,
+  }));
+  return `<div class="tc-member-overview tc-work-home" data-inspection-home>
+ <div class="tc-work-grid">
+ <div data-preview-staff hidden>${searchSelect({ id: 'preview-operator', label: 'Pratinjau petugas', choiceOnly: true, placeholder: 'Pilih petugas', select: '<select id="preview-operator"></select>' })}</div>
+ <header class="tc-image-heading">
+ <span class="tc-work-identity">Toko Cece <span aria-hidden="true">/</span> <strong data-work-role>Administrator</strong></span>
+ <h1>Ringkasan pesanan</h1>
+ <p data-summary></p>
+ <a class="tc-button tc-button--primary" href="order.html?queue=all">Pesanan kerja ${icon('arrow')}</a>
+ </header>
+ <nav class="tc-work-counts" aria-label="Antrean pesanan">${counters.map(([key, title, image]) => `<a href="order.html?${key === 'service' ? 'type=service' : 'queue=' + key}"><strong data-count="${key}">–</strong>${icon(image)}<span>${title}</span></a>`).join('')}</nav>
+ <section class="tc-monthly" data-monthly="${paymentLedger()}" aria-labelledby="monthly-title">
+  <div class="tc-member-heading">
+   <h2 id="monthly-title">Laporan bulanan</h2>
+   <div class="tc-month-nav">
+    <button type="button" class="tc-button tc-button--outline" data-month-prev aria-label="Bulan sebelumnya">‹</button>
+    <strong data-month-label aria-live="polite"></strong>
+    <button type="button" class="tc-button tc-button--outline" data-month-next aria-label="Bulan berikutnya">›</button>
+   </div>
+  </div>
+  <dl class="tc-month-totals">
+   <div><dt><i></i>Uang masuk</dt><dd data-in></dd></div>
+   <div><dt><i></i>Uang keluar</dt><dd data-out></dd></div>
+   <div><dt>Selisih</dt><dd data-net></dd></div>
+  </dl>
+  <div class="tc-month-plot" data-plot role="group" aria-label="Arus kas per rentang tanggal"></div>
+  <p data-empty-month hidden>Belum ada transaksi pada bulan ini.</p>
+  <div class="tc-month-footer"><div><output data-week-summary></output><p data-month-note></p></div>
+  <button class="tc-button tc-button--outline" type="button" data-month-export>Unduh CSV</button></div>
+ </section>
+ <section class="tc-work-tile tc-work-priorities"><div class="tc-member-heading"><h2>Perlu tindakan</h2><a href="order.html?queue=active">Lihat semua →</a></div>
+ <div class="tc-work-list" data-priorities data-records="${escapeHtml(JSON.stringify(records))}"></div>
+ <template data-task-template><a class="tc-work-link">
+ <span data-order-media></span><span><strong></strong><small></small></span><span class="tc-badge"></span>${icon('right')}</a></template>
+ </section>
+ <section class="tc-work-tile tc-work-shortcuts"><div class="tc-member-heading"><h2>Akses cepat</h2></div>
+ <nav class="tc-work-list" aria-label="Akses cepat">
+ ${workLink('order.html?queue=unscheduled', 'shield', 'Jadwal layanan', 'Atur jadwal dan kunjungan hari ini', 'data-bookings')}
+ ${workLink('order.html?type=inspection', 'shield', 'Inspeksi', 'Pemeriksaan dan laporan', 'data-inspections')}
+ ${workLink('order.html?type=purchase', 'cart', 'Titip beli', 'Pembelian dan serah terima', 'data-purchase-link')}
+ ${workLink('order.html?type=sourcing', 'search', 'Titip cari', 'Pencarian perangkat', 'data-wide-role')}
+ ${workLink('payments.html', 'payment', 'Laporan pembayaran', 'Uang masuk dan keluar')}
+ </nav></section>
+ <section class="tc-work-tile tc-work-shopping"><div class="tc-member-heading"><h2>Belanja pribadi</h2><a href="../index.html">Lihat toko →</a></div>
+ <nav class="tc-work-personal" aria-label="Belanja pribadi">
+ ${workLink('../collection/index.html', 'box', 'Beli produk', 'Jelajahi katalog')}
+ ${workLink('../services/index.html', 'shield', 'Pesan layanan', 'Inspeksi, titip cari dan rakit PC')}
+ ${workLink('personal.html', 'cart', 'Belanja pribadi', 'Pembelian dan layanan pribadi')}
+ </nav></section></div></div>`;
+}

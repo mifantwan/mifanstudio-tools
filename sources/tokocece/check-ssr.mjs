@@ -1,4 +1,7 @@
 // Run after building both Toko Cece profiles. No browser or runtime dependencies.
+import { orderPages, sessionOrderPage } from './administrator/orders.mjs';
+import { personalPages } from './administrator/personal.mjs';
+import { isExternalSellerRecord } from './services/seller-visit.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync, readdirSync } from 'node:fs';
 
@@ -48,11 +51,42 @@ for (const layer of layers) {
   }
 }
 for (const [, src] of home.matchAll(/src="(assets\/[^"]+)"/g)) check(new URL(src, release));
+for (const brandAsset of [
+  'images/brand/blank.png',
+  'images/brand/favicon.ico',
+  'images/brand/favicon-dark.ico',
+  'images/brand/favicon-32x32.png',
+  'images/brand/favicon-dark-32x32.png',
+  'images/brand/favicon-192x192.png',
+  'images/brand/favicon-dark-192x192.png',
+  'images/brand/apple-touch-icon.png',
+]) {
+  check(new URL(brandAsset, assets));
+}
+assert.ok(
+  statSync(new URL('favicon.ico', preview)).isFile(),
+  'Missing preview/tokocece/favicon.ico',
+);
+assert.ok(statSync(new URL('favicon.ico', release)).isFile(), 'Missing dists/tokocece/favicon.ico');
 
 const manifest = JSON.parse(read(new URL('manifest.json', assets)));
 for (const [name, file] of Object.entries(manifest)) {
   if (/^assets\/tc-.*\.js$/.test(name)) check(new URL(file, assets));
 }
+
+// A stale release can still have a valid manifest but lack the submenu controller.
+const adminChunk = manifest['assets/tc-administrator.js'];
+assert.ok(adminChunk, 'Missing administrator entry in the release manifest');
+assert.match(
+  read(new URL(adminChunk, assets)),
+  /#admin-shortcuts/,
+  'Rebuild the administrator script',
+);
+assert.match(
+  read(new URL('tokocece-pages.css', assets)),
+  /\.tc-admin-shortcuts/,
+  'Rebuild the administrator styles',
+);
 
 const pages = new URL('docs/pages/', preview);
 const paths = readdirSync(pages, { recursive: true }).filter(path => path.endsWith('.html'));
@@ -71,6 +105,87 @@ for (const file of paths) {
       file,
     );
     assert.match(html, /images\/icons\/logout\.svg/, file);
+  }
+  if (file.startsWith('administrator/')) {
+    const sidebar = html.match(/<aside class="tc-admin-sidebar"[^>]*>(.*?)<\/aside>/s)?.[1];
+    assert.ok(sidebar, file);
+    const sidebarMenu = sidebar.match(/<nav\b[^>]*>[\s\S]*<\/footer>/)?.[0] || '';
+    assert.doesNotMatch(sidebarMenu, /<a\s/, file);
+    assert.match(sidebar, /tc-admin-toggle tc-disclosure-icon/, file);
+    assert.match(sidebar, /aria-controls="admin-menu"/, file);
+    assert.match(sidebar, /<footer>.*data-item="profile"/s, file);
+    const selected = [...sidebar.matchAll(/aria-pressed="true"\s+data-item="([^"]+)"/g)];
+    assert.equal(selected.length, 1, file);
+    assert.match(html, /<dialog id="admin-shortcuts"/, file);
+    assert.match(html, /class="tc-admin-shortcuts"/, file);
+    const sections = [...sidebar.matchAll(/data-item="([^"]+)"/g)].map(match => match[1]);
+    const shortcuts = [...html.matchAll(/class="tc-admin-subnav" data-section="([^"]+)"/g)].map(
+      match => match[1],
+    );
+    assert.deepEqual(
+      shortcuts,
+      sections.filter(key => key !== 'index'),
+      file,
+    );
+    const orderSubnav = html.match(
+      /<nav class="tc-admin-subnav" data-section="order"[^>]*>([\s\S]*?)<\/nav>/,
+    )?.[1];
+    assert.ok(orderSubnav, file);
+    assert.equal((orderSubnav.match(/class="tc-admin-subitem"/g) || []).length, 2, file);
+    assert.doesNotMatch(orderSubnav, /Booking layanan/, file);
+    assert.match(html, /data-section="order"[^>]*>\s*<button[^>]*data-order-list-link/, file);
+    const activeKey = selected[0][1];
+    const allAdminOrders = [...orderPages, sessionOrderPage];
+    const detail = allAdminOrders.find(page => file === 'administrator/' + page.file);
+    const report = allAdminOrders.find(
+      page => page.report && file === 'administrator/' + page.reportFile,
+    );
+    const personal = personalPages.find(page => file === 'administrator/' + page.file);
+    if (detail) {
+      assert.equal(activeKey, 'order');
+      assert.deepEqual(
+        [...html.matchAll(/data-order-detail="([^"]+)"/g)].map(match => match[1]),
+        [detail.id],
+      );
+      assert.match(html, /data-advance/);
+      assert.doesNotMatch(html, /autofocus|<h1[^>]*tabindex/);
+      if (isExternalSellerRecord(detail.record)) {
+        assert.match(html, /data-seller-handoff/, file);
+      }
+    } else if (report) {
+      assert.equal(activeKey, 'order');
+      assert.match(html, /data-report-page/, file);
+    } else if (personal) {
+      assert.equal(activeKey, 'order');
+      assert.match(html, /data-personal-orders/, file);
+    } else if (activeKey === 'order') {
+      assert.equal(file, 'administrator/order.html');
+      assert.match(html, /data-order-records="/, file);
+      assert.match(html, /data-order-template/, file);
+      assert.doesNotMatch(html, /data-booking-queues/, file);
+      assert.doesNotMatch(html, /data-order-detail/);
+    } else if (activeKey === 'index') {
+      assert.equal(file, 'administrator/index.html');
+      assert.match(html, /data-inspection-home/, file);
+      assert.doesNotMatch(html, /order\.html\?view=2/, file);
+    } else if (activeKey === 'payments') {
+      assert.equal(file, 'administrator/payments.html');
+      assert.match(html, /data-payments/, file);
+    } else {
+      assert.equal(file, 'administrator/' + activeKey + '.html');
+      assert.match(html, new RegExp(`data-directory-admin="${activeKey}"`), file);
+    }
+  } else {
+    assert.doesNotMatch(html, /class="tc-admin-sidebar"/, file);
+  }
+  if (file.startsWith('services/penjual/')) {
+    assert.match(html, /data-seller-visit/, file);
+    assert.match(html, /data-visit-agent-name/, file);
+    assert.match(html, /data-visit-agent-code/, file);
+    assert.match(html, /data-visit-schedule/, file);
+    assert.match(html, /data-visit-location/, file);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, file);
+    assert.doesNotMatch(html, /class="tc-page-member"/, file);
   }
   if (html.includes('class="tc-page-member"')) {
     assert.equal((html.match(/tc-member-menu-button/g) || []).length, 1, file);
@@ -122,7 +237,7 @@ for (const file of paths) {
   }
   for (const [, row] of html.matchAll(/<article class="tc-member-order"([^]*?)<\/article>/g)) {
     assert.equal((row.match(/<a /g) || []).length, 1, file + ' should have one link per order');
-    assert.match(row, /\/details\.html"/, file);
+    assert.match(row, /[/-]details\.html"/, file);
   }
   const pageIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   const targets = new Set(pageIds);
@@ -149,6 +264,58 @@ for (const file of paths) {
   if (!html.includes('<body class="tc-page-')) continue;
   rendered++;
   assert.equal(html.match(/class="tc-theme-switch"/g)?.length, 1, file);
+  assert.equal((html.match(/<meta name="description" /g) || []).length, 1, file);
+  assert.equal((html.match(/<meta name="robots" /g) || []).length, 1, file);
+  assert.match(html, /<meta name="color-scheme" content="light dark">/, file);
+  assert.match(
+    html,
+    /<link rel="icon" href="[^"]+images\/brand\/favicon\.ico" media="\(prefers-color-scheme: light\)"/,
+    file,
+  );
+  assert.match(
+    html,
+    /<link rel="icon" href="[^"]+images\/brand\/favicon-dark\.ico" media="\(prefers-color-scheme: dark\)"/,
+    file,
+  );
+  assert.match(html, /<link rel="apple-touch-icon" [^>]*apple-touch-icon\.png"/, file);
+  const isPrivate =
+    html.includes('<body class="tc-page-member"') || file.startsWith('administrator/');
+  if (isPrivate) {
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, file);
+    assert.doesNotMatch(html, /<link rel="canonical"|property="og:url"/, file);
+  } else {
+    assert.equal((html.match(/<link rel="canonical" /g) || []).length, 1, file);
+    assert.match(html, /<meta name="geo\.region" content="ID-JI">/, file);
+    assert.match(
+      html,
+      /<link rel="describedby" type="text\/markdown"[^>]*href="https:\/\/tokocece\.com\/llms\.txt">/,
+      file,
+    );
+    assert.match(
+      html,
+      /<link rel="alternate" type="text\/markdown"[^>]*href="https:\/\/tokocece\.com\/llms-full\.txt">/,
+      file,
+    );
+    assert.match(
+      html,
+      /<meta property="og:image" content="https:\/\/tokocece\.com\/assets\/images\/brand\/blank\.png">/,
+      file,
+    );
+    assert.match(
+      html,
+      /<meta name="twitter:image" content="https:\/\/tokocece\.com\/assets\/images\/brand\/blank\.png">/,
+      file,
+    );
+    assert.match(html, /<meta property="og:title" /, file);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, file);
+    const ldMatches = [
+      ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    ];
+    assert.equal(ldMatches.length, 1, file + ' JSON-LD block');
+    const parsedLd = JSON.parse(ldMatches[0][1]);
+    assert.equal(parsedLd['@context'], 'https://schema.org', file);
+    assert.ok(Array.isArray(parsedLd['@graph']) && parsedLd['@graph'].length >= 3, file);
+  }
   assert.doesNotMatch(
     html,
     /<title>[^<]*&amp;amp;|href="[^"]*(?:product\.html\?produk|products\.html\?kategori)=/,
@@ -167,6 +334,14 @@ for (const [slug] of categories) {
   const kinds = [...html.matchAll(/<article [^>]*data-kind="([^"]+)"/g)].map(match => match[1]);
   assert.ok(kinds.length && kinds.every(kind => kind === slug), slug);
 }
+for (const { record } of orderPages.filter(p => isExternalSellerRecord(p.record))) {
+  const sellerUrl = new URL(`services/penjual/${record.id.toLowerCase()}.html`, pages);
+  assert.ok(statSync(sellerUrl).isFile(), 'Missing seller page for ' + record.id);
+}
+assert.ok(
+  statSync(new URL('services/penjual/pesanan.html', pages)).isFile(),
+  'Missing dynamic session seller page',
+);
 
 const installDir = new URL('install/', preview);
 for (const file of ['index.html', 'administrator.html']) {
@@ -174,6 +349,7 @@ for (const file of ['index.html', 'administrator.html']) {
   const html = read(url);
   assert.match(html, /<a class="tc-skip-link" href="#main-content">/, 'install/' + file);
   assert.match(html, /<main id="main-content"/, 'install/' + file);
+  assert.match(html, /<details class="tc-install-help">/, 'install/' + file);
   assert.equal((html.match(/class="tc-theme-switch"/g) || []).length, 1, 'install/' + file);
   assert.ok(statSync(url).size < 1_900_000, 'Unexpected duplicate payload in install/' + file);
   const pageIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
@@ -212,6 +388,29 @@ for (const file of ['index.html', 'administrator.html']) {
     );
     assert.match(html, /href="\.\.\/docs\/pages\/administrator\/index\.html"/);
   }
+}
+
+for (const dir of [preview, release]) {
+  const llms = read(new URL('llms.txt', dir));
+  const llmsFull = read(new URL('llms-full.txt', dir));
+  assert.match(llms, /^# Toko Cece\n\n> /);
+  assert.match(llms, /https:\/\/tokocece\.com\/llms-full\.txt/);
+  assert.match(llmsFull, /^# Toko Cece — Dokumentasi Konteks Lengkap \(llms-full\.txt\)/);
+  assert.match(llmsFull, /MacBook Air M1/);
+  assert.match(llmsFull, /Titip Cari/);
+}
+
+for (const rootHtml of ['index.html', 'docs/index.html', 'components/meta.html']) {
+  const html = read(new URL(rootHtml, preview));
+  assert.match(html, /<link rel="describedby" type="text\/markdown"[^>]*llms\.txt"/, rootHtml);
+  assert.match(
+    html,
+    /<meta property="og:image" content="https:\/\/tokocece\.com\/assets\/images\/brand\/blank\.png">/,
+    rootHtml,
+  );
+  assert.match(html, /<meta property="og:title"/, rootHtml);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, rootHtml);
+  assert.match(html, /<script type="application\/ld\+json">/, rootHtml);
 }
 
 console.log(

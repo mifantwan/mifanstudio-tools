@@ -1,41 +1,41 @@
+import { pagedResults } from '../components/paged-results.js';
 // Filter the server-rendered examples and any orders added in this session.
-export function bindOrderSearch(history, rows) {
+export function bindOrderSearch(history, entries) {
   const filters = history.querySelector('[data-order-tools]');
   const search = filters.querySelector('input');
   const buttons = filters.querySelectorAll('[data-order-filter]');
   const empty = history.querySelector('[data-order-empty]');
   const count = filters.querySelector('output');
-  const entries = rows.map(row => ({
-    row,
-    kinds: row.dataset.kind.split(' '),
-    text: [
-      row.dataset.query,
-      row.querySelector('[data-order-name]').textContent,
-      row.querySelector('[data-order-id]').textContent,
-    ]
-      .join(' ')
-      .toLowerCase(),
-  }));
+  const events = new AbortController();
+  const pages = pagedResults(
+    history,
+    history.querySelector('[data-order-rows]'),
+    count,
+    events.signal,
+    'pesanan',
+  );
+  search.value = pages.saved.query || '';
   filters.querySelector('[data-order-filter="cancelled"]').hidden = !entries.some(entry =>
     entry.kinds.includes('cancelled'),
   );
   filters.hidden = false;
-  let selected = 'all';
-  function filter() {
+  let selected = [...buttons].some(
+    button => !button.hidden && button.dataset.orderFilter === pages.saved.selected,
+  )
+    ? pages.saved.selected
+    : 'all';
+  function filter(page = 1) {
     const terms = search.value.toLowerCase().trim().split(/\s+/);
-    let matches = 0;
-    for (const { row, kinds, text } of entries) {
-      row.hidden =
-        (selected !== 'all' && !kinds.includes(selected)) ||
-        !terms.every(term => text.includes(term));
-      if (!row.hidden) matches++;
-    }
+    const matches = entries.filter(
+      ({ kinds, text }) =>
+        (selected === 'all' || kinds.includes(selected)) &&
+        terms.every(term => text.includes(term)),
+    );
     for (const button of buttons)
       button.setAttribute('aria-pressed', String(button.dataset.orderFilter === selected));
-    empty.hidden = matches > 0;
-    count.textContent = matches ? matches + ' pesanan' : 'Tidak ada pesanan yang cocok.';
+    empty.hidden = matches.length > 0;
+    pages.show(matches, { selected, query: search.value }, page);
   }
-  const events = new AbortController();
   empty.querySelector('[data-reset-orders]').addEventListener(
     'click',
     () => {
@@ -46,7 +46,7 @@ export function bindOrderSearch(history, rows) {
     },
     { signal: events.signal },
   );
-  search.addEventListener('input', filter, { signal: events.signal });
+  search.addEventListener('input', () => filter(), { signal: events.signal });
   for (const button of buttons)
     button.addEventListener(
       'click',
@@ -56,6 +56,6 @@ export function bindOrderSearch(history, rows) {
       },
       { signal: events.signal },
     );
-  filter();
+  filter(pages.saved.page);
   return () => events.abort();
 }

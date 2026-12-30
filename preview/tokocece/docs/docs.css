@@ -103,8 +103,32 @@
     margin: var(--tc-md) 0;
   }
 
+  .cards details {
+    margin: 0;
+    border-top: 0.0625rem solid var(--tc-line);
+  }
+
+  .cards li > details {
+    border-top: 0;
+  }
+
+  .cards details:first-of-type {
+    margin-top: var(--tc-md);
+  }
+
+  .cards li > details:first-of-type {
+    margin-top: 0;
+  }
+
   summary {
+    padding-block: var(--tc-xs);
+    font-weight: 700;
     transition: color var(--tc-fast) var(--tc-ease-in-out);
+  }
+
+  .cards summary {
+    padding-block: 0.6875rem;
+    font-weight: 400;
   }
 
   summary:hover {

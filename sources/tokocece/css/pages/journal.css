@@ -314,37 +314,3 @@
     }
   }
 }
-
-@layer pages {
-  .tc-pagination {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--tc-sm);
-    justify-content: center;
-    align-items: center;
-    padding-top: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
-  }
-  .tc-pagination a {
-    display: grid;
-    place-items: center;
-    min-width: var(--tc-control);
-    min-height: var(--tc-control);
-    border: 0.0625rem solid var(--tc-line);
-    background: var(--tc-surface);
-    color: var(--tc-action);
-    font: 700 var(--tc-small)/1 var(--tc-font);
-    font-variant-numeric: tabular-nums;
-    border-radius: var(--tc-radius);
-  }
-  .tc-pagination a:hover {
-    border-color: var(--tc-action);
-  }
-  .tc-pagination a[aria-current] {
-    color: var(--tc-on-action);
-    background: var(--tc-action);
-  }
-  .tc-pagination a[rel] {
-    font-size: var(--tc-title);
-  }
-}

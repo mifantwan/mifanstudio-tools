@@ -9,6 +9,7 @@ const MIME_TYPES = {
   webp: 'image/webp',
   svg: 'image/svg+xml',
   jpg: 'image/jpeg',
+  png: 'image/png',
 };
 
 export function createOfflineAssets() {

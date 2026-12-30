@@ -47,29 +47,29 @@ export const services = [
     icon: 'shield',
     action: 'Atur inspeksi',
     summary:
-      'Sudah menemukan laptop bekas? Ajak teknisi mengecek enam bagian laptop saat COD sebelum kamu membayar laptop ke penjual.',
-    fact: `${formatRupiah(requestFees.inspeksi)} di Malang Kota`,
-    detail: 'Konfirmasi biaya untuk lokasi lain',
-    process: 'Saat bertemu penjual',
+      'Pilih Agen untuk COD laptop di titik temu atau Mitra untuk mengecek laptop, komponen PC, dan aksesori di toko.',
+    fact: `${formatRupiah(requestFees.inspeksi)} per inspeksi`,
+    detail: 'Tarif contoh · perangkat dibayar terpisah',
+    process: 'COD laptop atau kunjungan toko',
     steps: [
-      ['Sepakati jadwal', 'Konfirmasikan lokasi dan biaya. Bayar jasa sebelum teknisi berangkat.'],
+      ['Sepakati jadwal', 'Sepakati pertemuan dengan penjual atau pilih toko Mitra.'],
       [
-        'Periksa bersama',
-        'Teknisi menguji laptop dan menjelaskan temuan. Kamu juga bisa ikut lewat panggilan video.',
+        'Bayar jasa inspeksi',
+        'Agen menghubungi penjual untuk COD. Di toko, kamu bisa membawa perangkat sendiri atau meminta Mitra mengundang penjual.',
       ],
       [
         'Putuskan setelah melihat hasil',
-        'Jika jadi membeli, bayarkan harga laptop langsung ke penjual.',
+        'Baca laporan lewat akun, email, atau WhatsApp. Bayar perangkat langsung kepada penjual jika jadi membeli.',
       ],
     ],
     faq: [
       [
         'Apakah teknisi bisa datang ke kotaku?',
-        'Pemeriksaan tersedia di Malang Raya. Di luar Malang Kota, konfirmasikan jangkauan dan biaya sebelum membuat janji dengan penjual.',
+        'Cari kota atau kabupaten di Wilayah. Agen hanya memeriksa laptop di titik temu yang disepakati dengan penjual. Untuk laptop, komponen PC, atau aksesori di toko, pilih Mitra.',
       ],
       [
         'Kapan saya membayar jasa inspeksi?',
-        'Bayar jasa saat checkout. Teknisi berangkat setelah pembayaran terverifikasi. Harga laptop dibayarkan langsung kepada penjual.',
+        'Periksa rincian lalu bayar jasa saat checkout. Tugas dikirim ke Agen atau Mitra setelah pembayaran terverifikasi.',
       ],
       [
         'Bagaimana kalau saya tidak bisa hadir?',

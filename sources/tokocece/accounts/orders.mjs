@@ -1,11 +1,13 @@
+import { floatingPagination } from '../ssr/pagination.mjs';
+import { orderThumbnail as thumbnail } from '../ssr/order-thumbnail.mjs';
 import { searchField } from '../ssr/search-field.mjs';
 import { account, page } from './components.mjs';
-import { formatRupiah as money } from '../ssr/format.mjs';
+import { escapeHtml as esc, formatRupiah as money } from '../ssr/format.mjs';
 import { samples, recent } from './order-samples.mjs';
+import { orderRecord } from '../administrator/order-tools.mjs';
+import { workflows } from '../administrator/order-actions.mjs';
 
 const icon = name => `<img class="tc-icon" src="../../assets/images/icons/${name}.svg" alt="">`;
-const thumbnail = o =>
-  o.service ? icon(o.icon) : '<span class="tc-product-placeholder" aria-hidden="true"></span>';
 const path = (o, tab) => 'user/orders/' + (o.recent ? 'recent' : o.id.toLowerCase()) + '/' + tab;
 const tabs = { details: 'Detail pesanan', payment: 'Status pembayaran', tracking: 'Pelacakan' };
 const label = (o, tab) => (tab === 'tracking' && o.service ? 'Progres layanan' : tabs[tab]);
@@ -57,7 +59,7 @@ export function customerOverview(history = false) {
        `<button type="button" data-order-filter="${key}"${key === 'cancelled' ? ' hidden' : ''} aria-pressed="${key === 'all'}">${text}</button>`,
    )
    .join('')}</div>
- <output class="tc-order-count" aria-live="polite" aria-atomic="true"></output></search>`
+ <output tabindex="-1" class="tc-order-count" aria-live="polite" aria-atomic="true"></output></search>`
      : `<div class="tc-member-heading"><h2>Pesanan dan layanan</h2><a href="${account('user/orders')}">Semua pesanan →</a></div>`
  }
  <div data-order-rows>${row(recent)}${samples
@@ -67,7 +69,8 @@ export function customerOverview(history = false) {
  ${
    history
      ? `<div data-order-empty hidden><p>Tidak ada pesanan yang cocok.</p><button type="button" class="tc-button" data-reset-orders>Atur ulang pencarian dan filter</button></div>
- <details class="tc-order-help-links"><summary>${icon('chat')} Bantuan pesanan ${icon('down')}</summary><nav class="tc-shop-actions" aria-label="Bantuan pesanan">
+ ${floatingPagination('Halaman riwayat pesanan', { jump: true })}
+ <details class="tc-order-help-links"><summary>${icon('chat')} Bantuan pesanan</summary><nav class="tc-shop-actions" aria-label="Bantuan pesanan">
  ${[
    ['tracking', 'Lacak pesanan lain'],
    ['support/subscriptions', 'Kelola langganan'],
@@ -89,6 +92,12 @@ function facts(entries) {
 }
 const help = (slug, text) =>
   `<a class="tc-order-help" href="${page(slug + '.html')}">${text} →</a>`;
+function sampleSellerBlock(o) {
+  if (!(o.service && o.venue === 'seller') && !o.sourcing) return '';
+  const type = o.sourcing ? 'sourcing' : 'inspection';
+  const record = { ...orderRecord(o, type), workflowSteps: workflows[o.id] || [] };
+  return `<div data-seller-handoff data-sample-visit="${esc(JSON.stringify(record))}" data-store="../pages/" hidden></div>`;
+}
 function details(o) {
   return `<h2>Rincian ${o.service ? 'layanan' : 'produk'}</h2>
  ${facts([
@@ -104,6 +113,7 @@ function details(o) {
    ['Metode', o.delivery],
    [o.service ? 'Jadwal' : o.step === 3 ? 'Diterima' : 'Estimasi tiba', o.eta],
  ])}
+ ${sampleSellerBlock(o)}
  ${o.sourcing ? 'Harga perangkat dibayar terpisah dari jasa pencarian.' : o.service ? help('support/cod', 'Persiapan sebelum COD') : o.step === 3 ? help('products/logitech-m331', 'Beli lagi') : help('support/warranty', 'Ketentuan garansi')}`;
 }
 function payment(o) {
@@ -123,7 +133,7 @@ function timeline(o) {
 }
 function tracking(o) {
   if (o.sourcing)
-    return `<h2>Tahap pencarian</h2>${timeline(o)}<a class="tc-order-help" href="${account(path(o, 'payment'))}">Cek status pembayaran →</a>`;
+    return `<h2>Tahap pencarian</h2>${sampleSellerBlock(o)}${timeline(o)}<a class="tc-order-help" href="${account(path(o, 'payment'))}">Cek status pembayaran →</a>`;
   return `<h2>${o.service ? 'Jadwal inspeksi' : 'Informasi pengiriman'}</h2>
  ${facts([
    ['Kurir', o.carrier],
@@ -131,12 +141,14 @@ function tracking(o) {
    [o.service ? 'Lokasi' : 'Tujuan', o.address],
    [o.service ? 'Waktu' : o.step === 3 ? 'Diterima' : 'Estimasi tiba', o.eta],
  ])}
+ ${sampleSellerBlock(o)}
  ${timeline(o)}
  ${o.service ? help('support/contact', 'Hubungi tim layanan') : help('support/delivery', 'Bantuan pengiriman')}`;
 }
 function recentView(tab, o) {
   return `<h2 data-recent-heading>${{ details: 'Rincian pesanan', payment: 'Status pembayaran', tracking: 'Status pesanan' }[tab]}</h2>
  <dl class="tc-account-summary" data-recent-info><dt>Nomor pesanan</dt><dd>${o.id}</dd></dl>
+ ${tab !== 'payment' ? '<div data-seller-handoff hidden></div>' : ''}
  ${tab === 'tracking' ? '<div data-recent-progress></div>' : ''}
  ${tab === 'payment' ? help('support/payment', 'Bantuan pembayaran') : help('support/contact', 'Hubungi tim Toko Cece')}`;
 }

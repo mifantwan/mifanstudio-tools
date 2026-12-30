@@ -1,5 +1,11 @@
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/layers.css ***!
+  \*******************************************************************************************************************************************************************************************************/
 @layer tokens, elements, components, sections, pages;
 
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/header.css ***!
+  \****************************************************************************************************************************************************************************************************************/
 @layer sections {
   .tc-header {
     position: sticky;
@@ -652,18 +658,21 @@
   }
 }
 
+/*!***********************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/image-heading.css ***!
+  \***********************************************************************************************************************************************************************************************************************/
 @layer sections {
   :root,
   [data-theme="light"] {
-    --tc-store-scene: url(images/store-day.d66dc5d7.webp);
+    --tc-store-scene: url(/assets/images/store-day.d66dc5d7.webp);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --tc-store-scene: url(images/store-night.2961d775.webp);
+      --tc-store-scene: url(/assets/images/store-night.2961d775.webp);
     }
   }
   [data-theme="dark"] {
-    --tc-store-scene: url(images/store-night.2961d775.webp);
+    --tc-store-scene: url(/assets/images/store-night.2961d775.webp);
   }
 
   .tc-image-heading {
@@ -741,6 +750,9 @@
   }
 }
 
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/product-grid.css ***!
+  \**********************************************************************************************************************************************************************************************************************/
 @layer sections {
   .tc-product-grid {
     font-family: var(--tc-font);
@@ -763,6 +775,9 @@
   }
 }
 
+/*!*****************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/reviews.css ***!
+  \*****************************************************************************************************************************************************************************************************************/
 @layer sections {
   .tc-reviews {
     border-top: 0.0625rem solid var(--tc-line);
@@ -1009,6 +1024,9 @@
   }
 }
 
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/brands.css ***!
+  \****************************************************************************************************************************************************************************************************************/
 @layer sections {
   .tc-brands {
     --tc-slots: 8;
@@ -1195,9 +1213,14 @@
   }
 }
 
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/footer.css ***!
+  \****************************************************************************************************************************************************************************************************************/
 @layer sections {
   .tc-footer {
     --tc-footer-rule: var(--tc-on-dark-line);
+    --tc-disclosure-color: var(--tc-on-dark-muted);
+    --tc-disclosure-open-color: var(--tc-coral);
     background: light-dark(var(--tc-primary), var(--tc-surface));
     color: var(--tc-on-dark-muted);
     font: var(--tc-small)/1.45 var(--tc-font);
@@ -1406,21 +1429,6 @@
         opacity var(--tc-fast) var(--tc-ease-in-out);
     }
 
-    .tc-footer h2 button::after {
-      content: "+";
-      display: inline-block;
-      font-size: var(--tc-title);
-      line-height: 1;
-      transition:
-        transform var(--tc-normal) var(--tc-ease),
-        color var(--tc-fast) var(--tc-ease-in-out);
-    }
-
-    .tc-footer h2 button[aria-expanded="true"]::after {
-      content: "−";
-      transform: rotate(180deg);
-    }
-
     .tc-footer a {
       min-height: 2.25rem;
     }
@@ -1429,9 +1437,10 @@
     }
 
     .tc-footer-ready h2 + ul {
+      interpolate-size: allow-keywords;
       max-height: 16rem;
       opacity: 1;
-      overflow: hidden;
+      overflow: clip;
       visibility: visible;
     }
 
@@ -1442,8 +1451,20 @@
       visibility: hidden;
     }
 
+    @supports (interpolate-size: allow-keywords) {
+      .tc-footer-ready h2 + ul {
+        max-height: none;
+        block-size: auto;
+      }
+
+      .tc-footer-ready h2:has([aria-expanded="false"]) + ul {
+        block-size: 0;
+      }
+    }
+
     .tc-footer-animated h2 + ul {
       transition:
+        block-size var(--tc-normal) var(--tc-ease),
         max-height var(--tc-normal) var(--tc-ease),
         opacity var(--tc-normal) var(--tc-ease-in-out),
         margin var(--tc-normal) var(--tc-ease),
@@ -1452,6 +1473,7 @@
 
     .tc-footer-animated h2:has([aria-expanded="false"]) + ul {
       transition:
+        block-size var(--tc-normal) var(--tc-ease),
         max-height var(--tc-normal) var(--tc-ease),
         opacity var(--tc-fast) var(--tc-ease-in-out),
         margin var(--tc-normal) var(--tc-ease),
@@ -1459,10 +1481,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .tc-footer h2 button[aria-expanded="true"]::after {
-        transform: none;
-      }
-
       .tc-footer-animated h2 + ul,
       .tc-footer-animated h2:has([aria-expanded="false"]) + ul {
         transition: none;
@@ -1489,6 +1507,9 @@
   }
 }
 
+/*!************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/product-extras.css ***!
+  \************************************************************************************************************************************************************************************************************************/
 @layer sections {
   .tc-related {
     margin-top: var(--tc-xl);
@@ -1532,6 +1553,9 @@
   }
 }
 
+/*!*********************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections/service-art.css ***!
+  \*********************************************************************************************************************************************************************************************************************/
 @layer sections {
   .tc-service-art {
     position: relative;
@@ -1570,5 +1594,8 @@
   }
 }
 
+/*!*********************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/sections.css ***!
+  \*********************************************************************************************************************************************************************************************************/
 
 

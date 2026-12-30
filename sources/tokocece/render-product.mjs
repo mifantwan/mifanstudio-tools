@@ -131,7 +131,10 @@ export function productDetails(products, categories) {
       badge: item.badge,
       spec: item.spec,
       old: item.old,
+      oldPrice: item.oldPrice,
       rating: item.rating,
+      ratingScore: item.ratingScore,
+      ratingCount: item.ratingCount,
     };
     return { ...base, ...productInfo(base) };
   });

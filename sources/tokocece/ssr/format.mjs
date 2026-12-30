@@ -1,3 +1,5 @@
+import { replaceHeadMeta } from './metadata.mjs';
+
 const rupiahFormatter = new Intl.NumberFormat('id-ID');
 
 export function formatRupiah(value) {
@@ -41,19 +43,32 @@ export function resolveRelativePaths(html, file) {
   return html.replaceAll('../../assets/', assetPrefix).replaceAll('../pages/', pagePrefix);
 }
 
-export function applyPageShell(shell, { bodyClass, title, description }) {
+export function applyPageShell(shell, options = {}) {
+  const { bodyClass, title, description } = options;
   let next = shell;
   if (bodyClass) {
     next = next.replace(/<body class="[^"]+"/, `<body class="${escapeHtml(bodyClass)}"`);
   }
-  if (title) {
-    next = next.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
-  }
-  if (description) {
-    next = next.replace(
-      /<meta name="description"[^>]*>/,
-      `<meta name="description" content="${escapeHtml(description)}">`,
-    );
+  if (title || description || options.file || options.privatePage || options.noindex) {
+    const currentTitle =
+      title ||
+      next
+        .match(/<title>([\s\S]*?)<\/title>/)?.[1]
+        ?.replaceAll('&amp;', '&')
+        .replaceAll('&quot;', '"') ||
+      'Toko Cece';
+    const currentDescription =
+      description ||
+      next
+        .match(/<meta name="description" content="([^"]*)"/)?.[1]
+        ?.replaceAll('&amp;', '&')
+        .replaceAll('&quot;', '"') ||
+      '';
+    next = replaceHeadMeta(next, {
+      ...options,
+      title: currentTitle,
+      description: currentDescription,
+    });
   }
   return next;
 }

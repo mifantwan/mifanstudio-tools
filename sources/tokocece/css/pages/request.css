@@ -52,9 +52,6 @@
     font-size: var(--tc-text-caption);
     font-weight: 400;
   }
-  .tc-request-form summary small {
-    margin-left: var(--tc-sm);
-  }
   .tc-request-actions {
     display: grid;
     gap: var(--tc-space-10);
@@ -321,5 +318,95 @@
     .tc-request-form input {
       text-overflow: ellipsis;
     }
+  }
+}
+@layer pages {
+  .tc-inspeksi .tc-request-form h3 {
+    margin: var(--tc-md) 0 0;
+    font: 800 var(--tc-title)/1.3 var(--tc-font-title);
+    color: var(--tc-action);
+  }
+  .tc-inspeksi .tc-request-form [hidden],
+  .tc-inspeksi [data-request-error]:empty {
+    display: none;
+  }
+  .tc-inspeksi .tc-request-form .tc-date-field label {
+    margin: 0;
+  }
+  .tc-inspeksi .tc-request-form .tc-search-select .tc-search-field input {
+    min-width: 0;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+}
+
+@layer pages {
+  .tc-inspeksi .tc-venue {
+    border: 0;
+    padding: 0;
+    margin: 0 0 var(--tc-md);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    min-width: 0;
+    gap: var(--tc-sm);
+  }
+  .tc-venue legend {
+    font: 800 var(--tc-title)/1.4 var(--tc-font-title);
+    margin-bottom: var(--tc-sm);
+  }
+  .tc-request-form .tc-venue label {
+    display: flex;
+    align-items: center;
+    background: var(--tc-soft);
+    gap: var(--tc-sm);
+    padding: var(--tc-space-12);
+    margin: 0;
+    border-radius: var(--tc-radius);
+    cursor: pointer;
+  }
+  .tc-request-form .tc-venue label:has(:checked) {
+    background: var(--tc-info-bg);
+    color: var(--tc-info);
+  }
+  .tc-request-form .tc-venue input[type="radio"] {
+    margin: 0;
+    width: 1rem;
+    min-height: 1rem;
+    height: 1rem;
+    flex: none;
+    accent-color: var(--tc-info);
+  }
+  .tc-venue small {
+    display: block;
+    font-weight: 400;
+    margin-top: var(--tc-xs);
+  }
+  .tc-inspeksi .tc-search-select label {
+    margin: 0;
+  }
+  .tc-inspeksi .tc-search-select input {
+    margin: 0;
+  }
+  .tc-inspeksi .tc-search-select .tc-search-field {
+    background-color: var(--tc-surface);
+  }
+  .tc-inspeksi .tc-request-pair {
+    row-gap: var(--tc-sm);
+  }
+  .tc-inspeksi [data-coverage] {
+    margin-top: var(--tc-xs);
+  }
+  .tc-inspeksi .tc-request-form [data-request-error] {
+    color: var(--tc-danger);
+  }
+  .tc-visit-brand {
+    font: 800 var(--tc-title)/1.25 var(--tc-font-title);
+    padding-block: var(--tc-lg);
+    color: var(--tc-action);
+  }
+  .tc-seller-visit [data-pass-content]:not([hidden]) {
+    display: grid;
+    gap: var(--tc-md);
   }
 }

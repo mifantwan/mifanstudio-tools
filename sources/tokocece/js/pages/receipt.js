@@ -6,6 +6,12 @@ import { demoOrder, deliveryLabels } from './shopping/state.js';
 import { formatRupiah as money } from '../components/amount.js';
 import { orderStatus, renderProgress, cancelledTime } from './shopping/progress.js';
 import { itemMedia, lineSummary } from '../components/item-media.js';
+import {
+  readAdminOrderPatch,
+  renderSellerLinkCard,
+  resolveVisitForSessionOrder,
+} from '../components/seller-link.js';
+import { sellerVisitFromRecord } from '../../services/seller-visit.mjs';
 
 function total(order) {
   return order.due ?? order.items.reduce((sum, line) => sum + line.price * line.quantity, 0);
@@ -22,7 +28,9 @@ function heading(host, order) {
   badge.className = 'tc-badge tc-badge--' + tone;
   badge.textContent = label;
   host.querySelector('.tc-product-placeholder')?.replaceWith(itemMedia(first));
-  for (const a of host.querySelectorAll('a[href*="/orders/recent/"]')) {
+  for (const a of host.querySelectorAll(
+    'a[href*="/orders/recent/"], a[href^="personal-recent-"]',
+  )) {
     const url = new URL(a.href);
     url.searchParams.set('id', order.id);
     a.href = url.href;
@@ -62,24 +70,43 @@ function renderList(root, orders) {
   const template = root.querySelector('[data-recent-order]');
   const history = root.querySelector('[data-order-history]');
   const list = template.parentElement;
-  const fresh = [];
+  const samples = new Map(
+    [...list.children]
+      .filter(row => row !== template)
+      .map(row => [row.querySelector('[data-order-id]').textContent, row]),
+  );
+  const entries = [];
   for (const order of orders) {
-    const row = orderRow(template, order);
-    const sample = [...list.children].find(
-      el => el !== template && el.querySelector('[data-order-id]').textContent === order.id,
-    );
-    if (sample) {
-      row.querySelector('a').href = sample.querySelector('a').href;
-      sample.replaceWith(row);
-    } else fresh.push(row);
+    const sample = samples.get(order.id);
+    samples.delete(order.id);
+    const state = orderStatus(order);
+    entries.push({
+      kinds: [
+        ...state.kind.split(' '),
+        state.cancelled ? 'cancelled' : state.paid ? 'paid' : 'payment',
+      ],
+      text: [order.id, order.date, state.label, ...order.items.map(item => item.name)]
+        .join(' ')
+        .toLowerCase(),
+      render() {
+        const row = orderRow(template, order);
+        if (sample) row.querySelector('a').href = sample.querySelector('a').href;
+        return row;
+      },
+    });
+    if (!history && entries.length === 3) break;
   }
-  template.replaceWith(...fresh);
-  const rows = [...list.children];
+  for (const row of samples.values())
+    entries.push({
+      kinds: row.dataset.kind.split(' '),
+      text: row.textContent.toLowerCase(),
+      render: () => row,
+    });
   if (!history) {
-    rows.slice(3).forEach(row => (row.hidden = true));
+    list.replaceChildren(...entries.slice(0, 3).map(entry => entry.render()));
     return;
   }
-  return bindOrderSearch(history, rows);
+  return bindOrderSearch(history, entries);
 }
 function renderReceipt(view, order) {
   const title = view.querySelector('[data-recent-heading]');
@@ -116,7 +143,13 @@ function renderReceipt(view, order) {
             [
               'Anggaran maksimal',
               'Target pencarian',
+              'Jenis',
+              'Wilayah',
+              'Jadwal',
+              'Toko Mitra',
               'Lokasi COD',
+              'Lokasi penjual',
+              'Penjual',
               'Usulan waktu',
               'Panggilan video',
               'Spesifikasi',
@@ -152,6 +185,12 @@ function renderReceipt(view, order) {
       cancelled,
     ]);
     renderProgress(view.querySelector('[data-recent-progress]'), order);
+  }
+  const handoff = view.querySelector('[data-seller-handoff]');
+  if (handoff) {
+    renderSellerLinkCard(handoff, state.cancelled ? null : resolveVisitForSessionOrder(order), {
+      pagesPrefix: view.dataset.store || './',
+    });
   }
   if (canCancel(order)) {
     const action = document.createElement('a');
@@ -192,12 +231,23 @@ export default function initReceipt(root = document) {
   if (id === demoOrder.id) orders.unshift(demoOrder);
   const view = root.querySelector('[data-recent-view]');
   const restore = e => {
-    if (e.persisted && JSON.stringify(readOrders().filter(o => o.member)) !== snapshot)
+    if (
+      e.persisted &&
+      (orders.some(order => order.items.some(line => line.booking)) ||
+        JSON.stringify(readOrders().filter(o => o.member)) !== snapshot)
+    )
       location.reload();
   };
   window.addEventListener('pageshow', restore);
   const cleanup = () => window.removeEventListener('pageshow', restore);
   if (!view) {
+    const sampleHandoffs = [...root.querySelectorAll('[data-sample-visit]')];
+    for (const host of sampleHandoffs) {
+      const record = JSON.parse(host.dataset.sampleVisit);
+      const visit = sellerVisitFromRecord(record, readAdminOrderPatch(record.id));
+      renderSellerLinkCard(host, visit, { pagesPrefix: host.dataset.store || './' });
+    }
+    if (!root.querySelector('[data-recent-order]')) return cleanup;
     const dispose = renderList(root, orders);
     return () => {
       dispose?.();

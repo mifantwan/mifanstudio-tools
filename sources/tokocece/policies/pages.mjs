@@ -28,8 +28,14 @@ export function writePolicies({ start, end, pages, guide, read }) {
   for (const [key, page] of entries) {
     const shell = applyPageShell(start, {
       bodyClass: 'tc-page-policy',
+      file: url(key),
       title: page.title + ' · Toko Cece',
       description: page.intro,
+      breadcrumbs: [
+        ['Beranda', 'index.html'],
+        ['Kebijakan', 'policies/privacy.html'],
+        [page.title],
+      ],
     });
     const navigation = entries
       .map(

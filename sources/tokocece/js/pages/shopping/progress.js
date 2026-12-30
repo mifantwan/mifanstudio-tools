@@ -1,3 +1,5 @@
+import { sellerNotice } from '../../../services/seller-notice.mjs';
+import { readAdminOrderPatch } from '../../components/seller-link.js';
 // One set of payment and fulfillment labels for checkout, guest lookup and account views.
 export function orderStatus(order) {
   const physical = order.items.some(item => !item.service || item.requiresShipping);
@@ -15,7 +17,7 @@ export function orderStatus(order) {
       : pending
         ? 'Menunggu verifikasi'
         : 'Lunas';
-  const label = cancelled
+  let label = cancelled
     ? 'Dibatalkan'
     : !paid
       ? failed
@@ -48,8 +50,27 @@ export function orderStatus(order) {
   } else {
     for (const item of order.items) {
       if (item.service === 'titip-cari') add(item.name, ['Pencarian perangkat', 'Tinjau pilihan']);
-      if (item.service === 'inspeksi')
-        add(item.name, ['Konfirmasi jadwal', 'Pemeriksaan perangkat', 'Laporan inspeksi']);
+      if (item.service === 'inspeksi') {
+        if (paid && item.booking && order.id) {
+          const patch = readAdminOrderPatch(order.id);
+          const events = [
+            'Permintaan dibuat',
+            'Pembayaran terverifikasi',
+            'Menunggu petugas menerima tugas',
+            item.booking.sellerDelivery && patch.events?.length === 1
+              ? sellerNotice(patch.sellerReply)
+              : 'Tugas diterima',
+            item.booking.venue === 'store' && !item.booking.sellerDelivery
+              ? 'Jadwal toko dikonfirmasi'
+              : 'Jadwal dikonfirmasi dengan penjual',
+            'Inspeksi berlangsung',
+            'Laporan tersedia',
+          ];
+          const current = patch.report ? 6 : 2 + Math.min(3, patch.events?.length || 0);
+          label = patch.ticket?.open ? 'Sedang ditinjau' : events[current];
+          tracks.push({ title: item.name, events, current });
+        } else add(item.name, ['Konfirmasi jadwal', 'Pemeriksaan perangkat', 'Laporan inspeksi']);
+      }
     }
     if (physical)
       add(pickup ? 'Pengambilan di toko' : 'Pengiriman', [

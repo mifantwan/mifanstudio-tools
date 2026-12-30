@@ -70,23 +70,21 @@ export function writeAccounts({ start, end, products, pages, guide, read, lists 
   const drawerEnd = key =>
     end.replace(/<dialog id="account-menu"[^]*?<\/dialog>/, accountDrawer(key));
   const allPages = { ...accessPages, ...userPages, ...lists, ...orderPages, ...rolePages };
-  const privateStart = start.replace(
-    '</head>',
-    '  <meta name="robots" content="noindex">\n</head>',
-  );
   for (const [key, entry] of Object.entries(allPages)) {
     const file = 'accounts/' + key + '.html';
     const target = new URL(file, pages);
     mkdirSync(new URL('.', target), { recursive: true });
     const access = Object.hasOwn(accessPages, key);
-    const shell = applyPageShell(
-      access ? privateStart.slice(0, privateStart.indexOf('<body')) : privateStart,
-      {
-        bodyClass: access ? undefined : 'tc-page-member',
-        title: entry[0] + ' · Toko Cece',
-        description: entry[1],
-      },
-    );
+    const indexableAccess = ['login', 'signup', 'password', 'recovery'].includes(key);
+    const shell = applyPageShell(access ? start.slice(0, start.indexOf('<body')) : start, {
+      bodyClass: access ? undefined : 'tc-page-member',
+      file,
+      title: entry[0] + ' · Toko Cece',
+      description: entry[1],
+      privatePage: !access,
+      robots: access && !indexableAccess ? 'noindex, nofollow' : '',
+      breadcrumbs: access ? [['Beranda', 'index.html'], [entry[0]]] : [],
+    });
     const html = access
       ? shell + layout(entry)
       : shell.replace(

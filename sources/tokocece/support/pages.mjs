@@ -219,10 +219,21 @@ export function writeHelp({ start, end, pages, guide, read }) {
   mkdirSync(new URL('support/', pages), { recursive: true });
   for (const key of keys) {
     const [name, , description] = topics[key];
+    const topicFaq = questions
+      .filter(([topic]) => key === 'index' || topic === key)
+      .map(([, q, a]) => [q, a]);
+    const breadcrumbs =
+      key === 'index'
+        ? [['Beranda', 'index.html'], ['Pusat bantuan']]
+        : [['Beranda', 'index.html'], ['Pusat bantuan', path('index')], [name]];
     const shell = applyPageShell(start, {
       bodyClass: 'tc-page-help',
+      file: path(key),
       title: name + ' · Toko Cece',
       description,
+      pageType: key === 'contact' ? 'ContactPage' : 'FAQPage',
+      breadcrumbs,
+      faq: topicFaq,
     });
     const html = (shell + body(key) + end)
       .replaceAll('../../assets/', '../../../assets/')

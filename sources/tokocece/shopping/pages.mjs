@@ -177,7 +177,7 @@ function outcome(key) {
     ],
   }[key];
   return split(
-    `<section class="tc-flow-box tc-result"><img src="../../assets/images/icons/${art}.svg" alt=""><h2>${title}</h2><p>${copy}</p><dl data-receipt></dl>${actions}${key.startsWith('payment-') ? cancelLink : ''}<nav class="tc-order-tabs" aria-label="Informasi pesanan" data-account-order hidden>${['details', 'payment', 'tracking'].map((tab, i) => `<a data-order-tab="${tab}" href="../pages/accounts/user/orders/recent/${tab}.html"><img class="tc-icon" alt="" src="../../assets/images/icons/${['document', 'payment', 'pin'][i]}.svg">${['Detail', 'Pembayaran', 'Lacak'][i]}</a>`).join('')}</nav></section>${key === 'thank-you' ? invitation('orders') : ''}`,
+    `<section class="tc-flow-box tc-result"><img src="../../assets/images/icons/${art}.svg" alt=""><h2>${title}</h2><p>${copy}</p><dl data-receipt></dl><div data-seller-handoff hidden></div>${actions}${key.startsWith('payment-') ? cancelLink : ''}<nav class="tc-order-tabs" aria-label="Informasi pesanan" data-account-order hidden>${['details', 'payment', 'tracking'].map((tab, i) => `<a data-order-tab="${tab}" href="../pages/accounts/user/orders/recent/${tab}.html"><img class="tc-icon" alt="" src="../../assets/images/icons/${['document', 'payment', 'pin'][i]}.svg">${['Detail', 'Pembayaran', 'Lacak'][i]}</a>`).join('')}</nav></section>${key === 'thank-you' ? invitation('orders') : ''}`,
     summary(),
   );
 }
@@ -188,7 +188,7 @@ function tracking() {
  <label>Nomor pesanan<input name="number" required placeholder="TC-1024"></label>
  ${contactField}
   <button type="submit" class="tc-button tc-button--primary">Lacak pesanan</button><p role="status" data-message></p>${link('support/orders', 'Ubah atau batalkan pesanan →')}${link('support/delivery', 'Kendala pengiriman →')}${link('support/returns', 'Retur atau tukar barang →')}${link('support/contact', 'Lupa nomor pesanan? Hubungi kami →')}</form>`,
-    `<section class="tc-flow-box" aria-live="polite"><h2>Status pesanan</h2><p data-track-hint>Perkembangan pesanan akan muncul di sini.</p><div data-tracked hidden><dl data-receipt></dl><div data-guest-progress></div><a class="tc-flow-link" data-guest-retry hidden>Cek pembayaran →</a>${cancelLink}${invitation('orders')}</div></section>`,
+    `<section class="tc-flow-box" aria-live="polite"><h2>Status pesanan</h2><p data-track-hint>Perkembangan pesanan akan muncul di sini.</p><div data-tracked hidden><dl data-receipt></dl><div data-seller-handoff hidden></div><div data-guest-progress></div><a class="tc-flow-link" data-guest-retry hidden>Cek pembayaran →</a>${cancelLink}${invitation('orders')}</div></section>`,
   );
 }
 
@@ -263,10 +263,18 @@ export function writeShopping({ start, end, pages, guide, read }) {
   ${steps}<div class="tc-flow-title"><h1>${title}</h1></div>
   ${templates[key] ? templates[key]() : outcome(key)}
   </main>`;
+    const publicFlow = key === 'tracking' || key === 'gift-card';
+    const crumbItems =
+      key === 'checkout' || key === 'payment' || key.startsWith('payment-')
+        ? [['Beranda', 'index.html'], ['Keranjang belanja', 'cart.html'], [title]]
+        : [['Beranda', 'index.html'], [title]];
     const shell = applyPageShell(start, {
       bodyClass: 'tc-page-shopping',
+      file: key + '.html',
       title: title + ' · Toko Cece',
       description,
+      robots: publicFlow ? '' : 'noindex, nofollow',
+      breadcrumbs: crumbItems,
     });
     const tail = focusedFlows.has(key) ? focusedEnd : end;
     const html = (shell + main + tail).replaceAll('../pages/', './');
