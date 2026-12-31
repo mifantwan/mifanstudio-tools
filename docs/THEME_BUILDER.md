@@ -4,7 +4,7 @@ Use Node 22.18+ on the 22.x line, 24.11+ on 24.x, or Node 26+. Run `npm ci` from
 
 | Command | Result |
 | --- | --- |
-| `npm run dev` | Serve local at http://localhost:8080 with live reload and in-memory assets |
+| `npm run dev` | Serve locally on the first available port starting at 8081 (`PORT` overrides the starting port) with live reload and in-memory assets |
 | `THEME=mifan OPEN=false PORT=8090 npm run dev` | Preview Mifan without opening a browser |
 | `THEME=tokocece npm run watch` | Write development assets to disk on changes |
 | `THEME=local-dists npm run build` | Build production assets in dists/local/assets |
@@ -13,7 +13,7 @@ Use Node 22.18+ on the 22.x line, 24.11+ on 24.x, or Node 26+. Run `npm ci` from
 Select a profile by its filename in env, omitting the leading dot and .env suffix. The default is local. In PowerShell set `$env:THEME = "mifan"` before running the command. Restart the server after changing profiles.
 ### Remote previews
 
-Set `DEV_HOST` to the browser hostname without a scheme, port or path. For a local reverse proxy or SSH tunnel, keep the default loopback binding. Forward WebSocket connections on `/ws` for live reload.
+Set `DEV_HOST` to one or more comma-separated hostnames without schemes, ports or paths. The Tokocece profile accepts both `themes.mifan.my.id` and `preview.tokocece.com`. For a local reverse proxy or SSH tunnel, keep the default loopback binding. Forward WebSocket connections on `/ws` for live reload.
 
 For direct access from a trusted network, set `DEV_BIND` to the server interface address or `0.0.0.0` for all IPv4 interfaces. Restrict access to trusted clients.
 

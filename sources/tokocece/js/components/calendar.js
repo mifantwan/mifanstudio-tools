@@ -45,7 +45,12 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
     const { min, max } = fields[active];
     return (!min || day >= min) && (!max || day <= max);
   }
+  function clamp(day) {
+    const { min, max } = fields[active];
+    return min && day < min ? min : max && day > max ? max : day;
+  }
   function draw(focus = false) {
+    cursor = clamp(cursor);
     const pair = fields === range;
     const start = cursor.slice(0, 7) + '-01';
     const year = cursor.slice(0, 4);
@@ -105,14 +110,17 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
         'data-between',
         !months && pair && !!values[0] && value > values[0] && value < values[1],
       );
-      button.tabIndex = value === (months ? start : cursor) ? 0 : -1;
+      button.tabIndex = !button.disabled && value === (months ? start : cursor) ? 0 : -1;
       grid.append(button);
+    }
+    if (!grid.querySelector('button[tabindex="0"]:not(:disabled)')) {
+      const fallback = grid.querySelector('button:not(:disabled)');
+      if (fallback) fallback.tabIndex = 0;
     }
     if (focus) grid.querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
   }
   function move(value) {
-    const { min, max } = fields[active];
-    cursor = min && value < min ? min : max && value > max ? max : value;
+    cursor = clamp(value);
     draw(true);
   }
   function choose(value) {
@@ -167,6 +175,7 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
   on(dialog, 'click', event => {
     const button = event.target.closest('button');
     if (!button) {
+      if (event.detail === 0) return;
       const rect = dialog.getBoundingClientRect();
       if (
         event.target === dialog &&
@@ -222,6 +231,16 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
     draw();
   });
   on(grid, 'keydown', event => {
+    if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      if (months) {
+        move(cursor.slice(0, 4) + (event.key === 'Home' ? '-01-01' : '-12-01'));
+      } else {
+        const monthStart = cursor.slice(0, 7) + '-01';
+        move(event.key === 'Home' ? monthStart : offset(shift(monthStart, 1), -1));
+      }
+      return;
+    }
     const step = {
       ArrowLeft: -1,
       ArrowRight: 1,

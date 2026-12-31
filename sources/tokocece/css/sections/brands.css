@@ -2,7 +2,7 @@
   .tc-brands {
     --tc-slots: 8;
     --tc-brands: 30;
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-surface);
     padding-block: var(--tc-space-12) var(--tc-md);
     transition:
@@ -56,7 +56,7 @@
     justify-content: center;
     min-height: 1.75rem;
     padding: 0 var(--tc-space-10);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xs);
     background: var(--tc-soft);
     color: var(--tc-ink);

@@ -96,7 +96,7 @@
   .tc-footer a {
     display: inline-flex;
     align-items: center;
-    min-height: 1.5rem;
+    min-height: 1.75rem;
     color: inherit;
     font-weight: 500;
     transition:
@@ -110,12 +110,12 @@
     }
   }
 
-  .tc-footer a:focus-visible {
+  .tc-footer :is(a, h2 button):focus-visible {
     color: var(--tc-on-cta);
     outline-color: var(--tc-coral);
   }
   .tc-footer h2 button[aria-expanded="true"] {
-    color: var(--tc-coral);
+    color: var(--tc-footer-open);
   }
   .tc-footer-legal {
     color: color-mix(in srgb, var(--tc-on-cta) 76%, transparent);
@@ -124,8 +124,13 @@
     align-items: center;
     font-size: var(--tc-text-caption);
     gap: var(--tc-sm) var(--tc-lg);
-    border-top: 0.0625rem solid var(--tc-footer-rule);
+    border-top: var(--tc-hairline) solid var(--tc-footer-rule);
     padding-block: var(--tc-md) max(var(--tc-md), env(safe-area-inset-bottom));
+  }
+  .tc-footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
   }
 
   .tc-footer-legal span:first-child {
@@ -145,7 +150,7 @@
       grid-template-columns: 1fr 1fr;
       gap: var(--tc-md);
       align-items: center;
-      border-bottom: 0.0625rem solid var(--tc-footer-rule);
+      border-bottom: var(--tc-hairline) solid var(--tc-footer-rule);
       padding-bottom: var(--tc-space-14);
     }
 

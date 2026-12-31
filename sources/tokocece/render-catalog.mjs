@@ -373,6 +373,7 @@ ${promo ? '<section class="tc-promo-banner tc-image-heading"><div><p><strong>Har
             <option value="name">Nama A–Z</option>
           </select>
         </div>
+        <h2 class="tc-sr-only">Daftar produk</h2>
         <div class="tc-product-grid" id="catalog-products">
           ${cards.join('\n          ')}
         </div>
@@ -518,10 +519,12 @@ writeSystem({ start, end, pages, guide, read });
 writeAccounts({ start, end, products, pages, guide, read, lists });
 writeAdministrator(pages, { guide, read, lists });
 await writeInstall({ guide, read });
-const releaseDir = new URL('../../dists/tokocece/', import.meta.url);
+const releaseDir = process.argv.includes('--preview-only')
+  ? null
+  : new URL('../../dists/tokocece/', import.meta.url);
 const faviconSrc = new URL('./images/brand/favicon.ico', import.meta.url);
 copyFileSync(faviconSrc, new URL('favicon.ico', preview));
-if (existsSync(releaseDir)) {
+if (releaseDir && existsSync(releaseDir)) {
   copyFileSync(faviconSrc, new URL('favicon.ico', releaseDir));
 }
 writeLlmsFiles({

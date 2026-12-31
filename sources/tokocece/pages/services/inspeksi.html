@@ -11,9 +11,9 @@
   <div data-store-only hidden>{{category}}</div>
   <h3>2. Perangkat dan jadwal</h3>
   <p data-cod>Sepakati waktu dan tempat yang aman dengan penjual. Minta izin sebelum membagikan kontaknya.</p>
-  <label><span data-product-label>Model laptop *</span><input name="product" required maxlength="90" placeholder="Merek dan model" data-error="error-product"></label>
-  <span id="error-product" class="tc-field-error"></span>
-  <label data-cod>Titik temu *<textarea required name="address" maxlength="160" rows="2" placeholder="Alamat atau patokan yang disepakati" data-error="error-address"></textarea></label><span id="error-address" class="tc-field-error"></span>
+  <div class="tc-field-group"><label><span data-product-label>Model laptop *</span><input name="product" required maxlength="90" placeholder="Merek dan model" data-error="error-product" aria-describedby="error-product"></label>
+  <span id="error-product" class="tc-field-error" aria-live="polite"></span></div>
+  <div class="tc-field-group" data-cod><label>Titik temu *<textarea required name="address" maxlength="160" rows="2" placeholder="Alamat atau patokan yang disepakati" data-error="error-address" aria-describedby="error-address"></textarea></label><span id="error-address" class="tc-field-error" aria-live="polite"></span></div>
   <div class="tc-request-pair">{{date}}{{time}}</div>
   <details><summary>Spesifikasi dan catatan</summary>
   <label>Spesifikasi<input name="specs" maxlength="200" placeholder="RAM, kapasitas, kondisi"></label>
@@ -26,10 +26,10 @@
   </fieldset>
   <p data-store-seller hidden>Sepakati toko dan jadwal dengan penjual. Minta izin untuk membagikan kontaknya kepada Mitra.</p>
   <div class="tc-request-pair">
-   <label>Nama pembeli *<input name="customer" required maxlength="70" data-error="error-customer"></label>
-   <label>Email atau WhatsApp pembeli *<input name="phone" required maxlength="100" placeholder="Untuk menerima laporan"></label>
-   <label data-seller-contact>Nama penjual *<input name="seller" required maxlength="70"></label>
-   <label data-seller-contact>WhatsApp penjual *<input name="sellerPhone" type="tel" required maxlength="24" placeholder="08…" autocomplete="off"></label>
+   <div class="tc-field-group"><label>Nama pembeli *<input name="customer" required maxlength="70" data-error="error-customer" aria-describedby="error-customer"></label><span id="error-customer" class="tc-field-error" aria-live="polite"></span></div>
+   <div class="tc-field-group"><label>Email atau WhatsApp pembeli *<input name="phone" required maxlength="100" placeholder="Untuk menerima laporan" data-error="error-phone" aria-describedby="error-phone"></label><span id="error-phone" class="tc-field-error" aria-live="polite"></span></div>
+   <div class="tc-field-group" data-seller-contact><label>Nama penjual *<input name="seller" required maxlength="70" data-error="error-seller" aria-describedby="error-seller"></label><span id="error-seller" class="tc-field-error" aria-live="polite"></span></div>
+   <div class="tc-field-group" data-seller-contact><label>WhatsApp penjual *<input name="sellerPhone" type="tel" required maxlength="24" placeholder="08…" autocomplete="off" data-error="error-seller-phone" aria-describedby="error-seller-phone"></label><span id="error-seller-phone" class="tc-field-error" aria-live="polite"></span></div>
   </div>
   <small data-seller-contact>Kontak penjual digunakan untuk konfirmasi pertemuan. Jangan masukkan PIN, OTP atau data rekening.</small>
   <h3>4. Periksa biaya jasa</h3>

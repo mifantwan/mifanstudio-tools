@@ -7,7 +7,12 @@ import { owner } from '../components/role-applications.js';
 import { mountRoleUpgradeOffer } from '../components/role-offer.js';
 import { region } from '../components/shared-profile.js';
 import { bindMonthly } from './admin-monthly.js';
-import { visibleOrder, previewStore } from '../components/preview-staff.js';
+import {
+  availabilityOwner,
+  storeCode,
+  visibleOrder,
+  previewStore,
+} from '../components/preview-staff.js';
 import { bookingState, jakartaNow } from '../../administrator/booking.mjs';
 import { workState } from '../../administrator/order-work.mjs';
 import { workflows } from '../../administrator/order-actions.mjs';
@@ -18,7 +23,7 @@ import {
   sessionOrderWorkflowSteps,
 } from '../../services/seller-visit.mjs';
 
-import { roster } from '../../services/dispatch.mjs';
+import { operatorCode, operatorLocation, roster } from '../../services/dispatch.mjs';
 function priority(order) {
   if (order.sellerAlert) return -2;
   if (order.assigned) return -1;
@@ -39,7 +44,7 @@ export function bindOverview(home, role, signal) {
   const constrained = ['agen', 'mitra'].includes(role);
   if (constrained) {
     if (role === 'agen') find('[data-preview-staff]').remove();
-    if (role === 'mitra' && previewStore.read()) {
+    if (role === 'mitra' && !operatorCode('mitra') && previewStore.read()) {
       const select = find('#preview-operator');
       find('[data-preview-staff]').hidden = false;
       for (const person of roster.filter(p => p.operator === role)) {
@@ -62,30 +67,33 @@ export function bindOverview(home, role, signal) {
   }
   find('[data-purchase-link]').hidden = role === 'agen';
   const overviewCrumb = find('[data-overview-crumb]');
-  if (overviewCrumb && role === 'agen') overviewCrumb.textContent = 'Ringkasan Agen';
+  if (overviewCrumb && constrained)
+    overviewCrumb.textContent = 'Ringkasan ' + (role === 'agen' ? 'Agen' : 'Mitra');
 
   const offerHost = find('[data-role-offer]');
   if (offerHost) {
-    if (role === 'agen') mountRoleUpgradeOffer(offerHost);
+    if (constrained) mountRoleUpgradeOffer(offerHost, { role });
     else offerHost.hidden = true;
   }
 
   const readiness = find('[data-agen-readiness]');
   function renderReadiness() {
     if (!readiness) return;
-    if (role !== 'agen') {
+    if (!constrained) {
       readiness.hidden = true;
       return;
     }
     const email = owner();
-    const deletion = latestDeletionRequest(email, 'agen');
-    const regChange = latestRegion(email);
-    const avail = deletion?.status === 'pending' ? 'paused' : agenAvailability(email);
+    const label = role === 'agen' ? 'Agen' : 'Mitra';
+    const deletion = latestDeletionRequest(email, role);
+    const regChange = latestRegion(email, false, role);
+    const avail =
+      deletion?.status === 'pending' ? 'paused' : agenAvailability(availabilityOwner(role));
     const twoFactor = twoStep(email);
     const items = [
       [
-        'agen-profile.html',
-        'Status COD · AG-104',
+        role + '-profile.html',
+        'Penerimaan inspeksi · ' + (role === 'agen' ? operatorCode(role) : storeCode()),
         deletion?.status === 'pending'
           ? 'Dijeda · Penutupan ditinjau'
           : avail === 'available'
@@ -94,14 +102,15 @@ export function bindOverview(home, role, signal) {
         avail === 'available' ? 'success' : 'warning',
       ],
       [
-        'agen-region.html',
+        role + '-region.html',
         'Wilayah layanan',
-        region().city + (regChange?.status === 'pending' ? ' · Usulan ditinjau' : ''),
+        (operatorLocation(role, email, role === 'mitra' ? storeCode() : operatorCode(role)) ||
+          region().city) + (regChange?.status === 'pending' ? ' · Usulan ditinjau' : ''),
         regChange?.status === 'pending' ? 'warning' : 'info',
       ],
-      ['agen-payout.html', 'Tujuan pencairan', payoutName(undefined, email), 'info'],
+      [role + '-payout.html', 'Tujuan pencairan', payoutName(undefined, email), 'info'],
       [
-        'agen-security.html',
+        role + '-security.html',
         'Keamanan akun',
         deletion?.status === 'pending'
           ? 'Penutupan menunggu admin'
@@ -112,18 +121,27 @@ export function bindOverview(home, role, signal) {
       ],
     ];
     readiness.hidden = false;
-    readiness.innerHTML = `<div class="tc-member-heading"><h2>Kesiapan operasional Agen</h2><a href="agen-profile.html">Pengaturan Agen →</a></div>
-      <div class="tc-readiness-grid">
-        ${items
-          .map(
-            ([href, label, val, tone]) => `<a class="tc-readiness-item" href="${href}">
+    const cards = items
+      .map(
+        ([href, label, val, tone]) => `<a class="tc-readiness-item" href="${href}">
             <small>${escapeHtml(label)}</small>
             <strong>${escapeHtml(val)}</strong>
             <span class="tc-badge tc-badge--${tone}">${tone === 'success' ? 'Aktif' : tone === 'warning' ? 'Periksa' : 'Tersimpan'}</span>
           </a>`,
-          )
-          .join('')}
-      </div>`;
+      )
+      .join('');
+    const track = readiness.querySelector('.tc-readiness-grid');
+    if (track) {
+      const updated = document.createElement('template');
+      updated.innerHTML = cards;
+      for (const [index, link] of [...track.children].entries()) {
+        link.replaceChildren(...updated.content.children[index].cloneNode(true).childNodes);
+      }
+      return;
+    }
+    readiness.setAttribute('aria-label', 'Kesiapan operasional ' + label);
+    readiness.innerHTML = `<div class="tc-member-heading"><h2>Kesiapan operasional ${label}</h2><a href="${role}-profile.html">Pengaturan ${label} →</a></div>
+      <div class="tc-readiness-grid" role="group" aria-label="Status kesiapan">${cards}</div>`;
   }
 
   const updateMonth = bindMonthly(find('[data-monthly]'), role, signal);
@@ -186,6 +204,11 @@ export function bindOverview(home, role, signal) {
     }
   }
   refresh();
+  if (constrained) {
+    home
+      .closest('.tc-admin')
+      .addEventListener('tc-inspection-availability', renderReadiness, { signal });
+  }
   window.addEventListener(
     'pageshow',
     event => {

@@ -24,7 +24,7 @@
       scroll-padding-inline: var(--tc-md);
     }
     .tc-service-slides > :not(:last-child) {
-      border-inline-end: 0.0625rem solid var(--tc-line);
+      border-inline-end: var(--tc-hairline) solid var(--tc-line);
       padding-inline-end: var(--tc-md);
     }
     .tc-trust.tc-service-slides > :not(:last-child) {
@@ -34,7 +34,7 @@
       outline-color: currentcolor;
     }
     .tc-services .tc-service-slides:focus-visible {
-      outline-offset: -0.125rem;
+      outline-offset: calc(-1 * var(--tc-space-2));
     }
   }
 }

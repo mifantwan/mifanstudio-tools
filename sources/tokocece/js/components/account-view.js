@@ -1,4 +1,5 @@
 import { personalFile } from '../../accounts/order-path.mjs';
+import { permittedRoles, preferredWork } from './role-applications.js';
 import { createTextStorage } from './storage.js';
 
 // Firefox isolates session storage between local HTML files. The offline
@@ -23,7 +24,11 @@ export function dashboardPath(role) {
 
 export function currentRole() {
   const role = activeRole.read();
-  return role === 'user' || Object.hasOwn(workRoles, role) ? role : '';
+  if (!Object.hasOwn(workRoles, role)) return role === 'user' ? role : '';
+  const allowed = permittedRoles();
+  if (!allowed || allowed.has(role)) return role;
+  if (role === 'agen' && allowed.has('mitra')) return 'mitra';
+  return preferredWork() || 'user';
 }
 
 export function personalPath(role, key, tab) {

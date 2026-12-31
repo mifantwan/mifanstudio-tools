@@ -61,9 +61,9 @@
     font-weight: 700;
     border-radius: var(--tc-radius);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     scroll-snap-align: start;
-    outline-offset: -0.125rem;
+    outline-offset: calc(-1 * var(--tc-space-2));
   }
   .tc-journal-links a:is(:hover, :focus-visible) {
     color: var(--tc-accent-text);
@@ -105,7 +105,7 @@
 @layer pages {
   .tc-comments {
     grid-column: 1 / -1;
-    border-block: 0.0625rem solid var(--tc-line);
+    border-block: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-comments summary {
     cursor: pointer;

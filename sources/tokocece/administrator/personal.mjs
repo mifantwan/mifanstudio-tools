@@ -24,7 +24,7 @@ function personalPage(file, title, content) {
     title,
     personal: `<section class="tc-member tc-member-overview" data-personal-orders>
   ${crumbs}
-  <header class="tc-image-heading">
+  <header class="tc-image-heading" data-work-scene="shopping">
   <span class="tc-work-identity">Pesanan / <strong data-work-role></strong></span>
   <h1>${title}</h1>${isRoot ? '<p>Lacak pengiriman produk, pembayaran, dan progres layanan pribadi.</p>' : ''}
   </header>${body}</section>`,

@@ -32,5 +32,6 @@
     --tc-z-switch: 8;
     --tc-z-dock: 9;
     --tc-z-header: 10;
+    --tc-z-skip: 20;
   }
 }

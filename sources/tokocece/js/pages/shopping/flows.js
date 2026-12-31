@@ -17,7 +17,7 @@ import {
 } from '../../components/destination.js';
 import { bindValidation, feedback } from '../../components/feedback.js';
 import { contactError, guestContact, guestKey } from '../../components/guest.js';
-import { readOrders, findOrder, canCancel } from '../../components/order-store.js';
+import { readOrders, findBuyerOrder, canCancel } from '../../components/order-store.js';
 import { renderSellerLinkCard, resolveVisitForSessionOrder } from '../../components/seller-link.js';
 import {
   GIFT_CARD_CODE,
@@ -329,7 +329,7 @@ export function bindCancellationFlow({ page, root, progress, on }) {
   const keep = page.querySelector('[data-keep-order]');
   function sync() {
     confirm.disabled = true;
-    const order = draft ? checkoutDraft.read() : findOrder(id);
+    const order = draft ? checkoutDraft.read() : findBuyerOrder(id);
     if (!order || (draft && draft !== order.reference)) {
       unavailable(page);
       return;
@@ -370,7 +370,7 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on, signal }) {
   const retry = page.querySelector('a[href$="/payment.html"]');
   const back = page.querySelector('a[href$="/checkout.html"]');
   const order = id
-    ? findOrder(id)
+    ? findBuyerOrder(id)
     : key === 'thank-you'
       ? demoOrder
       : key === 'payment'
@@ -391,7 +391,7 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on, signal }) {
     personalPath(currentRole(), 'recent', tab) + '?id=' + encodeURIComponent(order.id);
   function sync() {
     if (id) {
-      const latest = findOrder(id);
+      const latest = findBuyerOrder(id);
       if (!latest) return unavailable(page);
       if (key !== 'payment' || !canCancel(latest)) {
         if (!orderRoute(latest).startsWith(key + '.html?')) {

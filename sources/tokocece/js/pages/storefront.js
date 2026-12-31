@@ -31,7 +31,13 @@ function bindCompare(page, items, on, root, doc) {
       for (const text of values) row.insertCell().textContent = text;
     }
     const actions = body.insertRow();
-    actions.insertCell();
+    const actionHead = document.createElement('th');
+    actionHead.scope = 'row';
+    const actionSr = document.createElement('span');
+    actionSr.className = 'tc-sr-only';
+    actionSr.textContent = 'Tindakan';
+    actionHead.append(actionSr);
+    actions.append(actionHead);
     for (const product of selected) {
       const a = document.createElement('a');
       a.href = productRoute + product.slug + '.html';
@@ -51,7 +57,10 @@ function bindCompare(page, items, on, root, doc) {
   function selectors() {
     head.replaceChildren();
     const row = head.insertRow();
-    row.insertCell().textContent = 'Produk';
+    const corner = document.createElement('th');
+    corner.scope = 'col';
+    corner.textContent = 'Spesifikasi';
+    row.append(corner);
     for (const [i, item] of selected.entries()) {
       const cell = document.createElement('th');
       cell.scope = 'col';

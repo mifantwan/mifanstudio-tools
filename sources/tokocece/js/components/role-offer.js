@@ -16,7 +16,7 @@ const OFFERS = [
     icon: 'box',
     art: 'pc-workshop.webp',
     pitch:
-      'Perluas dari COD laptop ke seluruh 8 kategori komponen PC, monitor, aksesori, dan layanan Titip Beli di lokasi tokomu.',
+      'Perluas dari COD laptop ke seluruh 8 kategori komponen PC, monitor, aksesori, dan layanan Titip Beli di lokasi tokomu. Setelah disetujui, Mitra menggantikan peran Agen. Pengaturan akun dan pembelian pribadi tetap tersedia.',
     perks: ['8 kategori inspeksi perangkat', 'Buka layanan Titip Beli', 'Bagi hasil jasa 70%'],
   },
   {
@@ -25,7 +25,7 @@ const OFFERS = [
     fee: partnerPlan[1],
     badge: 'Skala jaringan',
     icon: 'pin',
-    art: 'service-titip-cari.webp',
+    art: 'header-titip-cari.webp',
     pitch:
       'Koordinasikan jaringan titik layanan di kota/kabupaten penugasan tanpa melepas akses Agen maupun akun pembeli.',
     perks: ['Koordinasi jaringan wilayah', 'Bagi hasil jaringan 12%', 'Laporan arus kas wilayah'],
@@ -81,26 +81,32 @@ function offerAction(offer, entry, proof) {
   }
   return {
     href: `account-${track}-apply.html`,
-    label: `Upgrade ke ${track === 'mitra' ? 'Mitra' : 'Partner'}`,
+    label: track === 'mitra' ? 'Ajukan Mitra Toko' : 'Ajukan Partner Wilayah',
     statusText: `Biaya awal ${fee}`,
     tone: 'info',
-    primary: track === 'mitra',
+    primary: true,
   };
 }
 
-export function bindRoleUpgradeOffer(host, { compact = false, assetsPrefix } = {}) {
+export function bindRoleUpgradeOffer(host, { compact = false, assetsPrefix, role = 'agen' } = {}) {
   if (!host) return;
   const prefix = assetsPrefix || resolveAssetsPrefix(host);
   const email = owner();
-  const cards = OFFERS.map(offer => {
-    const entry = application(offer.key);
-    const proof = entry ? null : proofFor(registrationKey(email, offer.key));
-    const action = offerAction(offer, entry, proof);
-    const picture = themePicture(
-      `${prefix}images/brand/${offer.art}`,
-      'class="tc-offer-art" loading="lazy"',
-    );
-    return `<article class="tc-role-offer-card" data-offer-role="${offer.key}">
+  const forMitra = role === 'mitra';
+  const offers = forMitra ? OFFERS.filter(offer => offer.key === 'partner') : OFFERS;
+  const cards = offers
+    .map(offer => {
+      const entry = application(offer.key);
+      const proof = entry ? null : proofFor(registrationKey(email, offer.key));
+      const action = offerAction(offer, entry, proof);
+      const pitch = forMitra
+        ? 'Koordinasikan jaringan titik layanan di wilayah penugasan sambil tetap mengelola layanan tokomu.'
+        : offer.pitch;
+      const picture = themePicture(
+        `${prefix}images/brand/${offer.art}`,
+        'class="tc-offer-art" loading="lazy"',
+      );
+      return `<article class="tc-role-offer-card" data-offer-role="${offer.key}">
       <div class="tc-role-offer-media">
         ${picture}
         <span class="tc-badge tc-badge--${action.tone}">${escapeHtml(action.statusText)}</span>
@@ -110,7 +116,7 @@ export function bindRoleUpgradeOffer(host, { compact = false, assetsPrefix } = {
           <strong><img class="tc-icon" width="20" height="20" alt="" src="${prefix}images/icons/${offer.icon}.svg">${escapeHtml(offer.title)}</strong>
           <small>${escapeHtml(offer.badge)}</small>
         </div>
-        <p>${escapeHtml(offer.pitch)}</p>
+        <p>${escapeHtml(pitch)}</p>
         ${
           compact
             ? ''
@@ -122,13 +128,13 @@ export function bindRoleUpgradeOffer(host, { compact = false, assetsPrefix } = {
         </a>
       </div>
     </article>`;
-  }).join('');
+    })
+    .join('');
 
   host.hidden = false;
   host.innerHTML = `<div class="tc-member-heading">
       <div>
-        <h2>Penawaran tingkatkan peran</h2>
-        <small>Gunakan satu akun untuk membuka layanan toko &amp; jaringan wilayah</small>
+        <h2>${forMitra ? 'Partner Wilayah' : 'Tingkatkan peran'}</h2>
       </div>
       <a href="account-user-upgrade.html">Bandingkan peran →</a>
     </div>

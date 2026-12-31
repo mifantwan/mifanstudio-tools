@@ -1,7 +1,15 @@
 import { cancelRegionRequest, latestRegion, locationText, requestRegion } from './agent-regions.js';
 import { appendSecurityLog, stampWib } from './agent-settings.js';
+import { currentRole } from './account-view.js';
+import { assetIcon } from './asset-icon.js';
 import { profilePhoto } from './avatar.js';
-import { application, demoLogin, owner, profiles } from './role-applications.js';
+import {
+  application,
+  approvedApplication,
+  demoLogin,
+  owner,
+  profiles,
+} from './role-applications.js';
 import { createJsonStorage } from './storage.js';
 
 const storage = (email = owner()) => createJsonStorage('tc.profile.v1.' + email, () => ({}));
@@ -32,6 +40,7 @@ export function workPhone() {
   return (
     storage().read().workPhone ||
     application('agen')?.data.find(a => a[2] === 'work-phone')?.[1] ||
+    application('mitra')?.data.find(a => a[2] === 'work-phone')?.[1] ||
     (sample() ? '0812 0000 0013' : '')
   );
 }
@@ -76,7 +85,7 @@ export function stageProfileUpdate(patch, channel = 'email', email = owner()) {
     if (before !== after) changes.push([label, before, after]);
   }
   if ((currentWork || '–') !== (mergedPatch.workPhone || '–')) {
-    changes.push(['WhatsApp kerja Agen', currentWork || '–', mergedPatch.workPhone || '–']);
+    changes.push(['WhatsApp kerja', currentWork || '–', mergedPatch.workPhone || '–']);
   }
   if (mergedPatch.hasPhoto && mergedPatch.photo !== profilePhoto.read()) {
     changes.push([
@@ -174,11 +183,13 @@ export function confirmProfileUpdateToken(token, via = 'email', email = owner())
 }
 
 export function region() {
-  const entry = application('agen');
+  const role = currentRole() === 'mitra' ? 'mitra' : 'agen';
+  const entry = application(role);
   const data = Object.fromEntries((entry?.data || []).map(([, value, id]) => [id, value]));
   return (
-    latestRegion(owner(), true)?.proposed || {
+    latestRegion(owner(), true, role)?.proposed || {
       ...(sample() ? { ...malang, street: 'Jl. Soekarno Hatta 18' } : {}),
+      street: data['store-location'] || (sample() ? 'Jl. Soekarno Hatta 18' : ''),
       city: data['work-area'] || (sample() ? malang.city : ''),
     }
   );
@@ -195,7 +206,7 @@ export function addresses() {
 
 const line = a => [a.street, a.district, a.city, a.province, a.postal].join(', ');
 
-function drawBook(book) {
+function drawBook(book, signal) {
   const prefix = book.dataset.prefix;
   const list = book.querySelector('[data-address-list]');
   const rows = addresses();
@@ -203,13 +214,23 @@ function drawBook(book) {
   const search = book.querySelector('input[type=search]');
   search.parentElement.hidden = rows.length < 3;
   search.value = '';
-  search.oninput = () => {
-    const query = search.value.trim().toLowerCase();
-    for (const card of list.children) card.hidden = !card.textContent.toLowerCase().includes(query);
-    book.querySelector('[role=status]').textContent = list.querySelector('article:not([hidden])')
-      ? ''
-      : 'Alamat tidak ditemukan.';
-  };
+  if (!search.dataset.boundSearch) {
+    search.dataset.boundSearch = '1';
+    search.addEventListener(
+      'input',
+      () => {
+        const query = search.value.trim().toLowerCase();
+        for (const card of list.children)
+          card.hidden = !card.textContent.toLowerCase().includes(query);
+        book.querySelector('[role=status]').textContent = list.querySelector(
+          'article:not([hidden])',
+        )
+          ? ''
+          : 'Alamat tidak ditemukan.';
+      },
+      signal ? { signal } : undefined,
+    );
+  }
   if (!rows.length)
     list.textContent =
       'Belum ada alamat tersimpan. Tambahkan alamat pertama untuk mempercepat checkout.';
@@ -228,28 +249,33 @@ function drawBook(book) {
     const suffix = '-address.html?id=' + encodeURIComponent(a.id);
     edit.href = prefix + 'edit' + suffix;
     remove.href = prefix + 'remove' + suffix;
-    card.querySelector('button')?.addEventListener('click', () => {
-      const store = storage();
-      const ok = store.write({
-        ...store.read(),
-        addresses: [a, ...rows.filter(row => row.id !== a.id)],
-      });
-      if (ok) drawBook(book);
-      book.querySelector('[role=status]').textContent = ok
-        ? 'Alamat utama diperbarui.'
-        : 'Alamat belum tersimpan. Coba lagi.';
-    });
+    card.querySelector('button')?.addEventListener(
+      'click',
+      () => {
+        const store = storage();
+        const ok = store.write({
+          ...store.read(),
+          addresses: [a, ...rows.filter(row => row.id !== a.id)],
+        });
+        if (ok) drawBook(book, signal);
+        book.querySelector('[role=status]').textContent = ok
+          ? 'Alamat utama diperbarui.'
+          : 'Alamat belum tersimpan. Coba lagi.';
+      },
+      signal ? { signal } : undefined,
+    );
     list.append(card);
   });
 }
 
 export function profilePage(root, signal) {
   const book = root.querySelector('[data-address-book]');
-  if (book) drawBook(book);
+  if (book) drawBook(book, signal);
   const params = new URLSearchParams(location.search);
-  if (params.get('saved') === '1') {
+  if (params.get('saved') === '1' && !root.querySelector('[data-profile-saved]')) {
     const status = document.createElement('p');
-    status.className = 'tc-saved';
+    status.className = 'tc-saved-banner';
+    status.dataset.profileSaved = '';
     status.setAttribute('role', 'status');
     status.textContent = 'Perubahan tersimpan.';
     root.querySelector('.tc-profile-card, .tc-member-overview, .tc-account-panel')?.prepend(status);
@@ -279,7 +305,7 @@ export function profilePage(root, signal) {
     }
   }
   const current = region();
-  const change = latestRegion(owner());
+  const change = latestRegion(owner(), false, currentRole() === 'mitra' ? 'mitra' : 'agen');
   if (key === 'region') {
     const host = root.querySelector('[data-area-status]');
     host.innerHTML = '<strong>Wilayah aktif</strong><p></p><span role="status"></span>';
@@ -307,7 +333,8 @@ export function profilePage(root, signal) {
       cancelBtn.addEventListener(
         'click',
         () => {
-          if (cancelRegionRequest(owner())) location.reload();
+          if (cancelRegionRequest(owner(), currentRole() === 'mitra' ? 'mitra' : 'agen'))
+            location.reload();
         },
         signal ? { signal } : undefined,
       );
@@ -325,7 +352,7 @@ export function profilePage(root, signal) {
     preview.className = 'tc-area-state';
     preview.hidden = true;
     form.after(preview);
-    form.addEventListener('input', () => (preview.hidden = true));
+    form.addEventListener('input', () => (preview.hidden = true), signal ? { signal } : undefined);
   }
   const pendingProf =
     key === 'profile' && form.closest('[data-agent-profile]') ? pendingProfileUpdate() : null;
@@ -365,8 +392,15 @@ export function saveProfile(form) {
   const store = storage(),
     state = store.read();
   if (key === 'profile') {
-    if (form.closest('[data-agent-profile]')) {
-      const nextWorkPhone = values['work-phone'] || '';
+    const activeOpRole = ['agen', 'mitra'].includes(currentRole())
+      ? currentRole()
+      : approvedApplication('mitra')
+        ? 'mitra'
+        : approvedApplication('agen')
+          ? 'agen'
+          : '';
+    if (form.closest('[data-agent-profile]') || activeOpRole) {
+      const nextWorkPhone = values['work-phone'] ?? workPhone();
       delete values['work-phone'];
       const channel = form.querySelector('input[name="verify-channel"]:checked')?.value || 'email';
       const staged = stageProfileUpdate({ contact: values, workPhone: nextWorkPhone }, channel);
@@ -385,9 +419,16 @@ export function saveProfile(form) {
         }
         return null;
       }
-      const url = new URL(form.action);
-      url.searchParams.set('verify-sent', staged.record.channel);
-      return url.href;
+      const targetUrl = form.closest('[data-agent-profile]')
+        ? new URL(form.action)
+        : new URL(
+            location.pathname.includes('/administrator/')
+              ? `./${activeOpRole}-profile.html`
+              : `../../administrator/${activeOpRole}-profile.html`,
+            location.href,
+          );
+      targetUrl.searchParams.set('verify-sent', staged.record.channel);
+      return targetUrl.href;
     }
     if (values['work-phone']) state.workPhone = values['work-phone'];
     delete values['work-phone'];
@@ -395,27 +436,31 @@ export function saveProfile(form) {
   } else if (key === 'region') {
     const preview = form.nextElementSibling;
     if (locationText(region()) !== locationText(values) && preview.hidden) {
-      preview.innerHTML =
-        '<h2>Periksa usulan wilayah</h2><small>Wilayah baru</small><p></p><small>Perubahan menunggu persetujuan administrator. Alamat pengiriman tetap sama.</small><div class="tc-account-actions"><button type="button" class="tc-button tc-button--outline">Ubah</button><button type="button" class="tc-button tc-button--primary"><img class="tc-icon" width="18" height="18" alt="" src="../../../assets/images/icons/pin.svg"><span>Kirim permintaan</span></button></div>';
+      preview.innerHTML = `<h2>Periksa usulan wilayah</h2><small>Wilayah baru</small><p></p><small>Perubahan menunggu persetujuan administrator. Alamat pengiriman tetap sama.</small><div class="tc-account-actions"><button type="button" class="tc-button tc-button--outline">Ubah</button><button type="button" class="tc-button tc-button--primary">${assetIcon('pin', form)}<span>Kirim permintaan</span></button></div>`;
       preview.querySelector('p').textContent = locationText(values);
       const [back, send] = preview.querySelectorAll('button');
       form.hidden = true;
       preview.hidden = false;
-      back.onclick = () => {
+      back.addEventListener('click', () => {
         form.hidden = false;
         preview.hidden = true;
-        form.querySelector('[role=combobox]').focus();
-      };
-      send.onclick = () => {
+        form.querySelector('[role=combobox]')?.focus();
+      });
+      send.addEventListener('click', () => {
         form.hidden = false;
         const path = saveProfile(form);
         if (path) location.assign(path);
         else preview.hidden = true;
-      };
+      });
       send.focus();
       return null;
     }
-    const error = requestRegion(owner(), region(), values);
+    const error = requestRegion(
+      owner(),
+      region(),
+      values,
+      currentRole() === 'mitra' ? 'mitra' : 'agen',
+    );
     if (!error) return form.action;
     const alert = form.querySelector('[role=alert]');
     alert.hidden = false;

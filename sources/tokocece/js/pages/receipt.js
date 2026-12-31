@@ -1,7 +1,13 @@
 import { mountProof } from '../components/payment-proof.js';
 import { bindOrderSearch } from './order-search.js';
 import { showDetails } from '../components/details.js';
-import { readOrders, attachOrder, findOrder, canCancel } from '../components/order-store.js';
+import {
+  readOrders,
+  attachOrder,
+  findBuyerOrder,
+  ownsOrder,
+  canCancel,
+} from '../components/order-store.js';
 import { lastOrder } from '../components/account-view.js';
 import { demoOrder, deliveryLabels } from './shopping/state.js';
 import { formatRupiah as money } from '../components/amount.js';
@@ -234,7 +240,7 @@ function renderReceipt(view, order) {
 export default function initReceipt(root = document) {
   const id = lastOrder.read();
   if (id) attachOrder(id);
-  const orders = readOrders().filter(order => order.member);
+  const orders = readOrders().filter(order => ownsOrder(order));
   const snapshot = JSON.stringify(orders);
   if (id === demoOrder.id) orders.unshift(demoOrder);
   const view = root.querySelector('[data-recent-view]');
@@ -242,7 +248,7 @@ export default function initReceipt(root = document) {
     if (
       e.persisted &&
       (orders.some(order => order.items.some(line => line.booking)) ||
-        JSON.stringify(readOrders().filter(o => o.member)) !== snapshot)
+        JSON.stringify(readOrders().filter(order => ownsOrder(order))) !== snapshot)
     )
       location.reload();
   };
@@ -264,7 +270,7 @@ export default function initReceipt(root = document) {
   }
   const key = new URLSearchParams(location.search).get('id');
   const selected = view.dataset.sampleId
-    ? findOrder(view.dataset.sampleId)
+    ? findBuyerOrder(view.dataset.sampleId)
     : key === demoOrder.id
       ? demoOrder
       : key

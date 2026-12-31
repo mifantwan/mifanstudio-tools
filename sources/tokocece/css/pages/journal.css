@@ -40,7 +40,7 @@
   }
   .tc-journal .tc-select {
     width: min(46%, 14rem);
-    min-height: calc(var(--tc-control) + 0.125rem);
+    min-height: calc(var(--tc-control) + var(--tc-space-2));
     padding-inline-start: var(--tc-space-12);
     font-size: var(--tc-text-sm);
   }
@@ -124,7 +124,7 @@
     }
   }
   .tc-journal-list .tc-story {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-block: var(--tc-space-14);
   }
   .tc-journal-list .tc-story:hover h3 {

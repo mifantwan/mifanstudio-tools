@@ -7,6 +7,7 @@ import { currentRole } from '../components/account-view.js';
 import { bindReportPage } from './report-page.js';
 import { bindPrint, bindBatch } from './admin-order-print.js';
 import { bindOrderFilters } from './admin-order-filters.js';
+import { bindStatusCarousel } from './status-carousel.js';
 import { bindPagination } from '../components/pagination.js';
 import { bindOrderActions, orderRow } from './admin-order-actions.js';
 import { createJsonStorage } from '../components/storage.js';
@@ -145,7 +146,9 @@ export function bindOrders(root, signal) {
   const updatePagination = bindPagination(find('.tc-pagination'), change, signal);
   const batch = bindBatch(list, openPrint, row => records.get(row.dataset.orderId), signal);
   if (role !== 'mitra' && role !== 'administrator') find('[data-queue=sellerAlert]')?.remove();
-  const queues = [...list.querySelectorAll('[data-queue]')];
+  const strip = find('.tc-work-queues');
+  const queues = [...strip.querySelectorAll('[data-queue]')];
+  bindStatusCarousel(strip, signal);
   const preferences = createJsonStorage(
     'tokocece.admin.orderList.v1.' + role,
     () => ({}),
@@ -244,11 +247,10 @@ export function bindOrders(root, signal) {
           .find(row => row.dataset.orderId === anchor)
           ?.scrollIntoView({ block: 'center' }),
       );
-    const strip = find('.tc-work-queues');
     const selected = strip.querySelector('[aria-pressed=true]');
     strip.scrollLeft = Math.max(
       0,
-      selected.offsetLeft - strip.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2,
+      selected.offsetLeft - queues[0].offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2,
     );
   }
   items.addEventListener(

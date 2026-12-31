@@ -79,10 +79,11 @@ export const userPages = {
           fill: 'current-password',
         }) +
         `<div class="tc-password-pair" data-password-pair>${password(true)}${confirmPassword()}</div>` +
-        `<div class="tc-password-meter" data-password-meter aria-live="polite">
+        `<div class="tc-password-meter" id="password-rules-hint" data-password-meter aria-live="polite">
           <span data-rule="len">8+ karakter</span>
           <span data-rule="mix">Huruf &amp; angka</span>
           <span data-rule="match">Konfirmasi sama</span>
+          <span class="tc-sr-only" data-password-status></span>
         </div>` +
         '<label class="tc-account-check"><input type="checkbox" id="revoke-on-password" checked><span>Akhiri semua sesi login di perangkat lain (disarankan)</span></label>',
       'Simpan kata sandi',

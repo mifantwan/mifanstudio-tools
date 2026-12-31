@@ -113,7 +113,11 @@ test('Accepted Mitra drop-off prepares a seller WhatsApp draft before any delive
 test('Regional changes affect new COD jobs only after approval and preserve existing visits', async () => {
   const { regionRequests } = await import('../js/components/agent-regions.js');
   const old = regionRequests.read;
-  const change = { status: 'pending', proposed: { city: 'Kota Bandung' } };
+  const change = {
+    email: 'ayu@example.com',
+    status: 'pending',
+    proposed: { city: 'Kota Bandung' },
+  };
   regionRequests.read = () => [change];
   try {
     const eligible = (area, assigned = false) =>
@@ -184,20 +188,33 @@ test('Buyer deletion blocks active orders, and Agen deletion blocks active order
   const doneBuyer = completeBuyerDeletion('fresh-buyer@contoh.com');
   assert.ok(doneBuyer.receipt);
 
-  // Agen has active COD order TC-1041 initially -> blocked from even requesting admin deletion
-  assert.equal(activeOrdersForDeletion('agen', 'agen@contoh.com').length, 1);
+  // The sample job belongs to AG-104, not to every account with the Agen role.
+  assert.equal(activeOrdersForDeletion('agen', 'agen@contoh.com').length, 0);
+  assert.equal(
+    activeOrdersForDeletion('agen', 'ayu@example.com', { includeBuyer: false }).length,
+    1,
+  );
   assert.ok(
-    submitDeletionRequest({ email: 'agen@contoh.com', role: 'agen', reason: 'Cuti' }).error,
+    submitDeletionRequest({
+      email: 'ayu@example.com',
+      role: 'agen',
+      reason: 'Cuti',
+      includeBuyer: false,
+    }).error,
   );
 
   // Complete TC-1041 (2 workflow steps + report) -> Agen can request admin approval, not self-delete
   const tc1041 = orderStore({ id: 'TC-1041' }, 2);
   tc1041.write({ events: ['t1', 't2'], note: '', report: { time: '2026-12-31' } });
   try {
-    assert.equal(activeOrdersForDeletion('agen', 'agen@contoh.com').length, 0);
+    assert.equal(
+      activeOrdersForDeletion('agen', 'ayu@example.com', { includeBuyer: false }).length,
+      0,
+    );
     const req = submitDeletionRequest({
-      email: 'agen@contoh.com',
+      email: 'ayu@example.com',
       role: 'agen',
+      includeBuyer: false,
       reason: 'Berhenti beroperasi',
     });
     assert.ok(req.record);
@@ -342,5 +359,91 @@ test('Anti-theft security sends profile verification to current owner contact an
     cancelProfileUpdate(victim);
     setAgenAvailability('available', victim);
     identity.write('');
+  }
+});
+
+test('Approved Mitra operator and custom storeBrand resolve accurately in seller handoff, and Buyer self-deletion cannot bypass active work roles', async () => {
+  const { applications, deletedAccounts, identity } =
+    await import('../js/components/role-applications.js');
+  const { storeBrand } = await import('../js/components/store-brand.js');
+  const { completeBuyerDeletion, submitDeletionRequest, decideDeletionRequest } =
+    await import('../js/components/account-deletion.js');
+  const { activeRole } = await import('../js/components/account-view.js');
+
+  const mitraEmail = 'mitra-cabang@contoh.com';
+  const mitraId = 'TC-MITRA-TEST1';
+  const prevApps = applications.read();
+  const prevDeleted = deletedAccounts.read();
+  try {
+    applications.write([
+      {
+        id: mitraId,
+        role: 'mitra',
+        owner: mitraEmail,
+        status: 'approved',
+        payment: { fee: 'Rp 500.000', method: 'QRIS' },
+        data: [
+          ['Nama lengkap', 'Sari Wijaya', 'applicant'],
+          ['WhatsApp kerja', '081233334444', 'work-phone'],
+          ['Wilayah kerja', 'Kota Malang', 'work-area'],
+          ['Nama toko', 'Toko Sari Komputer', 'store-name'],
+          ['Alamat toko', 'Jl. Veteran 22, Kota Malang', 'store-location'],
+        ],
+      },
+      ...prevApps,
+    ]);
+    storeBrand(mitraId).write({ name: 'Sari Tech Hub' });
+
+    const job = sessionOrderToAdminRecord(
+      order({
+        area: 'Kota Malang',
+        venue: 'store',
+        store: mitraId,
+        agentCode: mitraId,
+        category: 'kartu-grafis',
+        slot: '2027-01-02T14:00',
+        sellerDelivery: true,
+        sellerPhone: '+6281234567890',
+      }),
+    );
+    assert.ok(job);
+    const visit = sellerVisitFromRecord(job, { events: ['accepted'] });
+    assert.equal(visit.agent.code, mitraId);
+    assert.equal(visit.agent.name, 'Sari Tech Hub');
+    assert.equal(visit.agent.role, 'Mitra toko');
+
+    // Buyer self-deletion is blocked while holding an active Mitra work role
+    identity.write(mitraEmail);
+    assert.ok(completeBuyerDeletion(mitraEmail).error);
+
+    // Closing Mitra role via admin approval excludes it from future store bookings
+    const delReq = submitDeletionRequest({
+      email: mitraEmail,
+      role: 'mitra',
+      includeBuyer: false,
+      reason: 'Menutup toko cabang',
+    });
+    assert.ok(delReq.record);
+    assert.equal(delReq.record.operatorCode, mitraId);
+    // Mitra user cannot self-approve administrator decision
+    activeRole.write('administrator');
+    assert.ok(decideDeletionRequest(delReq.record.id, 'approved').error);
+    // Administrator session approves
+    identity.write('');
+    activeRole.write('administrator');
+    const decided = decideDeletionRequest(delReq.record.id, 'approved');
+    assert.equal(decided.record.status, 'approved');
+    assert.ok(
+      !candidates(
+        { area: 'Kota Malang', venue: 'store', store: mitraId, category: 'laptop' },
+        false,
+      ).some(s => s.code === mitraId),
+    );
+  } finally {
+    storeBrand(mitraId).write({});
+    applications.write(prevApps);
+    deletedAccounts.write(prevDeleted);
+    identity.write('');
+    activeRole.write('');
   }
 });

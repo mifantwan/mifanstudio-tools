@@ -27,11 +27,14 @@ export function bindDeletionReview(root, track, signal) {
   syncHeading();
 
   for (const item of pending) {
-    const blocking = activeOrdersForDeletion(item.role, item.email, { inAdmin: true });
+    const blocking = activeOrdersForDeletion(item.role, item.email, {
+      inAdmin: true,
+      includeBuyer: Boolean(item.includeBuyer),
+    });
     const row = document.createElement('details');
     row.innerHTML = `<summary></summary>
       <dl class="tc-account-summary"></dl>
-      <label>Alasan jika ditolak<input class="tc-control" maxlength="200" placeholder="Jelaskan alasan penolakan permintaan"></label>
+      <label>Alasan jika ditolak<input maxlength="200" placeholder="Jelaskan alasan penolakan permintaan"></label>
       <div class="tc-account-actions">
         <button type="button" class="tc-button tc-button--outline" data-reject-deletion>Tolak permintaan</button>
         <button type="button" class="tc-button tc-account-danger" data-approve-deletion>Setujui penghapusan</button>

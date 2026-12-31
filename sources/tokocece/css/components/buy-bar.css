@@ -9,7 +9,7 @@
     padding: var(--tc-space-12) var(--tc-gutter)
       calc(var(--tc-space-12) + env(safe-area-inset-bottom));
     background: var(--tc-surface);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     box-shadow: var(--tc-shadow-dock);
     transition:
       transform var(--tc-normal) var(--tc-ease),

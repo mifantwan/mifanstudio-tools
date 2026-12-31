@@ -32,13 +32,13 @@
   }
 
   .tc-button:active:not(:disabled) {
-    transform: translateY(0.0625rem) scale(0.985);
+    transform: translateY(var(--tc-hairline)) scale(0.985);
     box-shadow: none;
   }
 
   @media (hover: hover) {
     .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child) {
-      transform: translateX(0.125rem);
+      transform: translateX(var(--tc-space-2));
     }
   }
 
@@ -66,7 +66,7 @@
   .tc-button--outline {
     background: var(--tc-surface);
     color: var(--tc-ink);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-button--outline:hover:not(:disabled) {
@@ -97,64 +97,83 @@
     box-shadow: none;
   }
 
+  /* Official WhatsApp brand button system (#25D366 fill + #111B21 dark brand ink & icon) */
+  .tc-button--whatsapp {
+    background: var(--tc-whatsapp);
+    color: var(--tc-whatsapp-ink);
+    border: var(--tc-hairline) solid
+      color-mix(in srgb, var(--tc-whatsapp-teal) 24%, var(--tc-whatsapp));
+    border-radius: var(--tc-radius-pill);
+    padding-inline: var(--tc-space-20);
+    font-weight: 700;
+    font-size: var(--tc-small);
+    gap: var(--tc-space-10);
+    box-shadow: var(--tc-shadow-xs);
+  }
+
+  .tc-button--whatsapp:hover:not(:disabled) {
+    background: var(--tc-whatsapp-hover);
+    color: var(--tc-whatsapp-ink);
+    border-color: color-mix(in srgb, var(--tc-whatsapp-teal) 36%, var(--tc-whatsapp-hover));
+    box-shadow: var(--tc-shadow-whatsapp);
+  }
+
+  .tc-button--whatsapp:focus-visible {
+    outline: var(--tc-space-2) solid var(--tc-whatsapp-accent);
+    outline-offset: var(--tc-space-2);
+  }
+
   .tc-close {
     position: relative;
     display: inline-block;
     flex: none;
-    width: 2.25rem;
-    height: 2.25rem;
+    inline-size: var(--tc-close-target, var(--tc-control));
+    block-size: var(--tc-close-target, var(--tc-control));
     padding: 0;
-    border: 0.0625rem solid var(--tc-line);
+    border: 0;
     border-radius: var(--tc-radius-round);
-    background: var(--tc-soft);
-    color: var(--tc-muted);
+    background: transparent;
+    color: var(--tc-action);
     font-size: 0;
     line-height: 0;
     cursor: pointer;
-    text-decoration: none;
-    transition:
-      background-color var(--tc-fast) var(--tc-ease-in-out),
-      border-color var(--tc-fast) var(--tc-ease-in-out),
-      color var(--tc-fast) var(--tc-ease-in-out),
-      box-shadow var(--tc-fast) var(--tc-ease-in-out),
-      transform var(--tc-fast) var(--tc-ease);
   }
 
-  .tc-close::before {
+  .tc-close::before,
+  .tc-close::after {
     content: "";
     position: absolute;
     inset: 0;
     margin: auto;
-    width: 0.875rem;
-    height: 0.875rem;
+    pointer-events: none;
+  }
+
+  .tc-close::before {
+    z-index: var(--tc-z-raised);
+    inline-size: var(--tc-space-12);
+    block-size: var(--tc-space-12);
     background-color: currentcolor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 
   .tc-close::after {
-    content: "";
-    position: absolute;
-    inset: -0.25rem;
+    inline-size: var(--tc-switch-half);
+    block-size: var(--tc-switch-half);
+    border: var(--tc-hairline) solid var(--tc-line);
+    border-radius: var(--tc-radius-round);
+    background: var(--tc-soft);
+  }
+
+  .tc-close:is(:hover, :focus-visible)::after {
+    border-color: var(--tc-info-border);
+    background: var(--tc-info-bg);
   }
 
   @media (forced-colors: active) {
     .tc-close::before {
       background-color: ButtonText;
     }
-  }
-
-  @media (hover: hover) {
-    .tc-close:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--tc-line) 65%, var(--tc-soft));
-      border-color: color-mix(in srgb, var(--tc-line) 45%, var(--tc-ink));
-      color: var(--tc-ink);
-      transform: scale(1.05);
-    }
-  }
-
-  .tc-close:active:not(:disabled) {
-    transform: scale(0.93);
   }
 
   .tc-close:disabled {
@@ -164,9 +183,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .tc-button:active:not(:disabled),
-    .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child),
-    .tc-close:hover:not(:disabled),
-    .tc-close:active:not(:disabled) {
+    .tc-button:hover:not(:disabled) .tc-icon:last-child:not(:first-child) {
       transform: none;
     }
   }

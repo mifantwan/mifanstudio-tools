@@ -1,7 +1,7 @@
 import { sellerNotice } from './seller-notice.mjs';
 import { appointmentLabel } from '../administrator/booking.mjs';
 
-import { roster, categories, candidates } from './dispatch.mjs';
+import { roster, categories, candidates, findOperator } from './dispatch.mjs';
 export const AGEN_ROSTER = roster.filter(person => person.operator === 'agen');
 const EXTERNAL_SELLERS = [
   'Hendra Kusuma',
@@ -33,7 +33,7 @@ export function hasExternalSellerService(order) {
 
 export function assignAgent({ id = '', address = '', agentCode = '' } = {}) {
   if (agentCode) {
-    const chosen = roster.find(agent => agent.code === agentCode);
+    const chosen = findOperator(agentCode);
     if (chosen) return chosen;
   }
   const area = String(address).toLowerCase();

@@ -5,6 +5,12 @@
     --tc-brand-coral: #fe533f;
     --tc-brand-shadow: #ff8c32;
 
+    /* Theme graphic mark accents */
+    --tc-theme-sun-core: #ef7121;
+    --tc-theme-sun-glow: #ffae32;
+    --tc-theme-moon-glow: #ffc572;
+    --tc-theme-moon-shade: #ff9138;
+
     /* Interface colors */
     --tc-primary: #23395b;
     --tc-coral: #ff6f61;
@@ -49,7 +55,8 @@
     --tc-scroll-thumb: light-dark(#d85d10, #ff994d);
     --tc-scroll-hover: light-dark(#ad4500, #ffb578);
     --tc-scroll-track: color-mix(in srgb, var(--tc-line) 52%, transparent);
-    --tc-oyster: light-dark(#747c85, #aeb2b8);
+    --tc-oyster: light-dark(#636b74, #aeb2b8);
+    --tc-footer-open: light-dark(#ff9587, var(--tc-coral));
     --tc-accent-text: light-dark(#b53f2c, #ff9587);
     --tc-action: light-dark(var(--tc-primary), #e4e8ee);
     --tc-on-action: light-dark(#fff, #18191b);

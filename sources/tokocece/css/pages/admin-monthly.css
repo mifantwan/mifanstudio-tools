@@ -9,7 +9,7 @@
     padding: var(--tc-space-20);
     border-radius: var(--tc-radius-xl);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     box-shadow: var(--tc-shadow-subtle);
     font-variant-numeric: tabular-nums;
   }
@@ -113,9 +113,9 @@
     gap: var(--tc-xs);
     height: 100%;
     background:
-      linear-gradient(var(--tc-line), var(--tc-line)) top/100% 1px no-repeat,
-      linear-gradient(var(--tc-line), var(--tc-line)) center/100% 1px no-repeat,
-      linear-gradient(var(--tc-line), var(--tc-line)) bottom/100% 1px no-repeat;
+      linear-gradient(var(--tc-line), var(--tc-line)) top/100% var(--tc-hairline) no-repeat,
+      linear-gradient(var(--tc-line), var(--tc-line)) center/100% var(--tc-hairline) no-repeat,
+      linear-gradient(var(--tc-line), var(--tc-line)) bottom/100% var(--tc-hairline) no-repeat;
   }
   .tc-month-bars i {
     width: min(30%, 2rem);

@@ -11,6 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { renderHeaderBrand } from '../ssr/brand.mjs';
 import { escapeHtml } from '../ssr/format.mjs';
 import { renderHeadMeta } from '../ssr/metadata.mjs';
+import { availabilityMark } from '../ssr/availability-mark.mjs';
 import { themeSwitch } from '../ssr/theme.mjs';
 import { adminMenu, adminProfile, adminWorkspaces } from './content.mjs';
 
@@ -42,18 +43,28 @@ function renderPage(selected, order) {
 <html lang="id">
 <head>
   ${headMeta}
-  <link rel="stylesheet" href="../../../assets/tokocece-tokens.css">
-  <link rel="stylesheet" href="../../../assets/tokocece-elements.css">
-  <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=dashboard-14">
-  <link rel="stylesheet" href="../../../assets/tokocece-sections.css">
-  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=dashboard-14">
-  <script defer src="../../../assets/tokocece-elements.js"></script>
-  <script defer src="../../../assets/tokocece-components.js"></script>
-  <script defer src="../../../assets/tokocece-sections.js"></script>
-  <script defer src="../../../assets/tokocece-pages.js?v=dashboard-14"></script>
+  <link rel="stylesheet" href="../../../assets/tokocece-tokens.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-elements.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-sections.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=20261231c">
+  <script defer src="../../../assets/tokocece-elements.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-components.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-sections.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-pages.js?v=20261231c"></script>
 </head>
 <body class="tc-page-admin tc-admin" data-expanded="false">
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
+  <button type="button" class="tc-floating-action tc-inspection-switch tc-availability-toggle" data-inspection-switch data-mode="paused" aria-pressed="false" aria-label="Penerimaan jasa inspeksi" hidden>
+    ${availabilityMark}
+  </button>
+  <span class="tc-sr-only" data-inspection-feedback role="status"></span>
+  <div class="tc-availability-notice" data-inspection-notice hidden>
+    <span class="tc-availability-mark" data-inspection-mark aria-hidden="true"></span>
+    <div class="tc-availability-message"><strong data-inspection-title></strong><p data-inspection-message></p></div>
+    <button class="tc-button tc-button--outline" type="button" data-inspection-undo hidden>Urungkan</button>
+    <button class="tc-close" type="button" data-inspection-dismiss aria-label="Tutup pemberitahuan">×</button>
+  </div>
   ${themeSwitch}
   <button type="button" class="tc-floating-action tc-role-switch" hidden></button>
   <aside class="tc-admin-sidebar" aria-label="Administrator Toko Cece">
@@ -132,7 +143,13 @@ export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
       ['network.html', 'Jaringan peran'],
       ['config.html', 'Konfigurasi toko'],
       ['profile.html', 'Profil kerja'],
-      ...agentProfiles.slice(0, 5).map(({ file, title }) => [file, title]),
+      ...agentProfiles
+        .filter(({ file }) =>
+          ['profile', 'region', 'addresses', 'payout', 'security', 'store'].some(key =>
+            file.endsWith('-' + key + '.html'),
+          ),
+        )
+        .map(({ file, title }) => [file, title]),
       ['template-generator.html', 'Generator templat'],
     ]
       .map(

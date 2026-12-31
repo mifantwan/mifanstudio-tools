@@ -34,7 +34,7 @@
       overflow-y: auto;
       background: var(--tc-surface);
       color: var(--tc-ink);
-      border: 0.0625rem solid var(--tc-line);
+      border: var(--tc-hairline) solid var(--tc-line);
       border-radius: var(--tc-radius-md);
       box-shadow: var(--tc-shadow-popover);
     }

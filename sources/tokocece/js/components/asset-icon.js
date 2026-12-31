@@ -2,9 +2,11 @@
 // data-assets-prefix hooks before falling back to document stylesheet prefix).
 export function resolveAssetsPrefix(root = document) {
   const doc = root?.ownerDocument || root;
-  const hooked = root?.closest?.('[data-assets-prefix]') || doc?.querySelector?.('[data-assets-prefix]');
+  const hooked =
+    root?.closest?.('[data-assets-prefix]') || doc?.querySelector?.('[data-assets-prefix]');
   if (hooked?.dataset?.assetsPrefix) return hooked.dataset.assetsPrefix;
-  const href = doc?.querySelector?.('link[href*="tokocece-tokens.css"]')?.getAttribute('href') || '';
+  const href =
+    doc?.querySelector?.('link[href*="tokocece-tokens.css"]')?.getAttribute('href') || '';
   return href ? href.replace(/tokocece-tokens\.css.*$/, '') : '../../../assets/';
 }
 

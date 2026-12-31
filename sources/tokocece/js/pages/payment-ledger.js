@@ -3,13 +3,15 @@ import { sessionOrderToAdminRecord } from '../../services/seller-visit.mjs';
 import { jakartaDay as day } from '../../administrator/booking.mjs';
 import { orderStatus } from './shopping/progress.js';
 import { personalFile } from '../../accounts/order-path.mjs';
-import { readOrders } from '../components/order-store.js';
+import { ownsOrder, readOrders } from '../components/order-store.js';
+import { owner } from '../components/role-applications.js';
+import { storeCode } from '../components/preview-staff.js';
 import { createJsonStorage } from '../components/storage.js';
 import { orderStore } from './admin-order-state.js';
 import { workflows } from '../../administrator/order-actions.mjs';
 export function purchases(samples, orders = readOrders()) {
   const entries = new Map(
-    samples.map(o => [
+    (owner() === 'ayu@example.com' ? samples : []).map(o => [
       o.id,
       {
         ...o,
@@ -21,7 +23,8 @@ export function purchases(samples, orders = readOrders()) {
     ]),
   );
   for (const o of orders) {
-    if (!o.member || o.status !== 'paid' || !Number.isSafeInteger(o.due) || o.due <= 0) continue;
+    if (!ownsOrder(o) || o.status !== 'paid' || !Number.isSafeInteger(o.due) || o.due <= 0)
+      continue;
     const at = o.history?.findLast(e => e.status === 'paid')?.at ?? o.created;
     if (!at) continue;
     entries.set(o.id, {
@@ -46,7 +49,10 @@ export function earnings(jobs, role, receipts, orders = readOrders()) {
     .filter(job => job?.assignedRole === role && visibleOrder(role, job))
     .map(job => ({ ...job, roles: [role] }));
   return [...jobs, ...assigned]
-    .filter(job => job.roles.includes(role) && (role !== 'agen' || visibleOrder(role, job)))
+    .filter(
+      job =>
+        job.roles.includes(role) && (!['agen', 'mitra'].includes(role) || visibleOrder(role, job)),
+    )
     .flatMap(job => {
       const state = orderStore(job).read();
       const steps = workflows[job.id] ?? [];
@@ -84,8 +90,11 @@ export function earnings(jobs, role, receipts, orders = readOrders()) {
 export const sharePercent = role => (role === 'partner' ? 12 : 70);
 export function receiptStore(role) {
   return createJsonStorage(
-    'tokocece.receipts.' + role,
-    () => ({}),
+    'tokocece.receipts.' + role + '.' + owner() + (role === 'mitra' ? '.' + storeCode() : ''),
+    () =>
+      owner() === 'ayu@example.com' && (role !== 'mitra' || storeCode() === 'MT-201')
+        ? createJsonStorage('tokocece.receipts.' + role, () => ({}), 'sessionStorage').read()
+        : {},
     'sessionStorage',
     v => !!v && typeof v === 'object',
   );

@@ -1,4 +1,3 @@
-import { previewStore } from '../../components/preview-staff.js';
 import { paymentError } from './validate-payment.js';
 import { proofFor, proofLabels } from '../../components/payment-proof.js';
 import { lineSummary } from '../../components/item-media.js';
@@ -10,7 +9,7 @@ import { estimate } from '../../components/destination.js';
 import { showDetails } from '../../components/details.js';
 import { guestContact, guestKey } from '../../components/guest.js';
 import { currentRole, lastOrder } from '../../components/account-view.js';
-import { identity } from '../../components/role-applications.js';
+import { owner } from '../../components/role-applications.js';
 import { saveOrder, findOrder } from '../../components/order-store.js';
 import {
   GIFT_CARD_AMOUNT,
@@ -168,7 +167,7 @@ export function placeOrder(page, root, progress, order, status) {
   const { due, discount, credit, fee } = renderFlowTotals(page, progress, order);
   try {
     const member = order.id ? Boolean(order.member) : Boolean(currentRole());
-    const accountEmail = order.owner || (member ? identity.read() : '');
+    const accountEmail = order.owner || (member ? owner() : '');
     const id = saveOrder({
       ...order,
       status,
@@ -179,9 +178,7 @@ export function placeOrder(page, root, progress, order, status) {
       credit,
       fee,
     });
-    if (inspection?.booking?.venue === 'store' && status === 'paid')
-      previewStore.write(inspection.booking.agentCode);
-    if (member) lastOrder.write(id);
+    lastOrder.write(id);
     if (!order.id) checkoutDraft.write(null);
     if (status === 'cancelled') {
       if (!order.id && order.direct) directStore.write([]);

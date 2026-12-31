@@ -8,8 +8,9 @@
     font-size: var(--tc-small);
   }
   .tc-policy .tc-help-links [aria-current] {
-    color: var(--tc-accent-text);
-    border-bottom-color: currentcolor;
+    color: var(--tc-info);
+    background: var(--tc-info-bg);
+    font-weight: 700;
   }
   .tc-policy article {
     min-width: 0;
@@ -17,7 +18,7 @@
   }
   .tc-policy article section {
     padding-block: var(--tc-md);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-policy article section:first-child {
     padding-top: var(--tc-sm);

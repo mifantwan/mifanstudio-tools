@@ -1,12 +1,4 @@
 @layer components {
-  body:has(> .tc-theme-switch) {
-    --tc-switch-size: max(3rem, var(--tc-control));
-    --tc-switch-gap: var(--tc-md);
-    --tc-switch-edge: calc(
-      var(--tc-switch-size) + 2 * var(--tc-switch-gap) + env(safe-area-inset-right)
-    );
-  }
-
   :is(.tc-theme-switch, .tc-floating-action) {
     position: fixed;
     z-index: var(--tc-z-switch);
@@ -21,7 +13,7 @@
     place-items: center;
     padding: 0;
     border-radius: var(--tc-radius-round);
-    border: 0.125rem solid var(--tc-surface);
+    border: var(--tc-space-2) solid var(--tc-surface);
     background: var(--tc-action);
     color: var(--tc-on-action);
     box-shadow: var(--tc-shadow-md);
@@ -38,14 +30,14 @@
 
   .tc-theme-switch svg,
   .tc-floating-action .tc-icon {
-    width: 1.625rem;
-    height: 1.625rem;
+    width: var(--tc-switch-half);
+    height: var(--tc-switch-half);
   }
 
   :is(.tc-theme-switch, .tc-floating-action):focus-visible {
-    outline: 0.1875rem solid var(--tc-action);
-    outline-offset: 0.125rem;
-    box-shadow: 0 0 0 0.375rem var(--tc-surface);
+    outline: var(--tc-space-3) solid var(--tc-action);
+    outline-offset: var(--tc-space-2);
+    box-shadow: 0 0 0 var(--tc-space-6) var(--tc-surface);
   }
 
   .tc-bar-visible {
@@ -54,7 +46,7 @@
 
   @media (max-width: 58.75rem) {
     body:has(.tc-pc:not(.is-picking)) {
-      --tc-switch-offset: calc(5rem + env(safe-area-inset-bottom));
+      --tc-switch-offset: calc(var(--tc-bar-height) + env(safe-area-inset-bottom));
     }
   }
 

@@ -48,7 +48,7 @@
     transition:
       background-color var(--tc-fast),
       border-color var(--tc-fast);
-    border-bottom: 0.125rem solid transparent;
+    border-bottom: var(--tc-space-2) solid transparent;
   }
   @media (min-width: 72.0625rem) {
     .tc-category-list a {
@@ -79,7 +79,7 @@
   }
   .tc-filter-rail,
   .tc-no-results {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-catalog-search {
     padding: var(--tc-xs) var(--tc-xs) var(--tc-xs) var(--tc-md);
@@ -126,7 +126,7 @@
     margin-bottom: var(--tc-sm);
   }
   .tc-filters details {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-filters summary {
     gap: var(--tc-xs);

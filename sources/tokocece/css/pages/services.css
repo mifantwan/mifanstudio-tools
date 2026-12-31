@@ -68,7 +68,7 @@
   .tc-fact {
     margin-top: auto;
     padding-block: var(--tc-space-12) var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-fact small {
     display: block;
@@ -126,14 +126,14 @@
     grid-template-columns: 1fr 2fr;
     align-items: start;
     gap: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-top: var(--tc-md);
   }
   .tc-service-faq h2 {
     margin-block: var(--tc-space-10);
   }
   .tc-service-faq details {
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-service-faq summary {
     padding-block: var(--tc-space-14);

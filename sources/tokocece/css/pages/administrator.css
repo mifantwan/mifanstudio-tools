@@ -1,11 +1,11 @@
 @layer pages {
   .tc-admin {
-    --tc-admin-rail: 4.5rem;
-    --tc-admin-logo: 3rem;
-    --tc-admin-head-height: calc(var(--tc-admin-logo) + 2 * var(--tc-md) + 0.0625rem);
-    --tc-admin-tile: 4.5rem;
+    --tc-admin-rail: calc(var(--tc-switch-size) + var(--tc-switch-half));
+    --tc-admin-logo: var(--tc-space-48);
+    --tc-admin-head-height: calc(var(--tc-admin-logo) + 2 * var(--tc-md) + var(--tc-hairline));
+    --tc-admin-tile: calc(var(--tc-switch-size) + var(--tc-switch-half));
     --tc-admin-submenu: 14rem;
-    --tc-admin-full: min(clamp(16rem, 20vw, 19rem), 100vw - 2rem);
+    --tc-admin-full: min(clamp(16rem, 20vw, 19rem), 100vw - var(--tc-xl));
     --tc-admin-width: var(--tc-admin-full);
     --tc-admin-motion: var(--tc-slow) var(--tc-ease-in-out);
   }
@@ -27,7 +27,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     background: var(--tc-surface);
-    border-right: 0.0625rem solid var(--tc-line);
+    border-right: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-admin-sidebar header {
@@ -35,7 +35,7 @@
     display: flex;
     align-items: center;
     padding: var(--tc-md) var(--tc-space-12);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-admin-sidebar .tc-brand {
@@ -55,6 +55,8 @@
   .tc-admin-item {
     display: flex;
     align-items: center;
+    appearance: none;
+    margin: 0;
     background: transparent;
     color: var(--tc-action);
     cursor: pointer;
@@ -63,17 +65,17 @@
   }
 
   .tc-admin-toggle {
-    --tc-disclosure-size: 0.75rem;
+    --tc-disclosure-size: var(--tc-space-12);
     --tc-disclosure-color: var(--tc-action);
     --tc-disclosure-open-color: var(--tc-action);
     position: absolute;
     right: 0;
     transform: translateX(50%);
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
+    width: var(--tc-xl);
+    height: var(--tc-xl);
     border-radius: var(--tc-radius-round);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-surface);
     box-shadow: var(--tc-shadow-xs);
   }
@@ -88,7 +90,7 @@
   .tc-admin-toggle::after {
     content: "";
     position: absolute;
-    inset: -0.5rem;
+    inset: calc(-1 * var(--tc-sm));
   }
 
   .tc-admin-sidebar nav {
@@ -109,7 +111,7 @@
 
   .tc-admin-sidebar footer {
     padding: var(--tc-md) var(--tc-space-12) max(var(--tc-md), env(safe-area-inset-bottom));
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-admin-item {
@@ -171,7 +173,7 @@
     width: var(--tc-admin-submenu);
     flex: none;
     background: var(--tc-surface);
-    border-right: 0.0625rem solid var(--tc-line);
+    border-right: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-admin-shortcuts {
@@ -187,7 +189,7 @@
     place-items: center;
     min-height: var(--tc-admin-head-height);
     padding-inline: var(--tc-space-20);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
     text-align: left;
     color: var(--tc-action);
   }
@@ -235,7 +237,7 @@
     min-height: 2.375rem;
     padding: var(--tc-sm);
     text-align: left;
-    outline-offset: -0.125rem;
+    outline-offset: calc(-1 * var(--tc-space-2));
   }
 
   .tc-admin-subitem .tc-icon {
@@ -262,9 +264,8 @@
   }
 
   .tc-admin-drawer .tc-admin-subhead {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--tc-sm);
-    padding: var(--tc-sm);
+    padding-block: var(--tc-sm);
+    padding-inline-start: var(--tc-sm);
     overflow-wrap: anywhere;
   }
 
@@ -288,19 +289,27 @@
     flex: 1;
     align-content: start;
     overflow-wrap: anywhere;
-    padding: var(--tc-xl) clamp(var(--tc-lg), 4vw, 4rem) calc(var(--tc-xl) + 3.5rem);
+    padding: var(--tc-xl) clamp(var(--tc-lg), 4vw, calc(2 * var(--tc-xl)))
+      calc(var(--tc-xl) + var(--tc-switch-size) + var(--tc-sm));
     max-width: 72rem;
     display: grid;
     gap: var(--tc-lg);
   }
 
-  @media (width > 46.25rem) and ((width > 58.75rem) or (height > 30rem) or (not (pointer: coarse))) {
+  @media (min-width: 46.3125rem) and (min-width: 58.8125rem),
+    (min-width: 46.3125rem) and (min-height: 30.0625rem),
+    (min-width: 46.3125rem) and (not (pointer: coarse)) {
+    .tc-admin:is([data-inspection-role="agen"], [data-inspection-role="mitra"]):has(.tc-work-home)
+      .tc-admin-sidebar {
+      z-index: calc(var(--tc-z-crumbs) + 1);
+    }
+
     .tc-admin-item span {
       flex: none;
     }
 
     .tc-admin-sidebar footer .tc-admin-item {
-      --tc-profile-size: calc(var(--tc-admin-rail) - 2 * var(--tc-space-12) - 1px);
+      --tc-profile-size: calc(var(--tc-admin-rail) - 2 * var(--tc-space-12) - var(--tc-hairline));
       height: var(--tc-profile-size);
       min-height: 0;
       padding: 0;
@@ -317,10 +326,17 @@
 
   @media (max-width: 46.25rem),
     (max-width: 58.75rem) and (max-height: 30rem) and (pointer: coarse) {
+    html:has(.tc-admin),
     .tc-admin {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .tc-admin {
+      --tc-admin-tile: calc(var(--tc-space-48) + var(--tc-md));
       --tc-admin-dock: var(--tc-admin-tile);
-      --tc-admin-gap: var(--tc-sm);
-      --tc-admin-bottom: calc(var(--tc-sm) + env(safe-area-inset-bottom));
+      --tc-admin-gap: var(--tc-space-6);
+      --tc-admin-bottom: calc(var(--tc-sm) + env(safe-area-inset-bottom, 0rem));
       --tc-switch-offset: calc(var(--tc-admin-dock) + var(--tc-admin-bottom) + var(--tc-sm));
     }
 
@@ -329,26 +345,35 @@
     }
 
     .tc-admin-workspace {
+      max-width: 100%;
       margin-left: 0;
       transition: none;
     }
 
     .tc-admin-main {
       padding: var(--tc-lg) var(--tc-gutter)
-        calc(var(--tc-admin-dock) + var(--tc-admin-bottom) + 4.5rem);
+        calc(
+          var(--tc-admin-dock) + var(--tc-admin-bottom) + var(--tc-switch-size) +
+            var(--tc-switch-half)
+        );
     }
 
     .tc-admin-sidebar {
-      inset: auto 0 0;
-      width: auto;
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      max-width: 100vw;
       z-index: var(--tc-z-dock);
       grid-template-columns: var(--tc-admin-dock) minmax(0, 1fr) var(--tc-admin-dock);
       grid-template-rows: var(--tc-admin-dock);
-      column-gap: calc(2 * var(--tc-admin-gap) + 0.0625rem);
-      padding: var(--tc-sm) calc(var(--tc-admin-gap) + env(safe-area-inset-right))
-        var(--tc-admin-bottom) calc(var(--tc-admin-gap) + env(safe-area-inset-left));
+      align-items: center;
+      column-gap: calc(2 * var(--tc-admin-gap) + var(--tc-hairline));
+      padding: var(--tc-sm) calc(var(--tc-admin-gap) + env(safe-area-inset-right, 0rem))
+        var(--tc-admin-bottom) calc(var(--tc-admin-gap) + env(safe-area-inset-left, 0rem));
       border: 0;
-      border-top: 0.0625rem solid var(--tc-line);
+      border-top: var(--tc-hairline) solid var(--tc-line);
       box-shadow: var(--tc-shadow-dock);
       transition: none;
     }
@@ -359,37 +384,64 @@
       display: none;
     }
 
-    .tc-admin-sidebar header,
-    .tc-admin-sidebar footer {
+    .tc-admin-sidebar > header {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .tc-admin-sidebar > nav {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .tc-admin-sidebar > footer {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .tc-admin-sidebar > :is(header, footer) {
       position: relative;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--tc-admin-dock);
+      height: var(--tc-admin-dock);
+      min-width: 0;
+      margin: 0;
       padding: 0;
       border: 0;
     }
 
     /* Keep the dividers outside the scrolling menu's edge fade. */
-    .tc-admin-sidebar header::after,
-    .tc-admin-sidebar footer::before {
+    .tc-admin-sidebar > header::after,
+    .tc-admin-sidebar > footer::before {
       content: "";
       position: absolute;
-      inset-block: var(--tc-sm);
-      width: 0.0625rem;
+      top: var(--tc-sm);
+      bottom: var(--tc-sm);
+      width: var(--tc-hairline);
       background: var(--tc-line);
+      pointer-events: none;
     }
 
-    .tc-admin-sidebar header::after {
+    .tc-admin-sidebar > header::after {
       left: calc(100% + var(--tc-admin-gap));
     }
 
-    .tc-admin-sidebar footer::before {
+    .tc-admin-sidebar > footer::before {
       right: calc(100% + var(--tc-admin-gap));
     }
 
-    .tc-admin-sidebar nav {
+    .tc-admin-sidebar > nav {
+      min-width: 0;
+      width: 100%;
+      height: var(--tc-admin-dock);
       flex-direction: row;
-      justify-content: safe center;
-      overflow: auto hidden;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
       scroll-snap-type: x proximity;
@@ -403,29 +455,42 @@
       );
     }
 
-    .tc-admin-sidebar nav[data-more-left] {
+    .tc-admin-sidebar > nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tc-admin-sidebar > nav[data-more-left] {
       --tc-fade-start: var(--tc-md);
     }
 
-    .tc-admin-sidebar nav[data-more-right] {
+    .tc-admin-sidebar > nav[data-more-right] {
       --tc-fade-end: var(--tc-md);
     }
 
-    .tc-admin-sidebar nav > :first-child,
-    .tc-admin-sidebar nav > :last-child {
+    .tc-admin-sidebar > nav > :first-child {
       margin-block: 0;
+      margin-inline-start: auto;
+    }
+
+    .tc-admin-sidebar > nav > :last-child {
+      margin-block: 0;
+      margin-inline-end: auto;
     }
 
     .tc-admin-item {
+      flex: 0 0 var(--tc-admin-tile);
       flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: var(--tc-space-6);
+      gap: var(--tc-xs);
       width: var(--tc-admin-tile);
-      aspect-ratio: 1;
-      padding: var(--tc-sm);
-      font-size: var(--tc-text-caption);
-      line-height: 1.25;
-      outline-offset: -0.125rem;
+      height: var(--tc-admin-tile);
+      min-height: 0;
+      padding: var(--tc-xs);
+      text-align: center;
+      font-size: var(--tc-text-xs);
+      line-height: 1.2;
+      outline-offset: calc(-1 * var(--tc-space-2));
     }
 
     .tc-admin-sidebar nav .tc-admin-item {

@@ -48,6 +48,13 @@ function check(field) {
 function bindPasswordMeter(form, newPwd, confirmPwd, signal) {
   const meter = form.querySelector('[data-password-meter]');
   if (!meter || !newPwd || !confirmPwd) return;
+  if (meter.id) {
+    const prev = newPwd.getAttribute('aria-describedby') || '';
+    if (!prev.split(/\s+/).includes(meter.id)) {
+      newPwd.setAttribute('aria-describedby', (prev + ' ' + meter.id).trim());
+    }
+  }
+  const statusEl = meter.querySelector('[data-password-status]');
   function sync() {
     const val = newPwd.value;
     const rules = {
@@ -55,8 +62,13 @@ function bindPasswordMeter(form, newPwd, confirmPwd, signal) {
       mix: /[A-Za-z]/.test(val) && /[0-9\W_]/.test(val),
       match: Boolean(val) && val === confirmPwd.value,
     };
+    let met = 0;
     for (const [key, ok] of Object.entries(rules)) {
       meter.querySelector(`[data-rule="${key}"]`)?.toggleAttribute('data-ok', ok);
+      if (ok) met++;
+    }
+    if (statusEl) {
+      statusEl.textContent = val ? `${met} dari 3 syarat kata sandi terpenuhi.` : '';
     }
   }
   newPwd.addEventListener('input', sync, { signal });
@@ -69,9 +81,13 @@ function initBuyerSecurityHub(root, signal) {
   const hub = root.querySelector('[data-security-hub]');
   if (!hub) return;
   const email = owner();
-  if (new URLSearchParams(location.search).get('password') === '1') {
+  if (
+    new URLSearchParams(location.search).get('password') === '1' &&
+    !root.querySelector('[data-pwd-saved]')
+  ) {
     const saved = document.createElement('p');
-    saved.className = 'tc-saved';
+    saved.className = 'tc-saved-banner';
+    saved.dataset.pwdSaved = '';
     saved.setAttribute('role', 'status');
     saved.textContent = 'Kata sandi berhasil diperbarui.';
     hub.before(saved);
@@ -98,7 +114,11 @@ function initLazyBuyerDeletion(root, signal) {
   });
 }
 
+const mounted = new WeakSet();
+
 export default function initAccountFields(root = document) {
+  if (mounted.has(root)) return () => {};
+  mounted.add(root);
   const controller = new AbortController();
   const { signal } = controller;
   if (root.querySelector('[data-member], [data-agent-profile], [data-work-settings]'))
@@ -141,12 +161,13 @@ export default function initAccountFields(root = document) {
               stepUp.className = 'tc-field-stack';
               stepUp.dataset.password2fa = '';
               stepUp.innerHTML =
-                '<label for="pwd-totp-code">Verifikasi 2FA sebelum ganti kata sandi</label><div class="tc-account-input"><input id="pwd-totp-code" autocomplete="one-time-code" maxlength="12" placeholder="246810 atau XXXX-XXXX"></div><small>Mencegah pengambilalihan akun pada perangkat yang ditinggal terbuka. Gunakan 246810 / 123456.</small><span class="tc-field-error" role="alert"></span>';
+                '<label for="pwd-totp-code">Verifikasi 2FA sebelum ganti kata sandi</label><div class="tc-account-input"><input id="pwd-totp-code" autocomplete="one-time-code" maxlength="12" placeholder="246810 atau XXXX-XXXX" aria-describedby="pwd-totp-hint pwd-totp-error"></div><small id="pwd-totp-hint">Mencegah pengambilalihan akun pada perangkat yang ditinggal terbuka. Gunakan 246810 / 123456.</small><span class="tc-field-error" id="pwd-totp-error" role="alert"></span>';
               form.querySelector('.tc-account-actions')?.before(stepUp);
               stepUp.querySelector('input')?.focus();
               return;
             }
-            const raw = stepUp.querySelector('input')?.value || '';
+            const stepInput = stepUp.querySelector('input');
+            const raw = stepInput?.value || '';
             const ok = verifySecondFactor(raw, email, {
               allowRecovery: true,
               consumeRecovery: true,
@@ -154,9 +175,11 @@ export default function initAccountFields(root = document) {
             if (!ok) {
               stepUp.querySelector('[role="alert"]').textContent =
                 'Kode 2FA tidak sesuai. Gunakan 246810, 123456, atau kode pemulihan darurat.';
-              stepUp.querySelector('input')?.focus();
+              stepInput?.setAttribute('aria-invalid', 'true');
+              stepInput?.focus();
               return;
             }
+            stepInput?.removeAttribute('aria-invalid');
           }
           recordPasswordChange(email, {
             revokeSessions: revokeCheck ? revokeCheck.checked : true,
@@ -205,5 +228,8 @@ export default function initAccountFields(root = document) {
     );
     signal.addEventListener('abort', () => clearInterval(timer), { once: true });
   }
-  return () => controller.abort();
+  return () => {
+    controller.abort();
+    mounted.delete(root);
+  };
 }

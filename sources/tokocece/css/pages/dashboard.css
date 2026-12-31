@@ -19,7 +19,7 @@
     max-height: calc(100dvh - var(--tc-member-top) - var(--tc-md));
     overflow-y: auto;
     color: var(--tc-action);
-    border-right: 0.0625rem solid var(--tc-line);
+    border-right: var(--tc-hairline) solid var(--tc-line);
     padding-right: var(--tc-md);
   }
   .tc-member-sidebar nav a[hidden],
@@ -39,6 +39,13 @@
   .tc-member-identity {
     padding: var(--tc-sm) var(--tc-xs) var(--tc-md);
   }
+  .tc-member-identity > div {
+    min-width: 0;
+  }
+  .tc-member-identity > a {
+    flex: none;
+    white-space: nowrap;
+  }
   .tc-member-identity small,
   .tc-member-activity small {
     display: block;
@@ -57,7 +64,7 @@
   .tc-member-sidebar nav > div {
     display: grid;
     padding-block: var(--tc-sm);
-    border-block-start: 0.0625rem solid var(--tc-line);
+    border-block-start: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-member-sidebar nav a,
   .tc-member-services a {
@@ -66,7 +73,7 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius);
     font-weight: 600;
-    outline-offset: -0.125rem;
+    outline-offset: calc(-1 * var(--tc-space-2));
   }
   .tc-member-sidebar nav a:is(:hover, :focus-visible),
   .tc-member-services a:hover {
@@ -80,7 +87,7 @@
   .tc-member-sidebar nav > a {
     margin-top: var(--tc-xs);
     padding-top: var(--tc-space-12);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius);
   }
   .tc-account-logout,
@@ -90,12 +97,12 @@
     padding: var(--tc-sm) var(--tc-space-12);
     justify-content: flex-start;
     border-radius: var(--tc-radius);
-    border: 0.0625rem solid color-mix(in srgb, var(--tc-danger-border) 28%, var(--tc-line));
+    border: var(--tc-hairline) solid color-mix(in srgb, var(--tc-danger-border) 28%, var(--tc-line));
     background: color-mix(in srgb, var(--tc-danger-bg) 42%, var(--tc-surface));
     color: var(--tc-danger);
     font: 600 var(--tc-small)/1.3 var(--tc-font);
     text-decoration: none;
-    outline-offset: -0.125rem;
+    outline-offset: calc(-1 * var(--tc-space-2));
     transition:
       background-color var(--tc-fast) var(--tc-ease-in-out),
       color var(--tc-fast) var(--tc-ease-in-out);
@@ -139,7 +146,7 @@
     color: var(--tc-action);
   }
   .tc-member-activity details {
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-member-activity summary {
     padding: var(--tc-space-12) var(--tc-xs);
@@ -175,7 +182,7 @@
     grid-auto-columns: minmax(11rem, 1fr);
   }
   .tc-member-services a {
-    border-inline-start: 0.0625rem solid var(--tc-line);
+    border-inline-start: var(--tc-hairline) solid var(--tc-line);
     border-radius: 0;
   }
   .tc-member-services > :first-child {
@@ -222,12 +229,12 @@
   .tc-account-drawer-foot {
     padding: var(--tc-sm) var(--tc-inset) max(var(--tc-sm), env(safe-area-inset-bottom));
     background: var(--tc-surface);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     box-shadow: var(--tc-shadow-dock);
   }
   .tc-account-drawer-foot .tc-icon {
-    width: 1.35rem;
-    height: 1.35rem;
+    width: var(--tc-icon-size);
+    height: var(--tc-icon-size);
   }
   @media (max-width: 58.75rem) {
     body:has([data-account-toggle][data-ready]) .tc-member-menu-button {
@@ -258,7 +265,7 @@
       max-height: none;
       overflow: visible;
       border-right: 0;
-      border-bottom: 0.0625rem solid var(--tc-line);
+      border-bottom: var(--tc-hairline) solid var(--tc-line);
       padding: 0 0 var(--tc-sm);
     }
   }

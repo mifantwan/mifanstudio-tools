@@ -267,15 +267,26 @@ export function renderSellerLinkCard(
   const rotate = document.createElement('button');
   rotate.type = 'button';
   rotate.className = 'tc-button tc-button--ghost';
+  rotate.dataset.sellerRotate = '';
   rotate.textContent = 'Ganti tautan';
+  let confirmRotate = false;
   rotate.addEventListener(
     'click',
     () => {
+      if (!confirmRotate) {
+        confirmRotate = true;
+        rotate.textContent = 'Konfirmasi ganti tautan?';
+        status.textContent =
+          'Tautan lama yang sudah dikirim ke penjual tidak akan berlaku lagi. Klik sekali lagi untuk mengganti.';
+        return;
+      }
       if (!revokePass(visit.orderId)) return;
       renderSellerLinkCard(host, visit, { pagesPrefix, signal, operator, invite });
-      host.querySelector('output').textContent = 'Tautan lama dibatalkan. Gunakan tautan baru.';
+      const nextOutput = host.querySelector('output');
+      if (nextOutput) nextOutput.textContent = 'Tautan lama dibatalkan. Gunakan tautan baru.';
+      host.querySelector('[data-seller-rotate]')?.focus({ preventScroll: true });
     },
-    { signal },
+    signal ? { signal } : undefined,
   );
   actions.append(rotate);
   subtitle.textContent =

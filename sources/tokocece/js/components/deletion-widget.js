@@ -2,6 +2,7 @@ import { escapeHtml } from '../../ssr/format.mjs';
 import {
   activeOrdersForDeletion,
   activePersonalOrders,
+  activeWorkRolesForAccount,
   cancelDeletionRequest,
   completeBuyerDeletion,
   deletedAccounts,
@@ -43,6 +44,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
   if (!host) return;
   const email = owner();
   const roleLabel = workRoles[role] || 'Agen';
+  const workTaskLabel = role === 'mitra' ? 'pesanan layanan toko' : 'tugas COD';
   let step = 'idle'; // 'idle' | 'choose' | 'verify'
   let chosenScope = 'agen_only'; // 'agen_only' | 'with_buyer'
   let chosenReason = REASONS[0];
@@ -59,7 +61,14 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
   }
 
   function render() {
-    const blocking = activeOrdersForDeletion(role, email, { inAdmin: true });
+    const workBlocking = activeOrdersForDeletion(role, email, {
+      inAdmin: true,
+      includeBuyer: false,
+    });
+    const personalBlocking = activePersonalOrders(email, { inAdmin: true, role });
+    if (personalBlocking.length > 0 && chosenScope === 'with_buyer') {
+      chosenScope = 'agen_only';
+    }
     const latest = latestDeletionRequest(email, role);
     const has2fa = twoStep(email);
     const phoneTarget = workPhone() || contact().mobile || '0812 0000 0013';
@@ -87,7 +96,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
       badgeClass = 'tc-badge--danger';
       badgeText = 'Disetujui administrator';
       const deletedBoth = Boolean(latest.includeBuyer || latest.scope === 'with_buyer');
-      content = `<p role="status">${
+      content = `<p role="status" tabindex="-1">${
         deletedBoth
           ? `Administrator telah menyetujui penghapusan akun ${escapeHtml(roleLabel)} beserta akun pembeli pada ${escapeHtml(latest.decidedAt || 'sesi ini')}.`
           : `Administrator telah menyetujui penutupan peran ${escapeHtml(roleLabel)} pada ${escapeHtml(latest.decidedAt || 'sesi ini')}. Akun pembeli Anda tetap tersimpan.`
@@ -99,27 +108,33 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
             : '<a class="tc-button tc-button--primary" href="../accounts/user/index.html" data-switch-buyer>Buka akun pembeli →</a>'
         }
       </div>`;
-    } else if (blocking.length > 0) {
+    } else if (workBlocking.length > 0) {
       badgeClass = 'tc-badge--warning';
-      badgeText = `${blocking.length} pesanan aktif`;
-      content = `<p data-delete-blocked>Penghapusan akun ${escapeHtml(roleLabel)} maupun akun pembeli belum dapat diajukan. Selesaikan seluruh pesanan kerja dan pesanan belanja pribadi yang masih aktif terlebih dahulu:</p>
-      ${renderOrderList(blocking)}
-      <small>Setelah tidak ada pesanan aktif, pilihan hapus peran ${escapeHtml(roleLabel)} atau hapus beserta akun pembeli akan terbuka.</small>`;
+      badgeText = `${workBlocking.length} pesanan kerja aktif`;
+      content = `<p data-delete-blocked>Penghapusan peran ${escapeHtml(roleLabel)} belum dapat diajukan selama masih ada ${workTaskLabel} yang aktif. Selesaikan pesanan kerja berikut terlebih dahulu:</p>
+      ${renderOrderList(workBlocking)}
+      <small>Setelah seluruh pesanan kerja selesai, pilihan hapus peran ${escapeHtml(roleLabel)} akan terbuka.</small>`;
     } else if (step === 'idle') {
       badgeClass = 'tc-badge--info';
-      badgeText = '0 pesanan aktif · Siap diajukan';
+      badgeText = personalBlocking.length
+        ? `Peran ${roleLabel} siap ditutup`
+        : '0 pesanan aktif · Siap diajukan';
       const rejectedBanner =
         latest?.status === 'rejected'
           ? `<p class="tc-delete-rejected" role="status">Permintaan sebelumnya ditolak administrator · ${escapeHtml(latest.note)}</p>`
           : '';
+      const personalNote = personalBlocking.length
+        ? `<p>Tidak ada ${workTaskLabel} yang aktif. Anda dapat menutup peran ${escapeHtml(roleLabel)} saja sekarang; penghapusan beserta akun pembeli baru tersedia setelah ${personalBlocking.length} pesanan belanja pribadi selesai.</p>`
+        : `<p>Tidak ada ${workTaskLabel} maupun pesanan belanja pribadi yang aktif. Anda dapat memilih menutup peran ${escapeHtml(roleLabel)} saja atau menghapus seluruh akun termasuk akun pembeli setelah verifikasi identitas dan persetujuan Administrator.</p>`;
       content = `${rejectedBanner}
-      <p>Tidak ada tugas COD maupun pesanan belanja pribadi yang aktif. Anda dapat memilih menutup peran ${escapeHtml(roleLabel)} saja atau menghapus seluruh akun termasuk akun pembeli setelah verifikasi identitas dan persetujuan Administrator.</p>
+      ${personalNote}
       <div class="tc-account-actions">
         <button type="button" class="tc-button tc-button--outline" data-open-delete-form>Hapus akun</button>
       </div>`;
     } else if (step === 'choose') {
       badgeClass = 'tc-badge--info';
       badgeText = 'Langkah 1 dari 2 · Pilih cakupan';
+      const buyerBlocked = personalBlocking.length > 0;
       content = `<form class="tc-account-form tc-delete-request-form" data-delete-step1-form>
         <fieldset class="tc-delete-scopes">
           <legend>Pilih opsi penghapusan akun</legend>
@@ -131,13 +146,18 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
             </span>
           </label>
           <label>
-            <input type="radio" name="delete-scope" value="with_buyer"${chosenScope === 'with_buyer' ? ' checked' : ''}>
+            <input type="radio" name="delete-scope" value="with_buyer"${chosenScope === 'with_buyer' ? ' checked' : ''}${buyerBlocked ? ' disabled' : ''}>
             <span>
               <strong>Hapus akun ${escapeHtml(roleLabel)} &amp; akun pembeli</strong>
-              <small>Tutup peran ${escapeHtml(roleLabel)} sekaligus hapus seluruh akun pembeli, profil pribadi, dan alamat tersimpan.</small>
+              <small>${
+                buyerBlocked
+                  ? `Tidak tersedia sementara karena masih ada ${personalBlocking.length} pesanan belanja pribadi aktif.`
+                  : `Tutup peran ${escapeHtml(roleLabel)} sekaligus hapus seluruh akun pembeli, profil pribadi, dan alamat tersimpan.`
+              }</small>
             </span>
           </label>
         </fieldset>
+        ${buyerBlocked ? renderOrderList(personalBlocking) : ''}
         <div class="tc-field-stack">
           <label for="delete-reason">Alasan penghapusan</label>
           <select class="tc-select" id="delete-reason" required>
@@ -154,7 +174,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
           <input type="checkbox" id="delete-acknowledge" required>
           <span>Saya memahami dampak opsi penghapusan di atas dan siap melakukan verifikasi identitas sebelum mengirim permintaan ke Administrator.</span>
         </label>
-        <p class="tc-field-error" role="alert" ${errorMsg ? '' : 'hidden'}>${escapeHtml(errorMsg)}</p>
+        <p class="tc-field-error" id="delete-step1-error" role="alert" ${errorMsg ? '' : 'hidden'}>${escapeHtml(errorMsg)}</p>
         <div class="tc-account-actions">
           <button type="button" class="tc-button tc-button--outline" data-close-delete-form>Batal</button>
           <button type="submit" class="tc-button tc-button--primary">${assetIcon('shield')}<span>Lanjut ke verifikasi</span></button>
@@ -217,11 +237,11 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
               : `Kode verifikasi ${activeChannel === 'whatsapp' ? 'WhatsApp' : 'Email'}`
           }</label>
           <div class="tc-account-input">
-            <input id="delete-verify-code" autocomplete="one-time-code" maxlength="12" placeholder="${activeChannel === 'totp' ? '246810 atau XXXX-XXXX' : '123456'}" required>
+            <input id="delete-verify-code" autocomplete="one-time-code" maxlength="12" placeholder="${activeChannel === 'totp' ? '246810 atau XXXX-XXXX' : '123456'}" aria-invalid="${Boolean(errorMsg)}" aria-describedby="delete-verify-hint${errorMsg ? ' delete-verify-error' : ''}" required>
           </div>
-          <small>Simulasi privat · Gunakan ${activeChannel === 'totp' ? '246810, 123456, atau kode darurat' : 'kode contoh 123456'}.</small>
+          <small id="delete-verify-hint">Simulasi privat · Gunakan ${activeChannel === 'totp' ? '246810, 123456, atau kode darurat' : 'kode contoh 123456'}.</small>
         </div>
-        <p class="tc-field-error" role="alert" ${errorMsg ? '' : 'hidden'}>${escapeHtml(errorMsg)}</p>
+        <p class="tc-field-error" id="delete-verify-error" role="alert" ${errorMsg ? '' : 'hidden'}>${escapeHtml(errorMsg)}</p>
         <div class="tc-antitheft-banner" role="note">
           <strong>Peringatan anti-penipuan</strong>
           <span>Jangan lanjutkan jika seseorang meminta Anda menutup akun atau memberikan kode verifikasi ini.</span>
@@ -241,7 +261,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
         </div>
         <span class="tc-badge ${badgeClass}" data-delete-badge>${escapeHtml(badgeText)}</span>
       </div>
-      ${statusMsg ? `<p class="tc-saved" role="status">${escapeHtml(statusMsg)}</p>` : ''}
+      ${statusMsg ? `<p class="tc-saved-banner" role="status" tabindex="-1">${escapeHtml(statusMsg)}</p>` : ''}
       ${content}
     </div>`;
 
@@ -260,6 +280,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
       step = 'idle';
       errorMsg = '';
       render();
+      host.querySelector('[data-open-delete-form]')?.focus();
     });
 
     on('[data-delete-step1-form]', 'submit', event => {
@@ -268,6 +289,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
       if (!ack) {
         errorMsg = 'Centang pernyataan persetujuan sebelum lanjut ke verifikasi.';
         render();
+        host.querySelector('#delete-acknowledge')?.focus();
         return;
       }
       chosenScope =
@@ -288,6 +310,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
       step = 'choose';
       errorMsg = '';
       render();
+      host.querySelector('input[name="delete-scope"]:checked')?.focus();
     });
 
     for (const radio of host.querySelectorAll('input[name="delete-verify-method"]')) {
@@ -298,6 +321,11 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
           linkSent = false;
           errorMsg = '';
           render();
+          host
+            .querySelector(
+              `input[name="delete-verify-method"][value="${CSS.escape(verifyChannel)}"]`,
+            )
+            ?.focus();
         },
         signal ? { signal } : undefined,
       );
@@ -307,6 +335,9 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
       linkSent = true;
       errorMsg = '';
       render();
+      (
+        host.querySelector('[data-click-delete-link]') || host.querySelector('#delete-verify-code')
+      )?.focus();
     });
 
     on('[data-click-delete-link]', 'click', () => {
@@ -324,6 +355,7 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
         step = 'idle';
         statusMsg = 'Permintaan penghapusan akun dibatalkan.';
         render();
+        host.querySelector('[data-open-delete-form]')?.focus();
         onChange?.();
       }
     });
@@ -370,12 +402,14 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
       if (result.error) {
         errorMsg = result.error;
         render();
+        host.querySelector('#delete-verify-code')?.focus();
         return;
       }
       step = 'idle';
       errorMsg = '';
       statusMsg = 'Identitas terverifikasi. Permintaan penghapusan akun terkirim ke Administrator.';
       render();
+      host.querySelector('.tc-saved-banner, [data-cancel-delete-request]')?.focus();
       onChange?.();
     });
   }
@@ -386,9 +420,14 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
 
 export function mountBuyerDeletionGuard(root, { signal } = {}) {
   const path = location.pathname;
-  const isDeleteOverview = path.endsWith('/user/delete-account.html');
-  const isConfirmDelete = path.endsWith('/user/confirm-delete.html');
-  const isReviewPage = path.endsWith('/accounts/request-review.html');
+  const isDeleteOverview =
+    path.endsWith('/user/delete-account.html') ||
+    path.endsWith('/account-user-delete-account.html');
+  const isConfirmDelete =
+    path.endsWith('/user/confirm-delete.html') ||
+    path.endsWith('/account-user-confirm-delete.html');
+  const isReviewPage =
+    path.endsWith('/accounts/request-review.html') || path.endsWith('/account-request-review.html');
 
   if (isReviewPage) {
     const params = new URLSearchParams(location.search);
@@ -407,9 +446,12 @@ export function mountBuyerDeletionGuard(root, { signal } = {}) {
 
   if (!isDeleteOverview && !isConfirmDelete) return;
   const email = owner();
-  const blocking = activePersonalOrders(email, { inAdmin: false, role: 'user' });
+  const inAdmin = path.includes('/administrator/');
+  const activeWorkRoles = activeWorkRolesForAccount(email);
+  const blocking = activePersonalOrders(email, { inAdmin, role: 'user' });
 
   if (isDeleteOverview) {
+    if (root.querySelector('[data-buyer-delete-check]')) return;
     const intro = root.querySelector('.tc-account-intro p');
     if (intro) intro.textContent = `Tinjau syarat dan dampak penghapusan untuk ${email}.`;
     const effects = root.querySelector('.tc-account-effects');
@@ -417,7 +459,29 @@ export function mountBuyerDeletionGuard(root, { signal } = {}) {
     const box = document.createElement('section');
     box.className = 'tc-delete-panel';
     box.dataset.buyerDeleteCheck = '';
-    if (blocking.length > 0) {
+    if (activeWorkRoles.length > 0) {
+      const primaryRole = activeWorkRoles.includes('mitra') ? 'mitra' : activeWorkRoles[0];
+      const workHref = inAdmin
+        ? ['agen', 'mitra'].includes(primaryRole)
+          ? `./${primaryRole}-security.html#penutupan-akun`
+          : './account-user-security.html'
+        : ['agen', 'mitra'].includes(primaryRole)
+          ? `../../administrator/${primaryRole}-security.html#penutupan-akun`
+          : '../roles.html';
+      const labels = activeWorkRoles.map(r => workRoles[r] || r).join(', ');
+      box.innerHTML = `<div class="tc-account-between">
+          <strong>Akun memiliki peran kerja aktif (${escapeHtml(labels)})</strong>
+          <span class="tc-badge tc-badge--warning" data-delete-badge>Perlu persetujuan Admin</span>
+        </div>
+        <p data-delete-blocked>Penghapusan akun yang memegang peran ${escapeHtml(labels)} tidak dapat dilakukan secara mandiri. Ajukan penutupan peran kerja (atau penghapusan beserta akun pembeli) melalui halaman Keamanan peran:</p>
+        <div class="tc-account-actions">
+          <a class="tc-button tc-button--primary" href="${workHref}">Buka penutupan peran ${escapeHtml(workRoles[primaryRole] || primaryRole)} →</a>
+        </div>`;
+      if (proceedLink) {
+        proceedLink.hidden = true;
+        proceedLink.setAttribute('aria-disabled', 'true');
+      }
+    } else if (blocking.length > 0) {
       box.innerHTML = `<div class="tc-account-between">
           <strong>Penghapusan akun belum dapat dilakukan</strong>
           <span class="tc-badge tc-badge--warning" data-delete-badge>${blocking.length} pesanan aktif</span>
@@ -444,8 +508,8 @@ export function mountBuyerDeletionGuard(root, { signal } = {}) {
   }
 
   if (isConfirmDelete) {
-    if (blocking.length > 0) {
-      location.replace('delete-account.html');
+    if (activeWorkRoles.length > 0 || blocking.length > 0) {
+      location.replace(inAdmin ? 'account-user-delete-account.html' : 'delete-account.html');
       return;
     }
     const intro = root.querySelector('.tc-account-intro p');
@@ -464,6 +528,7 @@ export function mountBuyerDeletionGuard(root, { signal } = {}) {
     if (!alertNode) {
       alertNode = document.createElement('p');
       alertNode.className = 'tc-field-error';
+      alertNode.id = 'buyer-delete-error';
       alertNode.dataset.deleteError = '';
       alertNode.setAttribute('role', 'alert');
       alertNode.hidden = true;
@@ -484,23 +549,33 @@ export function mountBuyerDeletionGuard(root, { signal } = {}) {
           alertNode.hidden = false;
           alertNode.textContent = has2fa
             ? 'Kode 2FA tidak sesuai. Gunakan 246810 atau 123456.'
-            : 'Kode verifikasi tidak sesuai. Gunakan kode contoh 123456.';
+            : 'Kode verifikasi tidak sesuai. Gunakan kode simulasi 123456.';
+          codeField?.setAttribute('aria-invalid', 'true');
+          codeField?.setAttribute('aria-describedby', 'buyer-delete-error');
           codeField?.focus();
           return;
         }
+        codeField?.removeAttribute('aria-invalid');
         if (!ackField?.checked) {
           alertNode.hidden = false;
           alertNode.textContent = 'Centang persetujuan untuk melanjutkan penghapusan akun.';
+          ackField?.setAttribute('aria-invalid', 'true');
+          ackField?.setAttribute('aria-describedby', 'buyer-delete-error');
           ackField?.focus();
           return;
         }
+        ackField?.removeAttribute('aria-invalid');
         const outcome = completeBuyerDeletion(email);
         if (outcome.error) {
           alertNode.hidden = false;
           alertNode.textContent = outcome.error;
           return;
         }
-        location.assign('../request-review.html?deleted=1');
+        location.assign(
+          inAdmin
+            ? '../accounts/request-review.html?deleted=1'
+            : '../request-review.html?deleted=1',
+        );
       },
       { capture: true, signal },
     );

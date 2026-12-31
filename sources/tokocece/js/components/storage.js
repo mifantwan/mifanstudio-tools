@@ -1,12 +1,40 @@
 /**
  * Safe browser storage adapters so UI controllers do not couple to global
  * localStorage/sessionStorage or repeat try/catch parsing logic.
+ * Falls back to isolated in-memory stores in non-DOM test runtimes (Node).
  */
+const memoryAreas = new Map();
+
+function getMemoryStore(name) {
+  let map = memoryAreas.get(name);
+  if (!map) {
+    map = new Map();
+    memoryAreas.set(name, map);
+  }
+  return {
+    getItem: key => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => {
+      map.set(key, String(value));
+    },
+    removeItem: key => {
+      map.delete(key);
+    },
+  };
+}
+
 function resolveArea(area) {
   try {
-    return typeof area === 'string' ? globalThis[area] : area;
-  } catch {
+    if (typeof area !== 'string') return area;
+    const native = globalThis[area];
+    if (native && typeof native.getItem === 'function' && typeof native.setItem === 'function') {
+      return native;
+    }
+    if (typeof document === 'undefined') return getMemoryStore(area);
     return null;
+  } catch {
+    return typeof document === 'undefined' && typeof area === 'string'
+      ? getMemoryStore(area)
+      : null;
   }
 }
 

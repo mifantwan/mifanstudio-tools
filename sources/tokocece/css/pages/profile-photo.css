@@ -20,8 +20,11 @@
     display: flex;
     align-items: center;
     gap: var(--tc-space-12);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
     padding-bottom: var(--tc-md);
+  }
+  .tc-profile-photo > div {
+    min-width: 0;
   }
   .tc-profile-photo .tc-avatar {
     width: 3.5rem;
@@ -105,7 +108,7 @@
   }
   .tc-photo-actions {
     padding-top: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-photo-actions button {
     flex: 1 1 auto;

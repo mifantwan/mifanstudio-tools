@@ -28,7 +28,7 @@
     background: var(--tc-surface);
     padding: var(--tc-md) var(--tc-lg);
     border-radius: var(--tc-radius-xl);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     box-shadow: var(--tc-shadow-xs);
     color: var(--tc-muted);
     font-weight: 600;
@@ -59,13 +59,13 @@
     background: var(--tc-surface);
     padding: var(--tc-lg);
     border-radius: var(--tc-radius-xl);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     box-shadow: var(--tc-shadow-subtle);
   }
 
   .tc-ledger .tc-work-list {
     border: 0;
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     border-radius: 0;
     box-shadow: none;
     background: transparent;
@@ -116,10 +116,10 @@
   }
 
   .tc-payment-row {
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    scroll-margin-block: var(--tc-xl) 12rem;
+    scroll-margin-block: var(--tc-xl) var(--tc-switch-stack-clearance);
   }
 
   .tc-payment-row:last-child {

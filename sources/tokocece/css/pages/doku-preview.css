@@ -6,7 +6,7 @@
     padding: var(--tc-md);
     border-radius: var(--tc-radius-xl);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     color: var(--tc-ink);
     text-align: left;
     font-size: var(--tc-small);
@@ -34,6 +34,7 @@
     font-weight: 600;
   }
   .tc-doku-number button {
+    border: 0;
     min-height: 2.25rem;
     cursor: pointer;
   }
@@ -77,7 +78,7 @@
   .tc-proof {
     padding: var(--tc-md);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     text-align: left;
     font-size: var(--tc-small);
@@ -109,6 +110,10 @@
   .tc-proof label:focus-within {
     background: var(--tc-info-bg);
   }
+  .tc-proof label.tc-button:has(:focus-visible) {
+    outline: var(--tc-space-2) solid var(--tc-action);
+    outline-offset: var(--tc-space-2);
+  }
   .tc-proof [role="alert"] {
     color: var(--tc-danger);
   }
@@ -132,7 +137,7 @@
   .tc-proof input[type="text"] {
     width: 100%;
     padding: var(--tc-space-10);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-soft);
     color: inherit;
     border-radius: var(--tc-radius);

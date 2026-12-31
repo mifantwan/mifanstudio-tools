@@ -14,7 +14,7 @@
     min-width: 0;
     min-height: var(--tc-field-height);
     padding: var(--tc-space-10) var(--tc-space-14);
-    border: 0.0625rem solid var(--tc-field-edge);
+    border: var(--tc-hairline) solid var(--tc-field-edge);
     border-radius: var(--tc-field-radius);
     background-color: var(--tc-field-fill);
     color: var(--tc-ink);
@@ -33,7 +33,7 @@
     border-color: var(--tc-action);
   }
   :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
-    outline: 0.125rem solid transparent;
+    outline: var(--tc-space-2) solid transparent;
     border-color: var(--tc-info);
     box-shadow: var(--tc-field-ring);
     background-color: var(--tc-surface);
@@ -56,8 +56,8 @@
   }
   :is(input[type="checkbox"], input[type="radio"]) {
     flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: var(--tc-space-20);
+    height: var(--tc-space-20);
     margin: 0;
     accent-color: var(--tc-info);
     cursor: pointer;

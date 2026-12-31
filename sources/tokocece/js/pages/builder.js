@@ -1,5 +1,13 @@
 import { amount, formatRupiah } from '../components/amount.js';
 import { feedback } from '../components/feedback.js';
+import { createJsonStorage } from '../components/storage.js';
+
+const buildDraftStore = createJsonStorage(
+  'tokocece.pcBuilder.v1',
+  () => null,
+  'sessionStorage',
+  v => v === null || (typeof v === 'object' && Array.isArray(v.parts)),
+);
 
 export default function bindBuilder(form, signal) {
   const find = selector => form.querySelector(selector);
@@ -7,6 +15,8 @@ export default function bindBuilder(form, signal) {
   const rows = all('[data-row]');
   const presets = all('[data-build]');
   const categories = find('[data-tabs]');
+  categories.setAttribute('role', 'group');
+  categories.setAttribute('aria-label', 'Kategori komponen');
   const picker = find('[data-picker]');
   const overview = find('[data-overview]');
   const search = find('[type=search]');
@@ -33,6 +43,59 @@ export default function bindBuilder(form, signal) {
   let active;
   let previous;
   let offset;
+  let undoSnapshot = null;
+
+  const undoBanner = document.createElement('p');
+  undoBanner.className = 'tc-saved-banner';
+  undoBanner.setAttribute('role', 'status');
+  undoBanner.hidden = true;
+  overview.prepend(undoBanner);
+  signal?.addEventListener('abort', () => undoBanner.remove(), { once: true });
+
+  function serializeState() {
+    return {
+      parts: parts.map(p => (selected.has(p) ? p.options.indexOf(selected.get(p)) : -1)),
+      extras: all('.tc-pc-extra input').map(el => el.checked),
+    };
+  }
+
+  function applySnapshot(snap) {
+    if (!snap) return;
+    selected.clear();
+    snap.parts.forEach((idx, i) => {
+      if (idx >= 0 && parts[i]?.options[idx]) selected.set(parts[i], parts[i].options[idx]);
+    });
+    const extraInputs = all('.tc-pc-extra input');
+    if (Array.isArray(snap.extras) && snap.extras.length === extraInputs.length) {
+      extraInputs.forEach((el, i) => {
+        el.checked = Boolean(snap.extras[i]);
+      });
+    }
+  }
+
+  function showUndo(message) {
+    undoBanner.replaceChildren();
+    const text = document.createElement('span');
+    text.textContent = message + ' ';
+    const undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.className = 'tc-button tc-button--outline';
+    undoBtn.textContent = 'Urungkan';
+    undoBtn.addEventListener(
+      'click',
+      () => {
+        applySnapshot(undoSnapshot);
+        undoSnapshot = null;
+        undoBanner.hidden = true;
+        update();
+      },
+      signal ? { signal } : undefined,
+    );
+    undoBanner.append(text, undoBtn);
+    undoBanner.hidden = false;
+  }
+
+  applySnapshot(buildDraftStore.read());
 
   function estimate() {
     const missing = parts.filter(p => p.row.hasAttribute('data-core') && !selected.has(p));
@@ -106,6 +169,7 @@ export default function bindBuilder(form, signal) {
     next.textContent = 'Pilih ' + (missing[0]?.row.dataset.name || '');
     find('[type=submit]').hidden = !!missing.length;
     find('[type=submit]').disabled = !!missing.length || !!active;
+    buildDraftStore.write(products.length ? serializeState() : null);
   }
 
   function filter() {
@@ -213,6 +277,10 @@ export default function bindBuilder(form, signal) {
         return back();
       }
       if (data.build) {
+        if (selected.size > 0) {
+          undoSnapshot = serializeState();
+          showUndo('Contoh rakitan dimuat.');
+        }
         selected.clear();
         data.build.split(',').forEach((value, i) => {
           if (value) selected.set(parts[i], parts[i].options[Number(value)]);
@@ -222,9 +290,11 @@ export default function bindBuilder(form, signal) {
         selected.delete(p);
         p.row.querySelector('button').focus();
       } else if ('clear' in data) {
+        undoSnapshot = serializeState();
         selected.clear();
         form.reset();
         for (const track of all('.tc-pc-option-track')) track.scrollLeft = 0;
+        showUndo('Pilihan rakitan dikosongkan.');
         presets[0].focus({ preventScroll: true });
       } else {
         return;

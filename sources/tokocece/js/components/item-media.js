@@ -1,3 +1,5 @@
+import { resolveAssetsPrefix } from './asset-icon.js';
+
 // Catalog products keep a blank image slot. Services use the same artwork in every view.
 const services = { inspeksi: 'shield', 'titip-cari': 'search', 'rakit-pc': 'desktop' };
 
@@ -8,10 +10,10 @@ export function itemMedia(line) {
   el.setAttribute('aria-hidden', 'true');
   if (key) {
     el.alt = '';
-    el.src = new URL(
-      key + '.svg',
-      document.querySelector('.tc-header .account img, .tc-admin-item img').src,
-    ).href;
+    const refIcon = document.querySelector('.tc-header .account img, .tc-admin-item img')?.src;
+    el.src = refIcon
+      ? new URL(key + '.svg', refIcon).href
+      : resolveAssetsPrefix(document) + 'images/icons/' + key + '.svg';
   }
   return el;
 }

@@ -1,12 +1,24 @@
-import { owner } from './role-applications.js';
-import { contact } from './shared-profile.js';
-import { createTextStorage } from './storage.js';
+import { demoLogin, owner, profiles } from './role-applications.js';
+import { createJsonStorage, createTextStorage } from './storage.js';
 
 const photo = () => createTextStorage('tc-account-photo.' + owner(), '', 'sessionStorage');
 export const profilePhoto = { read: () => photo().read(), write: value => photo().write(value) };
-export function showAvatar(host, src) {
+
+function storedDisplayName() {
+  const email = owner();
+  const fromProfile = createJsonStorage('tc.profile.v1.' + email, () => ({})).read().contact?.[
+    'full-name'
+  ];
+  return (
+    fromProfile ||
+    profiles.read()[email] ||
+    (email === 'ayu@example.com' || demoLogin.read() ? 'Ayu Pratiwi' : email)
+  );
+}
+
+export function showAvatar(host, src, name = storedDisplayName()) {
   if (!src) {
-    host.textContent = (contact()['full-name'] || owner())
+    host.textContent = name
       .split(/\s+/)
       .slice(0, 2)
       .map(s => s[0])

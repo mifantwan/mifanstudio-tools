@@ -19,9 +19,20 @@
      */
     /* Fluid width with no desktop cap. */
     --tc-width: 100%;
+    --tc-hairline: 0.0625rem;
     --tc-gutter: clamp(var(--tc-md), 2vw, var(--tc-xl));
     --tc-control: 2.75rem;
-    --tc-drawer-width: min(100%, 30rem);
+    --tc-icon-size: calc(var(--tc-control) / 2);
+    --tc-switch-size: max(var(--tc-space-48), var(--tc-control));
+    --tc-switch-half: calc(var(--tc-switch-size) / 2);
+    --tc-switch-gap: var(--tc-md);
+    --tc-switch-edge: calc(
+      var(--tc-switch-size) + 2 * var(--tc-switch-gap) + env(safe-area-inset-right)
+    );
+    --tc-bar-height: calc(var(--tc-switch-size) + 2 * var(--tc-switch-gap));
+    --tc-switch-stack-clearance: calc(3 * var(--tc-switch-size) + 3 * var(--tc-switch-gap));
+    --tc-panel-max: 30rem;
+    --tc-drawer-width: min(100%, var(--tc-panel-max));
     --tc-header-height: 3.625rem;
     --tc-crumbs-height: 2.75rem;
     --tc-sticky-top: var(--tc-header-height);

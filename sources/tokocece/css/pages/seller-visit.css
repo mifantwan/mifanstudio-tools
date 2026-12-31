@@ -9,7 +9,7 @@
     margin-block: var(--tc-md);
     padding: var(--tc-lg);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     box-shadow: var(--tc-shadow-subtle);
     color: var(--tc-ink);
@@ -37,7 +37,7 @@
     padding: var(--tc-space-2) var(--tc-space-10);
     border-radius: var(--tc-radius-pill);
     background: var(--tc-whatsapp-bg);
-    border: 0.0625rem solid var(--tc-whatsapp-border);
+    border: var(--tc-hairline) solid var(--tc-whatsapp-border);
     color: var(--tc-whatsapp-accent);
     font-size: var(--tc-text-xs);
     font-weight: 700;
@@ -69,7 +69,7 @@
     gap: var(--tc-xs);
     padding: var(--tc-space-14) var(--tc-md);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-lg);
     min-width: 0;
   }
@@ -91,7 +91,7 @@
     padding: var(--tc-space-2) var(--tc-space-6);
     border-radius: var(--tc-radius-xs);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     color: var(--tc-action);
   }
 
@@ -117,7 +117,7 @@
     flex-wrap: wrap;
     padding: var(--tc-space-10) var(--tc-space-14);
     border-radius: var(--tc-radius-lg);
-    border: 0.0625rem dashed var(--tc-line);
+    border: var(--tc-hairline) dashed var(--tc-line);
     background: color-mix(in srgb, var(--tc-soft) 55%, var(--tc-surface));
   }
 
@@ -143,7 +143,7 @@
     background: var(--tc-surface);
     padding: var(--tc-space-2) var(--tc-sm);
     border-radius: var(--tc-radius-xs);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     overflow-wrap: anywhere;
   }
 
@@ -168,31 +168,6 @@
     align-items: center;
     flex-wrap: wrap;
     gap: var(--tc-sm);
-  }
-
-  /* Official WhatsApp brand button system (#25D366 fill + #111B21 dark brand ink & icon) */
-  .tc-button--whatsapp {
-    background: var(--tc-whatsapp);
-    color: var(--tc-whatsapp-ink);
-    border: 0.0625rem solid color-mix(in srgb, var(--tc-whatsapp-teal) 24%, var(--tc-whatsapp));
-    border-radius: var(--tc-radius-pill);
-    padding-inline: var(--tc-space-20);
-    font-weight: 700;
-    font-size: var(--tc-small);
-    gap: var(--tc-space-10);
-    box-shadow: var(--tc-shadow-xs);
-  }
-
-  .tc-button--whatsapp:hover:not(:disabled) {
-    background: var(--tc-whatsapp-hover);
-    color: var(--tc-whatsapp-ink);
-    border-color: color-mix(in srgb, var(--tc-whatsapp-teal) 36%, var(--tc-whatsapp-hover));
-    box-shadow: var(--tc-shadow-whatsapp);
-  }
-
-  .tc-button--whatsapp:focus-visible {
-    outline: 0.125rem solid var(--tc-whatsapp-accent);
-    outline-offset: 0.125rem;
   }
 
   .tc-whatsapp-icon {
@@ -231,7 +206,7 @@
   .tc-seller-visit-hero {
     padding: var(--tc-lg);
     border-radius: var(--tc-radius-xl);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-surface);
   }
 
@@ -266,7 +241,7 @@
     padding: var(--tc-lg);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-warning-bg);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     color: var(--tc-warning);
     font-weight: 600;
   }
@@ -284,7 +259,7 @@
     gap: var(--tc-md);
     padding: var(--tc-lg);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
   }
 
@@ -311,7 +286,7 @@
     justify-content: space-between;
     gap: var(--tc-md);
     padding-block: var(--tc-space-12);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-seller-facts dt {

@@ -83,7 +83,8 @@ export function journalPage(support, entry) {
     ${
       entry
         ? introduction(entry)
-        : `<section class="tc-journal-picks" aria-label="Pilihan redaksi">
+        : `<section class="tc-journal-picks" aria-labelledby="journal-picks-title">
+      <h2 id="journal-picks-title" class="tc-sr-only">Pilihan redaksi</h2>
       ${picks.map(item => story(item, true)).join('\n')}
     </section>`
     }

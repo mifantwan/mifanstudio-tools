@@ -99,7 +99,7 @@ export function writeStorefront({ start, end, products, categories, pages }) {
       ? `${items.length} produk ${name} di katalog Toko Cece.`
       : `Produk ${name} belum tersedia di katalog. Gunakan layanan Titip Cari di Toko Cece.`;
     const body = items.length
-      ? grid(items) + assist(name)
+      ? `<h2 class="tc-sr-only">Daftar produk ${escapeHtml(name)}</h2>` + grid(items) + assist(name)
       : assist(name) +
         (related.length ? `<h2>Alternatif dari merek lain</h2>${grid(related)}` : '');
     const brandFile = 'brands/' + slug + '.html';
@@ -185,6 +185,7 @@ function shoppingLists(products, categories) {
       data(details.map(({ slug }) => ({ slug }))) +
         `
  <div class="tc-favorite-tools"><p role="status"></p>${link('collection/index.html', 'Cari produk →')}</div>
+ <h2 class="tc-sr-only">Daftar produk favorit</h2>
  <div class="tc-product-grid" data-favorites>${products.map((p, i) => `<div class="tc-saved" data-slug="${details[i].slug}" hidden>${p.html}</div>`).join('')}</div>
  <div data-empty hidden><h2>Belum ada favorit</h2><p>Tekan ikon hati pada produk untuk menyimpannya di sini.</p>${link('collection/index.html', 'Jelajahi produk →')}</div>
  <div class="tc-store-help"><p>Temukan perangkat dengan harga lebih rendah.</p>${link('promotions.html', 'Lihat promo →')}</div>`,

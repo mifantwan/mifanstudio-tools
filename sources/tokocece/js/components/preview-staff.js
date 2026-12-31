@@ -1,20 +1,32 @@
 import { acceptsOrder } from '../../administrator/order-work.mjs';
-import { orderStore } from '../pages/admin-order-state.js';
+import { operatorCode } from '../../services/dispatch.mjs';
+import { orderStore } from './order-store.js';
+import { approvedApplication, owner } from './role-applications.js';
 import { createTextStorage } from './storage.js';
 
 // The private demo has one Agen account. Dispatch changes the job, never the account.
 export const accountAgentCode = 'AG-104';
 export const previewStore = createTextStorage('tc.preview.operator.mitra', '', 'sessionStorage');
 
-export function visibleOrder(role, order) {
+export const storeCode = (email = owner()) =>
+  operatorCode('mitra', email) ||
+  (email === 'ayu@example.com' ? previewStore.read() || 'MT-201' : '');
+export const availabilityOwner = (role, email = owner()) =>
+  role === 'mitra' && !approvedApplication('mitra', email)
+    ? 'preview-' + (storeCode(email) || 'MT-201')
+    : email;
+
+export function visibleOrder(role, order, email = owner()) {
   if (!acceptsOrder(role, order)) return false;
   if (role === 'agen') {
     const assigned = order.sessionOrder
       ? order.agentCode
       : orderStore(order).read().agentCode || order.agentCode;
-    return assigned === accountAgentCode;
+    return Boolean(assigned) && assigned === operatorCode('agen', email);
   }
-  return !order.assignedRole || role === 'administrator' || previewStore.read() === order.agentCode;
+  if (role !== 'mitra') return !order.assignedRole || role === 'administrator';
+  const code = storeCode(email);
+  return Boolean(code) && (order.agentCode || 'MT-201') === code;
 }
 
 export function canReport(role, order) {

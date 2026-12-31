@@ -1,7 +1,7 @@
-import { agentSections } from '../../accounts/agent-sections.mjs';
+import { workProfileFile, workSections } from '../../accounts/agent-sections.mjs';
 import { escapeHtml } from '../../ssr/format.mjs';
 import { latestDeletionRequest } from '../components/account-deletion.js';
-import { activeRole, pendingRole } from '../components/account-view.js';
+import { activeRole, pendingRole, workRoles } from '../components/account-view.js';
 import { latestRegion } from '../components/agent-regions.js';
 import {
   addDestination,
@@ -16,14 +16,18 @@ import {
   securityLogs,
   securityMeta,
   securityPosture,
-  setAgenAvailability,
   setPrimaryDestination,
   twoStep,
   twoStepInfo,
   updateSecurityAlerts,
   verifySecondFactor,
 } from '../components/agent-settings.js';
-import { refreshAvatars } from '../components/avatar.js';
+import { assetIcon, resolveAssetsPrefix } from '../components/asset-icon.js';
+import openDialog from '../components/open-dialog.js';
+import { storeBrand } from '../components/store-brand.js';
+import { storeCode, availabilityOwner } from '../components/preview-staff.js';
+import { operatorCode, stores } from '../../services/dispatch.mjs';
+import { refreshAvatars, showAvatar } from '../components/avatar.js';
 import { copyText } from '../components/clipboard.js';
 import { mountWorkDeletionPanel } from '../components/deletion-widget.js';
 import { application, owner } from '../components/role-applications.js';
@@ -40,9 +44,9 @@ import {
 } from '../components/shared-profile.js';
 import { mountTotpManager } from '../components/totp-widget.js';
 
-export function agentRoute(index) {
-  const slug = (agentSections[index] || agentSections[0])[0];
-  return slug === 'upgrade' ? './account-user-upgrade.html' : './agen-' + slug + '.html';
+export function agentRoute(index, role) {
+  const links = workSections(role);
+  return './' + workProfileFile(role, (links[index] || links[0])[0]);
 }
 
 function waDraftUrl(phoneRaw, message) {
@@ -63,7 +67,7 @@ function bindProfileVerification(page, signal) {
     const result = confirmProfileUpdateToken(verifyToken, viaChannel, email);
     history.replaceState(history.state, '', location.pathname);
     const banner = document.createElement('p');
-    banner.className = result.ok ? 'tc-saved' : 'tc-delete-rejected';
+    banner.className = result.ok ? 'tc-saved-banner' : 'tc-delete-rejected';
     banner.setAttribute('role', 'status');
     banner.dataset.profileVerifiedBanner = '';
     banner.textContent = result.ok
@@ -88,7 +92,7 @@ function bindProfileVerification(page, signal) {
     const targetText = channel === 'whatsapp' ? pending.waTarget : pending.emailTarget;
     const waPreview = waDraftUrl(
       pending.waTarget,
-      `Toko Cece (Simulasi): Konfirmasi perubahan profil Agen melalui tautan berikut: ${waLink}`,
+      `Toko Cece (Simulasi): Konfirmasi perubahan profil kerja melalui tautan berikut: ${waLink}`,
     );
 
     host.hidden = false;
@@ -115,13 +119,13 @@ function bindProfileVerification(page, signal) {
       </dl>
       <div class="tc-verify-preview" data-verify-preview>
         <strong>Simulasi pesan ${escapeHtml(channelLabel)} terkirim</strong>
-        <p>Buka tautan verifikasi sekali pakai di bawah untuk menerapkan pembaruan ke Profil Agen dan akun pembeli:</p>
+        <p>Buka tautan verifikasi sekali pakai di bawah untuk menerapkan pembaruan ke profil kerja dan akun pembeli:</p>
         <div class="tc-totp-secret">
           <code id="profile-verify-url">${escapeHtml(activeLink)}</code>
           <button type="button" class="tc-button tc-button--outline" data-copy-verify-link>Salin tautan</button>
         </div>
         <div class="tc-account-actions">
-          <a class="tc-button tc-button--primary" data-open-verify-link href="${escapeHtml(activeLink)}"><img class="tc-icon" width="18" height="18" alt="" src="../../../assets/images/icons/shield.svg"><span>Buka tautan verifikasi ${escapeHtml(channelLabel)}</span></a>
+          <a class="tc-button tc-button--primary" data-open-verify-link href="${escapeHtml(activeLink)}">${assetIcon('shield', host)}<span>Buka tautan verifikasi ${escapeHtml(channelLabel)}</span></a>
           ${
             channel === 'whatsapp'
               ? `<a class="tc-button tc-button--outline" href="${escapeHtml(waPreview)}" target="_blank" rel="noopener" data-wa-verify-draft>Pratinjau pesan WhatsApp ↗</a>`
@@ -134,7 +138,7 @@ function bindProfileVerification(page, signal) {
         <button type="button" class="tc-button tc-button--outline" data-resend-channel="whatsapp">Kirim tautan ke WhatsApp</button>
         <button type="button" class="tc-button tc-button--ghost" data-cancel-profile-verify>Batalkan perubahan</button>
       </div>
-      <p class="tc-saved" data-verify-feedback role="status" hidden></p>
+      <p class="tc-saved-banner" data-verify-feedback role="status" hidden></p>
     </div>`;
 
     const feedback = host.querySelector('[data-verify-feedback]');
@@ -144,6 +148,12 @@ function bindProfileVerification(page, signal) {
         const btn = e.currentTarget;
         const ok = await copyText(activeLink, host.querySelector('#profile-verify-url'));
         btn.textContent = ok ? '✓ Tautan disalin' : 'Pilih & salin';
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.textContent = ok
+            ? 'Tautan verifikasi disalin ke papan klip.'
+            : 'Salin tautan yang dipilih secara manual.';
+        }
       },
       { signal },
     );
@@ -187,55 +197,16 @@ function bindProfileVerification(page, signal) {
   render();
 }
 
-function bindAvailability(page, signal) {
-  const card = page.querySelector('[data-agen-availability]');
-  if (!card) return;
-  const badge = card.querySelector('[data-availability-badge]');
-  const note = card.querySelector('[data-availability-note]');
-  const button = card.querySelector('[data-toggle-availability]');
-  const email = owner();
-
-  function sync() {
-    const deletion = latestDeletionRequest(email, 'agen');
-    const lockedByDeletion = deletion?.status === 'pending';
-    const mode = lockedByDeletion ? 'paused' : agenAvailability(email);
-    const available = mode === 'available';
-    badge.className = 'tc-badge ' + (available ? 'tc-badge--success' : 'tc-badge--warning');
-    badge.textContent = lockedByDeletion
-      ? 'Dijeda · Penutupan ditinjau'
-      : available
-        ? 'Siap menerima tugas'
-        : 'Dijeda sementara';
-    note.textContent = lockedByDeletion
-      ? 'Penugasan baru dihentikan sementara selama permintaan penutupan akun ditinjau administrator.'
-      : available
-        ? 'Penugasan otomatis wilayah aktif menyertakan AG-104 untuk jadwal COD laptop baru.'
-        : 'Jadwal COD baru tidak dialihkan ke AG-104. Jadwal aktif yang sudah ditugaskan tetap berjalan.';
-    button.disabled = lockedByDeletion;
-    button.textContent = available ? 'Jeda tugas baru' : 'Aktifkan penerimaan tugas';
-  }
-
-  button.addEventListener(
-    'click',
-    () => {
-      const next = agenAvailability(email) === 'available' ? 'paused' : 'available';
-      if (setAgenAvailability(next, email)) sync();
-    },
-    { signal },
-  );
-  sync();
-}
-
-function summary(page) {
+function summary(page, role) {
   const email = owner();
   const name = contact()['full-name'] || email.split('@')[0];
   const find = selector => page.querySelector(selector);
   find('[data-profile-name]').textContent = name;
   find('[data-profile-email]').textContent = contact()['account-email'];
-  const change = latestRegion(email);
+  const change = latestRegion(email, false, role);
   const rows = addresses();
   const totp = twoStepInfo(email);
-  const deletion = latestDeletionRequest(email, 'agen');
+  const deletion = latestDeletionRequest(email, role);
   const mitraApp = application('mitra');
   const partnerApp = application('partner');
   const upgradeSummary =
@@ -261,17 +232,19 @@ function summary(page) {
     payout: payoutName(undefined, email),
     addresses: rows.length ? rows.length + ' alamat · ' + rows[0].city : 'Tambah alamat pertama',
     security: securitySummary,
-    upgrade: upgradeSummary,
+    upgrade: role === 'mitra' ? 'Lihat peluang Partner Wilayah' : upgradeSummary,
+    store: 'Nama dan gambar merek toko',
   };
   for (const el of page.querySelectorAll('[data-summary]'))
     el.textContent = status[el.dataset.summary] || '';
-  mountRoleUpgradeOffer(page.querySelector('[data-role-offer]'), { compact: true });
+  mountRoleUpgradeOffer(page.querySelector('[data-role-offer]'), { compact: true, role });
 }
 
-function bindPayoutPage(page, signal) {
+function bindPayoutPage(page, role, signal) {
   const root = page.querySelector('[data-payout]');
   if (!root) return;
   const email = owner();
+  const roleLabel = workRoles[role] || 'Agen';
   const find = selector => root.querySelector(selector);
   const addOpenBtn = find('[data-open-add-payout]');
   const listHost = find('[data-payout-list]');
@@ -359,7 +332,7 @@ function bindPayoutPage(page, signal) {
         () => {
           openVerification(
             () => (removeDestination(index, email) ? {} : { error: 'Gagal menghapus tujuan.' }),
-            `Hapus ${item.bank} · ${item.number} dari daftar tujuan pembayaran Agen.`,
+            `Hapus ${item.bank} · ${item.number} dari daftar tujuan pembayaran ${roleLabel}.`,
             `${item.bank} dihapus dari daftar tujuan pembayaran.`,
             'idle',
           );
@@ -445,7 +418,7 @@ function bindPayoutPage(page, signal) {
     const profileName = (contact()['full-name'] || '').trim();
     const mismatchNote =
       profileName && profileName.toLowerCase() !== holder.toLowerCase()
-        ? ' (Perhatian: nama pemilik berbeda dari nama profil Agen)'
+        ? ` (Perhatian: nama pemilik berbeda dari nama profil ${roleLabel})`
         : '';
     openVerification(
       () => addDestination({ bank, number: digits, holder, makePrimary }, email),
@@ -463,6 +436,7 @@ function bindPayoutPage(page, signal) {
       addForm.querySelector('#payout-digits')?.focus();
     } else {
       showIdle();
+      addOpenBtn?.focus();
     }
   });
 
@@ -478,9 +452,11 @@ function bindPayoutPage(page, signal) {
       alertNode.textContent = twoStep(email)
         ? 'Kode 2FA tidak sesuai. Gunakan 246810, 123456, atau kode pemulihan yang aktif.'
         : 'Kode tidak sesuai. Gunakan kode simulasi 123456.';
+      codeInput.setAttribute('aria-invalid', 'true');
       codeInput.select();
       return;
     }
+    codeInput.removeAttribute('aria-invalid');
     const result = pendingAction();
     if (result?.error) {
       alertNode.hidden = false;
@@ -492,16 +468,21 @@ function bindPayoutPage(page, signal) {
     syncHeader();
     renderList();
     if (statusNode) statusNode.textContent = msg;
+    addOpenBtn?.focus();
   });
 }
 
-function bindSecurityPage(page, signal) {
+function bindSecurityPage(page, role, signal) {
   const root = page.querySelector('[data-security]');
   if (!root) return;
   const email = owner();
-  if (new URLSearchParams(location.search).get('password') === '1') {
+  if (
+    new URLSearchParams(location.search).get('password') === '1' &&
+    !page.querySelector('[data-pwd-banner]')
+  ) {
     const pwdBanner = document.createElement('p');
-    pwdBanner.className = 'tc-saved';
+    pwdBanner.className = 'tc-saved-banner';
+    pwdBanner.dataset.pwdBanner = '';
     pwdBanner.setAttribute('role', 'status');
     pwdBanner.textContent = 'Kata sandi berhasil diperbarui dan sesi perangkat lain diakhiri.';
     page.querySelector('.tc-profile-card')?.prepend(pwdBanner);
@@ -553,9 +534,12 @@ function bindSecurityPage(page, signal) {
     onChange: renderPostureAndAudit,
   });
   mountWorkDeletionPanel(root.querySelector('[data-work-deletion-host]'), {
-    role: 'agen',
+    role,
     signal,
-    onChange: renderPostureAndAudit,
+    onChange() {
+      renderPostureAndAudit();
+      root.closest('.tc-admin')?.dispatchEvent(new Event('tc-inspection-availability'));
+    },
   });
 
   const sessionCard = root.querySelector('[data-session-controls]');
@@ -597,19 +581,46 @@ function bindSecurityPage(page, signal) {
       if (revokeOtherSessions(email)) {
         syncSessions();
         showFeedback('Sesi pada perangkat lain berhasil diakhiri.');
+        (lockBtn || exportBtn)?.focus();
       }
     },
     { signal },
   );
 
+  const lockDialog = root.querySelector('[data-lockdown-dialog]');
+  function executeLockdown() {
+    emergencyLockdown(email);
+    if (role === 'mitra' && availabilityOwner(role, email) !== email)
+      emergencyLockdown(availabilityOwner(role, email));
+    cancelProfileUpdate(email);
+    activeRole.write('');
+    pendingRole.write('');
+    location.assign('../accounts/login.html?locked=1');
+  }
+  if (lockDialog) {
+    for (const closeBtn of lockDialog.querySelectorAll('[data-dialog-close]')) {
+      closeBtn.addEventListener('click', () => lockDialog.close(), { signal });
+    }
+    lockDialog.addEventListener(
+      'click',
+      e => {
+        if (e.target !== lockDialog || e.detail === 0) return;
+        const r = lockDialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+          lockDialog.close();
+      },
+      { signal },
+    );
+    lockDialog
+      .querySelector('[data-confirm-lockdown]')
+      ?.addEventListener('click', executeLockdown, { signal });
+  }
+
   lockBtn?.addEventListener(
     'click',
     () => {
-      emergencyLockdown(email);
-      cancelProfileUpdate(email);
-      activeRole.write('');
-      pendingRole.write('');
-      location.assign('../accounts/login.html?locked=1');
+      if (lockDialog?.showModal) openDialog(lockDialog);
+      else executeLockdown();
     },
     { signal },
   );
@@ -636,15 +647,15 @@ function bindSecurityPage(page, signal) {
       const payload = {
         exportedAt: new Date().toISOString(),
         account: email,
-        role: 'agen',
-        operatorCode: 'AG-104',
+        role,
+        operatorCode: role === 'mitra' ? storeCode(email) : operatorCode(role, email),
         contact: contact(),
         activeRegion: region(),
         addresses: addresses(),
         payoutDestinations: allDestinations(email),
         activePayout: payoutName(undefined, email),
         twoFactorEnabled: twoStep(email),
-        availability: agenAvailability(email),
+        availability: agenAvailability(availabilityOwner(role, email)),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], {
         type: 'application/json;charset=utf-8',
@@ -652,7 +663,7 @@ function bindSecurityPage(page, signal) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `tokocece-agen-${email.split('@')[0]}.json`;
+      a.download = `tokocece-${role}-${email.split('@')[0]}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showFeedback('Ringkasan data akun (.json) siap diunduh.');
@@ -661,11 +672,12 @@ function bindSecurityPage(page, signal) {
   );
 }
 
-export function agentMenu(shell, signal) {
+export function agentMenu(shell, role, signal) {
   const menu = shell.querySelector('[data-section=profile]');
   const template = menu.firstElementChild;
+  const assetsPrefix = resolveAssetsPrefix(shell);
   menu.replaceChildren(
-    ...agentSections.map(([, label, icon], i) => {
+    ...workSections(role).map(([, label, icon], i) => {
       const item = template.cloneNode(true);
       item.toggleAttribute('data-overview', i === 0);
       item.setAttribute('aria-pressed', String(i === 0));
@@ -674,17 +686,62 @@ export function agentMenu(shell, signal) {
       item.title = label;
       item.setAttribute('aria-label', label);
       item.querySelector('span').textContent = label;
-      item.querySelector('img').src = '../../../assets/images/icons/' + icon + '.svg';
+      item.querySelector('img').src = assetsPrefix + 'images/icons/' + icon + '.svg';
       return item;
     }),
   );
   const page = shell.querySelector('[data-agent-profile]');
   if (!page) return;
   bindProfileVerification(page, signal);
-  if (!page.querySelector('[data-profile-form]')) profilePage(shell);
-  bindAvailability(page, signal);
-  if (page.querySelector('[data-profile-name]')) summary(page);
-  bindPayoutPage(page, signal);
-  bindSecurityPage(page, signal);
+  if (!page.querySelector('[data-profile-form]')) profilePage(shell, signal);
+  if (page.querySelector('[data-profile-name]')) summary(page, role);
+  bindPayoutPage(page, role, signal);
+  bindSecurityPage(page, role, signal);
+  bindStoreProfile(page, signal);
   refreshAvatars(shell);
+}
+
+function bindStoreProfile(page, signal) {
+  const root = page.querySelector('[data-store-profile]');
+  if (!root) return;
+  const code = storeCode();
+  const store = storeBrand(code);
+  const entry = application('mitra');
+  const details = Object.fromEntries((entry?.data || []).map(([, value, key]) => [key, value]));
+  const fixture = stores.find(item => item.code === code);
+  const form = root.querySelector('[data-store-form]');
+  const field = form.querySelector('input');
+  const notice = form.querySelector('[data-store-feedback]');
+  field.value = store.read().name || details['store-name'] || fixture?.name || '';
+  root.querySelector('[data-store-code]').textContent = code;
+  root.querySelector('[data-store-location]').textContent = [
+    latestRegion(owner(), true, 'mitra')?.proposed.street ||
+      details['store-location'] ||
+      fixture?.address,
+    latestRegion(owner(), true, 'mitra')?.proposed.city || details['work-area'] || fixture?.area,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const avatar = root.querySelector('[data-store-avatar]');
+  const renderPhoto = () =>
+    showAvatar(avatar, store.read().photo, store.read().name || field.value);
+  renderPhoto();
+  root.addEventListener('tc-store-photo', renderPhoto, { signal });
+  form.addEventListener(
+    'submit',
+    event => {
+      event.preventDefault();
+      const name = field.value.trim();
+      if (!name) {
+        notice.textContent = 'Masukkan nama toko.';
+        field.focus();
+        return;
+      }
+      notice.textContent = store.write({ ...store.read(), name })
+        ? 'Nama toko disimpan.'
+        : 'Nama toko belum tersimpan. Coba lagi.';
+      renderPhoto();
+    },
+    { signal },
+  );
 }

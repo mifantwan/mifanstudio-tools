@@ -4,7 +4,10 @@ import { applyPageShell, resolveRelativePaths } from '../ssr/format.mjs';
 import { isExternalSellerRecord } from './seller-visit.mjs';
 function renderVisitMarkup() {
   return `<main id="main-content" class="tc-container tc-services tc-seller-visit" data-seller-visit>
-    <p class="tc-seller-visit-missing" data-visit-missing>Undangan tidak tersedia. Gunakan tautan terbaru dari petugas di tab pratinjau yang sama. Jangan berikan PIN, OTP, atau uang.</p>
+    <div class="tc-seller-visit-missing" data-visit-missing>
+      <h1 data-visit-missing-heading>Undangan kunjungan tidak tersedia</h1>
+      <p>Gunakan tautan terbaru dari petugas di tab pratinjau yang sama. Jangan berikan PIN, OTP, atau uang.</p>
+    </div>
     <div data-pass-content hidden>
     <header class="tc-seller-visit-hero tc-image-heading">
       <div>
@@ -113,7 +116,7 @@ export function writeSellerPages({ start, pages, guide, read }) {
     sessionShell
       .replace(
         /(<body[^>]*>)[\s\S]*$/,
-        '$1<header class="tc-container tc-visit-brand">Toko Cece · Verifikasi kunjungan</header>',
+        '$1\n  <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>\n  <header class="tc-container tc-visit-brand">Toko Cece · Verifikasi kunjungan</header>',
       )
       .replace('</head>', '<meta name="referrer" content="no-referrer"></head>') +
       renderVisitMarkup() +

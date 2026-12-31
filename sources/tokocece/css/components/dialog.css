@@ -5,19 +5,22 @@
 
   /* Reusable centered popup modal (<dialog class="tc-dialog"> / .tc-popup). */
   :is(.tc-dialog, .tc-popup) {
-    --tc-inset: clamp(0.875rem, 4vw, 1.375rem);
+    --tc-inset: clamp(var(--tc-space-14), 4vw, calc(var(--tc-md) + var(--tc-space-6)));
     box-sizing: border-box;
-    width: min(calc(100% - 2 * var(--tc-gutter)), 32.5rem);
-    max-height: min(85dvh, 45rem);
+    width: min(
+      calc(100% - 2 * var(--tc-gutter)),
+      calc(var(--tc-panel-max) + var(--tc-xl) + var(--tc-sm))
+    );
+    max-height: min(85dvh, calc(1.5 * var(--tc-panel-max)));
     margin: auto;
     padding: 0;
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     background: var(--tc-surface);
     color: var(--tc-ink);
     box-shadow: var(--tc-shadow-2xl);
     opacity: 0;
-    transform: translateY(0.5rem) scale(0.98);
+    transform: translateY(var(--tc-sm)) scale(0.98);
     transition:
       opacity var(--tc-normal) var(--tc-ease),
       transform var(--tc-normal) var(--tc-ease),
@@ -32,7 +35,7 @@
 
   /* Reusable slide-over drawer (<dialog class="tc-drawer"> / .tc-drawer--start). */
   .tc-drawer {
-    --tc-inset: clamp(0.875rem, 4vw, 1.25rem);
+    --tc-inset: clamp(var(--tc-space-14), 4vw, var(--tc-space-20));
     --tc-drawer-from: 100%;
     box-sizing: border-box;
     position: fixed;
@@ -60,7 +63,7 @@
   .tc-drawer--start {
     --tc-drawer-from: -100%;
     inset: 0 auto 0 0;
-    border-right: 0.0625rem solid var(--tc-line);
+    border-right: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-drawer[open] {
@@ -84,7 +87,7 @@
   @starting-style {
     :is(.tc-dialog, .tc-popup)[open] {
       opacity: 0;
-      transform: translateY(0.5rem) scale(0.98);
+      transform: translateY(var(--tc-sm)) scale(0.98);
     }
 
     .tc-drawer[open] {
@@ -102,7 +105,43 @@
     justify-content: space-between;
     gap: var(--tc-sm);
     padding: var(--tc-space-10) var(--tc-inset);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
+  }
+
+  :is(
+    .tc-dialog-top,
+    .tc-dialog-head,
+    .tc-mobile-top,
+    .tc-cart-top,
+    :where(.tc-admin-drawer) .tc-admin-subhead,
+    .tc-mega-top
+  ):has(> .tc-close) {
+    --tc-close-target: var(--tc-control);
+    --tc-close-top: var(--tc-xs);
+    --tc-close-end: max(var(--tc-xs), env(safe-area-inset-right));
+    position: relative;
+    min-block-size: calc(var(--tc-close-target) + 2 * var(--tc-close-top));
+    padding-inline-end: calc(var(--tc-close-target) + var(--tc-close-end) + var(--tc-sm));
+  }
+
+  :is(.tc-mobile-drawer, .tc-cart) > :is(.tc-mobile-top, .tc-cart-top) {
+    --tc-close-top: max(var(--tc-xs), env(safe-area-inset-top));
+    padding-block-start: max(var(--tc-space-10), var(--tc-close-top));
+  }
+
+  :is(
+      .tc-dialog-top,
+      .tc-dialog-head,
+      .tc-mobile-top,
+      .tc-cart-top,
+      :where(.tc-admin-drawer) .tc-admin-subhead,
+      .tc-mega-top
+    )
+    > .tc-close,
+  .tc-availability-notice > .tc-close {
+    position: absolute;
+    inset-block-start: var(--tc-close-top, var(--tc-xs));
+    inset-inline-end: var(--tc-close-end, var(--tc-xs));
   }
 
   @media (prefers-reduced-motion: reduce) {

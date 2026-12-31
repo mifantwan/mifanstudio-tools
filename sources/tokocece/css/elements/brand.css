@@ -7,7 +7,8 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1254 1254'%3E%3Cpath fill='white' stroke='white' stroke-width='74' stroke-linejoin='round' d='M489 286 C530 175 645 114 748 147 C849 174 905 276 867 381 C1062 469 1104 743 937 875 C915 974 805 1061 703 1061 C608 1061 507 989 479 881 C365 1020 202 960 172 810 C160 748 178 700 225 655 C189 537 312 426 416 449 Q449 414 480 393 L477 361 L313 321 C263 303 290 233 338 247 Z'/%3E%3C/svg%3E")
       center / contain no-repeat;
     filter: drop-shadow(
-      0 0.0625rem 0.125rem color-mix(in srgb, var(--tc-brand-navy) 14%, transparent)
+      0 var(--tc-hairline) var(--tc-space-2)
+        color-mix(in srgb, var(--tc-brand-navy) 14%, transparent)
     );
     transition: transform var(--tc-normal) var(--tc-ease);
   }

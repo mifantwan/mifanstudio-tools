@@ -3,12 +3,13 @@ import { bindTime } from '../components/time-field.js';
 import { bindSearchSelect } from '../components/search-select.js';
 import { directStore } from '../components/cart-state.js';
 import { readOrders } from '../components/order-store.js';
+import { identity } from '../components/role-applications.js';
 import { guestContact } from '../components/guest.js';
 import { appointmentLabel, jakartaNow } from '../../administrator/booking.mjs';
-import { allocate, categories, stores, candidates } from '../../services/dispatch.mjs';
+import { allocate, availableStores, categories, candidates } from '../../services/dispatch.mjs';
 import { requestFee, videoFee } from '../../services/fees.mjs';
 import { amount, bindAmounts, formatAmount, formatRupiah } from '../components/amount.js';
-import { bindValidation } from '../components/feedback.js';
+import { bindValidation, feedback, focusInvalid } from '../components/feedback.js';
 import bindBuilder from './builder.js';
 
 const mounted = new WeakSet();
@@ -57,7 +58,7 @@ function bindInspection(form, signal) {
     form.querySelector('[data-store-only]').hidden = !store;
     const selected = fields.store?.value;
     choices.querySelectorAll('label').forEach(el => el.remove());
-    const matches = stores.filter(s => s.area === area);
+    const matches = availableStores(area, identity.read());
     choices.hidden = !store || !matches.length;
     if (store)
       for (const branch of matches) {
@@ -71,12 +72,21 @@ function bindInspection(form, signal) {
           address = document.createElement('small');
         address.textContent = branch.address;
         caption.append(branch.name, address);
+        if (/^data:image\/(webp|png|jpeg);base64,/.test(branch.photo || '')) {
+          const brand = document.createElement('img');
+          brand.className = 'tc-store-brand-image';
+          brand.width = brand.height = 32;
+          brand.alt = '';
+          brand.src = branch.photo;
+          caption.prepend(brand);
+        }
         label.append(choice, caption);
         choices.append(label);
       }
     const available = store
       ? matches.length
-      : candidates({ area, venue: 'seller', category: 'laptop' }).length;
+      : candidates({ area, venue: 'seller', category: 'laptop', requester: identity.read() })
+          .length;
     coverage.textContent = !area
       ? 'Coba cari Kota Malang untuk melihat pilihan contoh.'
       : !available
@@ -84,7 +94,7 @@ function bindInspection(form, signal) {
           (store ? 'Mitra' : 'Agen') +
           ' di wilayah ini. Pilih wilayah atau layanan lain.'
         : store
-          ? matches.length + ' toko contoh di ' + area + '. Pilih toko dan jadwal kunjungan.'
+          ? matches.length + ' toko di ' + area + '. Pilih toko dan jadwal kunjungan.'
           : 'Agen tersedia di ' + area + ' untuk pemeriksaan laptop.';
     form.querySelector('[data-request-error]').textContent = '';
     form.querySelector('button[type=submit]').disabled = !!area && !available;
@@ -96,12 +106,17 @@ function bindInspection(form, signal) {
   return data => {
     const error = form.querySelector('[data-request-error]');
     const fail = (message, field) => {
-      error.textContent = message;
-      field.focus();
+      if (field?.dataset?.error) {
+        feedback(field, message);
+        focusInvalid(field);
+      } else {
+        error.textContent = message;
+        field?.focus();
+      }
       return null;
     };
     const inStore = data.venue === 'store';
-    const branch = stores.find(s => s.code === data.store && s.area === data.area);
+    const branch = availableStores(data.area, identity.read()).find(s => s.code === data.store);
     if (inStore && !branch)
       return fail(
         'Pilih toko Mitra di wilayah ini.',
@@ -141,6 +156,7 @@ function bindInspection(form, signal) {
       seller: needsSeller ? data.seller : undefined,
       sellerPhone: needsSeller ? phone?.value : undefined,
       buyer: contact.value,
+      requester: identity.read(),
     };
     const person = allocate(booking, readOrders());
     if (!person)
@@ -231,6 +247,9 @@ const requiredMessages = {
     product: 'Masukkan merek atau model perangkat.',
     customer: 'Isi nama panggilan.',
     address: 'Masukkan alamat dan kota tempat COD.',
+    phone: 'Isi email atau WhatsApp pembeli yang valid.',
+    seller: 'Isi nama penjual.',
+    sellerPhone: 'Isi nomor WhatsApp penjual yang valid.',
   },
   'titip-cari': {
     product: 'Sebutkan perangkat yang kamu cari.',
@@ -256,7 +275,19 @@ export default function initRequest(root = document) {
   const validate = bindValidation(
     form,
     field => {
-      if (field.required && !field.value.trim()) return required[field.name];
+      if (field.disabled) return '';
+      if (field.required && !field.value.trim())
+        return required[field.name] || 'Lengkapi bagian ini.';
+      if (serviceKey === 'inspeksi' && field.name === 'phone' && field.value.trim()) {
+        if (!guestContact(field.value)) return 'Isi email atau WhatsApp pembeli yang valid.';
+      }
+      if (serviceKey === 'inspeksi' && field.name === 'sellerPhone' && field.value.trim()) {
+        const sellerContact = guestContact(field.value);
+        const buyerContact = guestContact(form.elements.phone?.value || '');
+        if (sellerContact?.channel !== 'SMS') return 'Isi nomor WhatsApp penjual yang valid.';
+        if (buyerContact && sellerContact.value === buyerContact.value)
+          return 'Gunakan nomor WhatsApp penjual yang berbeda dari pembeli.';
+      }
       if (field === budget && field.value.trim()) {
         const value = amount(field.value);
         if (!Number.isFinite(value)) return 'Gunakan angka, misalnya 8.500.000.';

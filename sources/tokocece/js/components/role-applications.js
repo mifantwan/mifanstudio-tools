@@ -11,25 +11,67 @@ export const applications = createJsonStorage(
   'sessionStorage',
   Array.isArray,
 );
+export const deletedAccounts = createJsonStorage(
+  'tokocece.account.deleted.v1',
+  () => [],
+  'sessionStorage',
+  Array.isArray,
+);
 export const owner = () => identity.read() || 'ayu@example.com';
+export function isAccountClosed(email = owner(), role = 'agen') {
+  return deletedAccounts.read().some(item => item.email === email && item.role === role);
+}
 export const states = {
   paid: 'Lunas · Lengkapi formulir',
   pending: 'Sedang ditinjau',
   approved: 'Disetujui',
   revise: 'Perlu perbaikan',
+  superseded: 'Digantikan oleh Mitra Toko',
 };
 export function application(role) {
   return applications.read().find(a => a.owner === owner() && a.role === role);
 }
+export function approvedApplication(role, email = owner()) {
+  if (isAccountClosed(email, role)) return undefined;
+  return applications
+    .read()
+    .find(a => a.owner === email && a.role === role && a.payment && a.status === 'approved');
+}
 export function permittedRoles() {
   const email = owner();
   const mine = applications.read().filter(a => a.owner === email);
-  if (demoLogin.read() || (!identity.read() && !mine.length)) return null;
-  const roles = mine.filter(a => a.payment && a.status === 'approved').map(a => a.role);
-  return new Set(['user', ...roles]);
+  const roles = mine
+    .filter(a => a.payment && a.status === 'approved' && !isAccountClosed(email, a.role))
+    .map(a => a.role);
+  const closedAny = ['user', ...tracks].some(r => isAccountClosed(email, r));
+  if (
+    !closedAny &&
+    !roles.includes('mitra') &&
+    (demoLogin.read() || (!identity.read() && !mine.length))
+  )
+    return null;
+  const allowed = new Set();
+  if (!isAccountClosed(email, 'user')) allowed.add('user');
+  for (const r of roles) allowed.add(r);
+  if (demoLogin.read() || !identity.read()) {
+    if (!mine.length) {
+      for (const r of ['agen', 'mitra', 'partner']) {
+        if (!isAccountClosed(email, r)) allowed.add(r);
+      }
+    }
+    if (!isAccountClosed(email, 'administrator')) allowed.add('administrator');
+  }
+  if (allowed.has('mitra')) allowed.delete('agen');
+  return allowed;
 }
 export function payRegistration(role, fee, method, email = owner()) {
-  if (!tracks.includes(role) || !fee || !method) return false;
+  if (
+    !tracks.includes(role) ||
+    !fee ||
+    !method ||
+    (role === 'agen' && approvedApplication('mitra', email))
+  )
+    return false;
   const existing = applications.read().find(a => a.owner === email && a.role === role);
   if (existing) return Boolean(existing.payment);
   const list = applications.read();
@@ -47,7 +89,7 @@ export function receipt(entry) {
 export function submitApplication(panel) {
   const role = panel.dataset.apply;
   const existing = application(role);
-  if (!existing?.payment) return false;
+  if (!existing?.payment || (role === 'agen' && approvedApplication('mitra'))) return false;
   if (!['revise', 'paid'].includes(existing.status)) return true;
   const data = [
     ...panel.querySelectorAll(

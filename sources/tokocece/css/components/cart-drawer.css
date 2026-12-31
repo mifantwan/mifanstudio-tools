@@ -77,7 +77,7 @@
 
   .tc-cart-top {
     padding: var(--tc-space-10) var(--tc-inset);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-cart h2 {
@@ -196,7 +196,7 @@
     grid-row: 3;
     min-width: 0;
     padding: var(--tc-xs) 0 var(--tc-sm);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-cart-recommendation .tc-cart-row {
@@ -242,7 +242,7 @@
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     overflow-x: auto;
-    outline-offset: -0.125rem;
+    outline-offset: calc(-1 * var(--tc-space-2));
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -260,7 +260,7 @@
     align-items: center;
     gap: var(--tc-space-6);
     padding: var(--tc-space-6);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-lg);
     scroll-snap-align: start;
   }
@@ -306,7 +306,7 @@
     align-items: center;
     padding: var(--tc-space-12);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-lg);
     transition:
       border-color var(--tc-fast) var(--tc-ease-in-out),
@@ -384,7 +384,7 @@
 
   .tc-cart-summary {
     background: var(--tc-surface);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding: var(--tc-space-14) var(--tc-inset) max(var(--tc-space-14), env(safe-area-inset-bottom));
   }
 
@@ -405,7 +405,7 @@
   }
 
   .tc-cart-actions :is([data-dialog-close], [data-cart-close]) {
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
 
   .tc-cart-actions :is([data-dialog-close], [data-cart-close]):hover {
@@ -474,7 +474,7 @@
     align-items: center;
     margin-inline-start: auto;
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius);
     color: var(--tc-action);
     font: 700 var(--tc-text-sm)/1 var(--tc-font);
@@ -521,7 +521,7 @@
     box-shadow: var(--tc-shadow-cta);
   }
   .tc-purchase:active:not(:disabled) {
-    transform: translateY(0.0625rem) scale(0.985);
+    transform: translateY(var(--tc-hairline)) scale(0.985);
     box-shadow: none;
   }
   @media (prefers-reduced-motion: reduce) {

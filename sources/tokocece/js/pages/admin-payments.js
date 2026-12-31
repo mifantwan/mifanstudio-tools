@@ -45,9 +45,10 @@ export function bindPayments(root, role, scope, signal) {
     download = find('[data-export]');
   const dialog = find('.tc-work-dialog'),
     form = dialog.querySelector('form');
-  if (role === 'agen' && scope === 'work') {
+  const hasPayout = ['agen', 'mitra'].includes(role);
+  if (hasPayout && scope === 'work') {
     const destination = document.createElement('a');
-    destination.href = './agen-payout.html';
+    destination.href = './' + role + '-payout.html';
     destination.className = 'tc-payout-link';
     destination.textContent = 'Tujuan pembayaran · ' + payoutName() + ' →';
     root.querySelector('header').after(destination);
@@ -109,7 +110,7 @@ export function bindPayments(root, role, scope, signal) {
           date: form.elements.received.value,
           amount: selected.amount,
           reference: form.elements.reference.value.trim(),
-          destination: role === 'agen' ? payoutName() : null,
+          destination: hasPayout ? payoutName() : null,
         },
       })
     ) {

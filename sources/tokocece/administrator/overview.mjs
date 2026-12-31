@@ -72,6 +72,6 @@ export function overview() {
  <nav class="tc-work-personal" aria-label="Belanja pribadi">
  ${workLink('../collection/index.html', 'box', 'Beli produk', 'Jelajahi katalog')}
  ${workLink('../services/index.html', 'shield', 'Pesan layanan', 'Inspeksi, titip cari dan rakit PC')}
- ${workLink('personal.html', 'cart', 'Belanja pribadi', 'Pembelian dan layanan pribadi')}
+ ${workLink('personal.html', 'cart', 'Riwayat belanja', 'Pembelian dan layanan pribadi', 'data-cart-graphic')}
  </nav></section></div></div>`;
 }

@@ -20,14 +20,14 @@
   .tc-disclosure-icon::before {
     content: "";
     flex: none;
-    width: var(--tc-disclosure-size, 0.875rem);
-    height: var(--tc-disclosure-size, 0.875rem);
+    width: var(--tc-disclosure-size, var(--tc-space-14));
+    height: var(--tc-disclosure-size, var(--tc-space-14));
     color: var(--tc-disclosure-color, var(--tc-muted));
     background:
       linear-gradient(currentcolor, currentcolor) center / 100%
-        var(--tc-disclosure-stroke, 0.125rem) no-repeat,
-      linear-gradient(currentcolor, currentcolor) center / var(--tc-disclosure-stroke, 0.125rem)
-        100% no-repeat;
+        var(--tc-disclosure-stroke, var(--tc-space-2)) no-repeat,
+      linear-gradient(currentcolor, currentcolor) center /
+        var(--tc-disclosure-stroke, var(--tc-space-2)) 100% no-repeat;
     transition:
       transform var(--tc-normal) var(--tc-ease),
       background-size var(--tc-normal) var(--tc-ease),
@@ -51,8 +51,8 @@
   .tc-disclosure-icon[aria-expanded="true"]::before {
     color: var(--tc-disclosure-open-color, var(--tc-accent-text));
     background-size:
-      100% var(--tc-disclosure-stroke, 0.125rem),
-      var(--tc-disclosure-stroke, 0.125rem) 0%;
+      100% var(--tc-disclosure-stroke, var(--tc-space-2)),
+      var(--tc-disclosure-stroke, var(--tc-space-2)) 0%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -63,8 +63,8 @@
     )::after,
     .tc-disclosure-icon[aria-expanded="true"]::before {
       background-size:
-        0% var(--tc-disclosure-stroke, 0.125rem),
-        var(--tc-disclosure-stroke, 0.125rem) 100%;
+        0% var(--tc-disclosure-stroke, var(--tc-space-2)),
+        var(--tc-disclosure-stroke, var(--tc-space-2)) 100%;
       transform: rotate(90deg);
     }
   }

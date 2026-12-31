@@ -21,35 +21,69 @@
   <meta name="application-name" content="Toko Cece">
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
-  <link rel="stylesheet" href="../../../assets/tokocece-tokens.css">
-  <link rel="stylesheet" href="../../../assets/tokocece-elements.css">
-  <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=dashboard-14">
-  <link rel="stylesheet" href="../../../assets/tokocece-sections.css">
-  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=dashboard-14">
-  <script defer src="../../../assets/tokocece-elements.js"></script>
-  <script defer src="../../../assets/tokocece-components.js"></script>
-  <script defer src="../../../assets/tokocece-sections.js"></script>
-  <script defer src="../../../assets/tokocece-pages.js?v=dashboard-14"></script>
+  <link rel="stylesheet" href="../../../assets/tokocece-tokens.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-elements.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-sections.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=20261231c">
+  <script defer src="../../../assets/tokocece-elements.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-components.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-sections.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-pages.js?v=20261231c"></script>
 </head>
 <body class="tc-page-admin tc-admin" data-expanded="false">
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
+  <button type="button" class="tc-floating-action tc-inspection-switch tc-availability-toggle" data-inspection-switch data-mode="paused" aria-pressed="false" aria-label="Penerimaan jasa inspeksi" hidden>
+    <svg class="tc-availability-graphic" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <g class="tc-availability-on">
+    <path fill="var(--tc-mark-shadow)" d="M16 3.5 27.5 8v6.8C26.8 23 22.3 27.3 16 29.2 9.7 27.3 5.2 23 4.5 14.8V8Z"/>
+    <path fill="var(--tc-mark-base)" d="M16 2 27.5 6.5v6.8C26.8 21.5 22.3 25.8 16 27.7 9.7 25.8 5.2 21.5 4.5 13.3V6.5Z"/>
+    <path fill="var(--tc-mark-facet)" d="M16 2 4.5 6.5v6.8C5.2 21.5 9.7 25.8 16 27.7Z"/>
+    <circle cx="16" cy="14.5" r="7.2" fill="var(--tc-mark-disc)"/>
+    <path fill="var(--tc-mark-glyph)" d="m11.4 14.7 1.9-1.9 2.1 2.1 4.9-5 1.9 1.9-6.8 6.9Z"/>
+  </g>
+  <g class="tc-availability-off">
+    <path fill="var(--tc-mark-shadow)" d="M16 3.5 27.5 8v6.8C26.8 23 22.3 27.3 16 29.2 9.7 27.3 5.2 23 4.5 14.8V8Z"/>
+    <path fill="var(--tc-mark-base)" d="M16 2 27.5 6.5v6.8C26.8 21.5 22.3 25.8 16 27.7 9.7 25.8 5.2 21.5 4.5 13.3V6.5Z"/>
+    <path fill="var(--tc-mark-facet)" d="M16 2 4.5 6.5v6.8C5.2 21.5 9.7 25.8 16 27.7Z"/>
+    <circle cx="16" cy="14.5" r="7.2" fill="var(--tc-mark-disc)"/>
+    <rect x="12.6" y="10.8" width="2.4" height="7.4" rx="1" fill="var(--tc-mark-glyph)"/>
+    <rect x="17" y="10.8" width="2.4" height="7.4" rx="1" fill="var(--tc-mark-glyph)"/>
+  </g>
+  <g class="tc-availability-locked">
+    <path fill="var(--tc-mark-shadow)" d="M16 3.5 27.5 8v6.8C26.8 23 22.3 27.3 16 29.2 9.7 27.3 5.2 23 4.5 14.8V8Z"/>
+    <path fill="var(--tc-mark-base)" d="M16 2 27.5 6.5v6.8C26.8 21.5 22.3 25.8 16 27.7 9.7 25.8 5.2 21.5 4.5 13.3V6.5Z"/>
+    <path fill="var(--tc-mark-facet)" d="M16 2 4.5 6.5v6.8C5.2 21.5 9.7 25.8 16 27.7Z"/>
+    <path fill="var(--tc-mark-glyph)" d="M12.5 13v-1.8a3.5 3.5 0 0 1 7 0V13h-2v-1.8a1.5 1.5 0 0 0-3 0V13Z"/>
+    <rect x="11" y="13" width="10" height="7.5" rx="2" fill="var(--tc-mark-disc)"/>
+    <circle cx="16" cy="16.8" r="1.3" fill="var(--tc-mark-shadow)"/>
+  </g>
+</svg>
+  </button>
+  <span class="tc-sr-only" data-inspection-feedback role="status"></span>
+  <div class="tc-availability-notice" data-inspection-notice hidden>
+    <span class="tc-availability-mark" data-inspection-mark aria-hidden="true"></span>
+    <div class="tc-availability-message"><strong data-inspection-title></strong><p data-inspection-message></p></div>
+    <button class="tc-button tc-button--outline" type="button" data-inspection-undo hidden>Urungkan</button>
+    <button class="tc-close" type="button" data-inspection-dismiss aria-label="Tutup pemberitahuan">×</button>
+  </div>
   <button class="tc-theme-switch" type="button" aria-label="Tema tampilan" hidden>
   <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <g class="tc-theme-system">
       <path fill="currentColor" d="M13 22h6v4h5v2H8v-2h5Z"/>
       <rect x="2" y="4" width="28" height="19" rx="3" fill="currentColor"/>
-      <rect x="4.5" y="6.5" width="23" height="14" rx="1.5" fill="#23395b"/>
-      <path fill="#ffae32" d="M6 6.5h10v14H6A1.5 1.5 0 0 1 4.5 19V8A1.5 1.5 0 0 1 6 6.5Z"/>
+      <rect x="4.5" y="6.5" width="23" height="14" rx="1.5" fill="var(--tc-primary)"/>
+      <path fill="var(--tc-theme-sun-glow)" d="M6 6.5h10v14H6A1.5 1.5 0 0 1 4.5 19V8A1.5 1.5 0 0 1 6 6.5Z"/>
     </g>
     <g class="tc-theme-moon">
-      <path fill="#ffc572" d="M17 3a13 13 0 1 0 12 17A12 12 0 0 1 17 3Z"/>
-      <path fill="#ff9138" d="M4 11a13 13 0 0 0 25 9C21 29 5 24 4 11Z"/>
+      <path fill="var(--tc-theme-moon-glow)" d="M17 3a13 13 0 1 0 12 17A12 12 0 0 1 17 3Z"/>
+      <path fill="var(--tc-theme-moon-shade)" d="M4 11a13 13 0 0 0 25 9C21 29 5 24 4 11Z"/>
       <path fill="currentColor" d="m24 3 1.4 4.6L30 9l-4.6 1.4L24 15l-1.4-4.6L18 9l4.6-1.4Z"/>
     </g>
     <g class="tc-theme-sun">
       <path fill="currentColor" d="M14 6 16 0l2 6Zm0 20 2 6 2-6ZM6 14l-6 2 6 2Zm20 0 6 2-6 2ZM7.5 10 4.7 4.7 10 7.5Zm17 12 2.8 5.3-5.3-2.8Zm-17 0-2.8 5.3 5.3-2.8Zm17-12 2.8-5.3L22 7.5Z"/>
-      <circle cx="16" cy="16" r="8" fill="#ef7121"/>
-      <circle cx="15" cy="14.5" r="6.5" fill="#ffae32"/>
+      <circle cx="16" cy="16" r="8" fill="var(--tc-theme-sun-core)"/>
+      <circle cx="15" cy="14.5" r="6.5" fill="var(--tc-theme-sun-glow)"/>
     </g>
   </svg>
 </button>
@@ -265,7 +299,7 @@
     </div>
     <dialog id="admin-shortcuts" class="tc-drawer tc-drawer--start tc-admin-drawer" aria-labelledby="admin-drawer-title">
     </dialog>
-    <div class="tc-admin-main"><section class="tc-member-overview tc-work-settings" data-work-settings="agen/apply">
+    <div class="tc-admin-main"><section class="tc-member-overview tc-work-settings" data-work-settings="agen/apply" data-work-scene="inspection">
  <nav class="tc-crumbs" aria-label="Lokasi"><a href="index.html">Ringkasan</a> <span aria-hidden="true">/</span> <a href="profile.html" data-settings-parent-crumb>Profil</a> <span aria-hidden="true">/</span> <span aria-current="page">Pengajuan Agen</span></nav>
  <header class="tc-image-heading"><span class="tc-work-identity">Profil / <strong data-work-role></strong></span>
  <h1>Pengajuan Agen</h1><p data-settings-description>Gunakan akun yang sama untuk berbelanja dan bekerja.</p></header>

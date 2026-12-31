@@ -32,7 +32,7 @@ export function partnership(form, icon) {
       'box',
       shop[0],
       'Periksa laptop, komponen PC dan aksesori di toko. Layani titip beli sesuai persetujuan pelanggan.',
-      '50% dari margin kotor konsinyasi dengan partner',
+      '70% dari jasa inspeksi dan 50% margin kotor konsinyasi',
       shop[1] + ' biaya awal',
       '1 mitra toko',
     ],

@@ -3,7 +3,7 @@ import { isAccountClosed } from './account-deletion.js';
 import { contact } from './shared-profile.js';
 import { proofFor, mountProof, proofLabels, registrationKey } from './payment-proof.js';
 import { bindDokuPreview } from './doku-preview.js';
-import { activeRole, workRoles, dashboardPath, personalPath } from './account-view.js';
+import { activeRole, currentRole, workRoles, dashboardPath, personalPath } from './account-view.js';
 import {
   preferredWork,
   areaChoice,
@@ -12,6 +12,7 @@ import {
   receipt,
   tracks,
   application,
+  approvedApplication,
   identity,
   owner,
   pendingEmail,
@@ -44,11 +45,11 @@ export function prepareAccess(root, signal) {
   const page = location.pathname.split('/').pop();
   if (page === 'login.html' && new URLSearchParams(location.search).get('locked') === '1') {
     const lockNote = document.createElement('p');
-    lockNote.className = 'tc-saved';
+    lockNote.className = 'tc-saved-banner';
     lockNote.setAttribute('role', 'status');
     lockNote.dataset.lockdownNotice = '';
     lockNote.textContent =
-      'Kunci darurat aktif · Semua sesi perangkat lain telah diakhiri dan penugasan COD baru dijeda.';
+      'Kunci darurat aktif · Semua sesi perangkat lain telah diakhiri dan penugasan baru dijeda.';
     root.querySelector('.tc-account-panel')?.prepend(lockNote);
   }
   const role = roleChoice();
@@ -101,7 +102,7 @@ export function destination(form) {
       verification.className = 'tc-field-stack';
       verification.dataset.secondStep = '';
       verification.innerHTML =
-        '<div class="tc-antitheft-banner" role="note"><strong>Jangan bagikan kode 2FA</strong><span>Tim Toko Cece tidak pernah meminta kode autentikator atau kode darurat Anda.</span></div><label for="auth-code">Kode autentikator 2FA atau kode pemulihan</label><div class="tc-account-input"><input id="auth-code" autocomplete="one-time-code" maxlength="12" aria-describedby="auth-hint"></div><small id="auth-hint">Langkah kedua · Simulasi privat. Gunakan 246810, 123456, atau kode darurat XXXX-XXXX.</small><span class="tc-field-error" role="alert"></span>';
+        '<div class="tc-antitheft-banner" role="note"><strong>Jangan bagikan kode 2FA</strong><span>Tim Toko Cece tidak pernah meminta kode autentikator atau kode darurat Anda.</span></div><label for="auth-code">Kode autentikator 2FA atau kode pemulihan</label><div class="tc-account-input"><input id="auth-code" autocomplete="one-time-code" maxlength="12" aria-describedby="auth-hint auth-error"></div><small id="auth-hint">Langkah kedua · Simulasi privat. Gunakan 246810, 123456, atau kode darurat XXXX-XXXX.</small><span class="tc-field-error" id="auth-error" role="alert"></span>';
       form.querySelector('.tc-account-actions').before(verification);
       const submitBtn = form.querySelector('button[type=submit]');
       const span = submitBtn.querySelector('span');
@@ -118,9 +119,11 @@ export function destination(form) {
     if (!verified.ok) {
       verification.querySelector('[role=alert]').textContent =
         'Kode tidak sesuai. Gunakan kode autentikator 246810, 123456, atau kode pemulihan yang belum terpakai.';
+      input.setAttribute('aria-invalid', 'true');
       input.select();
       return null;
     }
+    input.removeAttribute('aria-invalid');
   }
   const target = loginDestination(form);
   if (page === 'signup.html' || page === 'login.html') return withRole(target, role);
@@ -154,20 +157,31 @@ export function destination(form) {
   }
   return target;
 }
-export function renderEnrollment(root) {
+export function renderEnrollment(root, role = currentRole() || 'user', signal) {
   const admin = root.querySelector('[data-work-settings]');
   const applicationFile = (track, step) =>
     admin ? 'account-' + track + '-' + step + '.html' : step + '.html';
   const name = contact()['full-name'];
-  if (location.pathname.endsWith('/user/index.html') && location.search === '?saved=1') {
+  if (
+    location.pathname.endsWith('/user/index.html') &&
+    location.search === '?saved=1' &&
+    !root.querySelector('[data-enroll-saved]')
+  ) {
     const message = document.createElement('p');
-    message.className = 'tc-saved';
+    message.className = 'tc-saved-banner';
+    message.dataset.enrollSaved = '';
+    message.setAttribute('role', 'status');
     message.textContent = 'Profil tersimpan.';
     root.querySelector('.tc-member-overview')?.prepend(message);
   }
-  if (location.pathname.endsWith('/agen-security.html') && location.search === '?password=1') {
+  if (
+    /\/(agen|mitra)-security\.html$/.test(location.pathname) &&
+    location.search === '?password=1' &&
+    !root.querySelector('[data-pwd-banner]')
+  ) {
     const message = document.createElement('p');
-    message.className = 'tc-saved';
+    message.className = 'tc-saved-banner';
+    message.dataset.pwdBanner = '';
     message.setAttribute('role', 'status');
     message.textContent = 'Kata sandi berhasil diperbarui dan sesi perangkat lain diakhiri.';
     root.querySelector('.tc-profile-card')?.prepend(message);
@@ -191,24 +205,53 @@ export function renderEnrollment(root) {
         link.href,
       ).href;
   }
+  const hasMitra = role === 'mitra' || Boolean(approvedApplication('mitra'));
   for (const link of root.querySelectorAll('[data-apply-option]')) {
-    const entry = application(link.dataset.applyOption);
-    if (!entry) {
-      const proof = proofFor(registrationKey(owner(), link.dataset.applyOption));
-      if (proof)
-        link.querySelector('[data-state-label]').textContent = proofLabels[proof.status] + ' →';
+    const target = link.dataset.applyOption;
+    const state = link.querySelector('[data-state-label]');
+    const current = target === role;
+    const downgrade =
+      (hasMitra && target === 'agen') || (target === 'user' && (role === 'agen' || hasMitra));
+    const base = (link.dataset.applyHref ||= link.href);
+    if (current || downgrade) {
+      link.removeAttribute('href');
+      link.setAttribute('role', 'link');
+      link.setAttribute('aria-disabled', 'true');
+      if (current) link.setAttribute('aria-current', 'true');
+      state.textContent = current
+        ? 'Peran aktif saat ini'
+        : target === 'agen'
+          ? 'Downgrade ke Agen tidak tersedia'
+          : 'Belanja pribadi tetap tersedia';
       continue;
     }
-    if (entry.status !== 'paid')
-      link.href = new URL(applicationFile(link.dataset.applyOption, 'review'), link.href).href;
-    link.querySelector('[data-state-label]').textContent = states[entry.status] + ' →';
+    link.href = base;
+    link.removeAttribute('role');
+    link.removeAttribute('aria-current');
+    link.removeAttribute('aria-disabled');
+    const entry = application(target);
+    if (entry?.status === 'approved') {
+      link.href = new URL(admin ? 'account-roles.html' : '../roles.html', base).href;
+      state.textContent = 'Sudah aktif · Ganti peran';
+    } else if (entry) {
+      if (entry.status !== 'paid')
+        link.href = new URL(applicationFile(target, 'review'), base).href;
+      state.textContent = states[entry.status];
+    } else if (target !== 'user') {
+      const proof = proofFor(registrationKey(owner(), target));
+      if (proof) state.textContent = proofLabels[proof.status];
+    }
   }
   const panel = root.querySelector('[data-apply]');
   if (panel) {
+    if ((hasMitra && panel.dataset.apply === 'agen') || panel.dataset.apply === role) {
+      location.replace(admin ? 'account-user-upgrade.html' : '../user/upgrade.html');
+      return;
+    }
     const entry = application(panel.dataset.apply);
     const payment = panel.querySelector('[data-role-payment]');
     if (!entry) {
-      bindDokuPreview(payment);
+      bindDokuPreview(payment, undefined, signal);
       const button = payment.querySelector('[data-pay-role]');
       const role = panel.dataset.apply;
       const key = registrationKey(owner(), role);
@@ -313,6 +356,11 @@ export function renderEnrollment(root) {
     text.textContent = 'Peran sudah aktif. Pilih peran kerja di menu Ganti peran.';
     action.href = admin ? 'account-roles.html' : '../roles.html';
     action.textContent = 'Ganti peran';
+  } else if (entry.status === 'superseded') {
+    text.textContent =
+      'Peran Agen telah digantikan oleh Mitra Toko. Pengaturan akun dan belanja pribadi ikut terbawa.';
+    action.href = admin ? 'mitra-profile.html' : '../mitra/index.html';
+    action.textContent = 'Buka profil Mitra';
   } else if (entry.status === 'revise') {
     text.textContent = entry.note;
     action.textContent = 'Perbaiki pengajuan';

@@ -38,7 +38,8 @@ function workPages(key, role) {
       workDetails +
         `<a class="tc-button tc-button--primary" href="${page('administrator/index.html')}">Dasbor kerja</a>` +
         `<nav class="tc-account-list" aria-label="Pengaturan peran">
-      ${row(account(key + '/profile-address'), 'user', role.profile, 'Kontak dan wilayah penugasan')}
+      ${key === 'mitra' ? row(page('administrator/mitra-profile.html'), 'user', role.profile, 'Kontak, wilayah, pencairan, dan keamanan') : ''}
+      ${row(key === 'mitra' ? page('administrator/mitra-store.html') : account(key + '/profile-address'), key === 'mitra' ? 'box' : 'user', key === 'mitra' ? 'Profil toko' : role.profile, key === 'mitra' ? 'Nama dan gambar merek toko' : 'Kontak dan wilayah penugasan')}
       ${row(page(role.guide), 'document', 'Panduan peran', 'Ketentuan dan tanggung jawab')}
       </nav>` +
         customerOverview(),

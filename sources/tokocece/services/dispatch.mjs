@@ -1,4 +1,16 @@
-import { approvedCity, regionRequests } from '../js/components/agent-regions.js';
+import { storeBrand } from '../js/components/store-brand.js';
+import {
+  approvedCity,
+  latestRegion,
+  locationText,
+  regionRequests,
+} from '../js/components/agent-regions.js';
+import {
+  applications,
+  approvedApplication,
+  isAccountClosed,
+  owner,
+} from '../js/components/role-applications.js';
 import { agenAvailability } from '../js/components/agent-settings.js';
 // The area and staff list are fictional wireframe data. Never send a request to an unrelated area.
 export const stores = [
@@ -47,25 +59,144 @@ export const roster = [
     ].map(person => ({ ...person, area, operator: 'agen', role: 'Agen pemeriksa' })),
   ),
 ];
-export function candidates({ area, venue, category, store, agentCode }, assigned = false) {
+export function operatorCode(role, email = owner()) {
+  if (isAccountClosed(email, role)) return '';
+  return (
+    approvedApplication(role, email)?.id ||
+    (role === 'agen' && email === 'ayu@example.com' ? 'AG-104' : '')
+  );
+}
+
+function approvedOperators(role, assigned = false) {
+  const entries = applications.read();
+  const mitraOwners = new Set(
+    entries
+      .filter(
+        a =>
+          a.role === 'mitra' &&
+          a.payment &&
+          a.status === 'approved' &&
+          !isAccountClosed(a.owner, 'mitra'),
+      )
+      .map(a => a.owner),
+  );
+  return entries
+    .filter(
+      a =>
+        a.role === role &&
+        a.payment &&
+        (assigned ? ['approved', 'superseded'].includes(a.status) : a.status === 'approved') &&
+        (assigned || !isAccountClosed(a.owner, role)) &&
+        (assigned || role !== 'agen' || !mitraOwners.has(a.owner)),
+    )
+    .map(a => {
+      const data = Object.fromEntries(a.data.map(([, value, id]) => [id, value]));
+      const region = latestRegion(a.owner, true, role)?.proposed;
+      const base = {
+        code: a.id,
+        email: a.owner,
+        operator: role,
+        role: role === 'mitra' ? 'Mitra toko' : 'Agen pemeriksa',
+        initialArea: data['work-area'],
+        area: region?.city || data['work-area'],
+        name: role === 'mitra' ? data['store-name'] : data.applicant,
+        address: region ? locationText(region) : data['store-location'],
+      };
+      return role === 'mitra' ? { ...base, ...storeBrand(a.id).read() } : base;
+    });
+}
+
+export function findOperator(code) {
+  if (!code) return null;
+  const fromRoster = roster.find(item => item.code === code);
+  if (fromRoster) {
+    return fromRoster.operator === 'mitra'
+      ? { ...fromRoster, ...storeBrand(code).read() }
+      : fromRoster;
+  }
+  return (
+    approvedOperators('mitra', true).find(item => item.code === code) ||
+    approvedOperators('agen', true).find(item => item.code === code) ||
+    null
+  );
+}
+
+export function availableStores(area, requester = '') {
+  return [...stores, ...approvedOperators('mitra')]
+    .filter(
+      p =>
+        p.area === area &&
+        (!p.email || (!isAccountClosed(p.email, 'mitra') && p.email !== requester)) &&
+        agenAvailability(p.email || 'preview-' + p.code) === 'available',
+    )
+    .map(p => ({ ...p, ...storeBrand(p.code).read() }));
+}
+
+export function operatorLocation(role, email, code) {
+  return (
+    approvedOperators(role).find(person => person.code === code)?.area ||
+    approvedCity(email, role) ||
+    (role === 'mitra' ? stores.find(store => store.code === code)?.area : '')
+  );
+}
+
+function covers(person, area, role, assigned) {
+  if (!assigned) return person.area?.split(', ').includes(area);
+  return (
+    person.area?.split(', ').includes(area) ||
+    person.initialArea?.split(', ').includes(area) ||
+    regionRequests
+      .read()
+      .some(
+        r =>
+          r.email === person.email &&
+          (r.role || 'agen') === role &&
+          r.status === 'approved' &&
+          r.proposed.city === area,
+      )
+  );
+}
+
+export function candidates(
+  { area, venue, category, store, agentCode, buyer, requester },
+  assigned = false,
+) {
   if (!Object.hasOwn(categories, category)) return [];
-  if (venue === 'store') return stores.filter(p => p.area === area && p.code === store);
-  if (venue !== 'seller' || category !== 'laptop') return [];
-  const override = approvedCity();
-  return roster.filter(p => {
-    if (p.operator !== 'agen') return false;
-    if (p.code !== 'AG-104' || !override) {
-      if (!assigned && p.code === 'AG-104' && agenAvailability() === 'paused') return false;
-      return p.area.split(', ').includes(area);
-    }
-    if (assigned && agentCode === p.code)
-      return (
-        p.area.split(', ').includes(area) ||
-        regionRequests.read().some(r => r.status === 'approved' && r.proposed.city === area)
+  if (venue === 'store') {
+    if (!assigned)
+      return availableStores(area, requester).filter(
+        p => p.code === store && (!p.email || !buyer || p.email !== buyer.toLowerCase()),
       );
-    if (p.code === 'AG-104' && agenAvailability() === 'paused') return false;
-    return area === override;
-  });
+    return [...stores, ...approvedOperators('mitra', true)]
+      .filter(
+        p =>
+          p.code === store &&
+          (!agentCode || agentCode === p.code) &&
+          covers(p, area, 'mitra', true),
+      )
+      .map(p => ({ ...p, ...storeBrand(p.code).read() }));
+  }
+  if (venue !== 'seller' || category !== 'laptop') return [];
+  const demoEmail = 'ayu@example.com';
+  const agents = roster
+    .filter(p => p.operator === 'agen')
+    .map(p =>
+      p.code === 'AG-104'
+        ? { ...p, initialArea: p.area, area: approvedCity(demoEmail) || p.area, email: demoEmail }
+        : p,
+    );
+  return [...agents, ...approvedOperators('agen', assigned)].filter(
+    p =>
+      (!assigned || !agentCode || p.code === agentCode) &&
+      (assigned ||
+        !p.email ||
+        (!isAccountClosed(p.email, 'agen') &&
+          p.email !== requester &&
+          (!buyer || p.email !== buyer.toLowerCase()) &&
+          agenAvailability(p.email) === 'available' &&
+          (p.code !== 'AG-104' || !approvedApplication('mitra', p.email)))) &&
+      covers(p, area, 'agen', assigned),
+  );
 }
 export function allocate(booking, orders, except) {
   const pool = candidates(booking, Boolean(except));

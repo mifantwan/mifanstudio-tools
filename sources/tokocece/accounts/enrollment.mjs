@@ -15,7 +15,8 @@ const tracks = {
   mitra: {
     title: 'Mitra Toko',
     icon: 'box',
-    summary: 'Inspeksi laptop, komponen PC dan aksesori di toko serta titip beli.',
+    summary:
+      'Inspeksi laptop, komponen PC dan aksesori di toko serta titip beli. Setelah disetujui, Mitra menggantikan peran Agen. Pengaturan akun ikut terbawa.',
     fee: shop[1],
     fields: [
       ['store-name', 'Nama toko'],
@@ -110,12 +111,14 @@ export const enrollmentPages = {
   'user/upgrade': [
     'Tingkatkan peran',
     'Pilih peran kerja tanpa membuat akun baru. Kamu tetap bisa berbelanja dan memesan layanan.',
-    `<nav class="tc-apply-options" aria-label="Pilihan peran">${Object.entries(tracks)
-      .map(
-        ([key, r]) =>
-          `<a class="tc-account-row" data-apply-option="${key}" href="${account(key + '/apply')}">${art(r.icon)}<span><strong>${r.title}</strong><small>${r.summary}</small><small data-state-label>Biaya awal ${r.fee}</small></span><span aria-hidden="true">›</span></a>`,
-      )
-      .join('')}</nav>
+    `<nav class="tc-apply-options" aria-label="Pilihan peran">
+      <a class="tc-account-row" data-apply-option="user" href="${account('user/index')}">${art('user')}<span><strong>Pembeli</strong><small>Belanja produk dan pesan layanan.</small><small data-state-label>Belanja pribadi</small></span><span aria-hidden="true">›</span></a>
+      ${Object.entries(tracks)
+        .map(
+          ([key, r]) =>
+            `<a class="tc-account-row" data-apply-option="${key}" href="${account(key + '/apply')}">${art(r.icon)}<span><strong>${r.title}</strong><small>${r.summary}</small><small data-state-label>Biaya awal ${r.fee}</small></span><span aria-hidden="true">›</span></a>`,
+        )
+        .join('')}</nav>
  <p class="tc-account-note">Bayar biaya pendaftaran untuk membuka formulir. Akses kerja aktif setelah persetujuan admin. Wilayah Partner ditetapkan oleh admin.</p>
  <a href="${page('company/partnership.html')}">Bandingkan ketentuan kemitraan →</a>
  ${link('roles', 'Ganti peran aktif', 'tc-button tc-button--outline')}${back}`,

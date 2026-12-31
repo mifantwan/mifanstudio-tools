@@ -73,7 +73,7 @@
   }
   .tc-product-card .tc-card-tools button {
     padding: 0;
-    border: 0.0625rem solid color-mix(in srgb, var(--tc-line) 85%, transparent);
+    border: var(--tc-hairline) solid color-mix(in srgb, var(--tc-line) 85%, transparent);
     border-radius: calc(
       var(--tc-card-radius, var(--tc-radius-xl)) - var(--tc-card-frame, var(--tc-xs)) -
         var(--tc-card-inset, var(--tc-xs))

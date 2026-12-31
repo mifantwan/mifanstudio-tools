@@ -81,12 +81,12 @@
     aspect-ratio: 1;
     border-radius: var(--tc-radius);
     background: var(--tc-neutral-bg);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-pc-panel,
   .tc-pc-presets button[data-build] {
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     padding: var(--tc-md);
   }
@@ -167,7 +167,7 @@
   }
   .tc-pc-presets button:focus-visible,
   .tc-pc [data-tabs] button:focus-visible {
-    outline-offset: -0.1875rem;
+    outline-offset: calc(-1 * var(--tc-space-3));
   }
   .tc-pc-panel > .tc-pc-line {
     min-height: 2.5rem;
@@ -180,7 +180,7 @@
   }
   .tc-pc-row,
   .tc-pc button[data-model] {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     gap: var(--tc-xs);
   }
   .tc-pc-row:last-child {
@@ -247,7 +247,7 @@
   }
   .tc-pc-breakdown {
     margin: var(--tc-md) 0;
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-top: var(--tc-xs);
   }
   .tc-pc-breakdown .tc-pc-line {
@@ -264,7 +264,7 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius);
     background: var(--tc-warning-bg);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     color: var(--tc-warning);
     font-size: var(--tc-text-caption);
     line-height: 1.45;
@@ -327,7 +327,7 @@
     gap: var(--tc-xs) var(--tc-sm);
     padding: var(--tc-space-12);
     margin: 0;
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius);
     scroll-snap-align: start;
     cursor: pointer;
@@ -361,8 +361,8 @@
     border-color: var(--tc-info);
   }
   .tc-pc-option-track label:has(:focus-visible) {
-    outline: 0.125rem solid var(--tc-info);
-    outline-offset: -0.1875rem;
+    outline: var(--tc-space-2) solid var(--tc-info);
+    outline-offset: calc(-1 * var(--tc-space-3));
   }
   .tc-pc-option-track input:focus-visible {
     outline: none;
@@ -417,7 +417,7 @@
     gap: var(--tc-lg);
 
     margin-top: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-block: var(--tc-md);
   }
   .tc-pc-trust img {

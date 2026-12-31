@@ -6,7 +6,7 @@
     justify-content: space-between;
     gap: var(--tc-sm);
     margin-block: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-block: var(--tc-md);
   }
   .tc-promo-banner {
@@ -81,7 +81,7 @@
     color: var(--tc-action);
 
     scroll-margin-top: calc(var(--tc-sticky-top) + var(--tc-control) + var(--tc-xl));
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-directory a:hover {
     border-color: var(--tc-action);
@@ -179,7 +179,7 @@
   .tc-comparison :is(th, td) {
     text-align: left;
     padding: var(--tc-space-12);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
     min-width: 12rem;
     overflow-wrap: anywhere;
   }

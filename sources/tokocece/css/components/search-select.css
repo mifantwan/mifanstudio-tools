@@ -55,7 +55,7 @@
     z-index: var(--tc-z-float);
     inset-inline: 0;
     top: calc(100% + var(--tc-xs));
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-md);
     background: var(--tc-surface);
     box-shadow: var(--tc-shadow-popover);

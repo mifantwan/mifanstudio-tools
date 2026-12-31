@@ -209,7 +209,11 @@ export default function initProduct(root = document) {
       });
     }
     function mark(active) {
-      thumbs.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === active)));
+      thumbs.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', String(i === active));
+        const slide = track.children[i];
+        if (slide?.matches('button')) slide.tabIndex = i === active ? 0 : -1;
+      });
       gallery.querySelector('output').textContent = active + 1 + ' / ' + thumbs.length;
     }
     listen(track, 'scroll', () => {

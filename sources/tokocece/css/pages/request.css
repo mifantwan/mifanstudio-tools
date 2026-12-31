@@ -1,4 +1,11 @@
 @layer pages {
+  .tc-store-brand-image {
+    float: inline-start;
+    margin-inline-end: var(--tc-sm);
+    border-radius: var(--tc-radius);
+    object-fit: cover;
+  }
+
   .tc-request-form p {
     color: var(--tc-muted);
     font-size: var(--tc-text-caption);
@@ -39,7 +46,7 @@
     gap: 0 var(--tc-md);
   }
   .tc-request-form details {
-    border-block: 0.0625rem solid var(--tc-line);
+    border-block: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-request-form summary {
     padding-block: var(--tc-space-14);
@@ -61,7 +68,7 @@
     text-align: center;
   }
   .tc-request-steps {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-top: var(--tc-lg);
   }
   .tc-request-steps ul {
@@ -121,7 +128,7 @@
     justify-content: space-between;
     gap: var(--tc-sm);
     padding-top: var(--tc-sm);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-estimate + .tc-estimate {
     margin-top: var(--tc-sm);
@@ -238,7 +245,7 @@
     grid-column: 2;
     grid-row: 1;
 
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-top: var(--tc-md);
   }
   .tc-request-form > h2 {
@@ -254,7 +261,8 @@
     margin: -0.5rem 0 var(--tc-md);
   }
   .tc-suggestions button {
-    border: 0.0625rem solid var(--tc-line);
+    min-height: 1.75rem;
+    border: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-soft);
     color: var(--tc-action);
     border-radius: var(--tc-radius-pill);
@@ -270,7 +278,7 @@
   .tc-budget-note,
   .tc-totals {
     margin-block: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-block: var(--tc-md);
   }
   .tc-request-form .tc-fee-note p {

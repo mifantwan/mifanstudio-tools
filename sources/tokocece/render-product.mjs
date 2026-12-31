@@ -173,7 +173,7 @@ export function productPage(initial, products, aliases = []) {
         <div class="tc-shop-actions" role="group" aria-label="Pilihan produk"><button type="button" data-list-action="favorite" data-list-text data-item="${slug}">Simpan ke favorit</button><button type="button" data-list-action="compare" data-list-text data-item="${slug}">Bandingkan</button></div>
         ${savedPrompt()}
         <div class="tc-meta"><span data-spec>${escapeHtml(initial.spec)}</span><span class="tc-rating"${initial.rating ? '' : ' hidden'}><img src="../../assets/images/icons/star.svg" alt="Nilai"><b data-rating>${escapeHtml(initial.rating || '')}</b></span></div>
-        <div class="tc-detail-price"><strong data-price>${escapeHtml(formatRupiah(initial.price))}</strong> <s data-old>${escapeHtml(initial.old || '')}</s></div>
+        <div class="tc-detail-price"><strong data-price>${escapeHtml(formatRupiah(initial.price))}</strong> <s data-old${initial.old ? ` aria-label="Harga sebelumnya ${escapeHtml(initial.old)}"` : ''}>${escapeHtml(initial.old || '')}</s></div>
         <p class="tc-buy-trust"><span>Unit diperiksa sebelum kirim ·</span> <a href="../pages/support/warranty.html">Cek ketentuan garansi 7 hari →</a></p>
         <div class="tc-variants">${hardwareOptions(slug)}
           ${variant('Kondisi', 'condition', [

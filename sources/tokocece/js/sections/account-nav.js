@@ -16,6 +16,8 @@ import {
   workRoles,
 } from '../components/account-view.js';
 
+const mounted = new WeakSet();
+
 function updateMenu(menu, drawer, role, account, base) {
   const signedIn = Boolean(role);
   for (const scope of [menu, drawer]) {
@@ -28,8 +30,8 @@ function updateMenu(menu, drawer, role, account, base) {
   work.hidden = !['agen', 'mitra', 'partner'].includes(role);
   if (!work.hidden)
     work.href = new URL(
-      role === 'agen'
-        ? '../administrator/agen-profile.html'
+      role === 'agen' || role === 'mitra'
+        ? `../administrator/${role}-profile.html`
         : '../administrator/' + workFile(role + '/profile-address'),
       base,
     ).href;
@@ -49,6 +51,7 @@ function updateMenu(menu, drawer, role, account, base) {
 }
 
 export default function initAccountNav(root = document) {
+  if (mounted.has(root)) return () => {};
   const account = root.querySelector('.tc-header a.account');
   const member = root.querySelector('[data-member]');
   if (root.querySelector('.tc-page-account')) {
@@ -59,7 +62,8 @@ export default function initAccountNav(root = document) {
     activeRole.write('');
     if (!location.pathname.endsWith('/verify.html')) pendingRole.write('');
   }
-  if (!account) return;
+  if (!account) return () => {};
+  mounted.add(root);
 
   const base = new URL(account.href.replace(/accounts\/.+$/, 'accounts/'));
   const menu = root.querySelector('[data-account-menu]');
@@ -70,31 +74,34 @@ export default function initAccountNav(root = document) {
   const body = drawer?.querySelector('.tc-mobile-body');
   // Personal shopping belongs to the same account, independent of its current work role.
   const preferred = preferredWork();
-  if (preferred && (!currentRole() || currentRole() === 'user')) activeRole.write(preferred);
+  if (preferred && !currentRole()) activeRole.write(preferred);
   const role = currentRole();
   const key = location.pathname.split('/accounts/')[1]?.replace(/\.html$/, '');
   if (member && Object.hasOwn(workRoles, role)) {
     const file = workFile(key);
     if (file) {
+      mounted.delete(root);
       location.replace(new URL('../administrator/' + file + location.search + location.hash, base));
-      return;
+      return () => {};
     }
   }
   renderEnrollment(root);
   const profileRole = member?.dataset.member;
   const allowed = permittedRoles();
   if (allowed && profileRole && !allowed.has(profileRole)) {
+    mounted.delete(root);
     location.replace(new URL('user/upgrade.html', base));
-    return;
+    return () => {};
   }
   const roleOnPage = member ? profileRole || role || 'user' : '';
   const accountHome = dashboardPath;
   if (roleOnPage) activeRole.write(roleOnPage);
   if (member && Object.hasOwn(workRoles, roleOnPage)) {
+    mounted.delete(root);
     location.replace(
       new URL('../administrator/' + workFile(key) + location.search + location.hash, base),
     );
-    return;
+    return () => {};
   }
   const roleOptions = member?.querySelectorAll('[data-role-option]') ?? [];
   function selectRole(event) {
@@ -111,7 +118,7 @@ export default function initAccountNav(root = document) {
       option.removeAttribute('data-role-option');
       continue;
     }
-    if (allowed && !allowed.has(option.dataset.roleOption)) option.remove();
+    if (allowed && !allowed.has(option.dataset.roleOption)) option.hidden = true;
     else option.addEventListener('click', selectRole);
   }
   const initialIdentity = identity.read();
@@ -174,7 +181,11 @@ export default function initAccountNav(root = document) {
   window.addEventListener('pageshow', syncLink);
   compact.addEventListener('change', syncLayout);
   return () => {
-    for (const option of roleOptions) option.removeEventListener('click', selectRole);
+    mounted.delete(root);
+    for (const option of roleOptions) {
+      option.hidden = false;
+      option.removeEventListener('click', selectRole);
+    }
     window.removeEventListener('pageshow', syncLink);
     compact.removeEventListener('change', syncLayout);
     if (toggle) delete toggle.dataset.ready;

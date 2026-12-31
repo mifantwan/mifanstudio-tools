@@ -51,8 +51,9 @@ export function bindDirectory(root, button, signal) {
     input.addEventListener('input', () => render(), { signal });
   }
   render(pages.saved.page);
-  if (root.dataset.directoryAdmin === 'network' && group === 'Agen') bindRegionReview(root, signal);
   if (root.dataset.directoryAdmin === 'network') {
+    if (!group || ['Agen', 'Mitra'].includes(group))
+      bindRegionReview(root, group.toLowerCase(), signal);
     bindDeletionReview(root, group.toLowerCase(), signal);
     bindApplicationReview(root, group.toLowerCase(), signal);
   }

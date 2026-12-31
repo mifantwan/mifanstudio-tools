@@ -25,7 +25,8 @@
     padding: var(--tc-md);
   }
   .tc-agent-profile .tc-profile-links a::after {
-    grid-area: 1/3;
+    grid-column: 3;
+    grid-row: 1;
     color: var(--tc-muted);
   }
   .tc-profile-links span,
@@ -110,8 +111,8 @@
     justify-self: start;
   }
   .tc-setting .tc-account-logout .tc-icon {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: var(--tc-icon-size);
+    height: var(--tc-icon-size);
   }
   .tc-setting [hidden],
   .tc-edit-agent [hidden],
@@ -133,7 +134,7 @@
     min-height: var(--tc-control);
     padding-inline: var(--tc-space-12);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     color: inherit;
   }
   .tc-address-book article:first-child {
@@ -198,9 +199,23 @@
   .tc-profile-card > .tc-account-between {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--tc-sm);
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-sm) var(--tc-md);
+    padding-top: var(--tc-sm);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     color: var(--tc-info);
     font-weight: 600;
+  }
+  .tc-profile-card > a[data-work-profile-link],
+  .tc-profile-card > a.tc-agent-back {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--tc-xs);
+    min-height: var(--tc-control);
+    font-weight: 600;
+    text-decoration: none;
   }
   .tc-agent-profile .tc-setting .tc-icon {
     flex: none;
@@ -236,14 +251,11 @@
 }
 @layer pages {
   @media (max-width: 40rem) {
-    .tc-agent-profile .tc-profile-card > .tc-account-between,
-    .tc-agent-profile .tc-edit-agent summary {
-      margin-inline-end: calc(var(--tc-switch-size) + var(--tc-sm));
-    }
     .tc-agent-profile .tc-profile-card > .tc-account-between a {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       min-height: var(--tc-control);
+      text-decoration: none;
     }
   }
 }
@@ -258,12 +270,16 @@
     border: 0;
     background: var(--tc-soft);
   }
+  .tc-work-settings .tc-profile-card .tc-apply-options [aria-current="true"] {
+    background: var(--tc-info-bg);
+    box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-info-border);
+  }
   .tc-work-settings .tc-account-list,
   .tc-work-settings [data-profile-form] {
     min-width: 0;
   }
   .tc-work-settings :is(a, button, input) {
-    scroll-margin-block: var(--tc-xl) 12rem;
+    scroll-margin-block: var(--tc-xl) var(--tc-switch-stack-clearance);
   }
   .tc-work-settings .tc-account-panel .tc-profile-photo {
     flex-wrap: wrap;
@@ -302,7 +318,15 @@
     background: var(--tc-soft);
     padding: var(--tc-md);
     border-radius: var(--tc-radius-xl);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
+  }
+  .tc-page-member .tc-account-panel :is(.tc-totp-card, .tc-security-card, .tc-delete-panel) {
+    background: var(--tc-surface);
+  }
+  .tc-agent-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tc-control);
   }
   .tc-totp-card h2,
   .tc-security-card h2,
@@ -318,7 +342,7 @@
     background: var(--tc-surface);
     padding: var(--tc-md);
     border-radius: var(--tc-radius-lg);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-totp-qr {
     width: 9.5rem;
@@ -327,7 +351,7 @@
     border-radius: var(--tc-radius);
     background: var(--tc-on-cta);
     color: var(--tc-whatsapp-ink);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-totp-qr svg {
     display: block;
@@ -348,7 +372,7 @@
     background: var(--tc-soft);
     padding: var(--tc-xs) var(--tc-sm);
     border-radius: var(--tc-radius);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     word-break: break-all;
   }
   .tc-totp-preview-note {
@@ -367,13 +391,13 @@
     background: var(--tc-surface);
     padding: var(--tc-md);
     border-radius: var(--tc-radius-lg);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-totp-recovery {
     background: var(--tc-surface);
     padding: var(--tc-md);
     border-radius: var(--tc-radius-lg);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
   }
   .tc-totp-codes {
     list-style: none;
@@ -391,7 +415,7 @@
     padding: var(--tc-xs) var(--tc-sm);
     border-radius: var(--tc-radius);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     font-family: var(--tc-font-mono);
     font-size: var(--tc-text-sm);
   }
@@ -413,7 +437,7 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-security-alerts {
     display: grid;
@@ -427,7 +451,7 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     color: var(--tc-ink);
     text-decoration: none;
   }
@@ -448,7 +472,7 @@
     border-radius: var(--tc-radius);
     background: var(--tc-danger-bg);
     color: var(--tc-danger);
-    border: 0.0625rem solid var(--tc-danger-border);
+    border: var(--tc-hairline) solid var(--tc-danger-border);
   }
   .tc-payout-option {
     display: flex;
@@ -465,7 +489,7 @@
     padding: var(--tc-md);
     border-radius: var(--tc-radius-xl);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-payout-item.is-primary {
     background: var(--tc-info-bg);
@@ -507,7 +531,7 @@
     padding: var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     cursor: pointer;
   }
   .tc-verify-channels label:has(:checked),
@@ -527,13 +551,7 @@
     padding: var(--tc-md);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
-  }
-  .tc-agent-availability {
-    align-items: flex-start;
-  }
-  .tc-agent-availability > div {
-    flex: 1;
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-agen-readiness {
     grid-column: 1/-1;
@@ -549,7 +567,7 @@
     padding: var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     color: var(--tc-ink);
     text-decoration: none;
   }
@@ -583,19 +601,27 @@
     backdrop-filter: blur(0.5rem);
     padding-inline: var(--tc-space-12);
     border-radius: var(--tc-radius);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     box-shadow: var(--tc-shadow-xs);
     margin-block: 0 var(--tc-space-12);
   }
 
   /* Submit & danger buttons paired with relevant icons */
-  .tc-button .tc-icon {
+  :is(.tc-profile-card, .tc-account-panel, .tc-dialog) .tc-button .tc-icon {
     width: 1.125rem;
     height: 1.125rem;
     flex: none;
   }
   .tc-account-danger .tc-icon {
     filter: brightness(0) invert(1);
+  }
+  [data-theme="dark"] .tc-account-danger .tc-icon {
+    filter: brightness(0);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tc-account-danger .tc-icon {
+      filter: brightness(0);
+    }
   }
 
   /* Ubah kata sandi: keep Kata sandi baru & Konfirmasi kata sandi baru on the same line */
@@ -635,15 +661,29 @@
     padding: var(--tc-space-3) var(--tc-sm);
     border-radius: var(--tc-radius-pill);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     color: var(--tc-muted);
     font-size: var(--tc-text-xs);
     font-weight: 600;
+  }
+  .tc-password-meter span::before {
+    content: "• ";
   }
   .tc-password-meter span[data-ok] {
     background: var(--tc-success-bg);
     border-color: var(--tc-success-border);
     color: var(--tc-success);
+  }
+  .tc-password-meter span[data-ok]::before {
+    content: "✓ ";
+  }
+  @media (max-width: 40rem) {
+    .tc-password-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tc-password-pair .tc-field-stack > label {
+      min-height: 0;
+    }
   }
 
   /* Anti-account-theft behavioral banners, posture checks, and holder warnings */
@@ -654,7 +694,7 @@
     padding: var(--tc-space-10) var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-warning-bg);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     color: var(--tc-ink);
     font-size: var(--tc-text-xs);
     line-height: 1.45;
@@ -669,7 +709,7 @@
     padding: var(--tc-xs) var(--tc-space-10);
     border-radius: var(--tc-radius);
     background: var(--tc-danger-bg);
-    border: 0.0625rem solid var(--tc-danger-border);
+    border: var(--tc-hairline) solid var(--tc-danger-border);
     color: var(--tc-danger);
     font-size: var(--tc-text-xs);
     font-weight: 600;
@@ -689,7 +729,7 @@
     padding: var(--tc-xs) var(--tc-space-10);
     border-radius: var(--tc-radius);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     font-size: var(--tc-text-xs);
     color: var(--tc-muted);
   }
@@ -708,28 +748,6 @@
     margin-top: var(--tc-xs);
   }
 
-  /* Brand scene image pairing for Agen headers */
-  [data-agen-scene="inspeksi"] {
-    --tc-store-scene: url("../../images/brand/header-inspeksi.webp");
-  }
-  [data-agen-scene="system"] {
-    --tc-store-scene: url("../../images/brand/system-day.webp");
-  }
-  [data-theme="dark"] [data-agen-scene="inspeksi"] {
-    --tc-store-scene: url("../../images/brand/header-inspeksi-night.webp");
-  }
-  [data-theme="dark"] [data-agen-scene="system"] {
-    --tc-store-scene: url("../../images/brand/system-night.webp");
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) [data-agen-scene="inspeksi"] {
-      --tc-store-scene: url("../../images/brand/header-inspeksi-night.webp");
-    }
-    :root:not([data-theme="light"]) [data-agen-scene="system"] {
-      --tc-store-scene: url("../../images/brand/system-night.webp");
-    }
-  }
-
   /* Upgrade Role Offer cards with paired brand scene illustrations */
   .tc-role-offer-tile {
     grid-column: 1/-1;
@@ -738,19 +756,22 @@
     display: grid;
     gap: var(--tc-sm);
     padding-top: var(--tc-xs);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-role-offer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--tc-space-12);
   }
+  .tc-role-offer-grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .tc-role-offer-card {
     display: grid;
     grid-template-rows: auto 1fr;
     border-radius: var(--tc-radius-xl);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     overflow: hidden;
   }
   .tc-role-offer-media {
@@ -805,7 +826,7 @@
     padding: var(--tc-space-2) var(--tc-sm);
     border-radius: var(--tc-radius-pill);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     font-size: var(--tc-text-2xs);
     font-weight: 600;
     color: var(--tc-action);
@@ -825,15 +846,19 @@
       padding-bottom: var(--tc-space-2);
       margin-bottom: var(--tc-xs);
     }
+    .tc-agen-quicktabs::-webkit-scrollbar {
+      display: none;
+    }
     .tc-agen-quicktabs a {
       flex: none;
       display: inline-flex;
       align-items: center;
+      min-height: calc(var(--tc-control) - var(--tc-space-10));
       gap: var(--tc-space-6);
-      padding: var(--tc-space-6) var(--tc-space-10);
+      padding: var(--tc-xs) var(--tc-space-12);
       border-radius: var(--tc-radius-pill);
       background: var(--tc-surface);
-      border: 0.0625rem solid var(--tc-line);
+      border: var(--tc-hairline) solid var(--tc-line);
       color: var(--tc-action);
       font-size: var(--tc-text-xs);
       font-weight: 600;
@@ -857,7 +882,7 @@
       gap: var(--tc-space-12);
     }
     .tc-admin .tc-crumbs {
-      height: 2.35rem;
+      min-height: calc(var(--tc-crumbs-height) - var(--tc-xs));
       font-size: var(--tc-text-xs);
       margin-bottom: var(--tc-xs);
     }
@@ -897,31 +922,28 @@
       font-size: var(--tc-text-xs);
     }
     .tc-agent-profile .tc-profile-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--tc-xs);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--tc-sm);
     }
     .tc-agent-profile .tc-profile-links a {
-      padding: var(--tc-space-10);
-      gap: var(--tc-xs);
-      grid-template-columns: auto minmax(0, 1fr);
+      padding: var(--tc-space-12);
+      gap: var(--tc-space-12);
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      min-height: var(--tc-control);
       border-radius: var(--tc-radius-lg);
-    }
-    .tc-agent-profile .tc-profile-links a::after {
-      display: none;
+      border: var(--tc-hairline) solid var(--tc-line);
     }
     .tc-agent-profile .tc-profile-links .tc-icon {
-      width: 1.35rem;
-      height: 1.35rem;
+      width: calc(var(--tc-xl) - var(--tc-xs));
+      height: calc(var(--tc-xl) - var(--tc-xs));
     }
     .tc-agent-profile .tc-profile-links strong {
-      font-size: var(--tc-text-xs);
+      font-size: var(--tc-small);
+      line-height: 1.3;
     }
     .tc-agent-profile .tc-profile-links small {
-      font-size: var(--tc-text-2xs);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: var(--tc-text-caption);
+      line-height: 1.4;
     }
     .tc-totp-card,
     .tc-security-card,

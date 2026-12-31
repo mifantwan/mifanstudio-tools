@@ -14,7 +14,7 @@
   .tc-admin .tc-image-heading {
     padding: clamp(var(--tc-md), 2.2vw, var(--tc-space-20)) 40%
       clamp(var(--tc-md), 2.2vw, var(--tc-space-20)) clamp(var(--tc-md), 2.5vw, var(--tc-xl));
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     box-shadow: var(--tc-shadow-subtle);
   }
 
@@ -103,7 +103,7 @@
   .tc-work-tile,
   .tc-work-counts a {
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     box-shadow: var(--tc-shadow-subtle);
   }
@@ -216,7 +216,7 @@
   /* Unified Storefront card surface for task, quick-link, and directory lists */
   .tc-work-list {
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     box-shadow: var(--tc-shadow-xs);
     overflow: hidden;
@@ -234,8 +234,8 @@
     color: var(--tc-action);
     text-decoration: none;
     padding: var(--tc-space-14) var(--tc-md);
-    border-bottom: 0.0625rem solid var(--tc-line);
-    outline-offset: -0.1875rem;
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    outline-offset: calc(-1 * var(--tc-space-3));
     transition:
       background-color var(--tc-fast) var(--tc-ease-in-out),
       color var(--tc-fast) var(--tc-ease-in-out);
@@ -262,7 +262,7 @@
 
   @media (hover: hover) {
     .tc-work-link:hover .tc-icon:last-child {
-      transform: translateX(0.1875rem);
+      transform: translateX(var(--tc-space-3));
       opacity: 1;
     }
 
@@ -317,7 +317,7 @@
     padding: var(--tc-xl);
     color: var(--tc-muted);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
   }
 
@@ -328,13 +328,8 @@
     outline: none;
   }
 
-  .tc-admin[data-pointer] :is(.tc-theme-switch, .tc-role-switch):focus {
+  .tc-admin[data-pointer] :is(.tc-theme-switch, .tc-floating-action):focus {
     box-shadow: var(--tc-shadow-md);
-  }
-
-  .tc-admin [data-personal-orders] .tc-order-tabs {
-    border: 0;
-    flex-wrap: wrap;
   }
 
   .tc-admin [data-personal-orders] .tc-order-tools {
@@ -343,7 +338,7 @@
   }
 
   :root:has(.tc-admin) {
-    scroll-padding-block: var(--tc-crumbs-height) 11rem;
+    scroll-padding-block: var(--tc-crumbs-height) var(--tc-switch-stack-clearance);
   }
 
   @container (width > 54rem) {
@@ -459,7 +454,7 @@
     }
 
     .tc-admin-main :is(.tc-work-link, .tc-admin-orders-table li) {
-      scroll-margin-block: var(--tc-xl) 12rem;
+      scroll-margin-block: var(--tc-xl) var(--tc-switch-stack-clearance);
     }
 
     [data-personal-orders] :is(.tc-order-timeline, [data-recent-progress], .tc-order-help-links) {

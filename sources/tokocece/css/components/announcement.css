@@ -48,8 +48,8 @@
   }
 
   .tc-announcement-toggle:focus-visible {
-    outline: 0.125rem solid var(--tc-on-cta);
-    outline-offset: -0.125rem;
+    outline: var(--tc-space-2) solid var(--tc-on-cta);
+    outline-offset: calc(-1 * var(--tc-space-2));
   }
 
   .tc-announcement-track span {
@@ -88,7 +88,7 @@
 
     .tc-announcement .tc-announcement-toggle {
       font-size: var(--tc-text-2xs);
-      min-height: 1.5rem;
+      min-height: 1.75rem;
       width: 3.25rem;
     }
   }

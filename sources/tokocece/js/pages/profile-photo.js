@@ -1,5 +1,11 @@
+import { currentRole } from '../components/account-view.js';
 import { profilePhoto, refreshAvatars, showAvatar } from '../components/avatar.js';
+import { storeCode } from '../components/preview-staff.js';
+import { approvedApplication } from '../components/role-applications.js';
+import { storeBrand } from '../components/store-brand.js';
 import { stageProfileUpdate } from '../components/shared-profile.js';
+
+const mounted = new WeakSet();
 
 // Only retain the square thumbnail in this tab, never the original file.
 async function thumbnail(src) {
@@ -26,6 +32,10 @@ async function thumbnail(src) {
 
 export default function initProfilePhoto(root = document) {
   const dialog = root.querySelector('.tc-photo-editor');
+  if (!dialog || mounted.has(dialog)) return () => {};
+  mounted.add(dialog);
+  const store = dialog.hasAttribute('data-store-photo-editor') ? storeBrand(storeCode()) : null;
+  const readPhoto = () => (store ? store.read().photo || '' : profilePhoto.read());
   const find = selector => dialog.querySelector(selector);
   const input = find('input');
   const preview = find('[data-photo-preview]');
@@ -49,14 +59,14 @@ export default function initProfilePhoto(root = document) {
   }
   function display(src) {
     draft = src;
-    showAvatar(preview, draft);
+    showAvatar(preview, draft, store?.read().name);
     remove.hidden = !draft;
-    save.disabled = draft === profilePhoto.read();
+    save.disabled = draft === readPhoto();
     save.textContent = draft || save.disabled ? 'Simpan foto' : 'Simpan perubahan';
   }
   function reset() {
     stop();
-    display(profilePhoto.read());
+    display(readPhoto());
   }
   function fail(text) {
     reset();
@@ -105,7 +115,23 @@ export default function initProfilePhoto(root = document) {
     if (!save.disabled) status.textContent = 'Simpan untuk kembali menggunakan inisial.';
   });
   on(save, 'click', () => {
-    if (root.querySelector('[data-agent-profile]')) {
+    if (store) {
+      if (!store.write({ ...store.read(), photo: draft })) {
+        error.textContent = 'Gambar belum tersimpan. Coba lagi.';
+        return;
+      }
+      dialog.closest('[data-store-profile]').dispatchEvent(new Event('tc-store-photo'));
+      dialog.close();
+      return;
+    }
+    const activeOpRole = ['agen', 'mitra'].includes(currentRole())
+      ? currentRole()
+      : approvedApplication('mitra')
+        ? 'mitra'
+        : approvedApplication('agen')
+          ? 'agen'
+          : '';
+    if (root.querySelector('[data-agent-profile]') || activeOpRole) {
       const staged = stageProfileUpdate({ photo: draft }, 'email');
       if (staged.error) {
         error.textContent = staged.error;
@@ -113,7 +139,14 @@ export default function initProfilePhoto(root = document) {
       }
       dialog.close();
       if (!staged.unchanged) {
-        const url = new URL(location.href);
+        const url = root.querySelector('[data-agent-profile]')
+          ? new URL(location.href)
+          : new URL(
+              location.pathname.includes('/administrator/')
+                ? `./${activeOpRole}-profile.html`
+                : `../../administrator/${activeOpRole}-profile.html`,
+              location.href,
+            );
         url.search = '?verify-sent=email';
         location.assign(url.href);
       }
@@ -132,5 +165,6 @@ export default function initProfilePhoto(root = document) {
   return () => {
     stop();
     controller.abort();
+    mounted.delete(dialog);
   };
 }

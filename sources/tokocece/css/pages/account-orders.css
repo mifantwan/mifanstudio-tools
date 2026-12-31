@@ -11,7 +11,7 @@
     min-width: 0;
   }
   .tc-member-order {
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-member .tc-member-activity .tc-order-link,
   .tc-order-heading {
@@ -94,7 +94,7 @@
     justify-content: space-between;
     gap: var(--tc-sm);
     padding-block-end: var(--tc-space-12);
-    border-block-end: 0.0625rem solid var(--tc-line);
+    border-block-end: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-order-tools .tc-search-field {
     flex-basis: 16rem;
@@ -136,7 +136,7 @@
     gap: var(--tc-xs);
     white-space: nowrap;
     cursor: pointer;
-    outline-offset: -0.125rem;
+    outline-offset: calc(-1 * var(--tc-space-2));
   }
   .tc-order-tools button[aria-pressed="true"],
   .tc-order-tools button:hover,
@@ -155,9 +155,6 @@
     min-height: var(--tc-control);
     display: inline-flex;
     align-items: center;
-  }
-  .tc-order-heading + .tc-order-tabs {
-    margin-block-end: var(--tc-md);
   }
   .tc-order-view .tc-button {
     justify-self: start;
@@ -247,19 +244,38 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--tc-sm);
+    container-type: inline-size;
   }
   .tc-order-tabs {
-    border-block: 0.0625rem solid var(--tc-line);
+    border-block: var(--tc-hairline) solid var(--tc-line);
     margin-bottom: var(--tc-sm);
   }
+  .tc-order-view .tc-order-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tc-sm);
+    margin-block: var(--tc-xs);
+    padding-block: var(--tc-space-10);
+  }
+  .tc-order-view .tc-order-tabs[hidden] {
+    display: none;
+  }
   .tc-order-view .tc-order-tabs a {
-    font-weight: 600;
-    padding-inline: var(--tc-sm);
-    border-radius: var(--tc-radius);
+    min-inline-size: 0;
+    padding: var(--tc-xs) var(--tc-sm);
+    border-radius: var(--tc-radius-lg);
   }
   .tc-order-view .tc-order-tabs a[aria-current] {
     background: var(--tc-info-bg);
-    color: var(--tc-action);
+    color: var(--tc-info);
+    box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-info-border);
+  }
+  @container (max-width: 22rem) {
+    .tc-order-view .tc-order-tabs a {
+      flex-direction: column;
+      gap: var(--tc-space-2);
+      padding-block: var(--tc-space-6);
+    }
   }
   .tc-order-view h2 {
     font-size: var(--tc-title);
@@ -290,7 +306,7 @@
     left: 0.3125rem;
     top: 0.625rem;
     bottom: -0.625rem;
-    width: 0.125rem;
+    width: var(--tc-space-2);
     background: var(--tc-line);
   }
   .tc-order-timeline li::before {

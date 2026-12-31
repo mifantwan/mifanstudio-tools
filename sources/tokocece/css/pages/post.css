@@ -74,7 +74,7 @@
     padding: var(--tc-space-12) var(--tc-md);
 
     color: var(--tc-action);
-    border-inline-start: 0.1875rem solid var(--tc-info);
+    border-inline-start: var(--tc-space-3) solid var(--tc-info);
   }
   .tc-post-body blockquote {
     font: 700 var(--tc-title)/1.4 var(--tc-font-title);
@@ -97,7 +97,7 @@
   .tc-post-body :is(th, td) {
     text-align: start;
     padding: var(--tc-sm);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-post-body :is(thead, tfoot) {
     background: var(--tc-action);
@@ -119,7 +119,7 @@
     gap: var(--tc-md);
   }
   .tc-post-pair section {
-    border-block-start: 0.1875rem solid var(--tc-positive);
+    border-block-start: var(--tc-space-3) solid var(--tc-positive);
     padding-top: var(--tc-space-12);
   }
   .tc-post-pair section:last-child {
@@ -215,7 +215,7 @@
     font-weight: 700;
   }
   .tc-post-timeline li {
-    border-left: 0.125rem solid var(--tc-line);
+    border-left: var(--tc-space-2) solid var(--tc-line);
     margin-left: var(--tc-sm);
     padding-left: var(--tc-lg);
   }
@@ -231,7 +231,7 @@
   }
   .tc-post-guide dt {
     padding-top: var(--tc-sm);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-post-guide dd {
     margin-bottom: var(--tc-sm);
@@ -272,7 +272,7 @@
     display: flex;
     gap: var(--tc-space-12);
     padding: var(--tc-space-10) 0;
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
     cursor: pointer;
   }
   .tc-post-checks input {
@@ -307,7 +307,7 @@
     background: var(--tc-cta);
   }
   .tc-post-more {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-top: var(--tc-xs);
   }
   .tc-post-more header {
@@ -360,7 +360,7 @@
       grid-template-columns: minmax(0, 1fr);
       gap: var(--tc-xs);
       padding-bottom: var(--tc-space-14);
-      border-bottom: 0.0625rem solid var(--tc-line);
+      border-bottom: var(--tc-hairline) solid var(--tc-line);
     }
     .tc-post-body :is(td, th) {
       padding: var(--tc-sm) var(--tc-space-6);

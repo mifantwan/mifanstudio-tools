@@ -2,8 +2,8 @@
   .tc-icon {
     display: block;
     flex: none;
-    width: 1.35rem;
-    height: 1.35rem;
+    width: var(--tc-icon-size);
+    height: var(--tc-icon-size);
     object-fit: contain;
     transition:
       transform var(--tc-normal) var(--tc-ease),

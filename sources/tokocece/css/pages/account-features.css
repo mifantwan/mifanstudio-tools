@@ -7,7 +7,7 @@
     row-gap: var(--tc-sm);
     margin-block: var(--tc-md);
     padding-block: var(--tc-md);
-    border-block: 0.0625rem solid var(--tc-line);
+    border-block: var(--tc-hairline) solid var(--tc-line);
     text-align: left;
     color: var(--tc-action);
     font-size: var(--tc-small);
@@ -77,7 +77,7 @@
     min-height: var(--tc-control);
     padding: var(--tc-space-10) var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-surface);
     text-decoration: none;
     transition:

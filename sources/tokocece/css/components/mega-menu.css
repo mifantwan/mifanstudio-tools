@@ -28,7 +28,7 @@
       font: 600 var(--tc-small)/1.3 var(--tc-font);
       cursor: pointer;
       border-radius: 0;
-      box-shadow: inset 0 -0.125rem transparent;
+      box-shadow: inset 0 calc(-1 * var(--tc-space-2)) transparent;
       transition:
         color var(--tc-fast) var(--tc-ease-in-out),
         box-shadow var(--tc-normal) var(--tc-ease);
@@ -41,7 +41,7 @@
     .tc-mega-trigger:hover,
     .tc-mega-trigger[aria-expanded="true"] {
       color: var(--tc-accent-text);
-      box-shadow: inset 0 -0.125rem var(--tc-coral);
+      box-shadow: inset 0 calc(-1 * var(--tc-space-2)) var(--tc-coral);
     }
 
     .tc-mega-trigger[aria-expanded="true"] .tc-icon {
@@ -56,7 +56,7 @@
       left: min(var(--tc-gutter) + var(--tc-rail), 100% - var(--tc-panel-width) - var(--tc-gutter));
       width: var(--tc-panel-width);
       max-height: 65dvh;
-      border: 0.0625rem solid var(--tc-line);
+      border: var(--tc-hairline) solid var(--tc-line);
       border-radius: var(--tc-radius-xl);
       box-shadow: var(--tc-shadow-xl);
       overflow-y: auto;
@@ -93,7 +93,7 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: var(--tc-space-10);
-      border-bottom: 0.0625rem solid var(--tc-line);
+      border-bottom: var(--tc-hairline) solid var(--tc-line);
     }
 
     .tc-mega-top small {
@@ -145,11 +145,15 @@
       .tc-mega-columns li:hover {
         background: var(--tc-soft);
         color: var(--tc-ink);
-        transform: translateX(0.125rem);
+        transform: translateX(var(--tc-space-2));
       }
     }
 
     .tc-mega-columns li a {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-height: 1.75rem;
       color: inherit;
       text-decoration: none;
     }
@@ -171,8 +175,12 @@
       background:
         linear-gradient(
           to bottom,
-          light-dark(transparent, var(--tc-scene-scrim-soft)) 0%,
-          transparent 36%,
+          light-dark(
+              color-mix(in srgb, var(--tc-scene-fill) 92%, transparent),
+              var(--tc-scene-scrim-soft)
+            )
+            0%,
+          transparent 38%,
           transparent 70%,
           var(--tc-scene-scrim) 100%
         ),
@@ -186,7 +194,7 @@
 
     @media (hover: hover) {
       .tc-mega-feature:hover {
-        transform: translateY(-0.125rem);
+        transform: translateY(calc(-1 * var(--tc-space-2)));
         box-shadow: var(--tc-shadow-lg);
       }
     }
@@ -228,8 +236,8 @@
     }
 
     .tc-mega-feature a:focus-visible::after {
-      outline: 0.125rem solid var(--tc-action);
-      outline-offset: 0.1875rem;
+      outline: var(--tc-space-2) solid var(--tc-action);
+      outline-offset: var(--tc-space-3);
     }
 
     @media (prefers-reduced-motion: reduce) {

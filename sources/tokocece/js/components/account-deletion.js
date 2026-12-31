@@ -4,27 +4,31 @@ import { samples as adminSamples } from '../../administrator/order-samples.mjs';
 import { workflows } from '../../administrator/order-actions.mjs';
 import { orderRecord } from '../../administrator/order-tools.mjs';
 import { workState } from '../../administrator/order-work.mjs';
+import { operatorCode } from '../../services/dispatch.mjs';
 import {
   sessionOrderToAdminRecord,
   sessionOrderWorkflowSteps,
 } from '../../services/seller-visit.mjs';
-import { orderStore } from '../pages/admin-order-state.js';
 import { activeRole, currentRole, pendingRole } from './account-view.js';
 import { setAgenAvailability, stampWib } from './agent-settings.js';
-import { findOrder, readOrders } from './order-store.js';
-import { accountAgentCode, visibleOrder } from './preview-staff.js';
-import { applications, demoLogin, identity, owner } from './role-applications.js';
+import { findOrder, orderStore, ownsOrder, readOrders } from './order-store.js';
+import { accountAgentCode, availabilityOwner, storeCode, visibleOrder } from './preview-staff.js';
+import {
+  applications,
+  approvedApplication,
+  deletedAccounts,
+  demoLogin,
+  identity,
+  isAccountClosed,
+  owner,
+  tracks,
+} from './role-applications.js';
 import { createJsonStorage } from './storage.js';
+
+export { deletedAccounts, isAccountClosed };
 
 export const deletionRequests = createJsonStorage(
   'tokocece.account.deletion-requests.v1',
-  () => [],
-  'sessionStorage',
-  Array.isArray,
-);
-
-export const deletedAccounts = createJsonStorage(
-  'tokocece.account.deleted.v1',
   () => [],
   'sessionStorage',
   Array.isArray,
@@ -98,8 +102,7 @@ export function activePersonalOrders(
   const staticIds = new Set(buyerSamples.map(item => item.id));
 
   for (const order of readOrders()) {
-    if (!order.member) continue;
-    if (order.owner && order.owner !== email) continue;
+    if (!ownsOrder(order, email)) continue;
     if (staticIds.has(order.id)) continue;
     if (!isSessionOrderActive(order)) continue;
     const href = inAdmin
@@ -140,14 +143,16 @@ export function activePersonalOrders(
   return [...active.values()];
 }
 
-export function activeWorkOrders(role = 'agen') {
+export function activeWorkOrders(role = 'agen', email = owner()) {
   const staticRows = staticAdminRecords();
   const staticIds = new Set(staticRows.map(r => r.id));
   const sessionRows = readOrders()
     .filter(o => !staticIds.has(o.id))
     .map(sessionOrderToAdminRecord)
     .filter(Boolean);
-  const records = [...sessionRows, ...staticRows].filter(record => visibleOrder(role, record));
+  const records = [...sessionRows, ...staticRows].filter(record =>
+    visibleOrder(role, record, email),
+  );
   const active = [];
 
   for (const record of records) {
@@ -178,7 +183,7 @@ export function activeOrdersForDeletion(
     return activePersonalOrders(email, { inAdmin, role: 'user' });
   }
   const byId = new Map();
-  for (const work of activeWorkOrders(role)) byId.set(work.id, work);
+  for (const work of activeWorkOrders(role, email)) byId.set(work.id, work);
   if (includeBuyer) {
     for (const personal of activePersonalOrders(email, { inAdmin: true, role })) {
       if (!byId.has(personal.id)) byId.set(personal.id, personal);
@@ -197,18 +202,37 @@ export function pendingDeletionRequests(role = '') {
     .filter(item => item.status === 'pending' && (!role || item.role === role));
 }
 
+export function activeWorkRolesForAccount(email = owner()) {
+  const roles = new Set(tracks.filter(r => Boolean(approvedApplication(r, email))));
+  if (email === owner()) {
+    const active = currentRole();
+    if (tracks.includes(active) && !isAccountClosed(email, active)) roles.add(active);
+  }
+  if (email === 'ayu@example.com' && !isAccountClosed(email, 'agen') && !roles.has('mitra')) {
+    if (identity.read() === 'ayu@example.com' || demoLogin.read()) {
+      roles.add('agen');
+    }
+  }
+  return [...roles];
+}
+
 export function submitDeletionRequest({
   email = owner(),
   role = 'agen',
   scope = 'agen_only',
+  includeBuyer,
   verifiedVia = 'code',
   reason = '',
   details = '',
 } = {}) {
   const cleanReason = String(reason || '').trim();
   if (!cleanReason) return { error: 'Pilih atau tulis alasan penghapusan akun.' };
-  const includeBuyer = scope === 'with_buyer';
-  const blocking = activeOrdersForDeletion(role, email, { inAdmin: true });
+  const resolvedIncludeBuyer =
+    typeof includeBuyer === 'boolean' ? includeBuyer : scope === 'with_buyer';
+  const blocking = activeOrdersForDeletion(role, email, {
+    inAdmin: true,
+    includeBuyer: resolvedIncludeBuyer,
+  });
   if (blocking.length) {
     return {
       error: `Tidak dapat mengajukan penghapusan akun selama masih ada ${blocking.length} pesanan aktif.`,
@@ -220,14 +244,20 @@ export function submitDeletionRequest({
       error: 'Permintaan penghapusan akun sebelumnya masih menunggu tinjauan administrator.',
     };
   }
+  const code =
+    role === 'mitra'
+      ? storeCode(email)
+      : role === 'agen'
+        ? operatorCode('agen', email) || accountAgentCode
+        : operatorCode(role, email) || role.toUpperCase();
   const record = {
     id: 'DEL-' + role.toUpperCase().slice(0, 2) + '-' + Date.now().toString(36).toUpperCase(),
     email,
     role,
-    scope: includeBuyer ? 'with_buyer' : 'agen_only',
-    includeBuyer,
+    scope: resolvedIncludeBuyer ? 'with_buyer' : 'agen_only',
+    includeBuyer: resolvedIncludeBuyer,
     verifiedVia,
-    operatorCode: role === 'agen' ? accountAgentCode : role.toUpperCase(),
+    operatorCode: code,
     reason: cleanReason,
     details: String(details || '').trim(),
     createdAt: stampWib(),
@@ -242,7 +272,8 @@ export function submitDeletionRequest({
     ),
   ]);
   if (!saved) return { error: 'Gagal menyimpan permintaan di sesi peramban.' };
-  if (role === 'agen') setAgenAvailability('paused', email);
+  if (['agen', 'mitra'].includes(role))
+    setAgenAvailability('paused', availabilityOwner(role, email));
   return { record };
 }
 
@@ -253,7 +284,8 @@ export function cancelDeletionRequest(email = owner(), role = 'agen') {
   );
   if (next.length === list.length) return false;
   const saved = deletionRequests.write(next);
-  if (saved && role === 'agen') setAgenAvailability('available', email);
+  if (saved && ['agen', 'mitra'].includes(role))
+    setAgenAvailability('available', availabilityOwner(role, email));
   return saved;
 }
 
@@ -269,7 +301,10 @@ export function decideDeletionRequest(id, status, note = '') {
     return { error: 'Tulis alasan penolakan untuk diketahui pemilik akun.' };
   }
   if (status === 'approved') {
-    const blocking = activeOrdersForDeletion(record.role, record.email, { inAdmin: true });
+    const blocking = activeOrdersForDeletion(record.role, record.email, {
+      inAdmin: true,
+      includeBuyer: Boolean(record.includeBuyer),
+    });
     if (blocking.length) {
       return {
         error: `Penghapusan ditahan karena akun masih memiliki ${blocking.length} pesanan aktif.`,
@@ -316,11 +351,22 @@ export function decideDeletionRequest(id, status, note = '') {
   return { record };
 }
 
-export function isAccountClosed(email = owner(), role = 'agen') {
-  return deletedAccounts.read().some(item => item.email === email && item.role === role);
-}
-
 export function completeBuyerDeletion(email = owner(), reason = 'Permintaan pemilik akun') {
+  const workRolesActive = activeWorkRolesForAccount(email);
+  if (workRolesActive.length) {
+    return {
+      error:
+        'Akun memiliki peran kerja aktif (' +
+        workRolesActive.join(', ') +
+        '). Ajukan penutupan peran kerja melalui persetujuan Administrator terlebih dahulu.',
+    };
+  }
+  const workJobs = [...activeWorkOrders('agen', email), ...activeWorkOrders('mitra', email)];
+  if (workJobs.length) {
+    return {
+      error: `Akun masih memiliki ${workJobs.length} pesanan kerja aktif yang harus diselesaikan terlebih dahulu.`,
+    };
+  }
   const blocking = activePersonalOrders(email, { inAdmin: false, role: 'user' });
   if (blocking.length) {
     return {

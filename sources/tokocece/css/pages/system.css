@@ -30,7 +30,7 @@
     padding-block: var(--tc-md);
   }
   footer.tc-system-bar {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     font-size: var(--tc-text-caption);
     color: var(--tc-muted);
     flex-wrap: wrap;
@@ -76,7 +76,7 @@
   }
   .tc-system-art::after {
     inset: 0;
-    background: var(--tc-system-scene) var(--tc-scene-position) / 500% 200% no-repeat;
+    background: var(--tc-system-scene) var(--tc-scene-position, 0% 0%) / 500% 200% no-repeat;
     filter: drop-shadow(0 0.8rem 0.7rem color-mix(in srgb, var(--tc-brand-navy) 12%, transparent));
   }
   .tc-system-copy {

@@ -24,14 +24,19 @@
     display: none;
   }
 
+  button {
+    margin: 0;
+    font-family: inherit;
+  }
+
   button:disabled {
     opacity: 0.55;
     cursor: default;
   }
 
   :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 0.125rem solid var(--tc-action);
-    outline-offset: 0.125rem;
+    outline: var(--tc-space-2) solid var(--tc-action);
+    outline-offset: var(--tc-space-2);
   }
 
   /* Keep automatic focus transfers quiet without hiding subsequent Tab stops. */
@@ -104,7 +109,7 @@
     position: fixed;
     top: var(--tc-sm);
     left: var(--tc-sm);
-    z-index: var(--tc-z-header);
+    z-index: var(--tc-z-skip);
     padding: var(--tc-sm) var(--tc-md);
     border-radius: var(--tc-radius);
     background: var(--tc-primary);
@@ -118,24 +123,22 @@
 
   .tc-skip-link:focus-visible {
     transform: translateY(0);
-    outline: 0.125rem solid var(--tc-coral);
-    outline-offset: 0.125rem;
+    outline: var(--tc-space-2) solid var(--tc-coral);
+    outline-offset: var(--tc-space-2);
   }
 
   .tc-sr-only {
     position: absolute;
-    width: 0.0625rem;
-    height: 0.0625rem;
+    width: var(--tc-hairline);
+    height: var(--tc-hairline);
     padding: 0;
-    margin: -0.0625rem;
+    margin: calc(-1 * var(--tc-hairline));
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
   }
-}
 
-@layer elements {
   /* Only the selected image belongs in the parent grid or flex row. */
   picture.tc-scene > source {
     display: none;

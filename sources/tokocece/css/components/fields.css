@@ -11,7 +11,7 @@
     top: 50%;
     transform: translateY(-50%);
     padding-right: var(--tc-space-10);
-    border-right: 0.0625rem solid var(--tc-field-edge);
+    border-right: var(--tc-hairline) solid var(--tc-field-edge);
     font-weight: 700;
     color: var(--tc-action);
     pointer-events: none;
@@ -61,7 +61,7 @@
     display: none;
   }
   .tc-search-field {
-    border: 0.0625rem solid var(--tc-field-edge);
+    border: var(--tc-hairline) solid var(--tc-field-edge);
     border-radius: var(--tc-field-radius);
     background-color: var(--tc-surface);
     transition:
@@ -108,7 +108,7 @@
   }
   @media (forced-colors: active) {
     .tc-search-field:focus-within {
-      outline: 0.125rem solid Highlight;
+      outline: var(--tc-space-2) solid Highlight;
     }
   }
 }

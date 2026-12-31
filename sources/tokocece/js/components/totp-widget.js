@@ -75,10 +75,10 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
           <div class="tc-field-stack">
             <label for="totp-setup-code">Kode dari aplikasi autentikator</label>
             <div class="tc-account-input">
-              <input id="totp-setup-code" autocomplete="one-time-code" inputmode="numeric" maxlength="8" placeholder="246810" required>
+              <input id="totp-setup-code" autocomplete="one-time-code" inputmode="numeric" maxlength="8" placeholder="246810" aria-invalid="${Boolean(alertMsg)}"${alertMsg ? ' aria-describedby="totp-setup-error"' : ''} required>
             </div>
           </div>
-          <p class="tc-field-error" role="alert" ${alertMsg ? '' : 'hidden'}>${escapeHtml(alertMsg)}</p>
+          <p class="tc-field-error" id="totp-setup-error" role="alert" ${alertMsg ? '' : 'hidden'}>${escapeHtml(alertMsg)}</p>
           <div class="tc-account-actions">
             <button type="button" class="tc-button tc-button--outline" data-totp-cancel>Batal</button>
             <button type="submit" class="tc-button tc-button--primary">${assetIcon('shield')}<span>Verifikasi &amp; aktifkan 2FA</span></button>
@@ -132,11 +132,11 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
               <div class="tc-field-stack">
                 <label for="totp-stepup-code">Kode autentikator 6 digit atau kode pemulihan</label>
                 <div class="tc-account-input">
-                  <input id="totp-stepup-code" autocomplete="one-time-code" maxlength="12" placeholder="246810 atau XXXX-XXXX" required>
+                  <input id="totp-stepup-code" autocomplete="one-time-code" maxlength="12" placeholder="246810 atau XXXX-XXXX" aria-invalid="${Boolean(alertMsg)}" aria-describedby="totp-stepup-hint${alertMsg ? ' totp-stepup-error' : ''}" required>
                 </div>
-                <small>Simulasi privat · Gunakan 246810, 123456, atau salah satu kode darurat aktif.</small>
+                <small id="totp-stepup-hint">Simulasi privat · Gunakan 246810, 123456, atau salah satu kode darurat aktif.</small>
               </div>
-              <p class="tc-field-error" role="alert" ${alertMsg ? '' : 'hidden'}>${escapeHtml(alertMsg)}</p>
+              <p class="tc-field-error" id="totp-stepup-error" role="alert" ${alertMsg ? '' : 'hidden'}>${escapeHtml(alertMsg)}</p>
               <div class="tc-account-actions">
                 <button type="button" class="tc-button tc-button--outline" data-totp-cancel>Batal</button>
                 <button type="submit" class="tc-button ${mode === 'disable' ? 'tc-account-danger' : 'tc-button--primary'}">${assetIcon('shield')}<span>${
@@ -164,7 +164,8 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
         </div>
         <span class="tc-badge ${badgeClass}" data-two-step>${badgeLabel}</span>
       </div>
-      ${statusMsg ? `<p class="tc-saved" role="status">${escapeHtml(statusMsg)}</p>` : ''}
+      ${statusMsg ? `<p class="tc-saved-banner" role="status" tabindex="-1">${escapeHtml(statusMsg)}</p>` : ''}
+      <span class="tc-sr-only" data-totp-live role="status"></span>
       ${panelHtml}
     </div>`;
 
@@ -183,12 +184,16 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
       mode = 'idle';
       alertMsg = '';
       render();
+      host.querySelector('[data-totp-start], [data-totp-view-codes], [data-totp-regen]')?.focus();
     });
 
     on('[data-totp-copy-key]', 'click', async e => {
       const btn = e.currentTarget;
       const ok = await copyText(info.secret, host.querySelector('#totp-secret-code'));
       btn.textContent = ok ? '✓ Kunci disalin' : 'Pilih & salin';
+      const live = host.querySelector('[data-totp-live]');
+      if (live)
+        live.textContent = ok ? 'Kunci autentikator disalin.' : 'Salin kunci secara manual.';
     });
 
     on('[data-totp-copy-codes]', 'click', async e => {
@@ -196,6 +201,8 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
       const list = freshCodes || info.recoveryCodes;
       const ok = await copyText(list.join('\n'));
       btn.textContent = ok ? '✓ 8 kode disalin' : 'Pilih & salin';
+      const live = host.querySelector('[data-totp-live]');
+      if (live) live.textContent = ok ? '8 kode pemulihan disalin.' : 'Salin kode secara manual.';
     });
 
     on('[data-totp-hide-codes]', 'click', () => {
@@ -203,12 +210,14 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
       mode = 'idle';
       statusMsg = '';
       render();
+      host.querySelector('[data-totp-view-codes], [data-totp-regen]')?.focus();
     });
 
     on('[data-totp-view-codes]', 'click', () => {
       mode = 'codes';
       statusMsg = '';
       render();
+      host.querySelector('[data-totp-copy-codes]')?.focus();
     });
 
     on('[data-totp-regen]', 'click', () => {
@@ -248,6 +257,7 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
       alertMsg = '';
       statusMsg = 'Verifikasi dua langkah (2FA TOTP) aktif. Simpan 8 kode pemulihan darurat Anda.';
       render();
+      host.querySelector('[data-totp-copy-codes]')?.focus();
       notify();
     });
 
@@ -276,6 +286,7 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
         alertMsg = '';
         statusMsg = 'Verifikasi dua langkah dinonaktifkan untuk sesi ini.';
         render();
+        host.querySelector('[data-totp-start]')?.focus();
         notify();
       } else {
         const codes = regenerateRecoveryCodes(email);
@@ -289,6 +300,7 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
         alertMsg = '';
         statusMsg = '8 kode pemulihan baru telah dibuat. Kode lama tidak berlaku lagi.';
         render();
+        host.querySelector('[data-totp-copy-codes]')?.focus();
         notify();
       }
     });

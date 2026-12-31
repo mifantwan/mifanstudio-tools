@@ -8,7 +8,6 @@ import {
 } from '../components/payment-proof.js';
 import { payRegistration } from '../components/role-applications.js';
 import { findOrder, saveOrder } from '../components/order-store.js';
-import { previewStore } from '../components/preview-staff.js';
 import { paymentError } from './shopping/validate-payment.js';
 import { formatRupiah } from '../components/amount.js';
 
@@ -27,8 +26,6 @@ function verify(item) {
     const error = paymentError(order);
     if (error) throw Error(error);
     saveOrder({ ...order, status: 'paid' });
-    const booking = order.items.find(i => i.booking)?.booking;
-    if (booking?.venue === 'store') previewStore.write(booking.agentCode);
   }
 }
 function decide(item, status, note) {

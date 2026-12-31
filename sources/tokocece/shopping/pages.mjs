@@ -246,10 +246,21 @@ export function writeShopping({ start, end, pages, guide, read }) {
   const entries = Object.entries(pagesList);
   for (const [key, [title, description]] of entries) {
     const step = key === 'cart' ? 0 : key === 'checkout' ? 1 : 2;
+    const stepRoutes = ['cart.html', 'checkout.html', 'payment.html'];
     const steps =
       step === 2 && key !== 'payment'
         ? ''
-        : `<ol class="tc-flow-steps">${['Keranjang', 'Checkout', 'Pembayaran'].map((label, i) => `<li${i === step ? ' aria-current="step"' : ''}>${i + 1} · ${label}</li>`).join('')}</ol>`;
+        : `<nav aria-label="Tahap pembelian"><ol class="tc-flow-steps">${[
+            'Keranjang',
+            'Checkout',
+            'Pembayaran',
+          ]
+            .map((label, i) => {
+              const done = i < step;
+              const text = `${done ? '✓ ' : i + 1 + ' · '}${label}`;
+              return `<li${i === step ? ' aria-current="step"' : done ? ' data-complete' : ''}>${done ? `<a href="../pages/${stepRoutes[i]}">${text}</a>` : text}</li>`;
+            })
+            .join('')}</ol></nav>`;
     const crumbs =
       key === 'checkout' || key === 'payment' || key.startsWith('payment-')
         ? renderBreadcrumbs([

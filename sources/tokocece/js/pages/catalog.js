@@ -98,7 +98,7 @@ export default function initCatalog(root = document) {
   const status = find('[role="status"]');
   let results = [];
 
-  function appendBatch() {
+  function appendBatch(focusFirst = false) {
     const start = grid.childElementCount;
     const batch = results.slice(start, start + batchSize);
     grid.append(...batch.map(product => product.el));
@@ -106,8 +106,11 @@ export default function initCatalog(root = document) {
     more.hidden = shown >= results.length;
     status.textContent =
       (shown < results.length ? shown + ' dari ' : '') + results.length + ' produk';
+    if (focusFirst && batch.length) {
+      batch[0].el.querySelector('.tc-product-link, a, button')?.focus({ preventScroll: true });
+    }
   }
-  on(more, 'click', appendBatch);
+  on(more, 'click', () => appendBatch(true));
 
   bindAmounts(filters, events.signal);
   const minimum = filters.elements.min;
@@ -211,7 +214,6 @@ export default function initCatalog(root = document) {
   });
   on(filters, 'input', () => {
     render();
-    if (!drawer.open) showResults();
   });
   on(filters, 'reset', () =>
     requestAnimationFrame(() => {

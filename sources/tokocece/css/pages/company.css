@@ -60,7 +60,7 @@
     scroll-snap-align: start;
     color: var(--tc-action);
     border-radius: var(--tc-radius);
-    outline-offset: -0.125rem;
+    outline-offset: calc(-1 * var(--tc-space-2));
   }
   .tc-company .tc-company-nav a[aria-current] {
     background: var(--tc-action);
@@ -96,14 +96,14 @@
   .tc-company-services,
   .tc-company-split,
   .tc-company-note {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-top: var(--tc-lg);
   }
   .tc-company-split {
     gap: var(--tc-xl);
   }
   .tc-company-services section + section {
-    border-inline-start: 0.0625rem solid var(--tc-line);
+    border-inline-start: var(--tc-hairline) solid var(--tc-line);
     padding-inline-start: var(--tc-md);
   }
   .tc-company-services section {
@@ -155,7 +155,7 @@
     font-weight: 400;
   }
   .tc-company-review {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     padding-top: var(--tc-md);
   }
   .tc-company-review dl {
@@ -173,7 +173,7 @@
     overflow-wrap: anywhere;
   }
   .tc-company-panel details {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-company-panel summary {
     cursor: pointer;
@@ -207,7 +207,7 @@
       grid-template-columns: minmax(0, 1fr);
     }
     .tc-company-panel + .tc-company-panel {
-      border-top: 0.0625rem solid var(--tc-line);
+      border-top: var(--tc-hairline) solid var(--tc-line);
       padding-top: var(--tc-md);
     }
     .tc-company-services {
@@ -290,7 +290,7 @@
   .tc-regions [data-regions] button {
     background: none;
     border: 0;
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     text-align: start;
     cursor: pointer;
     padding: var(--tc-sm) var(--tc-xs);

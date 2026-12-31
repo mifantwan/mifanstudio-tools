@@ -138,13 +138,16 @@ Object.assign(config.output, {
 
 // Templates load entries independently. Only split lazy imports.
 config.optimization.splitChunks = { chunks: 'async' };
+// Independent layer runtimes can receive the same lazy module in either load order.
+if (layered) config.optimization.usedExports = 'global';
 config.optimization.emitOnErrors = false;
 config.devtool = production ? false : 'eval-cheap-module-source-map';
 if (Encore.isDevServer()) {
+    process.env.WEBPACK_DEV_SERVER_BASE_PORT = process.env.PORT || '8081';
     config.devServer = {
         ...config.devServer,
         host: process.env.DEV_BIND || '127.0.0.1',
-        allowedHosts: process.env.DEV_HOST ? [process.env.DEV_HOST] : 'auto',
+        allowedHosts: process.env.DEV_HOST ? process.env.DEV_HOST.split(',').map(host => host.trim()).filter(Boolean) : 'auto',
         client: {
             ...config.devServer.client,
             webSocketURL: 'auto://0.0.0.0:0/ws',
@@ -173,7 +176,7 @@ if (Encore.isDevServer()) {
         hot: false,
         liveReload: true,
         open: process.env.OPEN !== 'false',
-        port: Number(process.env.PORT || 8080),
+        port: 'auto',
         devMiddleware: { publicPath: '/assets/', writeToDisk: false }
     };
 }

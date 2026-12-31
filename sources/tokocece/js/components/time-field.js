@@ -30,6 +30,7 @@ export function bindTime(root, signal) {
       const option = document.createElement('div');
       option.id = 'clock-' + i + '-' + n;
       option.setAttribute('role', 'option');
+      option.setAttribute('aria-selected', 'false');
       option.textContent = two(n);
       list.append(option);
     }
@@ -73,6 +74,18 @@ export function bindTime(root, signal) {
   });
   on(dialog, 'close', () => trigger.setAttribute('aria-expanded', 'false'));
   on(dialog, 'click', e => {
+    if (e.target === dialog && e.detail !== 0) {
+      const rect = dialog.getBoundingClientRect();
+      if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+      ) {
+        dialog.close();
+        return;
+      }
+    }
     if (e.target.closest('[data-time-close]')) dialog.close();
     if (e.target.closest('[data-time-apply]')) {
       field.value = values.map(two).join(':');

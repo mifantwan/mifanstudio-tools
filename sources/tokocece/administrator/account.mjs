@@ -24,7 +24,17 @@ export function workAccounts(lists) {
       ['Profil', 'profile.html', 'data-settings-parent-crumb'],
       [title],
     ]);
-    const html = `<section class="tc-member-overview tc-work-settings" data-work-settings="${key}">
+    const scene =
+      key.startsWith('partner/') || key === 'user/upgrade'
+        ? 'network'
+        : key.startsWith('agen/')
+          ? 'inspection'
+          : key.startsWith('mitra/')
+            ? 'workshop'
+            : /address|wishlist|compare/.test(key)
+              ? 'shopping'
+              : 'work';
+    const html = `<section class="tc-member-overview tc-work-settings" data-work-settings="${key}" data-work-scene="${scene}">
  ${crumbs}
  <header class="tc-image-heading"><span class="tc-work-identity">Profil / <strong data-work-role></strong></span>
  <h1>${escapeHtml(title)}</h1><p data-settings-description>${escapeHtml(description)}</p></header>

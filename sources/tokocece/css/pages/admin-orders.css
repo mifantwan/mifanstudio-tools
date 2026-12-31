@@ -61,7 +61,7 @@
   .tc-admin-orders header output,
   .tc-admin-orders .tc-orders-hero output {
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     color: var(--tc-action);
     padding: var(--tc-xs) var(--tc-space-10);
     border-radius: var(--tc-radius-pill);
@@ -149,7 +149,7 @@
   .tc-admin-orders-table,
   .tc-admin-orders-detail section {
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     box-shadow: var(--tc-shadow-subtle);
     overflow: hidden;
@@ -183,8 +183,8 @@
   }
   a.tc-admin-orders-row {
     scroll-margin-block: 15rem
-      calc(var(--tc-pagination-bottom, var(--tc-switch-offset, 0rem)) + 5rem);
-    outline-offset: -0.1875rem;
+      calc(var(--tc-pagination-bottom, var(--tc-switch-offset, 0rem)) + var(--tc-bar-height));
+    outline-offset: calc(-1 * var(--tc-space-3));
     transition: background-color var(--tc-fast) var(--tc-ease-in-out);
   }
   .tc-admin-orders [data-number],
@@ -241,7 +241,7 @@
     gap: var(--tc-md);
     justify-content: space-between;
     padding-block: var(--tc-space-12);
-    border-top: 1px solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-admin-orders-detail dt {
     flex: none;
@@ -255,7 +255,7 @@
   }
   .tc-admin-orders-detail ol {
     list-style: none;
-    border-inline-start: 1px solid var(--tc-line);
+    border-inline-start: var(--tc-hairline) solid var(--tc-line);
     padding-left: var(--tc-md);
     margin: 0;
   }
@@ -337,7 +337,7 @@
     align-items: center;
     gap: var(--tc-xs);
     padding: var(--tc-sm);
-    border-top: 1px solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-order-filter-drawer footer .tc-button--primary {
     flex: 1;
@@ -419,7 +419,7 @@
     margin-top: var(--tc-lg);
     padding: var(--tc-lg);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-xl);
     box-shadow: var(--tc-shadow-subtle);
   }
@@ -490,7 +490,7 @@
     cursor: pointer;
     min-height: var(--tc-control);
     border-radius: var(--tc-radius);
-    outline-offset: -3px;
+    outline-offset: calc(-1 * var(--tc-space-3));
   }
   .tc-work-queues button span {
     font-size: var(--tc-text-xs);
@@ -515,7 +515,7 @@
   }
   .tc-work-batch {
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-bottom: 0;
     border-radius: var(--tc-radius-xl) var(--tc-radius-xl) 0 0;
     padding: var(--tc-xs) var(--tc-sm) var(--tc-xs) 0;
@@ -559,8 +559,8 @@
   }
   .tc-admin-orders-table li {
     display: flex;
-    border-top: 1px solid var(--tc-line);
-    scroll-margin-block: 14rem 11rem;
+    border-top: var(--tc-hairline) solid var(--tc-line);
+    scroll-margin-block: 14rem var(--tc-switch-stack-clearance);
   }
   .tc-admin-orders-table li:has(:checked),
   .tc-admin-orders-table li:hover {
@@ -618,7 +618,7 @@
     margin-bottom: var(--tc-md);
   }
   .tc-order-actions details {
-    border-top: 1px solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     margin-top: var(--tc-md);
     padding-top: var(--tc-md);
   }
@@ -682,14 +682,14 @@
     justify-content: end;
     gap: var(--tc-xs);
     padding: var(--tc-space-12);
-    border-top: 1px solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-work-paper {
     background: var(--tc-surface);
     color: var(--tc-ink);
     padding: var(--tc-md);
     border-radius: var(--tc-radius);
-    border: 1px solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     margin-block: var(--tc-sm);
     overflow-wrap: anywhere;
   }
@@ -697,7 +697,7 @@
     display: flex;
     gap: var(--tc-sm);
     justify-content: space-between;
-    border-bottom: 1px solid var(--tc-line);
+    border-bottom: var(--tc-hairline) solid var(--tc-line);
     padding-block: var(--tc-sm);
   }
   .tc-work-paper h2 {
@@ -874,7 +874,7 @@
   }
   .tc-report {
     margin-block: var(--tc-lg);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-surface);
     padding: clamp(var(--tc-md), 3vw, var(--tc-xl));
     border-radius: var(--tc-radius-xl);
@@ -894,7 +894,7 @@
   .tc-report [data-message] {
     min-width: 0;
     padding: var(--tc-md);
-    border: 1px solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius);
     background: var(--tc-soft);
   }
@@ -962,7 +962,7 @@
     margin-block: var(--tc-sm) var(--tc-md);
     padding: var(--tc-md);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius-lg);
   }
   .tc-schedule-seller:not([hidden]) {
@@ -1013,10 +1013,5 @@
   .tc-admin-orders li.is-overdue [data-paid-label] {
     color: var(--tc-danger);
     font-weight: 700;
-  }
-  @container (min-width:49.01rem) {
-    .tc-admin-orders .tc-work-queues {
-      flex-wrap: wrap;
-    }
   }
 }

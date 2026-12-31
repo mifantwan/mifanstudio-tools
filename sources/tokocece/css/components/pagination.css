@@ -11,7 +11,7 @@
   }
   .tc-pagination:not(.tc-pagination--floating) {
     padding-top: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-pagination :is(a, button) {
     display: grid;
@@ -19,7 +19,7 @@
     min-width: var(--tc-control);
     min-height: var(--tc-control);
     padding: 0;
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-surface);
     color: var(--tc-action);
     border-radius: var(--tc-radius);
@@ -58,7 +58,7 @@
     border-radius: var(--tc-radius-lg);
     background: var(--tc-surface);
     box-shadow: var(--tc-shadow-dock);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
   }
   .tc-pagination--floating button {
     width: var(--tc-control);
@@ -78,7 +78,7 @@
     cursor: text;
   }
   .tc-page-position input[data-page-jump] {
-    width: var(--tc-page-number-width);
+    width: var(--tc-page-number-width, 2ch);
     appearance: textfield;
     padding: 0;
     min-width: 0;
@@ -94,10 +94,15 @@
     color: inherit;
   }
   .tc-page-position input[data-page-jump]:focus {
-    width: max(3ch, var(--tc-page-width));
+    width: max(3ch, var(--tc-page-width, 3ch));
     font-size: var(--tc-touch-field-min);
     outline: none;
     text-decoration: underline;
+  }
+  .tc-page-position input[data-page-jump]:focus-visible {
+    outline: var(--tc-space-2) solid var(--tc-info);
+    outline-offset: var(--tc-space-2);
+    border-radius: var(--tc-radius-xs);
   }
   .tc-page-position input::-webkit-inner-spin-button,
   .tc-page-position input::-webkit-outer-spin-button {

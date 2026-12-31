@@ -1,6 +1,6 @@
 @layer sections {
   .tc-reviews {
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-soft);
     padding-block: clamp(1.25rem, 2.5vw, var(--tc-xl));
     scroll-margin-top: calc(var(--tc-sticky-top) + var(--tc-space-12));
@@ -39,7 +39,7 @@
     padding: var(--tc-xs) var(--tc-space-10);
     border-radius: var(--tc-radius-pill);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     font-size: var(--tc-text-caption);
     color: var(--tc-muted);
   }
@@ -88,12 +88,12 @@
 
   @media (hover: hover) {
     .tc-reviews-all:hover .tc-icon {
-      transform: translateX(0.1875rem);
+      transform: translateX(var(--tc-space-3));
     }
   }
 
   .tc-reviews-all:focus-visible .tc-icon {
-    transform: translateX(0.1875rem);
+    transform: translateX(var(--tc-space-3));
   }
 
   .tc-reviews-list {
@@ -111,8 +111,8 @@
   }
 
   .tc-reviews-list:focus-visible {
-    outline: 0.125rem solid var(--tc-action);
-    outline-offset: 0.125rem;
+    outline: var(--tc-space-2) solid var(--tc-action);
+    outline-offset: var(--tc-space-2);
   }
 
   .tc-reviews-title {
@@ -128,7 +128,7 @@
     width: 2.25rem;
     aspect-ratio: 1;
     padding: 0;
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-hairline) solid var(--tc-line);
     border-radius: var(--tc-radius);
     background: var(--tc-surface);
     color: var(--tc-action);
@@ -154,7 +154,7 @@
   }
 
   .tc-review-body:not(:last-child) {
-    border-inline-end: 0.0625rem solid var(--tc-line);
+    border-inline-end: var(--tc-hairline) solid var(--tc-line);
     padding-inline-end: var(--tc-md);
   }
 
@@ -232,7 +232,7 @@
     .tc-review-index .tc-review-body:not(:last-child) {
       border-inline-end: 0;
       padding-inline-end: 0;
-      border-bottom: 0.0625rem solid var(--tc-line);
+      border-bottom: var(--tc-hairline) solid var(--tc-line);
       padding-bottom: var(--tc-md);
     }
   }

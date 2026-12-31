@@ -14,7 +14,7 @@
     gap: var(--tc-sm);
     padding: var(--tc-sm) var(--tc-space-12);
     background: var(--tc-surface);
-    border: 1px solid var(--tc-field-edge);
+    border: var(--tc-hairline) solid var(--tc-field-edge);
     border-radius: var(--tc-field-radius);
     min-height: var(--tc-field-height);
     color: var(--tc-action);
@@ -59,7 +59,7 @@
     border: 0;
     background: none;
     border-radius: var(--tc-radius);
-    outline-offset: -2px;
+    outline-offset: calc(-1 * var(--tc-space-2));
     min-width: 0;
     padding: 0;
   }
@@ -108,8 +108,8 @@
     display: inline-block;
     width: 0.4rem;
     height: 0.4rem;
-    border-bottom: 2px solid;
-    border-right: 2px solid;
+    border-bottom: var(--tc-space-2) solid;
+    border-right: var(--tc-space-2) solid;
     transform: translateY(-0.2rem) rotate(45deg);
     margin-left: var(--tc-space-10);
   }
@@ -180,7 +180,7 @@
     justify-content: space-between;
     gap: var(--tc-xs);
     padding: var(--tc-sm) var(--tc-inset);
-    border-top: 1px solid var(--tc-line);
+    border-top: var(--tc-hairline) solid var(--tc-line);
     background: var(--tc-surface);
   }
   .tc-calendar footer [data-apply-date] {
@@ -250,7 +250,7 @@
     font-weight: 800;
   }
   .tc-clock-columns [role="listbox"]:focus-visible {
-    outline: 2px solid var(--tc-action);
+    outline: var(--tc-space-2) solid var(--tc-action);
   }
   .tc-time [tabindex="-1"]:focus,
   .tc-calendar [tabindex="-1"]:not(button):focus {

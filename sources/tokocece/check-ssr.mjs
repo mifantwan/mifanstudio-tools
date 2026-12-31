@@ -90,12 +90,15 @@ assert.match(
 
 const pages = new URL('docs/pages/', preview);
 const paths = readdirSync(pages, { recursive: true }).filter(path => path.endsWith('.html'));
-for (const [i, slug] of ['profile', 'region', 'addresses', 'payout', 'security'].entries()) {
-  const page = read(new URL('administrator/agen-' + slug + '.html', pages));
-  assert.ok(page.includes('data-agent-profile="' + i + '"'), slug);
-  if (slug === 'payout' || slug === 'security')
-    assert.match(page, /autocomplete="one-time-code"/, slug);
+for (const role of ['agen', 'mitra']) {
+  for (const [i, slug] of ['profile', 'region', 'addresses', 'payout', 'security'].entries()) {
+    const page = read(new URL('administrator/' + role + '-' + slug + '.html', pages));
+    assert.ok(page.includes('data-agent-profile="' + i + '"'), slug);
+    if (slug === 'payout' || slug === 'security')
+      assert.match(page, /autocomplete="one-time-code"/, slug);
+  }
 }
+assert.match(read(new URL('administrator/mitra-store.html', pages)), /data-store-photo-editor/);
 const signup = read(new URL('accounts/signup.html', pages));
 const upgrade = read(new URL('accounts/user/upgrade.html', pages));
 assert.match(signup, /name="role" value="user" checked/);
@@ -203,7 +206,7 @@ for (const file of paths) {
     } else if (activeKey === 'profile' && file.startsWith('administrator/account-')) {
       assert.match(html, /data-work-settings=/, file);
       assert.doesNotMatch(html, /href="\.\.\/accounts\/(?:user|partner|mitra|agen)\//, file);
-    } else if (activeKey === 'profile' && file.startsWith('administrator/agen-')) {
+    } else if (activeKey === 'profile' && /^administrator\/(agen|mitra)-/.test(file)) {
       assert.match(html, /data-agent-profile=/, file);
     } else {
       assert.equal(file, 'administrator/' + activeKey + '.html');

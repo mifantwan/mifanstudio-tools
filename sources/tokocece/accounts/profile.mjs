@@ -1,7 +1,8 @@
 import { payoutProviders } from '../js/components/agent-settings.js';
 import { escapeHtml, renderBreadcrumbs, resolveRelativePaths } from '../ssr/format.mjs';
+import { availabilityMark } from '../ssr/availability-mark.mjs';
 import { regionField } from '../ssr/region-field.mjs';
-import { agentSections, destinations } from './agent-sections.mjs';
+import { destinations, workProfileFile, workSections } from './agent-sections.mjs';
 import { email, field } from './components.mjs';
 import { photoEditor, photoField } from './photo.mjs';
 
@@ -46,21 +47,26 @@ function edit(key, fields, save, back, submitIcon = 'arrow') {
  <button type="submit" class="tc-button tc-button--primary">${icon(submitIcon)}<span>${save}</span></button></div></form>`;
 }
 const book = 'agen-addresses';
-const availabilityCard = `<section class="tc-setting-row tc-agent-availability" data-agen-availability>
- ${icon('shield')}
+const availabilityCard = `<section class="tc-agent-availability" aria-labelledby="inspection-availability-heading">
  <div>
-  <div class="tc-account-between"><strong>Ketersediaan inspeksi COD · AG-104</strong><span class="tc-badge tc-badge--success" data-availability-badge>Siap menerima tugas</span></div>
-  <p data-availability-note>Penugasan otomatis wilayah aktif akan menyertakan akun ini untuk jadwal COD laptop baru.</p>
-  <div class="tc-account-actions"><button type="button" class="tc-button tc-button--outline" data-toggle-availability>Jeda tugas baru</button></div>
+  <h2 id="inspection-availability-heading">Penerimaan jasa inspeksi</h2>
+  <p id="inspection-availability-note" data-availability-note>Atur penerimaan tugas inspeksi baru.</p>
+  <span class="tc-badge" data-availability-badge></span>
  </div>
+ <button type="button" class="tc-availability-toggle tc-availability-action" data-toggle-availability data-mode="paused" aria-pressed="false" aria-labelledby="inspection-availability-heading" aria-describedby="inspection-availability-note" hidden>
+  ${availabilityMark}
+ </button>
 </section>`;
-const overview = `<nav class="tc-profile-links" aria-label="Pengaturan Agen">${agentSections
-  .slice(1)
-  .map(([slug, label, art]) => {
-    const href = slug === 'upgrade' ? 'account-user-upgrade.html' : `agen-${slug}.html`;
-    return `<a href="${href}">${icon(art)}<span><strong>${label}</strong><small data-summary="${slug}"></small></span></a>`;
-  })
-  .join('')}</nav>`;
+const overview = role =>
+  `<nav class="tc-profile-links" aria-label="Pengaturan ${role === 'mitra' ? 'Mitra' : 'Agen'}">${workSections(
+    role,
+  )
+    .slice(1)
+    .map(([slug, label, art]) => {
+      const href = workProfileFile(role, slug);
+      return `<a href="${href}">${icon(art)}<span><strong>${label}</strong><small data-summary="${slug}"></small></span></a>`;
+    })
+    .join('')}</nav>`;
 const verifyChannelPicker = `<fieldset class="tc-verify-channels">
  <legend>Kirim tautan verifikasi perubahan melalui</legend>
  <label><input type="radio" name="verify-channel" value="email" checked><span><strong>Email terdaftar</strong><small>Tautan dikirim ke email pemilik akun saat ini untuk mencegah pembajakan</small></span></label>
@@ -147,7 +153,18 @@ const security = `<section class="tc-setting" data-security>
    <summary>Log aktivitas keamanan terbaru</summary>
    <ul class="tc-session-list" data-audit-list></ul>
   </details>
-  <p class="tc-saved" data-security-feedback role="status" hidden></p>
+  <p class="tc-saved-banner" data-security-feedback role="status" hidden></p>
+  <dialog class="tc-dialog" data-lockdown-dialog aria-labelledby="lockdown-dialog-title">
+   <div class="tc-dialog-head">
+    <h2 id="lockdown-dialog-title">Aktifkan kunci darurat akun?</h2>
+    <button type="button" class="tc-close" data-dialog-close aria-label="Tutup dialog">×</button>
+   </div>
+   <p>Semua sesi perangkat lain akan dicabut, penerimaan tugas baru dijeda otomatis, dan sesi saat ini akan keluar.</p>
+   <div class="tc-account-actions">
+    <button type="button" class="tc-button tc-button--outline" data-dialog-close>Batal</button>
+    <button type="button" class="tc-button tc-account-danger" data-confirm-lockdown>${icon('shield')}<span>Ya, kunci akun sekarang</span></button>
+   </div>
+  </dialog>
  </section>
  <div data-work-deletion-host></div>
  <div class="tc-account-actions">
@@ -159,13 +176,13 @@ const agentPages = [
     'profile',
     'Profil Agen',
     'Inspeksi laptop saat COD.',
-    'inspeksi',
+    'work',
     photoField
       .replace('Foto profil', '<span data-profile-name>Profil Agen</span>')
       .replace('Untuk semua peran', '<span data-profile-email></span>') +
       '<section class="tc-verify-link-panel" data-profile-verification hidden></section>' +
       availabilityCard +
-      overview +
+      '<!-- work sections -->' +
       '<details class="tc-edit-agent"><summary>Ubah profil dan kontak</summary>' +
       edit(
         'profile',
@@ -189,7 +206,7 @@ const agentPages = [
     'region',
     'Wilayah Agen',
     'Wilayah penugasan inspeksi COD.',
-    'inspeksi',
+    'work',
     '<section class="tc-area-state" data-area-status></section><details class="tc-edit-agent" data-region-edit><summary>Ajukan perubahan wilayah</summary>' +
       edit(
         'region',
@@ -205,73 +222,112 @@ const agentPages = [
     'addresses',
     'Alamat pengiriman',
     'Untuk belanja pribadi di semua peran.',
-    'store',
+    'shopping',
     addressBook('agen-'),
   ],
-  ['payout', 'Tujuan pembayaran', 'Pencairan penghasilan Agen.', 'store', payout],
-  ['security', 'Keamanan', 'Akses, autentikator 2FA, dan perlindungan akun.', 'system', security],
+  ['payout', 'Tujuan pembayaran', 'Pencairan penghasilan Agen.', 'work', payout],
+  ['security', 'Keamanan', 'Akses, autentikator 2FA, dan perlindungan akun.', 'work', security],
   [
     'add-address',
     'Tambah alamat',
     'Simpan alamat baru untuk pesanan pribadi.',
-    'store',
+    'shopping',
     edit('add-address', deliveryFields, 'Simpan alamat', book, 'box'),
   ],
   [
     'edit-address',
     'Ubah alamat',
     'Perubahan berlaku untuk pesanan berikutnya.',
-    'store',
+    'shopping',
     edit('edit-address', deliveryFields, 'Simpan perubahan', book, 'box'),
   ],
   [
     'remove-address',
     'Hapus alamat?',
     'Alamat dihapus dari kedua dasbor. Pesanan yang sudah dibuat tetap sama.',
-    'store',
+    'shopping',
     edit('remove-address', '<p data-remove-info></p>', 'Hapus alamat', book, 'box'),
   ],
 ];
-export const agentProfiles = agentPages.map(([key, title, description, scene, body], i) => {
-  const file = 'agen-' + key + '.html';
-  const crumbs =
-    i === 0
-      ? renderBreadcrumbs([['Ringkasan', 'index.html'], [title]])
-      : i < 5
-        ? renderBreadcrumbs([
-            ['Ringkasan', 'index.html'],
-            ['Profil Agen', 'agen-profile.html'],
-            [title],
-          ])
-        : renderBreadcrumbs([
-            ['Ringkasan', 'index.html'],
-            ['Profil Agen', 'agen-profile.html'],
-            ['Alamat pengiriman', 'agen-addresses.html'],
-            [title],
-          ]);
-  const quickTabs =
-    i < 5
-      ? `<nav class="tc-agen-quicktabs" aria-label="Menu cepat Profil Agen">${agentSections
-          .map(([slug, label, art], idx) => {
-            const href = slug === 'upgrade' ? 'account-user-upgrade.html' : `agen-${slug}.html`;
-            return `<a href="${href}"${idx === i ? ' aria-current="page"' : ''}>${icon(art)}<span>${label}</span></a>`;
-          })
-          .join('')}</nav>`
-      : '';
-  const links =
-    i === 0
-      ? '<div class="tc-account-between"><a href="../accounts/user/profile-address.html">Profil pembeli →</a><a href="../accounts/roles.html">Kelola peran →</a></div>'
-      : '<a class="tc-agent-back" href="agen-profile.html">← Profil Agen</a>';
-  return {
-    file,
-    title,
-    profile: resolveRelativePaths(
-      `<section class="tc-member-overview tc-agent-profile" data-agent-profile="${i < 5 ? i : 2}" data-agen-scene="${scene}">
- ${crumbs}
- ${quickTabs}
- <header class="tc-image-heading"><span class="tc-work-identity">Toko Cece / Agen</span><h1>${title}</h1><p>${description}</p></header>
- <div class="tc-profile-card">${body}${links}</div></section>`,
-      'administrator/' + file,
-    ),
-  };
+const storePage = [
+  'store',
+  'Profil toko',
+  'Atur nama dan gambar merek toko yang tampil pada pilihan lokasi inspeksi.',
+  'work',
+  `<section class="tc-setting" data-store-profile>
+  ${photoField
+    .replace('data-avatar', 'data-store-avatar')
+    .replace('Foto profil', 'Gambar merek toko')
+    .replace('Untuk semua peran', '<span data-store-code></span>')
+    .replace('Ganti foto', 'Ganti gambar')}
+  <form class="tc-account-form" data-store-form>
+    ${field('store-brand-name', 'Nama toko', { attrs: 'maxlength="80"' })}
+    <p role="status" data-store-feedback></p>
+    <button type="submit" class="tc-button tc-button--primary">Simpan nama toko</button>
+  </form>
+  <p data-store-location></p>
+  <a href="mitra-region.html">Kelola wilayah dan alamat toko →</a>
+  ${photoEditor.replace('tc-photo-editor"', 'tc-photo-editor" data-store-photo-editor').replaceAll('foto profil', 'gambar merek toko')}
+  </section>`,
+];
+
+export const agentProfiles = ['agen', 'mitra'].flatMap(role => {
+  const label = role === 'mitra' ? 'Mitra' : 'Agen';
+  const sections = workSections(role);
+  const home = workProfileFile(role);
+  const address = workProfileFile(role, 'addresses');
+  const entries = role === 'mitra' ? [...agentPages, storePage] : agentPages;
+  return entries.map(([key, baseTitle, baseDescription, scene, baseBody]) => {
+    const file = workProfileFile(role, key);
+    const title = baseTitle.replaceAll('Agen', label);
+    const isAddressEdit = ['add-address', 'edit-address', 'remove-address'].includes(key);
+    const tab = sections.findIndex(([slug]) => slug === (isAddressEdit ? 'addresses' : key));
+    const crumbs = renderBreadcrumbs([
+      ['Ringkasan', 'index.html'],
+      ...(key === 'profile' ? [] : [[`Profil ${label}`, home]]),
+      ...(isAddressEdit ? [['Alamat pengiriman', address]] : []),
+      [title],
+    ]);
+    const quickTabs = isAddressEdit
+      ? ''
+      : `<nav class="tc-agen-quicktabs" aria-label="Menu cepat Profil ${label}">${sections
+          .map(
+            ([slug, name, art]) =>
+              `<a href="${workProfileFile(role, slug)}"${slug === key ? ' aria-current="page"' : ''}>${icon(art)}<span>${name}</span></a>`,
+          )
+          .join('')}</nav>`;
+    const links =
+      key === 'profile'
+        ? '<div class="tc-account-between"><a href="../accounts/user/profile-address.html">Profil pembeli →</a><a href="../accounts/roles.html">Kelola peran →</a></div>'
+        : `<a class="tc-agent-back" href="${home}">← Profil ${label}</a>`;
+    const description =
+      role === 'mitra' && key === 'profile'
+        ? 'Inspeksi laptop, komponen PC dan aksesori di toko.'
+        : baseDescription
+            .replace('inspeksi COD', role === 'mitra' ? 'inspeksi di toko' : 'inspeksi COD')
+            .replaceAll('Agen', label);
+    const body = baseBody
+      .replace('<!-- work sections -->', overview(role))
+      .replaceAll(/((?:href|action|data-prefix)=")agen-/g, '$1' + role + '-')
+      .replaceAll('Agen', label)
+      .replace('Alamat lengkap basis Mitra', 'Alamat lengkap toko')
+      .replace(
+        'Khusus koordinasi inspeksi laptop COD.',
+        role === 'mitra'
+          ? 'Untuk koordinasi layanan di toko.'
+          : 'Khusus koordinasi inspeksi laptop COD.',
+      );
+    return {
+      file,
+      title,
+      profile: resolveRelativePaths(
+        `<section class="tc-member-overview tc-agent-profile" data-agent-profile="${tab}" data-work-profile-role="${role}" data-work-scene="${scene}">
+        ${crumbs}
+        <header class="tc-image-heading"><span class="tc-work-identity">Toko Cece / ${label}</span><h1>${title}</h1><p>${description}</p></header>
+        ${quickTabs.trim()}
+        <div class="tc-profile-card">${body}${links}</div></section>`,
+        'administrator/' + file,
+      ).replace(/[ \t]+$/gm, ''),
+    };
+  });
 });
