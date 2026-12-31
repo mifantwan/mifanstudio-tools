@@ -90,6 +90,35 @@ assert.match(
 
 const pages = new URL('docs/pages/', preview);
 const paths = readdirSync(pages, { recursive: true }).filter(path => path.endsWith('.html'));
+for (const [i, slug] of ['profile', 'region', 'addresses', 'payout', 'security'].entries()) {
+  const page = read(new URL('administrator/agen-' + slug + '.html', pages));
+  assert.ok(page.includes('data-agent-profile="' + i + '"'), slug);
+  if (slug === 'payout' || slug === 'security')
+    assert.match(page, /autocomplete="one-time-code"/, slug);
+}
+const signup = read(new URL('accounts/signup.html', pages));
+const upgrade = read(new URL('accounts/user/upgrade.html', pages));
+assert.match(signup, /name="role" value="user" checked/);
+assert.doesNotMatch(signup, /name="role" value="administrator"/);
+for (const role of ['agen', 'mitra', 'partner']) {
+  assert.ok(signup.includes('name="role" value="' + role + '"'), role);
+  assert.ok(upgrade.includes('data-apply-option="' + role + '"'), role);
+  const form = read(new URL('accounts/' + role + '/apply.html', pages));
+  assert.match(
+    form,
+    /data-role-payment data-fee="Rp [0-9.]+"[\s\S]*data-pay-role[\s\S]*hidden data-paid-form/,
+    role,
+  );
+  assert.equal(form.includes('id="store-name"'), role === 'mitra');
+  assert.equal(form.includes('id="network-plan"'), role === 'partner');
+  assert.ok(form.includes('accounts/' + role + '/review.html'), role);
+  assert.ok(
+    read(new URL('accounts/' + role + '/review.html', pages)).includes(
+      'data-review-role="' + role + '"',
+    ),
+    role,
+  );
+}
 const checked = new Set();
 let rendered = 0;
 for (const file of paths) {
@@ -171,6 +200,11 @@ for (const file of paths) {
     } else if (activeKey === 'payments') {
       assert.equal(file, 'administrator/payments.html');
       assert.match(html, /data-payments/, file);
+    } else if (activeKey === 'profile' && file.startsWith('administrator/account-')) {
+      assert.match(html, /data-work-settings=/, file);
+      assert.doesNotMatch(html, /href="\.\.\/accounts\/(?:user|partner|mitra|agen)\//, file);
+    } else if (activeKey === 'profile' && file.startsWith('administrator/agen-')) {
+      assert.match(html, /data-agent-profile=/, file);
     } else {
       assert.equal(file, 'administrator/' + activeKey + '.html');
       assert.match(html, new RegExp(`data-directory-admin="${activeKey}"`), file);
@@ -204,7 +238,9 @@ for (const file of paths) {
       'support/shipping.html',
       'company/careers.html',
       'company/partnership.html',
+      'accounts/agen/apply.html',
       'accounts/mitra/apply.html',
+      'accounts/partner/apply.html',
       'accounts/user/add-address.html',
       'accounts/user/edit-address.html',
     ].includes(file)
@@ -263,7 +299,12 @@ for (const file of paths) {
   }
   if (!html.includes('<body class="tc-page-')) continue;
   rendered++;
-  assert.equal(html.match(/class="tc-theme-switch"/g)?.length, 1, file);
+  const sellerVisit = file.startsWith('services/penjual/');
+  if (sellerVisit) {
+    assert.match(html, /data-seller-visit/, file);
+    assert.match(html, /<meta name="referrer" content="no-referrer">/, file);
+    assert.doesNotMatch(html, /data-account-menu|class="tc-theme-switch"/, file);
+  } else assert.equal(html.match(/class="tc-theme-switch"/g)?.length, 1, file);
   assert.equal((html.match(/<meta name="description" /g) || []).length, 1, file);
   assert.equal((html.match(/<meta name="robots" /g) || []).length, 1, file);
   assert.match(html, /<meta name="color-scheme" content="light dark">/, file);
@@ -279,7 +320,9 @@ for (const file of paths) {
   );
   assert.match(html, /<link rel="apple-touch-icon" [^>]*apple-touch-icon\.png"/, file);
   const isPrivate =
-    html.includes('<body class="tc-page-member"') || file.startsWith('administrator/');
+    sellerVisit ||
+    html.includes('<body class="tc-page-member"') ||
+    file.startsWith('administrator/');
   if (isPrivate) {
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, file);
     assert.doesNotMatch(html, /<link rel="canonical"|property="og:url"/, file);

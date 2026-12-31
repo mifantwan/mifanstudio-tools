@@ -1,3 +1,4 @@
+import { mountProof } from '../components/payment-proof.js';
 import { bindOrderSearch } from './order-search.js';
 import { showDetails } from '../components/details.js';
 import { readOrders, attachOrder, findOrder, canCancel } from '../components/order-store.js';
@@ -165,6 +166,7 @@ function renderReceipt(view, order) {
       cancelled,
       ['Metode', deliveryLabels[order.shipping]],
       ['Tujuan', destination],
+      ['Nomor penerima', order.address?.mobile],
       ['Subtotal', money(order.items.reduce((sum, line) => sum + line.quantity * line.price, 0))],
       ['Ongkir', state.physical ? money(order.fee || 0) : ''],
       ['Diskon', order.discount ? '− ' + money(order.discount) : ''],
@@ -174,7 +176,13 @@ function renderReceipt(view, order) {
     ]);
   } else if (view.dataset.recentView === 'payment') {
     title.textContent = state.payment;
-    showDetails(info, [['Metode', order.method], summary, balance, cancelled]);
+    showDetails(info, [
+      ['Metode', total(order) ? 'DOKU (simulasi) · ' + order.method : order.method],
+      summary,
+      balance,
+      cancelled,
+    ]);
+    if (!state.cancelled) mountProof(view, { key: order.id }, { readOnly: true });
   } else {
     title.textContent = state.service && !state.physical ? 'Progres layanan' : 'Status pesanan';
     if (!state.physical) view.closest('main').querySelector('h1').textContent = 'Progres layanan';

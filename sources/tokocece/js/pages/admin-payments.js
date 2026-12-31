@@ -1,3 +1,5 @@
+import { payoutName } from '../components/agent-settings.js';
+import { bindVerification } from './payment-verification.js';
 import { jakartaDay as day } from '../../administrator/booking.mjs';
 import { paymentResults } from './payment-results.js';
 import { bindCalendar } from '../components/calendar.js';
@@ -31,6 +33,7 @@ function exportCsv(rows, scope, role) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function bindPayments(root, role, scope, signal) {
+  if (role === 'administrator' && scope === 'verify') return bindVerification(root, signal);
   const { work, personal } = JSON.parse(root.dataset.ledger);
   const store = receiptStore(role);
   const find = s => root.querySelector(s);
@@ -42,6 +45,15 @@ export function bindPayments(root, role, scope, signal) {
     download = find('[data-export]');
   const dialog = find('.tc-work-dialog'),
     form = dialog.querySelector('form');
+  if (role === 'agen' && scope === 'work') {
+    const destination = document.createElement('a');
+    destination.href = './agen-payout.html';
+    destination.className = 'tc-payout-link';
+    destination.textContent = 'Tujuan pembayaran · ' + payoutName() + ' →';
+    root.querySelector('header').after(destination);
+    dialog.querySelector('.tc-work-body small:last-of-type').textContent =
+      'DOKU (simulasi) · ' + payoutName() + '. Unggah bukti setelah mencatat penerimaan.';
+  }
   const syncCalendar = bindCalendar(
     root,
     { range: [from, to], single: form.elements.received, today: () => day(Date.now()) },
@@ -97,6 +109,7 @@ export function bindPayments(root, role, scope, signal) {
           date: form.elements.received.value,
           amount: selected.amount,
           reference: form.elements.reference.value.trim(),
+          destination: role === 'agen' ? payoutName() : null,
         },
       })
     ) {

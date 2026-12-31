@@ -15,7 +15,7 @@ export function purchases(samples, orders = readOrders()) {
         ...o,
         date: day(o.time),
         note: o.method,
-        detail: o.method,
+        detail: 'DOKU (simulasi) · ' + o.method,
         url: personalFile(o.id.toLowerCase(), 'payment'),
       },
     ]),
@@ -31,7 +31,7 @@ export function purchases(samples, orders = readOrders()) {
       amount: o.due,
       note: 'Lunas',
       kind: orderStatus(o).kind,
-      detail: o.method,
+      detail: 'DOKU (simulasi) · ' + o.method,
       url: personalFile('recent', 'payment') + '?id=' + encodeURIComponent(o.id),
     });
   }
@@ -72,8 +72,10 @@ export function earnings(jobs, role, receipts, orders = readOrders()) {
                 ? 'Menunggu pencairan'
                 : 'Estimasi · laporan belum selesai'),
           kind: receipt ? 'received' : confirmed ? 'waiting' : 'draft',
-          detail: receipt?.reference,
+          detail: [receipt?.reference, receipt?.destination].filter(Boolean).join(' · '),
+          destination: receipt?.destination,
           received: !!receipt,
+          role,
           canRecord: confirmed && !receipt,
         },
       ];

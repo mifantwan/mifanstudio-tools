@@ -3,7 +3,10 @@ import { createTextStorage } from './storage.js';
 
 // Firefox isolates session storage between local HTML files. The offline
 // prototype shares only role keys and a receipt reference across files.
-const area = location.protocol === 'file:' ? 'localStorage' : 'sessionStorage';
+const area =
+  typeof location !== 'undefined' && location.protocol === 'file:'
+    ? 'localStorage'
+    : 'sessionStorage';
 export const activeRole = createTextStorage('tc-account-view', '', area);
 export const lastOrder = createTextStorage('tc-account-order', '', area);
 export const pendingRole = createTextStorage('tc-account-pending-role', '', area);

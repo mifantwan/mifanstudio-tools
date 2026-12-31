@@ -241,6 +241,7 @@ export function renderOrders(page) {
   const orders = orderPages;
   return `<div class="tc-admin-orders" data-orders>
  <section id="orders" data-order-list>
+ ${renderBreadcrumbs([['Ringkasan', 'index.html'], ['Pesanan kerja']])}
  <header class="tc-image-heading tc-orders-hero">
  <span class="tc-work-identity">Toko Cece <span aria-hidden="true">/</span> <strong data-work-role>Administrator</strong></span>
  <div class="tc-orders-hero-row"><h1>Pesanan kerja</h1><output aria-live="polite">${orders.length} pesanan</output></div>

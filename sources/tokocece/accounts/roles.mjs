@@ -1,7 +1,6 @@
-import { regionField } from '../ssr/region-field.mjs';
+import { enrollmentPages } from './enrollment.mjs';
 import { customerOverview } from './orders.mjs';
-import { opportunities } from '../company/content.mjs';
-import { account, page, link, form, field, consent, row } from './components.mjs';
+import { account, page, link, form, field, row } from './components.mjs';
 
 const back = link('user/index', 'Kembali ke akun', 'tc-account-center');
 const roles = {
@@ -64,50 +63,15 @@ function workPages(key, role) {
 }
 
 export const rolePages = {
-  'user/upgrade': [
-    'Tingkatkan peran',
-    'Tetap gunakan akun yang sama untuk berbelanja dan memesan layanan.',
-    `<nav aria-label="Pilihan peran">
-    ${row(account('mitra/apply'), 'shield', 'Ajukan peran Mitra', 'Untuk agen pemeriksa dan pemilik toko. Perlu peninjauan admin.')}
-    ${row(account('partner/invitation'), 'pin', 'Undangan Partner Wilayah', 'Khusus pemilik undangan dari admin Toko Cece.')}
-    </nav>
-    <a href="${page('company/partnership.html')}">Bandingkan syarat dan biaya kemitraan →</a>
-    ${link('roles', 'Sudah disetujui? Ganti peran', 'tc-button tc-button--outline')}${back}`,
-  ],
-  'mitra/apply': [
-    'Ajukan peran Mitra',
-    'Gunakan profil akunmu untuk mengajukan satu jenis kemitraan.',
-    form(
-      'mitra/review',
-      `<fieldset class="tc-account-options"><legend>Jenis kemitraan</legend>
-        ${opportunities.partnership.map(([label, fee], i) => `<label class="tc-account-check"><input type="radio" name="jenis" value="${i ? 'toko' : 'agen'}" ${i ? '' : 'checked'}>${label}<small>${fee}</small></label>`).join('')}
-      </fieldset>
-      <p class="tc-account-note">Biaya awal dasar per peran. <a href="${page('company/partnership.html#pengajuan')}">Cek wilayah dan ketentuan</a>.</p>` +
-        regionField({ id: 'work-area', name: 'work-area', placeholder: 'Cari wilayah kerja' }) +
-        field('experience', 'Pengalaman yang relevan', {
-          placeholder: 'Contoh, teknisi laptop selama 3 tahun',
-        }),
-      'Ajukan untuk ditinjau',
-      { cancel: 'user/upgrade' },
-    ),
-  ],
-  'mitra/review': [
-    'Peninjauan peran Mitra',
-    'Akses Mitra memerlukan persetujuan admin.',
-    `<ol class="tc-account-effects"><li>Tim memeriksa kuota wilayah dan data pengajuan.</li><li>Auditor memeriksa identitas, lokasi, dan kesiapan operasional.</li><li>Setelah disetujui, pilih Mitra di menu Ganti peran.</li></ol>
-    <a class="tc-button tc-button--outline" href="${page('support/contact.html')}">Tanyakan status</a>${back}`,
-  ],
+  ...enrollmentPages,
   'partner/invitation': [
     'Undangan Partner Wilayah',
-    'Hanya admin yang dapat menunjuk Partner Wilayah. Periksa rincian penugasan sebelum menerima.',
-    `<dl class="tc-account-summary"><dt>Penerima</dt><dd>ayu@example.com</dd><dt>Wilayah</dt><dd>Malang Raya</dd><dt>Tugas</dt><dd>Infrastruktur dan titik layanan</dd></dl>
-    <a href="${page('company/partnership.html#partner-wilayah')}">Baca ketentuan penugasan →</a>` +
-      form(
-        'partner/index',
-        consent('accept-role', 'Saya memahami cakupan tugas dan wilayah penugasan.'),
-        'Terima undangan',
-        { cancel: 'user/upgrade' },
-      ),
+    'Periksa penugasan sebelum menerima undangan. Belum diundang? Kamu juga bisa mengajukan diri.',
+    `<dl class="tc-account-summary"><dt>Wilayah</dt><dd>Malang Raya</dd><dt>Tugas</dt><dd>Infrastruktur dan titik layanan</dd></dl>
+    <a href="${page('company/partnership.html#partner-wilayah')}">Baca ketentuan penugasan →</a>
+    <p>Biaya pendaftaran juga berlaku untuk undangan. Admin meninjau data setelah pembayaran dan pengajuan.</p>` +
+      link('partner/apply', 'Lanjut ke pendaftaran Partner', 'tc-button tc-button--primary') +
+      back,
   ],
   roles: [
     'Ganti peran',
@@ -123,7 +87,7 @@ export const rolePages = {
       )
       .join('')}
     ${row(page('administrator/index.html'), 'desktop', 'Administrator', 'Kelola pesanan dan pantau laporan inspeksi', { role: 'administrator' })}
-    </nav>${back}`,
+    </nav>${link('user/upgrade', 'Ajukan peran kerja', 'tc-button tc-button--outline')}${back}`,
   ],
   ...workPages('mitra', roles.mitra),
   ...workPages('partner', roles.partner),

@@ -1,11 +1,5 @@
-/*!*******************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/layers.css ***!
-  \*******************************************************************************************************************************************************************************************************/
 @layer tokens, elements, components, sections, pages;
 
-/*!************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/announcement.css ***!
-  \************************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-announcement {
     background: var(--tc-primary);
@@ -104,9 +98,6 @@
   }
 }
 
-/*!******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/crumbs.css ***!
-  \******************************************************************************************************************************************************************************************************************/
 @layer components {
   :root:has(main > .tc-crumbs) {
     --tc-sticky-top: calc(var(--tc-header-height) + var(--tc-crumbs-height));
@@ -165,9 +156,6 @@
   }
 }
 
-/*!******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/dialog.css ***!
-  \******************************************************************************************************************************************************************************************************************/
 @layer components {
   html:has(dialog:modal) {
     overflow: hidden;
@@ -283,21 +271,18 @@
   }
 }
 
-/*!*********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/mega-menu.css ***!
-  \*********************************************************************************************************************************************************************************************************************/
 @layer components {
   :root,
   [data-theme="light"] {
-    --tc-menu-art: url(/assets/images/menu-scenes.fdeeac0e.webp);
+    --tc-menu-art: url(images/menu-scenes.fdeeac0e.webp);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --tc-menu-art: url(/assets/images/menu-scenes-night.800ffbb6.webp);
+      --tc-menu-art: url(images/menu-scenes-night.800ffbb6.webp);
     }
   }
   [data-theme="dark"] {
-    --tc-menu-art: url(/assets/images/menu-scenes-night.800ffbb6.webp);
+    --tc-menu-art: url(images/menu-scenes-night.800ffbb6.webp);
   }
 
   .tc-mega-panel[hidden] {
@@ -534,9 +519,6 @@
   }
 }
 
-/*!***********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/cart-drawer.css ***!
-  \***********************************************************************************************************************************************************************************************************************/
 @layer components {
   html:has(.tc-cart[open]) {
     overflow: hidden;
@@ -1083,9 +1065,6 @@
   }
 }
 
-/*!*************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/cart-feedback.css ***!
-  \*************************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-cart-status {
     position: absolute;
@@ -1175,9 +1154,6 @@
   }
 }
 
-/*!************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/product-card.css ***!
-  \************************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-product-card {
     --tc-card-radius: var(--tc-radius-xl);
@@ -1409,15 +1385,12 @@
   }
 }
 
-/*!*************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/product-lists.css ***!
-  \*************************************************************************************************************************************************************************************************************************/
 @layer components {
   :is([data-list-action="favorite"], [data-list-link="favorite"]) {
-    --tc-list-image: url(/assets/images/favorite.c46e6053.svg);
+    --tc-list-image: url(images/favorite.c46e6053.svg);
   }
   :is([data-list-action="compare"], [data-list-link="compare"]) {
-    --tc-list-image: url(/assets/images/compare.c5247d08.svg);
+    --tc-list-image: url(images/compare.c5247d08.svg);
   }
   .tc-list-link,
   .tc-card-tools button {
@@ -1527,9 +1500,6 @@
   }
 }
 
-/*!******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/select.css ***!
-  \******************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-select {
     -webkit-appearance: none;
@@ -1538,7 +1508,7 @@
     width: 100%;
     min-width: 0;
     padding-inline-end: 2.25rem;
-    background-image: url(/assets/images/down.e5f9ad22.svg);
+    background-image: url(images/down.e5f9ad22.svg);
     background-position: right 0.75rem center;
     background-size: 0.875rem;
     background-repeat: no-repeat;
@@ -1607,9 +1577,6 @@
   }
 }
 
-/*!******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/fields.css ***!
-  \******************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-currency {
     display: block;
@@ -1725,9 +1692,6 @@
   }
 }
 
-/*!*************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/search-select.css ***!
-  \*************************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-search-select {
     min-width: 0;
@@ -1766,7 +1730,7 @@
   }
   .tc-search-select .tc-search-field:has(button[hidden]) {
     padding-inline-end: 2rem;
-    background: var(--tc-surface) url(/assets/images/down.e5f9ad22.svg) right var(--tc-sm) center /
+    background: var(--tc-surface) url(images/down.e5f9ad22.svg) right var(--tc-sm) center /
       0.875rem no-repeat;
   }
   .tc-search-select .tc-search-field button {
@@ -1825,9 +1789,6 @@
   }
 }
 
-/*!********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/calendar.css ***!
-  \********************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-date-field {
     display: grid;
@@ -2088,9 +2049,6 @@
   }
 }
 
-/*!*******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/buy-bar.css ***!
-  \*******************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-buy-bar {
     position: fixed;
@@ -2153,9 +2111,6 @@
   }
 }
 
-/*!************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/theme-switch.css ***!
-  \************************************************************************************************************************************************************************************************************************/
 @layer components {
   body:has(> .tc-theme-switch) {
     --tc-switch-size: max(3rem, var(--tc-control));
@@ -2237,9 +2192,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/account-fields.css ***!
-  \**************************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-account-form {
     display: grid;
@@ -2265,7 +2217,7 @@
   .tc-account-input {
     position: relative;
   }
-  .tc-account-input input {
+  .tc-account-input :is(input, textarea) {
     width: 100%;
   }
   .tc-account-input input[data-code] {
@@ -2349,9 +2301,6 @@
   }
 }
 
-/*!**********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/item-media.css ***!
-  \**********************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-line-summary {
     display: grid;
@@ -2396,9 +2345,6 @@
   }
 }
 
-/*!**********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components/pagination.css ***!
-  \**********************************************************************************************************************************************************************************************************************/
 @layer components {
   .tc-pagination:not([hidden]) {
     display: flex;
@@ -2511,8 +2457,5 @@
   }
 }
 
-/*!***********************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/components.css ***!
-  \***********************************************************************************************************************************************************************************************************/
 
 

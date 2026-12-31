@@ -87,7 +87,7 @@ export function bindRegions(page, city, signal) {
         block: 'nearest',
         behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       });
-      city.form.elements.sender.focus({ preventScroll: true });
+      city.form.querySelector('[name=choice]:checked').focus({ preventScroll: true });
     },
     { signal },
   );

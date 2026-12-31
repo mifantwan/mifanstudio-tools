@@ -120,7 +120,7 @@ function payment(o) {
   return `<h2>${o.paid ? 'Lunas' : 'Menunggu verifikasi'}</h2>
  <p>${o.paid ? 'Pembayaran sudah diterima.' : 'Pencarian dimulai setelah pembayaran terverifikasi. Jika sudah transfer, tunggu konfirmasi dan jangan membayar dua kali.'}</p>
  ${facts([
-   ['Metode', o.method],
+   ['Metode', 'DOKU (simulasi) · ' + o.method],
    ['Diterima pada', o.paid],
    ['Total', money(o.price + o.fee)],
    ['Pembayaran terverifikasi', money(o.paid ? o.price + o.fee : 0)],

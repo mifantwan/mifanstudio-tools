@@ -1,0 +1,343 @@
+import { samples as buyerSamples } from '../../accounts/order-samples.mjs';
+import { personalFile } from '../../accounts/order-path.mjs';
+import { samples as adminSamples } from '../../administrator/order-samples.mjs';
+import { workflows } from '../../administrator/order-actions.mjs';
+import { orderRecord } from '../../administrator/order-tools.mjs';
+import { workState } from '../../administrator/order-work.mjs';
+import {
+  sessionOrderToAdminRecord,
+  sessionOrderWorkflowSteps,
+} from '../../services/seller-visit.mjs';
+import { orderStore } from '../pages/admin-order-state.js';
+import { activeRole, currentRole, pendingRole } from './account-view.js';
+import { setAgenAvailability, stampWib } from './agent-settings.js';
+import { findOrder, readOrders } from './order-store.js';
+import { accountAgentCode, visibleOrder } from './preview-staff.js';
+import { applications, demoLogin, identity, owner } from './role-applications.js';
+import { createJsonStorage } from './storage.js';
+
+export const deletionRequests = createJsonStorage(
+  'tokocece.account.deletion-requests.v1',
+  () => [],
+  'sessionStorage',
+  Array.isArray,
+);
+
+export const deletedAccounts = createJsonStorage(
+  'tokocece.account.deleted.v1',
+  () => [],
+  'sessionStorage',
+  Array.isArray,
+);
+
+function orderType(order) {
+  if (order.purchase) return 'purchase';
+  return order.sourcing ? 'sourcing' : order.service ? 'inspection' : 'product';
+}
+
+function staticAdminRecords() {
+  return adminSamples.map(order => {
+    const type = orderType(order);
+    const file = 'order-' + order.id.toLowerCase() + '.html';
+    return {
+      ...orderRecord(order, type),
+      file,
+      reportFile: file.replace('.html', '-report.html'),
+    };
+  });
+}
+
+function isSessionOrderActive(order) {
+  if (!order || order.status === 'cancelled') return false;
+  if (order.status === 'pending' || order.status === 'failed') return true;
+  const adminRecord = sessionOrderToAdminRecord(order);
+  if (!adminRecord) {
+    return true;
+  }
+  const steps = sessionOrderWorkflowSteps(
+    adminRecord.type,
+    Boolean(adminRecord.paid),
+    adminRecord.venue,
+  );
+  const computed = workState(adminRecord, orderStore(adminRecord, steps.length).read(), steps);
+  return Boolean(computed.active);
+}
+
+function sessionOrderLabel(order) {
+  const first = order.items?.[0]?.name || 'Pesanan';
+  const extra = (order.items?.length || 0) > 1 ? ` + ${order.items.length - 1} lainnya` : '';
+  return first + extra;
+}
+
+function sessionOrderStatusText(order) {
+  if (order.status === 'pending') return 'Menunggu pembayaran / verifikasi';
+  if (order.status === 'failed') return 'Pembayaran tertunda';
+  const adminRecord = sessionOrderToAdminRecord(order);
+  if (adminRecord) {
+    const steps = sessionOrderWorkflowSteps(
+      adminRecord.type,
+      Boolean(adminRecord.paid),
+      adminRecord.venue,
+    );
+    return workState(adminRecord, orderStore(adminRecord, steps.length).read(), steps).status;
+  }
+  return 'Sedang diproses';
+}
+
+function ownsBuyerSamples(email, role) {
+  if (email !== 'ayu@example.com') return false;
+  if (identity.read() === 'ayu@example.com') return true;
+  return !identity.read() && !demoLogin.read() && (role === 'user' || !role);
+}
+
+export function activePersonalOrders(
+  email = owner(),
+  { inAdmin = false, role = currentRole() } = {},
+) {
+  const active = new Map();
+  const staticIds = new Set(buyerSamples.map(item => item.id));
+
+  for (const order of readOrders()) {
+    if (!order.member) continue;
+    if (order.owner && order.owner !== email) continue;
+    if (staticIds.has(order.id)) continue;
+    if (!isSessionOrderActive(order)) continue;
+    const href = inAdmin
+      ? personalFile('recent', 'details') + '?id=' + encodeURIComponent(order.id)
+      : 'orders/recent/details.html?id=' + encodeURIComponent(order.id);
+    active.set(order.id, {
+      id: order.id,
+      name: sessionOrderLabel(order),
+      status: sessionOrderStatusText(order),
+      scope: 'personal',
+      scopeLabel: 'Belanja pribadi',
+      href,
+    });
+  }
+
+  if (ownsBuyerSamples(email, role)) {
+    for (const sample of buyerSamples) {
+      const savedSession = findOrder(sample.id);
+      if (savedSession?.status === 'cancelled') continue;
+      const steps = workflows[sample.id] || [];
+      if (!steps.length && sample.step >= sample.progress.length - 1) continue;
+      const record = orderRecord(sample, orderType(sample));
+      const computed = workState(record, orderStore(record, steps.length).read(), steps);
+      if (!computed.active) continue;
+      const slug = sample.id.toLowerCase();
+      const href = inAdmin ? personalFile(slug, 'details') : `orders/${slug}/details.html`;
+      active.set(sample.id, {
+        id: sample.id,
+        name: sample.name,
+        status: computed.status,
+        scope: 'personal',
+        scopeLabel: 'Pesanan & layanan',
+        href,
+      });
+    }
+  }
+
+  return [...active.values()];
+}
+
+export function activeWorkOrders(role = 'agen') {
+  const staticRows = staticAdminRecords();
+  const staticIds = new Set(staticRows.map(r => r.id));
+  const sessionRows = readOrders()
+    .filter(o => !staticIds.has(o.id))
+    .map(sessionOrderToAdminRecord)
+    .filter(Boolean);
+  const records = [...sessionRows, ...staticRows].filter(record => visibleOrder(role, record));
+  const active = [];
+
+  for (const record of records) {
+    const steps = record.sessionOrder
+      ? sessionOrderWorkflowSteps(record.type, Boolean(record.paid), record.venue)
+      : workflows[record.id] || [];
+    const computed = workState(record, orderStore(record, steps.length).read(), steps);
+    if (!computed.active) continue;
+    active.push({
+      id: record.id,
+      name: record.name,
+      status: computed.status,
+      task: computed.task,
+      scope: 'work',
+      scopeLabel: role === 'agen' ? 'Tugas COD Agen' : 'Pesanan kerja',
+      href: computed.report ? record.reportFile : record.file,
+    });
+  }
+  return active;
+}
+
+export function activeOrdersForDeletion(
+  role = currentRole() || 'user',
+  email = owner(),
+  { inAdmin = role !== 'user', includeBuyer = true } = {},
+) {
+  if (role === 'user' || !role) {
+    return activePersonalOrders(email, { inAdmin, role: 'user' });
+  }
+  const byId = new Map();
+  for (const work of activeWorkOrders(role)) byId.set(work.id, work);
+  if (includeBuyer) {
+    for (const personal of activePersonalOrders(email, { inAdmin: true, role })) {
+      if (!byId.has(personal.id)) byId.set(personal.id, personal);
+    }
+  }
+  return [...byId.values()];
+}
+
+export function latestDeletionRequest(email = owner(), role = 'agen') {
+  return deletionRequests.read().find(item => item.email === email && item.role === role) || null;
+}
+
+export function pendingDeletionRequests(role = '') {
+  return deletionRequests
+    .read()
+    .filter(item => item.status === 'pending' && (!role || item.role === role));
+}
+
+export function submitDeletionRequest({
+  email = owner(),
+  role = 'agen',
+  scope = 'agen_only',
+  verifiedVia = 'code',
+  reason = '',
+  details = '',
+} = {}) {
+  const cleanReason = String(reason || '').trim();
+  if (!cleanReason) return { error: 'Pilih atau tulis alasan penghapusan akun.' };
+  const includeBuyer = scope === 'with_buyer';
+  const blocking = activeOrdersForDeletion(role, email, { inAdmin: true });
+  if (blocking.length) {
+    return {
+      error: `Tidak dapat mengajukan penghapusan akun selama masih ada ${blocking.length} pesanan aktif.`,
+    };
+  }
+  const list = deletionRequests.read();
+  if (list.some(item => item.email === email && item.role === role && item.status === 'pending')) {
+    return {
+      error: 'Permintaan penghapusan akun sebelumnya masih menunggu tinjauan administrator.',
+    };
+  }
+  const record = {
+    id: 'DEL-' + role.toUpperCase().slice(0, 2) + '-' + Date.now().toString(36).toUpperCase(),
+    email,
+    role,
+    scope: includeBuyer ? 'with_buyer' : 'agen_only',
+    includeBuyer,
+    verifiedVia,
+    operatorCode: role === 'agen' ? accountAgentCode : role.toUpperCase(),
+    reason: cleanReason,
+    details: String(details || '').trim(),
+    createdAt: stampWib(),
+    status: 'pending',
+    note: '',
+    decidedAt: '',
+  };
+  const saved = deletionRequests.write([
+    record,
+    ...list.filter(
+      item => !(item.email === email && item.role === role && item.status !== 'pending'),
+    ),
+  ]);
+  if (!saved) return { error: 'Gagal menyimpan permintaan di sesi peramban.' };
+  if (role === 'agen') setAgenAvailability('paused', email);
+  return { record };
+}
+
+export function cancelDeletionRequest(email = owner(), role = 'agen') {
+  const list = deletionRequests.read();
+  const next = list.filter(
+    item => !(item.email === email && item.role === role && item.status === 'pending'),
+  );
+  if (next.length === list.length) return false;
+  const saved = deletionRequests.write(next);
+  if (saved && role === 'agen') setAgenAvailability('available', email);
+  return saved;
+}
+
+export function decideDeletionRequest(id, status, note = '') {
+  if ((currentRole() || 'administrator') !== 'administrator') {
+    return { error: 'Hanya administrator yang dapat memutuskan permintaan ini.' };
+  }
+  const list = deletionRequests.read();
+  const record = list.find(item => item.id === id && item.status === 'pending');
+  if (!record) return { error: 'Permintaan sudah diproses atau tidak ditemukan.' };
+  const cleanNote = String(note || '').trim();
+  if (status === 'rejected' && !cleanNote) {
+    return { error: 'Tulis alasan penolakan untuk diketahui pemilik akun.' };
+  }
+  if (status === 'approved') {
+    const blocking = activeOrdersForDeletion(record.role, record.email, { inAdmin: true });
+    if (blocking.length) {
+      return {
+        error: `Penghapusan ditahan karena akun masih memiliki ${blocking.length} pesanan aktif.`,
+      };
+    }
+  }
+  Object.assign(record, {
+    status,
+    note: cleanNote,
+    decidedAt: stampWib(),
+  });
+  if (!deletionRequests.write(list)) {
+    return { error: 'Keputusan belum tersimpan di sesi peramban.' };
+  }
+  if (status === 'approved') {
+    const apps = applications.read();
+    const updatedApps = apps.filter(
+      app => !(app.owner === record.email && app.role === record.role),
+    );
+    if (updatedApps.length !== apps.length) applications.write(updatedApps);
+    const entries = [
+      {
+        id: record.id,
+        email: record.email,
+        role: record.role,
+        includeBuyer: Boolean(record.includeBuyer),
+        deletedAt: record.decidedAt,
+        reason: record.reason,
+        approvedBy: 'Administrator',
+      },
+    ];
+    if (record.includeBuyer) {
+      entries.push({
+        id: record.id + '-BUYER',
+        email: record.email,
+        role: 'user',
+        deletedAt: record.decidedAt,
+        reason: record.reason + ' (beserta akun pembeli)',
+        approvedBy: 'Administrator',
+      });
+    }
+    deletedAccounts.write([...entries, ...deletedAccounts.read()]);
+  }
+  return { record };
+}
+
+export function isAccountClosed(email = owner(), role = 'agen') {
+  return deletedAccounts.read().some(item => item.email === email && item.role === role);
+}
+
+export function completeBuyerDeletion(email = owner(), reason = 'Permintaan pemilik akun') {
+  const blocking = activePersonalOrders(email, { inAdmin: false, role: 'user' });
+  if (blocking.length) {
+    return {
+      error: `Akun tidak dapat dihapus karena masih ada ${blocking.length} pesanan atau layanan aktif.`,
+    };
+  }
+  const receipt = {
+    id: 'DEL-USR-' + Date.now().toString(36).toUpperCase(),
+    email,
+    role: 'user',
+    deletedAt: stampWib(),
+    reason,
+  };
+  deletedAccounts.write([receipt, ...deletedAccounts.read()]);
+  identity.write('');
+  demoLogin.write('');
+  activeRole.write('');
+  pendingRole.write('');
+  return { receipt };
+}

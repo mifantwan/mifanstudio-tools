@@ -1,8 +1,6 @@
 import { previewStore } from '../../components/preview-staff.js';
-import { allocate, candidates } from '../../../services/dispatch.mjs';
-import { jakartaNow } from '../../../administrator/booking.mjs';
-import { readOrders } from '../../components/order-store.js';
-import { requestFee } from '../../../services/fees.mjs';
+import { paymentError } from './validate-payment.js';
+import { proofFor, proofLabels } from '../../components/payment-proof.js';
 import { lineSummary } from '../../components/item-media.js';
 import { orderStatus, cancelledTime } from './progress.js';
 import { formatRupiah as money } from '../../components/amount.js';
@@ -12,6 +10,7 @@ import { estimate } from '../../components/destination.js';
 import { showDetails } from '../../components/details.js';
 import { guestContact, guestKey } from '../../components/guest.js';
 import { currentRole, lastOrder } from '../../components/account-view.js';
+import { identity } from '../../components/role-applications.js';
 import { saveOrder, findOrder } from '../../components/order-store.js';
 import {
   GIFT_CARD_AMOUNT,
@@ -127,7 +126,11 @@ export function renderReceiptDetails(page, order) {
     ['Pembayaran', orderStatus(order).payment],
     ['Dibatalkan pada', cancelledTime(order)],
     ['Sisa tagihan', order.status === 'cancelled' ? money(0) : ''],
-    ['Metode', order.method],
+    ['Metode', order.due === 0 ? order.method : 'DOKU (simulasi) · ' + order.method],
+    [
+      'Bukti pembayaran',
+      (order.status !== 'cancelled' && proofLabels[proofFor(order.id)?.status]) || '',
+    ],
     ['Notifikasi', guestContact(guestKey(order))?.channel],
     [order.shipping === 'none' ? 'Layanan' : 'Pengiriman', deliveryLabels[order.shipping]],
     [
@@ -148,46 +151,15 @@ export function placeOrder(page, root, progress, order, status) {
   const redirect = id =>
     location.assign(resolveFlowRoute(page, key) + (id ? '?id=' + encodeURIComponent(id) : ''));
   if (order.demo) return;
+  if (order.id && status !== 'cancelled' && proofFor(order.id))
+    return showFlowError(page, 'Bukti sudah dikirim. Periksa status verifikasi pembayaran.');
   if (order.id && findOrder(order.id)?.status !== order.status) {
     location.reload();
     return;
   }
   const inspection = order.items.find(line => line.service === 'inspeksi');
-  if (inspection && status !== 'cancelled') {
-    const b = inspection.booking;
-    const fee = requestFee('inspeksi', new Map(inspection.rows).get('Panggilan video') === 'Ya');
-    if (
-      !b ||
-      !candidates(b).some(person => person.code === b.agentCode) ||
-      b.slot <= jakartaNow() ||
-      order.items.length !== 1 ||
-      inspection.quantity !== 1 ||
-      inspection.price !== fee
-    )
-      return showFlowError(page, 'Periksa kembali jadwal dan biaya melalui formulir inspeksi.');
-    const assigned = allocate(
-      b,
-      readOrders().filter(o => o.status === 'pending' || o.status === 'paid'),
-      order.id,
-    );
-    if (!assigned || (assigned.code !== b.agentCode && !order.id))
-      return showFlowError(
-        page,
-        'Ketersediaan petugas berubah. Buka kembali formulir inspeksi untuk memilih waktu.',
-      );
-    if (
-      order.id &&
-      readOrders().some(
-        o =>
-          o.id !== order.id &&
-          ['pending', 'paid'].includes(o.status) &&
-          o.items.some(
-            item => item.booking?.slot === b.slot && item.booking.agentCode === b.agentCode,
-          ),
-      )
-    )
-      return showFlowError(page, 'Jadwal sudah terisi. Pilih waktu lain sebelum membayar.');
-  }
+  const error = status === 'cancelled' ? '' : paymentError(order);
+  if (error) return showFlowError(page, error);
   const source = order.direct ? directStore : cartStore;
   const matches = JSON.stringify(order.items) === JSON.stringify(source.read());
   const draft = checkoutDraft.read();
@@ -196,7 +168,17 @@ export function placeOrder(page, root, progress, order, status) {
   const { due, discount, credit, fee } = renderFlowTotals(page, progress, order);
   try {
     const member = order.id ? Boolean(order.member) : Boolean(currentRole());
-    const id = saveOrder({ ...order, status, member, due, discount, credit, fee });
+    const accountEmail = order.owner || (member ? identity.read() : '');
+    const id = saveOrder({
+      ...order,
+      status,
+      member,
+      owner: accountEmail,
+      due,
+      discount,
+      credit,
+      fee,
+    });
     if (inspection?.booking?.venue === 'store' && status === 'paid')
       previewStore.write(inspection.booking.agentCode);
     if (member) lastOrder.write(id);

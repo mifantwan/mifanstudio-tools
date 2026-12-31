@@ -1,3 +1,4 @@
+import { areaChoice } from '../components/role-applications.js';
 import { bindRegions } from './regions.js';
 import { showDetails } from '../components/details.js';
 import { copyText } from '../components/clipboard.js';
@@ -27,21 +28,47 @@ export default function initCompany(root = document) {
     });
   }
 
+  const plan = page.querySelector('[data-plan]');
+  if (plan) {
+    const city = plan.elements.city;
+    const radios = [...plan.querySelectorAll('[name=choice]')];
+    const links = page.querySelectorAll('[data-join-role]');
+    const validate = bindValidation(plan, () => '', signal);
+    bindRegions(page, city, signal);
+    on(page.querySelector('a[href="#partner-wilayah"]'), 'click', () => {
+      page.querySelector('#partner-wilayah').open = true;
+    });
+    function update() {
+      const choice = radios.find(r => r.checked);
+      plan.querySelector('[data-fee-label]').textContent = choice.dataset.fee;
+      plan.querySelector('[data-choice-guide]').textContent = choice.dataset.guide;
+    }
+    update();
+    on(plan, 'change', update);
+    for (const button of page.querySelectorAll('[data-pick]')) {
+      on(button, 'click', () => {
+        const radio = radios[button.dataset.pick];
+        radio.checked = true;
+        update();
+        plan.scrollIntoView({ block: 'start' });
+        radio.focus({ preventScroll: true });
+      });
+    }
+    on(plan, 'submit', event => {
+      event.preventDefault();
+      if (!validate()) return;
+      const link = links[plan.elements.choice.value];
+      areaChoice.write({ role: link.dataset.joinRole, city: city.value });
+      location.assign(link.href);
+    });
+  }
   const form = page.querySelector('[data-interest]');
   if (form) {
     const fields = form.elements;
     const output = form.querySelector('[data-review]');
     const guide = form.querySelector('[data-choice-guide]');
     const choices = [...page.querySelectorAll('[data-pick]')];
-    const fee = form.querySelector('[data-fee-label]');
-    if (fee) {
-      bindRegions(page, fields.city, signal);
-      on(page.querySelector('a[href="#partner-wilayah"]'), 'click', () => {
-        page.querySelector('#partner-wilayah').open = true;
-      });
-    }
     function updateChoice() {
-      if (fee) fee.textContent = fields.choice.selectedOptions[0].dataset.fee;
       guide.textContent = fields.choice.selectedOptions[0].dataset.guide;
       for (const button of choices) {
         const details = button.closest('details');
@@ -49,7 +76,7 @@ export default function initCompany(root = document) {
       }
       output.hidden = true;
     }
-    if (fee) updateChoice();
+
     on(fields.choice, 'change', updateChoice);
     on(form.querySelector('[data-edit]'), 'click', () => {
       output.hidden = true;
@@ -61,9 +88,7 @@ export default function initCompany(root = document) {
         if (field.name === 'contact') return contactError(field.value);
         if (field.value.trim()) return '';
         if (field.name === 'sender') return 'Isi nama lengkap.';
-        return fee
-          ? 'Ceritakan pengalamanmu sebagai calon mitra.'
-          : 'Ceritakan pengalaman kerjamu.';
+        return 'Ceritakan pengalaman kerjamu.';
       },
       signal,
     );
@@ -76,16 +101,13 @@ export default function initCompany(root = document) {
       const scrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches
         ? 'instant'
         : 'smooth';
-      const jobs = page.dataset.company === 'careers';
-      const refCode = 'TC-' + (jobs ? 'KAR-' : 'MTR-') + String(Date.now()).slice(-4);
       showDetails(output.querySelector('dl'), [
-        ['Nomor referensi (pratinjau)', refCode],
-        [jobs ? 'Posisi' : 'Kemitraan', fields.choice.value],
+        ['Nomor referensi (pratinjau)', 'TC-KAR-' + String(Date.now()).slice(-4)],
+        ['Posisi', fields.choice.value],
         ['Nama', fields.sender.value.trim()],
-        [jobs ? 'Kota atau kabupaten' : 'Wilayah', fields.city.value.trim()],
-        ...(fee ? [['Biaya awal dasar', fee.textContent]] : []),
+        ['Kota atau kabupaten', fields.city.value.trim()],
         ['Kontak', fields.contact.value.trim()],
-        [jobs ? 'Pengalaman' : 'Rencana', fields.message.value.trim()],
+        ['Pengalaman', fields.message.value.trim()],
       ]);
       output.hidden = false;
       output.focus({ preventScroll: true });

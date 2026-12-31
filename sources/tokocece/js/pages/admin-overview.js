@@ -1,4 +1,11 @@
 import { workThumbnail } from '../../ssr/order-thumbnail.mjs';
+import { escapeHtml } from '../../ssr/format.mjs';
+import { latestDeletionRequest } from '../components/account-deletion.js';
+import { latestRegion } from '../components/agent-regions.js';
+import { agenAvailability, payoutName, twoStep } from '../components/agent-settings.js';
+import { owner } from '../components/role-applications.js';
+import { mountRoleUpgradeOffer } from '../components/role-offer.js';
+import { region } from '../components/shared-profile.js';
 import { bindMonthly } from './admin-monthly.js';
 import { visibleOrder, previewStore } from '../components/preview-staff.js';
 import { bookingState, jakartaNow } from '../../administrator/booking.mjs';
@@ -54,9 +61,74 @@ export function bindOverview(home, role, signal) {
     find('[data-wide-role]').hidden = true;
   }
   find('[data-purchase-link]').hidden = role === 'agen';
+  const overviewCrumb = find('[data-overview-crumb]');
+  if (overviewCrumb && role === 'agen') overviewCrumb.textContent = 'Ringkasan Agen';
+
+  const offerHost = find('[data-role-offer]');
+  if (offerHost) {
+    if (role === 'agen') mountRoleUpgradeOffer(offerHost);
+    else offerHost.hidden = true;
+  }
+
+  const readiness = find('[data-agen-readiness]');
+  function renderReadiness() {
+    if (!readiness) return;
+    if (role !== 'agen') {
+      readiness.hidden = true;
+      return;
+    }
+    const email = owner();
+    const deletion = latestDeletionRequest(email, 'agen');
+    const regChange = latestRegion(email);
+    const avail = deletion?.status === 'pending' ? 'paused' : agenAvailability(email);
+    const twoFactor = twoStep(email);
+    const items = [
+      [
+        'agen-profile.html',
+        'Status COD · AG-104',
+        deletion?.status === 'pending'
+          ? 'Dijeda · Penutupan ditinjau'
+          : avail === 'available'
+            ? 'Siap menerima tugas'
+            : 'Dijeda sementara',
+        avail === 'available' ? 'success' : 'warning',
+      ],
+      [
+        'agen-region.html',
+        'Wilayah layanan',
+        region().city + (regChange?.status === 'pending' ? ' · Usulan ditinjau' : ''),
+        regChange?.status === 'pending' ? 'warning' : 'info',
+      ],
+      ['agen-payout.html', 'Tujuan pencairan', payoutName(undefined, email), 'info'],
+      [
+        'agen-security.html',
+        'Keamanan akun',
+        deletion?.status === 'pending'
+          ? 'Penutupan menunggu admin'
+          : twoFactor
+            ? '2FA TOTP aktif'
+            : '2FA belum aktif',
+        deletion?.status === 'pending' ? 'warning' : twoFactor ? 'success' : 'warning',
+      ],
+    ];
+    readiness.hidden = false;
+    readiness.innerHTML = `<div class="tc-member-heading"><h2>Kesiapan operasional Agen</h2><a href="agen-profile.html">Pengaturan Agen →</a></div>
+      <div class="tc-readiness-grid">
+        ${items
+          .map(
+            ([href, label, val, tone]) => `<a class="tc-readiness-item" href="${href}">
+            <small>${escapeHtml(label)}</small>
+            <strong>${escapeHtml(val)}</strong>
+            <span class="tc-badge tc-badge--${tone}">${tone === 'success' ? 'Aktif' : tone === 'warning' ? 'Periksa' : 'Tersimpan'}</span>
+          </a>`,
+          )
+          .join('')}
+      </div>`;
+  }
 
   const updateMonth = bindMonthly(find('[data-monthly]'), role, signal);
   function refresh() {
+    renderReadiness();
     const staticIds = new Set(staticRecords.map(r => r.id));
     const sessionOrders = readOrders();
     const sessionRecords = sessionOrders

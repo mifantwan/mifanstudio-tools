@@ -120,7 +120,7 @@ export function sessionOrderToAdminRecord(order) {
     (order.status !== 'paid' || !booking || !Object.hasOwn(categories, booking.category))
   )
     return null;
-  const assigned = booking && candidates(booking).find(p => p.code === booking.agentCode);
+  const assigned = booking && candidates(booking, true).find(p => p.code === booking.agentCode);
   if (type === 'inspection' && !assigned) return null;
   const store = booking?.venue === 'store';
   const paidStamp =

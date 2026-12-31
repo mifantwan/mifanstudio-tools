@@ -1,4 +1,5 @@
 import { profilePhoto, refreshAvatars, showAvatar } from '../components/avatar.js';
+import { stageProfileUpdate } from '../components/shared-profile.js';
 
 // Only retain the square thumbnail in this tab, never the original file.
 async function thumbnail(src) {
@@ -104,6 +105,20 @@ export default function initProfilePhoto(root = document) {
     if (!save.disabled) status.textContent = 'Simpan untuk kembali menggunakan inisial.';
   });
   on(save, 'click', () => {
+    if (root.querySelector('[data-agent-profile]')) {
+      const staged = stageProfileUpdate({ photo: draft }, 'email');
+      if (staged.error) {
+        error.textContent = staged.error;
+        return;
+      }
+      dialog.close();
+      if (!staged.unchanged) {
+        const url = new URL(location.href);
+        url.search = '?verify-sent=email';
+        location.assign(url.href);
+      }
+      return;
+    }
     if (!profilePhoto.write(draft)) {
       error.textContent = 'Foto belum tersimpan. Periksa izin penyimpanan browser.';
       return;

@@ -1,3 +1,5 @@
+import { approvedCity, regionRequests } from '../js/components/agent-regions.js';
+import { agenAvailability } from '../js/components/agent-settings.js';
 // The area and staff list are fictional wireframe data. Never send a request to an unrelated area.
 export const stores = [
   {
@@ -45,14 +47,28 @@ export const roster = [
     ].map(person => ({ ...person, area, operator: 'agen', role: 'Agen pemeriksa' })),
   ),
 ];
-export function candidates({ area, venue, category, store }) {
+export function candidates({ area, venue, category, store, agentCode }, assigned = false) {
   if (!Object.hasOwn(categories, category)) return [];
   if (venue === 'store') return stores.filter(p => p.area === area && p.code === store);
   if (venue !== 'seller' || category !== 'laptop') return [];
-  return roster.filter(p => p.operator === 'agen' && p.area.split(', ').includes(area));
+  const override = approvedCity();
+  return roster.filter(p => {
+    if (p.operator !== 'agen') return false;
+    if (p.code !== 'AG-104' || !override) {
+      if (!assigned && p.code === 'AG-104' && agenAvailability() === 'paused') return false;
+      return p.area.split(', ').includes(area);
+    }
+    if (assigned && agentCode === p.code)
+      return (
+        p.area.split(', ').includes(area) ||
+        regionRequests.read().some(r => r.status === 'approved' && r.proposed.city === area)
+      );
+    if (p.code === 'AG-104' && agenAvailability() === 'paused') return false;
+    return area === override;
+  });
 }
 export function allocate(booking, orders, except) {
-  const pool = candidates(booking);
+  const pool = candidates(booking, Boolean(except));
   const loads = new Map(
     pool.map(person => [person.code, { person, fees: 0, count: 0, last: 0, busy: false }]),
   );

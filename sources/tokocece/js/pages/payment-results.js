@@ -1,3 +1,4 @@
+import { mountProof, payoutKey } from '../components/payment-proof.js';
 import { pageWindow } from '../components/page-window.js';
 import { bindPagination } from '../components/pagination.js';
 import { formatRupiah as money } from '../components/amount.js';
@@ -134,6 +135,19 @@ export function paymentResults(root, shopping, load, signal, key) {
       receive.dataset.receive = row.id;
       receive.setAttribute('aria-label', 'Catat penerimaan ' + row.id);
       fragment.append(item);
+      if (!shopping && row.received) {
+        const details = document.createElement('details');
+        details.innerHTML = '<summary>Bukti penerimaan · DOKU (simulasi)</summary>';
+        mountProof(details, {
+          key: payoutKey(row.role, row.id),
+          type: 'income',
+          role: row.role,
+          id: row.id,
+          amount: money(row.amount),
+          method: row.destination || 'Transfer bank · Bank Contoh · ' + row.detail,
+        });
+        fragment.append(details);
+      }
     }
     list.replaceChildren(fragment);
   }

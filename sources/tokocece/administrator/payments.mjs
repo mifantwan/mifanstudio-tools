@@ -3,7 +3,7 @@ import { searchSelect } from '../ssr/search-select.mjs';
 import { calendarField, calendarDialog } from '../ssr/calendar.mjs';
 import { orderPages } from './orders.mjs';
 import { samples } from '../accounts/order-samples.mjs';
-import { escapeHtml } from '../ssr/format.mjs';
+import { escapeHtml, renderBreadcrumbs } from '../ssr/format.mjs';
 import { searchField } from '../ssr/search-field.mjs';
 
 export function paymentLedger() {
@@ -59,6 +59,11 @@ export function paymentLedger() {
 }
 export function payments() {
   return `<section class="tc-member-overview tc-payments" data-payments data-ledger="${paymentLedger()}">
+ ${renderBreadcrumbs([
+   ['Ringkasan', 'index.html'],
+   ['Pembayaran', 'payments.html'],
+   ['Laporan pembayaran', '', 'data-payment-crumb'],
+ ])}
  <header class="tc-image-heading">
  <span class="tc-work-identity">Pembayaran / <strong data-work-role></strong></span>
  <h1>Laporan pembayaran</h1>
@@ -90,9 +95,9 @@ export function payments() {
  <form><div class="tc-work-body"><p data-confirm-income></p>
  ${calendarField('payment-received', 'Tanggal diterima', 'name="received" required')}
  <label>Referensi pembayaran<input name="reference" maxlength="60" required pattern=".*\\S.*" autocomplete="off"></label>
- <small>Gunakan bukti penerimaan dana. Ini hanya catatan pribadi, tanpa verifikasi bank.</small>
+ <small>DOKU (simulasi) · Bank Contoh · DEMO-0000-1234-5678. Setelah menyimpan, unggah bukti penerimaan di riwayat transaksi.</small>
  <output role="status"></output></div>
- <footer><button class="tc-button tc-button--outline" type="button" data-dialog-close>Batal</button><button class="tc-button tc-button--primary">Simpan catatan</button></footer></form>
+ <footer><button class="tc-button tc-button--outline" type="button" data-dialog-close>Batal</button><button class="tc-button tc-button--primary"><img class="tc-icon" width="18" height="18" alt="" src="../../../assets/images/icons/payment.svg"><span>Simpan catatan</span></button></footer></form>
  </dialog>
  ${calendarDialog()}
  </section>`;

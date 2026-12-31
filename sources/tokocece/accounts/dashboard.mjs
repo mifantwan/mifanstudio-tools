@@ -59,6 +59,7 @@ export function dashboard(key, [title, description, content], products) {
       <a class="tc-button tc-button--primary" href="${role === 'user' ? page('collection/index.html') : account(role + '/profile-address')}">${role === 'user' ? 'Lanjut belanja' : 'Kelola profil kerja'} ${icon('arrow')}</a>
     </div>
     ${content}
+    ${role === 'user' ? `<a class="tc-account-row tc-enroll-link" href="${account('user/upgrade')}">${icon('star')}<span><strong>Tingkatkan peran</strong><small>Daftar sebagai Agen, Mitra atau Partner Wilayah</small></span><span aria-hidden="true">›</span></a>` : ''}
     ${shortcuts()}
     ${shopping(products)}
   </section>`

@@ -188,22 +188,25 @@
   <div class="tc-company-services tc-partner-roles" aria-label="Peran kemitraan" role="region" tabindex="0">
   <section><img class="tc-icon" src="../../../assets/images/icons/shield.svg" alt=""><h2>Agen Pemeriksa</h2>
   <p>Periksa khusus laptop saat COD di lokasi penjual, dokumentasikan kondisi unit, dan jelaskan hasilnya kepada pembeli.</p><strong>70% dari jasa inspeksi</strong><span>Rp 300.000 biaya awal</span><small>5 agen per kabupaten atau kota</small>
-  <button class="tc-company-pick" data-pick="0" type="button">Pilih Agen Pemeriksa →</button></section><section><img class="tc-icon" src="../../../assets/images/icons/box.svg" alt=""><h2>Mitra Toko</h2>
+  <a class="tc-button tc-button--primary" data-join-role="agen" href="../accounts/signup.html?role=agen">Daftar sebagai Agen Pemeriksa</a>
+  <button class="tc-company-pick" data-pick="0" type="button">Cek wilayah →</button></section><section><img class="tc-icon" src="../../../assets/images/icons/box.svg" alt=""><h2>Mitra Toko</h2>
   <p>Periksa laptop, komponen PC dan aksesori di toko. Layani titip beli sesuai persetujuan pelanggan.</p><strong>50% dari margin kotor konsinyasi dengan partner</strong><span>Rp 1.200.000 biaya awal</span><small>1 mitra toko per kabupaten atau kota</small>
-  <button class="tc-company-pick" data-pick="1" type="button">Pilih Mitra Toko →</button></section><section><img class="tc-icon" src="../../../assets/images/icons/pin.svg" alt=""><h2>Partner Wilayah</h2>
+  <a class="tc-button tc-button--primary" data-join-role="mitra" href="../accounts/signup.html?role=mitra">Daftar sebagai Mitra Toko</a>
+  <button class="tc-company-pick" data-pick="1" type="button">Cek wilayah →</button></section><section><img class="tc-icon" src="../../../assets/images/icons/pin.svg" alt=""><h2>Partner Wilayah</h2>
   <p>Kelola infrastruktur dan titik layanan di beberapa kabupaten atau kota atas penugasan admin.</p><strong>12% dari jasa inspeksi dan 15% dari margin kotor konsinyasi</strong><span>Rp 15.000.000 registrasi dasar</span><small>Tanpa kuota per kota</small>
+  <a class="tc-button tc-button--primary" data-join-role="partner" href="../accounts/signup.html?role=partner">Daftar sebagai Partner Wilayah</a>
   <a href="#partner-wilayah">Pelajari penugasan →</a></section></div>
   <div class="tc-company-split tc-partner-guide">
   <section class="tc-company-panel"><h2>Tahapan pengajuan</h2>
-  <ol><li>Pilih peran, wilayah, dan lengkapi profil. Pembeli terverifikasi juga dapat mengajukan perubahan peran.</li>
-  <li>Admin memeriksa dan mencadangkan kuota wilayah. Persetujuan mengikuti hasil audit.</li>
-  <li>Biaya awal dititipkan di rekening penampungan (escrow) selama peninjauan.</li>
+  <ol><li>Pilih peran dan wilayah. Masuk dengan akun pembeli atau daftar dengan email.</li>
+  <li>Bayar biaya pendaftaran untuk membuka formulir. Dana dititipkan di rekening penampungan selama peninjauan.</li>
+  <li>Lengkapi dan kirim formulir. Admin memeriksa dan mencadangkan kuota wilayah.</li>
   <li>Auditor independen memeriksa identitas, lokasi, dan kemampuan operasional.</li>
   <li>Jika disetujui, akses kemitraan diaktifkan. Jika ditolak, biaya awal dikembalikan penuh.</li></ol></section>
-  <section class="tc-company-panel"><h2>Ketentuan kemitraan</h2>
+  <section class="tc-company-panel" id="ketentuan-peran"><h2>Ketentuan kemitraan</h2>
   <details><summary>Pembagian hasil inspeksi</summary><p>Agen atau mitra toko yang bertugas menerima 70% dari biaya inspeksi. Jika ada partner wilayah, partner menerima 12% dan platform 18%. Tanpa partner, platform menerima 30%.</p></details>
   <details><summary>Margin konsinyasi dan biaya awal</summary><p>Dengan partner wilayah, margin kotor dibagi antara mitra toko (50%), partner (15%), dan platform (35%). Dasar perhitungan adalah margin setelah biaya barang, bukan omzet. Pembagian tanpa partner belum ditetapkan.</p><p>Biaya awal mitra toko tidak mencakup modal stok. Biaya dan kuota dasar dapat disesuaikan admin.</p></details>
-  <details id="partner-wilayah"><summary>Penugasan Partner Wilayah</summary><p>Hanya admin yang dapat menunjuk dan memindahkan partner. Prioritas diberikan pada wilayah tanpa partner yang masih memiliki kuota agen. Wewenang partner terbatas pada infrastruktur layanan dan tidak mencakup seluruh stok atau transaksi toko.</p><p>Biaya wilayah dan belanja perangkat keras (CapEx) dihitung terpisah dari registrasi. Ketersediaan perangkat dan titik layanan perlu dikonfirmasi.</p></details>
+  <details id="partner-wilayah"><summary>Penugasan Partner Wilayah</summary><p>Pendaftaran Partner terbuka tanpa undangan. Admin meninjau pengajuan dan menetapkan wilayah kerja. Prioritas diberikan pada wilayah tanpa partner yang masih memiliki kuota agen. Wewenang partner terbatas pada infrastruktur layanan dan tidak mencakup seluruh stok atau transaksi toko.</p><p>Biaya wilayah dan belanja perangkat keras (CapEx) dihitung terpisah dari registrasi. Ketersediaan perangkat dan titik layanan perlu dikonfirmasi.</p></details>
   <small>Jumlah penugasan, penjualan, pendapatan, dan waktu balik modal tidak dijamin.</small>
   <a href="../support/contact.html">Tanyakan ketentuan kemitraan →</a></section></div>
   <div class="tc-company-split tc-partner-application" id="pengajuan"><section class="tc-company-panel tc-regions" aria-labelledby="wilayah">
@@ -230,10 +233,9 @@
   <div class="tc-region-count"><output aria-live="polite" data-region-count></output><button type="button" class="tc-company-pick" data-reset-regions hidden>Atur ulang</button></div>
   <div data-regions></div>
   <button type="button" class="tc-company-pick" data-more-regions hidden></button>
-  </section><form class="tc-company-panel" data-interest><h2>Pengajuan kemitraan</h2>
- <label>Jenis kemitraan<select class="tc-select" name="choice"><option data-fee="Rp 300.000" data-guide="Ceritakan pengalamanmu memeriksa kondisi laptop dan mendampingi pembeli saat COD di lokasi penjual.">Agen Pemeriksa</option><option data-fee="Rp 1.200.000" data-guide="Jelaskan lokasi toko, pengalaman inspeksi perangkat di toko, dan cara kamu menangani titip beli.">Mitra Toko</option></select></label>
- <div class="tc-company-pair"><label>Nama lengkap<input required name="sender" maxlength="80" placeholder="Nama mitra"></label>
-  <div class="tc-search-select">
+  </section><form class="tc-company-panel" data-plan><h2>Rencana kemitraan</h2>
+ <fieldset class="tc-plan-options"><legend>Jenis kemitraan</legend><label><input type="radio" name="choice" value="0" data-fee="Rp 300.000" data-guide="Ceritakan pengalamanmu memeriksa kondisi laptop dan mendampingi pembeli saat COD di lokasi penjual." checked>Agen Pemeriksa</label><label><input type="radio" name="choice" value="1" data-fee="Rp 1.200.000" data-guide="Jelaskan lokasi toko, pengalaman inspeksi perangkat di toko, dan cara kamu menangani titip beli." >Mitra Toko</label><label><input type="radio" name="choice" value="2" data-fee="Rp 15.000.000" data-guide="Siapkan rencana pengembangan titik layanan di wilayah yang kamu usulkan." >Partner Wilayah</label></fieldset>
+ <div class="tc-search-select">
     <label id="work-city-label" for="work-city">Kabupaten atau kota</label>
     <select id="work-city" class="tc-select" data-region required name="city">
   <option value="">Cari wilayah kerja</option>
@@ -251,14 +253,11 @@
       </div>
     </div>
     <span id="work-city-error" class="tc-field-error" aria-live="polite"></span>
-  </div></div>
- <label>Email atau nomor ponsel<input name="contact" type="text" required maxlength="120" autocapitalize="none" placeholder="Email atau 08…"></label>
- <label>Profil dan pengalaman<small id="choice-guide" data-choice-guide>Ceritakan pengalamanmu memeriksa kondisi laptop dan mendampingi pembeli saat COD di lokasi penjual.</small><textarea aria-describedby="choice-guide" name="message" rows="3" maxlength="800" required placeholder="Ceritakan secara singkat"></textarea></label>
- <p>Biaya awal dasar · <strong data-fee-label>Rp 300.000</strong></p>
- <button type="submit" class="tc-button tc-button--primary">Kirim pengajuan</button>
- <section class="tc-company-review" data-review hidden tabindex="-1" aria-labelledby="review-title">
- <h2 id="review-title">Pengajuan tercatat (pratinjau)</h2><dl></dl>
- <button type="button" class="tc-company-pick" data-edit>Ubah rincian</button></section></form></div>
+  </div>
+ <p data-choice-guide></p>
+ <p>Biaya pendaftaran · <strong data-fee-label></strong></p>
+ <p>Bayar untuk membuka formulir. Kamu bisa menggunakan akun pelanggan yang sudah ada.</p>
+ <button type="submit" class="tc-button tc-button--primary">Lanjut ke pendaftaran</button></form></div>
   </main><section class="tc-brands tc-container" lang="id" aria-label="Merek pilihan">
   <div class="tc-brands-head">
     <h2><a href="../brands/index.html">Merek pilihan →</a></h2>

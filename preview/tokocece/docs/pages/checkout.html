@@ -190,6 +190,23 @@
  <label class="tc-flow-option"><input type="radio" name="shipping" value="regular" checked><span><strong>Reguler</strong><small>Estimasi 3–5 hari kerja</small></span></label><label class="tc-flow-option"><input type="radio" name="shipping" value="express" ><span><strong>Ekspres</strong><small>Estimasi 1–2 hari kerja</small></span></label><label class="tc-flow-option"><input type="radio" name="shipping" value="pickup" ><span><strong>Ambil di Malang · Gratis</strong><small>Tunggu konfirmasi sebelum datang.</small></span></label>
  <a class="tc-flow-link" href="./support/pickup.html">Cara mengambil pesanan →</a>
  <fieldset data-address><legend>Alamat penerima</legend>
+ <div data-address-choice hidden><div class="tc-search-select" data-choice-only>
+    <label id="saved-address-label" for="saved-address">Alamat tersimpan</label>
+    <select id="saved-address" class="tc-select"></select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+        
+        <input id="saved-address-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="saved-address-error" aria-expanded="false" aria-controls="saved-address-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Pilih alamat">
+        <button type="button" aria-label="Hapus pilihan alamat tersimpan" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="saved-address-options" role="listbox" aria-labelledby="saved-address-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="saved-address-error" class="tc-field-error" aria-live="polite"></span>
+  </div></div>
+ <label data-shipping-phone hidden>Nomor penerima<input type="tel" name="shippingPhone" autocomplete="tel" maxlength="24"></label>
  <div class="tc-flow-fields">
 <div class="tc-search-select">
     <label id="city-label" for="city">Kota atau kabupaten</label>

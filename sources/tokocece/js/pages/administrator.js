@@ -1,3 +1,6 @@
+import { initWorkSettings, settingsTab } from './admin-account.js';
+import { agentMenu, agentRoute } from './agent-profile.js';
+import { permittedRoles, rememberWork, preferredWork } from '../components/role-applications.js';
 import { bindPayments } from './admin-payments.js';
 import { bindDirectory } from './admin-directory.js';
 import { bindDashboardFocus } from '../sections/admin-focus.js';
@@ -18,6 +21,8 @@ const viewBinders = [
     '[data-payments]',
     (el, { role, choice, signal }) => {
       el.querySelector('h1').textContent = choice.dataset.heading;
+      const crumb = el.querySelector('[data-payment-crumb]');
+      if (crumb) crumb.textContent = choice.dataset.heading;
       bindPayments(el, role, choice.dataset.scope, signal);
     },
   ],
@@ -59,9 +64,21 @@ function bindViews(shell, role, signal) {
   const menu = shell.querySelector('[data-section="' + name + '"]');
   const params = new URLSearchParams(location.search);
   const personal = shell.querySelector('[data-personal-orders]');
-  const index = name === 'order' ? (personal ? 1 : 0) : Number(params.get('view'));
+  const agent = shell.querySelector('[data-agent-profile]');
+  const settings = shell.querySelector('[data-work-settings]');
+  const index = settings
+    ? settingsTab(settings.dataset.workSettings, role)
+    : role === 'agen' && name === 'profile'
+      ? Number(agent?.dataset.agentProfile ?? 3)
+      : name === 'order'
+        ? personal
+          ? 1
+          : 0
+        : Number(params.get('view'));
   const choice = menu?.children[index] || menu?.firstElementChild;
   function navigate(item, index = '0') {
+    if (role === 'agen' && item.dataset.item === 'profile')
+      return location.assign(agentRoute(index));
     if (item.dataset.item === 'order' && index === '1') return location.assign('./personal.html');
     const url = './' + item.dataset.item + '.html' + (index === '0' ? '' : '?view=' + index);
     location.assign(url);
@@ -79,9 +96,9 @@ function bindViews(shell, role, signal) {
   shell.querySelector('#admin-shortcuts').addEventListener('close', restore, { signal });
   const roleText = shell.querySelector('[data-work-role]');
   if (roleText) roleText.textContent = label;
-  if (personal)
+  if (personal || settings)
     shell.ownerDocument.title =
-      personal.querySelector('h1').textContent + ' · ' + label + ' · Toko Cece';
+      (personal || settings).querySelector('h1').textContent + ' · ' + label + ' · Toko Cece';
   else updateTitle(selected, choice?.hasAttribute('data-overview') || orders ? null : choice);
 
   const ctx = { role, choice, signal };
@@ -120,7 +137,21 @@ export default function initAdministrator(root = document) {
   if (!shell || mounted.has(shell)) return;
   mounted.add(shell);
   const events = new AbortController();
-  const role = currentRole() || 'administrator';
+  const agentPage = shell.querySelector('[data-agent-profile]');
+  if ((!currentRole() || currentRole() === 'user') && preferredWork())
+    activeRole.write(preferredWork());
+  const role = currentRole() || (agentPage ? 'agen' : 'administrator');
+  if (agentPage && role !== 'agen') {
+    location.replace(role === 'user' ? '../accounts/user/profile-address.html' : './profile.html');
+    return;
+  }
+  if (role === 'agen' && shell.querySelector('[data-directory-admin=profile]')) {
+    location.replace(
+      location.search === '?view=1' ? './agen-security.html' : './agen-profile.html',
+    );
+    return;
+  }
+  if (agentPage && !currentRole()) activeRole.write('agen');
   const label = workRoles[role];
   const detail = shell.querySelector('[data-order-detail]');
   const limited = role === 'agen' || role === 'mitra';
@@ -143,12 +174,22 @@ export default function initAdministrator(root = document) {
     return;
   }
   const switcher = shell.querySelector('.tc-role-switch');
-  const cycle = ['agen', 'mitra', 'partner', 'administrator'];
+  const allowedRoles = permittedRoles();
+  const cycle = ['agen', 'mitra', 'partner', 'administrator'].filter(
+    key => !allowedRoles || allowedRoles.has(key),
+  );
+  if (allowedRoles) {
+    if (!allowedRoles.has(role)) {
+      location.replace('../accounts/user/upgrade.html');
+      return;
+    }
+    rememberWork(role);
+  }
   const next = cycle[(cycle.indexOf(role) + 1) % cycle.length];
   switcher.textContent = { agen: 'AG', mitra: 'MT', partner: 'PW', administrator: 'AD' }[role];
-  switcher.title = label + ' · Ganti ke ' + workRoles[next];
+  switcher.title = label + ' · Ganti ke ' + (workRoles[next] || 'Pelanggan');
   switcher.setAttribute('aria-label', switcher.title);
-  switcher.hidden = false;
+  switcher.hidden = cycle.length < 2;
   switcher.addEventListener(
     'click',
     () => {
@@ -156,6 +197,8 @@ export default function initAdministrator(root = document) {
         switcher.title = 'Tidak dapat menyimpan peran di browser.';
         return;
       }
+      rememberWork(next);
+      if (agentPage) return location.assign('./profile.html');
       if (detail && !sessionDetail && !visibleOrder(next, JSON.parse(detail.dataset.record)))
         location.assign('./order.html');
       else if (['agen', 'mitra'].includes(next) && !allowed.includes(selected))
@@ -171,21 +214,39 @@ export default function initAdministrator(root = document) {
     for (const menu of shell.querySelectorAll('[data-section]'))
       if (!allowed.includes(menu.dataset.section)) menu.remove();
   }
-  if (role === 'administrator') shell.querySelector('[data-scope="work"]')?.remove();
+  if (role === 'administrator') {
+    const verify = shell.querySelector('[data-scope="work"]');
+    if (verify) {
+      verify.dataset.scope = 'verify';
+      verify.dataset.heading = 'Verifikasi pembayaran';
+      verify.title = 'Verifikasi pembayaran';
+      verify.setAttribute('aria-label', verify.title);
+      verify.querySelector('span').textContent = 'Verifikasi';
+    }
+  }
   window.addEventListener(
     'pageshow',
     event => {
-      if (event.persisted && (currentRole() || 'administrator') !== role) location.reload();
+      if (
+        event.persisted &&
+        (agentPage ||
+          selected === 'profile' ||
+          selected === 'network' ||
+          (currentRole() || 'administrator') !== role)
+      )
+        location.reload();
     },
     { signal: events.signal },
   );
+  if (role === 'agen') agentMenu(shell, events.signal);
+  initWorkSettings(shell, role, events.signal);
   bindDashboardFocus(shell, events.signal);
   renderIdentity(shell, label);
   bindAdminSidebar(shell, events.signal);
   bindViews(shell, role, events.signal);
   // Bind after each view has restored its filter values or report draft.
   for (const select of shell.querySelectorAll('.tc-search-select > select')) {
-    bindSearchSelect(select, events.signal);
+    if (!select.closest('[data-account-form]')) bindSearchSelect(select, events.signal);
   }
   bindSignOut(shell, events.signal);
   return () => {

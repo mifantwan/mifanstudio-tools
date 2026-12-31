@@ -9,7 +9,12 @@ import initMegaMenus from './components/mega-menu.js';
 import initThemeSwitchers from './components/theme.js';
 
 function accountFields(root) {
-  if (!root.querySelector('.tc-account-form, [data-resend]')) return;
+  if (
+    !root.querySelector(
+      '.tc-account-form, [data-resend], [data-delete-guard], [data-security-hub], [data-request-review]',
+    )
+  )
+    return;
   let active = true;
   let dispose;
   import(/* webpackChunkName: "tc-account" */ './components/account-fields.js').then(

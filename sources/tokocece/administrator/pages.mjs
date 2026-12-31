@@ -1,3 +1,6 @@
+import { workAccounts } from './account.mjs';
+import { workLink } from '../accounts/work-path.mjs';
+import { agentProfiles } from '../accounts/profile.mjs';
 import { personalPages } from './personal.mjs';
 import { payments } from './payments.mjs';
 import { directory } from './directory.mjs';
@@ -87,7 +90,9 @@ ${adminWorkspaces.map(item => renderShortcuts(item, selected)).join('\n')}
           ? overview()
           : selected.key === 'payments'
             ? payments()
-            : directory(selected)
+            : order?.profile
+              ? workLink(order.profile)
+              : directory(selected)
     }</div>
   </main>
 </body>
@@ -95,9 +100,11 @@ ${adminWorkspaces.map(item => renderShortcuts(item, selected)).join('\n')}
 `;
 }
 
-export function writeAdministrator(pages, { guide, read } = {}) {
+export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
   const directory = new URL('administrator/', pages);
   mkdirSync(directory, { recursive: true });
+  for (const profile of [...agentProfiles, ...workAccounts(lists)])
+    writeFileSync(new URL(profile.file, directory), renderPage(adminProfile, profile));
   for (const item of adminWorkspaces) {
     writeFileSync(new URL(item.key + '.html', directory), renderPage(item));
     if (item.key === 'order') {
@@ -125,6 +132,7 @@ export function writeAdministrator(pages, { guide, read } = {}) {
       ['network.html', 'Jaringan peran'],
       ['config.html', 'Konfigurasi toko'],
       ['profile.html', 'Profil kerja'],
+      ...agentProfiles.slice(0, 5).map(({ file, title }) => [file, title]),
       ['template-generator.html', 'Generator templat'],
     ]
       .map(

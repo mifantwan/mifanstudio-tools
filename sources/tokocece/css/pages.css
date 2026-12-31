@@ -13,6 +13,7 @@
 @import "./pages/publications.css";
 @import "./pages/storefront.css";
 @import "./pages/shopping.css";
+@import "./pages/doku-preview.css";
 @import "./pages/help.css";
 @import "./pages/company.css";
 @import "./pages/policies.css";
@@ -27,3 +28,4 @@
 @import "./pages/admin-overview.css";
 @import "./pages/admin-monthly.css";
 @import "./pages/admin-payments.css";
+@import "./pages/agent-profile.css";

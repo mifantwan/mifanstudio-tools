@@ -23,7 +23,7 @@
   .tc-account-input {
     position: relative;
   }
-  .tc-account-input input {
+  .tc-account-input :is(input, textarea) {
     width: 100%;
   }
   .tc-account-input input[data-code] {

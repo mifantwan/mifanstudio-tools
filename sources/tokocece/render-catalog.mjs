@@ -516,7 +516,7 @@ writePolicies({ start, end, pages, guide, read });
 writeSystem({ start, end, pages, guide, read });
 
 writeAccounts({ start, end, products, pages, guide, read, lists });
-writeAdministrator(pages, { guide, read });
+writeAdministrator(pages, { guide, read, lists });
 await writeInstall({ guide, read });
 const releaseDir = new URL('../../dists/tokocece/', import.meta.url);
 const faviconSrc = new URL('./images/brand/favicon.ico', import.meta.url);

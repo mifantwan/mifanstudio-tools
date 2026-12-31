@@ -1,6 +1,6 @@
 import { paymentLedger } from './payments.mjs';
 import { searchSelect } from '../ssr/search-select.mjs';
-import { escapeHtml } from '../ssr/format.mjs';
+import { escapeHtml, renderBreadcrumbs } from '../ssr/format.mjs';
 import { orderPages } from './orders.mjs';
 
 export const icon = name =>
@@ -21,6 +21,10 @@ export function overview() {
     reportFile,
   }));
   return `<div class="tc-member-overview tc-work-home" data-inspection-home>
+ ${renderBreadcrumbs([
+   ['Dasbor', 'index.html'],
+   ['Ringkasan', '', 'data-overview-crumb'],
+ ])}
  <div class="tc-work-grid">
  <div data-preview-staff hidden>${searchSelect({ id: 'preview-operator', label: 'Pratinjau petugas', choiceOnly: true, placeholder: 'Pilih petugas', select: '<select id="preview-operator"></select>' })}</div>
  <header class="tc-image-heading">
@@ -30,6 +34,8 @@ export function overview() {
  <a class="tc-button tc-button--primary" href="order.html?queue=all">Pesanan kerja ${icon('arrow')}</a>
  </header>
  <nav class="tc-work-counts" aria-label="Antrean pesanan">${counters.map(([key, title, image]) => `<a href="order.html?${key === 'service' ? 'type=service' : 'queue=' + key}"><strong data-count="${key}">–</strong>${icon(image)}<span>${title}</span></a>`).join('')}</nav>
+ <section class="tc-work-tile tc-agen-readiness" data-agen-readiness hidden aria-label="Kesiapan operasional Agen"></section>
+ <section class="tc-work-tile tc-role-offer-tile" data-role-offer hidden aria-label="Penawaran tingkatkan peran"></section>
  <section class="tc-monthly" data-monthly="${paymentLedger()}" aria-labelledby="monthly-title">
   <div class="tc-member-heading">
    <h2 id="monthly-title">Laporan bulanan</h2>

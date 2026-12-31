@@ -1,3 +1,4 @@
+import { proofFor, proofLabels } from '../components/payment-proof.js';
 import { workThumbnail } from '../../ssr/order-thumbnail.mjs';
 import { visibleOrder } from '../components/preview-staff.js';
 import { bindTime } from '../components/time-field.js';
@@ -327,11 +328,14 @@ export function bindOrderActions(detail, signal, openPrint) {
     }
     advance.hidden = order.needsReport || order.done || order.held || needsTracking;
     advance.textContent = order.next || '';
+    if (sessionCtx && !order.paid) advance.hidden = true;
     undo.hidden = !!state.report || !state.events.length || order.held;
     toggle.textContent = state.note ? 'Lihat catatan' : 'Catatan internal';
     payment.textContent = order.paid
       ? original.replace('Menunggu verifikasi', order.paid)
       : original;
+    if (!order.paid && proofFor(record.id))
+      payment.textContent = 'DOKU (simulasi) · ' + proofLabels[proofFor(record.id).status];
     find('[data-reason]').textContent = order.held
       ? 'Proses ditahan otomatis. Tinjau permintaan pelanggan sebelum melanjutkan.'
       : order.done

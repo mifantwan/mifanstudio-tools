@@ -192,9 +192,8 @@
  <button type="button" class="tc-company-pick" data-pick="1">Pilih posisi ini →</button></details><details ><summary>Penulis teknologi</summary><small>Malang · Jurnal Toko Cece</small><p>Susun panduan belanja dari hasil pengujian dan spesifikasi produk. Ceritakan satu topik yang ingin kamu tulis untuk pembeli pertama kali.</p>
  <button type="button" class="tc-company-pick" data-pick="2">Pilih posisi ini →</button></details></section>
  <form class="tc-company-panel" data-interest><h2>Perkenalkan dirimu</h2>
- <label>Posisi<select class="tc-select" name="choice"><option data-fee="Malang · Pemeriksaan perangkat" data-guide="Periksa kondisi laptop, uji fungsi komponen, dan tuliskan temuan dengan bahasa yang mudah dipahami. Ceritakan satu masalah perangkat yang pernah kamu atasi.">Teknisi komputer</option><option data-fee="Malang · Layanan pelanggan" data-guide="Bantu pelanggan membandingkan pilihan sesuai anggaran dan ikuti perkembangan pesanan. Beri contoh cara kamu menjelaskan dua pilihan laptop.">Pendamping pelanggan</option><option data-fee="Malang · Jurnal Toko Cece" data-guide="Susun panduan belanja dari hasil pengujian dan spesifikasi produk. Ceritakan satu topik yang ingin kamu tulis untuk pembeli pertama kali.">Penulis teknologi</option></select></label>
- <div class="tc-company-pair"><label>Nama lengkap<input required name="sender" maxlength="80" placeholder="Nama kamu"></label>
-  <div class="tc-search-select">
+ <label>Posisi<select class="tc-select" name="choice"><option data-guide="Periksa kondisi laptop, uji fungsi komponen, dan tuliskan temuan dengan bahasa yang mudah dipahami. Ceritakan satu masalah perangkat yang pernah kamu atasi.">Teknisi komputer</option><option data-guide="Bantu pelanggan membandingkan pilihan sesuai anggaran dan ikuti perkembangan pesanan. Beri contoh cara kamu menjelaskan dua pilihan laptop.">Pendamping pelanggan</option><option data-guide="Susun panduan belanja dari hasil pengujian dan spesifikasi produk. Ceritakan satu topik yang ingin kamu tulis untuk pembeli pertama kali.">Penulis teknologi</option></select></label>
+ <div class="tc-company-pair"><label>Nama lengkap<input required name="sender" maxlength="80" placeholder="Nama kamu"></label><div class="tc-search-select">
     <label id="city-label" for="city">Kota atau kabupaten</label>
     <select id="city" class="tc-select" data-region required name="city">
   <option value="">Cari kota atau kabupaten</option>
@@ -215,7 +214,6 @@
   </div></div>
  <label>Email atau nomor ponsel<input name="contact" type="text" required maxlength="120" autocapitalize="none" placeholder="Email atau 08…"></label>
  <label>Pengalaman yang relevan<small id="choice-guide" data-choice-guide>Periksa kondisi laptop, uji fungsi komponen, dan tuliskan temuan dengan bahasa yang mudah dipahami. Ceritakan satu masalah perangkat yang pernah kamu atasi.</small><textarea aria-describedby="choice-guide" name="message" rows="3" maxlength="800" required placeholder="Ceritakan secara singkat"></textarea></label>
- 
  <button type="submit" class="tc-button tc-button--primary">Kirim profil</button>
  <section class="tc-company-review" data-review hidden tabindex="-1" aria-labelledby="review-title">
  <h2 id="review-title">Profil tercatat (pratinjau)</h2><dl></dl>

@@ -4,7 +4,7 @@ import { articles } from '../journal/articles.mjs';
 import { categories as topics } from '../journal/publications.mjs';
 import { postFile } from '../journal/routes.mjs';
 import { searchField } from '../ssr/search-field.mjs';
-import { escapeHtml as esc, formatRupiah } from '../ssr/format.mjs';
+import { escapeHtml as esc, formatRupiah, renderBreadcrumbs } from '../ssr/format.mjs';
 import { workLink } from './overview.mjs';
 
 function productList() {
@@ -157,14 +157,14 @@ const directoryRegistry = {
         'user',
         'Profil dan alamat',
         'Data kontak dan alamat akun',
-        'accounts/user/profile-address.html',
+        'administrator/account-user-profile-address.html',
       ],
       [
         'Akses',
         'shield',
         'Keamanan akun',
         'Kata sandi dan pengaturan akun',
-        'accounts/user/security.html',
+        'administrator/account-user-security.html',
       ],
     ],
   },
@@ -186,6 +186,10 @@ export function directory({ key }) {
     emptyGroups: entry.emptyGroups || {},
   };
   return `<section class="tc-member-overview tc-work-directory" data-directory-admin="${key}" data-directory-config="${esc(JSON.stringify(clientMeta))}">
+ ${renderBreadcrumbs([
+   ['Ringkasan', 'index.html'],
+   [entry.heading, '', 'data-directory-crumb'],
+ ])}
  <header class="tc-image-heading"><span class="tc-work-identity">Toko Cece <span aria-hidden="true">/</span> <strong data-work-role></strong></span><h1>${entry.heading}</h1>
  <p data-directory-note>${esc(entry.note)}</p></header>
  <div class="tc-member-heading"><h2 data-directory-title>${esc(entry.listTitle)}</h2>

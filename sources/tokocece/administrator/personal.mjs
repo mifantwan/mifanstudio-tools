@@ -1,8 +1,20 @@
 import { customerOverview, orderPages } from '../accounts/orders.mjs';
 import { personalFile } from '../accounts/order-path.mjs';
-import { resolveRelativePaths } from '../ssr/format.mjs';
+import { renderBreadcrumbs, resolveRelativePaths } from '../ssr/format.mjs';
 
 function personalPage(file, title, content) {
+  const isRoot = file === personalFile();
+  const crumbs = isRoot
+    ? renderBreadcrumbs([
+        ['Ringkasan', 'index.html'],
+        ['Pesanan', 'order.html'],
+        ['Belanja pribadi'],
+      ])
+    : renderBreadcrumbs([
+        ['Ringkasan', 'index.html'],
+        ['Belanja pribadi', personalFile()],
+        [title],
+      ]);
   const body = resolveRelativePaths(content, 'administrator/' + file).replace(
     /href="\.\.\/accounts\/user\/orders(?:\/([\w-]+)\/(details|payment|tracking))?\.html"/g,
     (_, key, tab) => 'href="' + personalFile(key, tab) + '"',
@@ -11,9 +23,10 @@ function personalPage(file, title, content) {
     file,
     title,
     personal: `<section class="tc-member tc-member-overview" data-personal-orders>
+  ${crumbs}
   <header class="tc-image-heading">
   <span class="tc-work-identity">Pesanan / <strong data-work-role></strong></span>
-  <h1>${title}</h1>${file === personalFile() ? '<p>Lacak pengiriman produk, pembayaran, dan progres layanan pribadi.</p>' : ''}
+  <h1>${title}</h1>${isRoot ? '<p>Lacak pengiriman produk, pembayaran, dan progres layanan pribadi.</p>' : ''}
   </header>${body}</section>`,
   };
 }

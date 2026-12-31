@@ -1,3 +1,5 @@
+import { searchSelect } from '../ssr/search-select.mjs';
+import { dokuPreview } from '../ssr/doku-preview.mjs';
 import { invitation } from '../accounts/invitation.mjs';
 import { writeFileSync } from 'node:fs';
 import { renderGiftBrand } from '../ssr/brand.mjs';
@@ -101,6 +103,8 @@ function checkout() {
  ])}
  ${link('support/pickup', 'Cara mengambil pesanan →')}
  <fieldset data-address><legend>Alamat penerima</legend>
+ <div data-address-choice hidden>${searchSelect({ id: 'saved-address', label: 'Alamat tersimpan', placeholder: 'Pilih alamat', choiceOnly: true, select: '<select id="saved-address" class="tc-select"></select>' })}</div>
+ <label data-shipping-phone hidden>Nomor penerima<input type="tel" name="shippingPhone" autocomplete="tel" maxlength="24"></label>
  ${addressFields}<small role="status" data-quote>Lengkapi alamat untuk menghitung ongkir.</small>
  </fieldset></fieldset>
  ${box('Kartu hadiah', `<label>Kode voucher <small>Opsional</small><input name="gift" placeholder="Contoh: ${giftCode}" maxlength="32"></label><small data-gift-note role="status"></small>`)}
@@ -129,19 +133,15 @@ function payment() {
   return split(
     `<form id="payment"><fieldset><legend>Metode pembayaran</legend>
  ${options('method', [
-   [
-     'Transfer bank',
-     'Transfer bank (Virtual Account)',
-     'BCA, Mandiri, BNI, dan BRI. Terverifikasi otomatis.',
-   ],
-   ['QRIS', 'QRIS', 'Pindai dengan aplikasi bank atau dompet digital mana pun.'],
-   ['Dompet digital', 'Dompet digital', 'GoPay, OVO, DANA, atau ShopeePay.'],
+   ['Transfer bank', 'Transfer bank (Virtual Account)', 'Nomor rekening contoh.'],
+   ['QRIS', 'QRIS', 'Lihat ilustrasi kode QR.'],
+   ['Dompet digital', 'Dompet digital', 'Simulasi DOKU Wallet.'],
  ])}
  </fieldset>
- <p>Periksa kembali item dan total sebelum melanjutkan. Jika pembayaran sudah dilakukan, cek statusnya sebelum mencoba lagi.</p>
+ ${dokuPreview()}
  </form>`,
     summary(
-      action('Lanjutkan pembayaran', 'payment'),
+      action('Lanjutkan simulasi DOKU', 'payment'),
       link('checkout', 'Ubah checkout') + cancelLink,
     ),
   );
@@ -152,8 +152,8 @@ function outcome(key) {
     'payment-pending': [
       'document',
       'Pembayaran belum masuk',
-      'Selesaikan pembayaran dengan metode yang kamu pilih. Pesanan diproses setelah pembayaran terverifikasi.',
-      `<button type="button" class="tc-button tc-button--primary" data-paid>Cek status pembayaran</button>${link('payment', 'Ganti metode pembayaran')}${link('support/contact', 'Saldo terpotong? Hubungi kami →')}`,
+      'Periksa metode dan total, lalu simulasikan pembayaran.',
+      `${dokuPreview()}<button type="button" class="tc-button tc-button--primary" data-paid>Simulasikan pembayaran diterima</button>${link('payment', 'Ganti metode pembayaran')}${link('support/contact', 'Saldo terpotong? Hubungi kami →')}`,
     ],
     'payment-failed': [
       'shield',

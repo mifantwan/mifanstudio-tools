@@ -48,7 +48,7 @@ function guideHtml(doc, lists) {
     ['Sign-in & recovery', accessPages],
     ['Buyer & service user', { ...userPages, ...lists }],
     ['Order details, payments and tracking', orderPages],
-    ['Role upgrades · Mitra & Partner', rolePages],
+    ['Role applications · Agen, Mitra & Partner', rolePages],
   ]
     .map(
       ([name, items]) =>

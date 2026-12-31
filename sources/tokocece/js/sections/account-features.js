@@ -1,4 +1,4 @@
-import { currentRole, lastOrder, personalPath } from '../components/account-view.js';
+import { currentRole, lastOrder, personalPath, workRoles } from '../components/account-view.js';
 
 const destinations = new Map([
   ['index', 'Buka ringkasan akunmu.'],
@@ -58,10 +58,17 @@ export default function initAccountFeatures(root = document) {
     }
     root.body?.toggleAttribute('data-member-active', signedIn);
     for (const link of links) {
-      const file = link.href.split('/').pop();
+      const file = link.href
+        .split('/')
+        .pop()
+        .replace(/^account-user-/, '');
       link.href = account.href.replace(
         /(?:accounts|administrator)\/.+$/,
-        (signedIn ? 'accounts/user/' : '') + file,
+        (Object.hasOwn(workRoles, currentRole())
+          ? 'administrator/account-user-'
+          : signedIn
+            ? 'accounts/user/'
+            : '') + file,
       );
     }
     for (const prompt of prompts) prompt.hidden = signedIn;

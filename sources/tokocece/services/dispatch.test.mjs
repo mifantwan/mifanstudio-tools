@@ -109,3 +109,238 @@ test('Accepted Mitra drop-off prepares a seller WhatsApp draft before any delive
   for (const text of [visit.agent.name, visit.location, visit.scheduleText, link])
     assert(message.includes(text));
 });
+
+test('Regional changes affect new COD jobs only after approval and preserve existing visits', async () => {
+  const { regionRequests } = await import('../js/components/agent-regions.js');
+  const old = regionRequests.read;
+  const change = { status: 'pending', proposed: { city: 'Kota Bandung' } };
+  regionRequests.read = () => [change];
+  try {
+    const eligible = (area, assigned = false) =>
+      candidates({ ...cod, area }, assigned).some(p => p.code === cod.agentCode);
+    for (const status of ['pending', 'rejected']) {
+      change.status = status;
+      assert.ok(eligible(cod.area));
+      assert.ok(!eligible(change.proposed.city));
+    }
+    change.status = 'approved';
+    assert.ok(!eligible(cod.area));
+    assert.ok(eligible(change.proposed.city));
+    assert.ok(eligible(cod.area, true));
+  } finally {
+    regionRequests.read = old;
+  }
+});
+
+test('Pausing Agen availability excludes AG-104 from new COD dispatches while keeping assigned jobs', async () => {
+  const { setAgenAvailability } = await import('../js/components/agent-settings.js');
+  try {
+    setAgenAvailability('paused', 'ayu@example.com');
+    const pool = candidates(cod, false);
+    assert.ok(!pool.some(p => p.code === 'AG-104'));
+    assert.ok(pool.some(p => p.code === 'AG-108'));
+    assert.ok(candidates(cod, true).some(p => p.code === 'AG-104'));
+  } finally {
+    setAgenAvailability('available', 'ayu@example.com');
+  }
+});
+
+test('2FA TOTP activates with recovery codes, consumes single-use recovery code, and disables cleanly', async () => {
+  const { activateTwoStep, twoStepInfo, verifySecondFactor, disableTwoStep } =
+    await import('../js/components/agent-settings.js');
+  const email = 'totp-unit@contoh.com';
+  try {
+    assert.equal(twoStepInfo(email).enabled, false);
+    const result = activateTwoStep(email);
+    assert.ok(result);
+    assert.equal(result.recoveryCodes.length, 8);
+    assert.equal(twoStepInfo(email).enabled, true);
+    assert.ok(verifySecondFactor('246810', email).ok);
+    assert.ok(!verifySecondFactor('000000', email).ok);
+    const firstRecovery = result.recoveryCodes[0];
+    assert.ok(verifySecondFactor(firstRecovery, email, { consumeRecovery: true }).ok);
+    assert.equal(twoStepInfo(email).availableCodes.length, 7);
+    assert.ok(!verifySecondFactor(firstRecovery, email, { consumeRecovery: true }).ok);
+  } finally {
+    disableTwoStep(email);
+  }
+});
+
+test('Buyer deletion blocks active orders, and Agen deletion blocks active orders and requires admin decision', async () => {
+  const {
+    activeOrdersForDeletion,
+    completeBuyerDeletion,
+    submitDeletionRequest,
+    decideDeletionRequest,
+  } = await import('../js/components/account-deletion.js');
+  const { currentRole, activeRole } = await import('../js/components/account-view.js');
+  const { orderStore } = await import('../js/pages/admin-order-state.js');
+
+  // Default buyer fixture ayu@example.com has active sample orders -> blocked
+  assert.ok(activeOrdersForDeletion('user', 'ayu@example.com').length > 0);
+  assert.ok(completeBuyerDeletion('ayu@example.com').error);
+
+  // Fresh buyer with zero active orders -> allowed
+  const doneBuyer = completeBuyerDeletion('fresh-buyer@contoh.com');
+  assert.ok(doneBuyer.receipt);
+
+  // Agen has active COD order TC-1041 initially -> blocked from even requesting admin deletion
+  assert.equal(activeOrdersForDeletion('agen', 'agen@contoh.com').length, 1);
+  assert.ok(
+    submitDeletionRequest({ email: 'agen@contoh.com', role: 'agen', reason: 'Cuti' }).error,
+  );
+
+  // Complete TC-1041 (2 workflow steps + report) -> Agen can request admin approval, not self-delete
+  const tc1041 = orderStore({ id: 'TC-1041' }, 2);
+  tc1041.write({ events: ['t1', 't2'], note: '', report: { time: '2026-12-31' } });
+  try {
+    assert.equal(activeOrdersForDeletion('agen', 'agen@contoh.com').length, 0);
+    const req = submitDeletionRequest({
+      email: 'agen@contoh.com',
+      role: 'agen',
+      reason: 'Berhenti beroperasi',
+    });
+    assert.ok(req.record);
+    assert.equal(req.record.status, 'pending');
+
+    // Non-admin cannot decide
+    activeRole.write('agen');
+    assert.equal(currentRole(), 'agen');
+    assert.ok(decideDeletionRequest(req.record.id, 'approved').error);
+
+    // Administrator can reject (requiring reason) and approve
+    activeRole.write('administrator');
+    assert.ok(decideDeletionRequest(req.record.id, 'rejected', '').error);
+    const approved = decideDeletionRequest(req.record.id, 'approved');
+    assert.equal(approved.record.status, 'approved');
+  } finally {
+    tc1041.write({ events: [], note: '' });
+    activeRole.write('');
+  }
+});
+
+test('Payout destinations allow adding and removing every item, and profile updates require Email or WhatsApp link verification', async () => {
+  const { allDestinations, addDestination, removeDestination, payoutName } =
+    await import('../js/components/agent-settings.js');
+  const { stageProfileUpdate, pendingProfileUpdate, confirmProfileUpdateToken, contact } =
+    await import('../js/components/shared-profile.js');
+  const { identity } = await import('../js/components/role-applications.js');
+
+  const email = 'agen-verify@contoh.com';
+  identity.write(email);
+  try {
+    // Payout add & remove every item (including preset items)
+    assert.equal(allDestinations(email).length, 3);
+    const added = addDestination(
+      { bank: 'Bank Jatim Simulasi', number: '77889900', holder: 'Raka', makePrimary: true },
+      email,
+    );
+    assert.ok(added.item);
+    assert.equal(allDestinations(email).length, 4);
+    while (allDestinations(email).length) {
+      assert.ok(removeDestination(0, email));
+    }
+    assert.equal(allDestinations(email).length, 0);
+    assert.equal(payoutName(undefined, email), 'Belum ada tujuan aktif');
+
+    // Profile update requires verification link (Email or WhatsApp) before applying
+    const staged = stageProfileUpdate(
+      {
+        contact: {
+          'full-name': 'Raka Terverifikasi',
+          'account-email': email,
+          mobile: '081234567890',
+        },
+        workPhone: '081299990000',
+      },
+      'whatsapp',
+      email,
+    );
+    assert.ok(staged.record);
+    assert.equal(staged.record.channel, 'whatsapp');
+    // Active profile has NOT changed before opening verification link
+    assert.notEqual(contact()['full-name'], 'Raka Terverifikasi');
+    assert.ok(!confirmProfileUpdateToken('wrong-token', 'whatsapp', email).ok);
+    const confirmed = confirmProfileUpdateToken(staged.record.token, 'whatsapp', email);
+    assert.ok(confirmed.ok);
+    assert.equal(contact()['full-name'], 'Raka Terverifikasi');
+    assert.equal(pendingProfileUpdate(email), null);
+    // Single-use token cannot be reused
+    assert.ok(!confirmProfileUpdateToken(staged.record.token, 'whatsapp', email).ok);
+  } finally {
+    identity.write('');
+  }
+});
+
+test('Agen deletion supports buyer-account deletion option upon administrator approval', async () => {
+  const { submitDeletionRequest, decideDeletionRequest, isAccountClosed } =
+    await import('../js/components/account-deletion.js');
+  const { activeRole } = await import('../js/components/account-view.js');
+  const { orderStore } = await import('../js/pages/admin-order-state.js');
+
+  const tc1041 = orderStore({ id: 'TC-1041' }, 2);
+  tc1041.write({ events: ['t1', 't2'], note: '', report: { time: '2026-12-31' } });
+  const email = 'agen-buyer-del@contoh.com';
+  try {
+    const req = submitDeletionRequest({
+      email,
+      role: 'agen',
+      scope: 'with_buyer',
+      verifiedVia: 'Tautan / kode WhatsApp',
+      reason: 'Hapus seluruh akun',
+    });
+    assert.ok(req.record);
+    assert.equal(req.record.includeBuyer, true);
+    activeRole.write('administrator');
+    const approved = decideDeletionRequest(req.record.id, 'approved');
+    assert.equal(approved.record.status, 'approved');
+    assert.ok(isAccountClosed(email, 'agen'));
+    assert.ok(isAccountClosed(email, 'user'));
+  } finally {
+    tc1041.write({ events: [], note: '' });
+    activeRole.write('');
+  }
+});
+
+test('Anti-theft security sends profile verification to current owner contact and supports emergency lockdown', async () => {
+  const { stageProfileUpdate, cancelProfileUpdate } =
+    await import('../js/components/shared-profile.js');
+  const {
+    emergencyLockdown,
+    agenAvailability,
+    securityPosture,
+    securityLogs,
+    setAgenAvailability,
+  } = await import('../js/components/agent-settings.js');
+  const { identity } = await import('../js/components/role-applications.js');
+
+  const victim = 'agen-victim@contoh.com';
+  identity.write(victim);
+  try {
+    const attempt = stageProfileUpdate(
+      {
+        contact: {
+          'full-name': 'Agen Korban',
+          'account-email': 'pencuri@attacker.invalid',
+          mobile: '089999999999',
+        },
+        workPhone: '089988887777',
+      },
+      'email',
+      victim,
+    );
+    assert.ok(attempt.record);
+    // Must send verification link to the REGISTERED victim email, never to attacker.invalid
+    assert.equal(attempt.record.emailTarget, victim);
+    assert.equal(attempt.record.sensitiveChanged, true);
+
+    assert.ok(emergencyLockdown(victim));
+    assert.equal(agenAvailability(victim), 'paused');
+    assert.ok(securityLogs(victim).some(entry => entry.action.includes('Kunci darurat')));
+    assert.ok(securityPosture(victim).score >= 2);
+  } finally {
+    cancelProfileUpdate(victim);
+    setAgenAvailability('available', victim);
+    identity.write('');
+  }
+});

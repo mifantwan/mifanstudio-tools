@@ -33,6 +33,11 @@ export const opportunities = {
       'Rp 1.200.000',
       'Jelaskan lokasi toko, pengalaman inspeksi perangkat di toko, dan cara kamu menangani titip beli.',
     ],
+    [
+      'Partner Wilayah',
+      'Rp 15.000.000',
+      'Siapkan rencana pengembangan titik layanan di wilayah yang kamu usulkan.',
+    ],
   ],
   careers: [
     [

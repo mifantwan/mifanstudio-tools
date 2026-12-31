@@ -1,3 +1,4 @@
+import { proofFor, proofLabels } from '../../components/payment-proof.js';
 import { sellerNotice } from '../../../services/seller-notice.mjs';
 import { readAdminOrderPatch } from '../../components/seller-link.js';
 // One set of payment and fulfillment labels for checkout, guest lookup and account views.
@@ -10,13 +11,8 @@ export function orderStatus(order) {
   const failed = order.status === 'failed';
   const cancelled = order.status === 'cancelled';
   const paid = order.status === 'paid' || Boolean(order.demo) || !order.status;
-  const payment = cancelled
-    ? 'Dibatalkan'
-    : failed
-      ? 'Gagal'
-      : pending
-        ? 'Menunggu verifikasi'
-        : 'Lunas';
+  const waiting = (pending && proofLabels[proofFor(order.id)?.status]) || 'Menunggu verifikasi';
+  const payment = cancelled ? 'Dibatalkan' : failed ? 'Gagal' : pending ? waiting : 'Lunas';
   let label = cancelled
     ? 'Dibatalkan'
     : !paid

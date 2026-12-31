@@ -91,20 +91,26 @@ function location(address) {
 }
 
 function interest(key) {
-  const jobs = key === 'careers';
   const choices = opportunities[key];
-  const form = `<form class="tc-company-panel" data-interest><h2>${jobs ? 'Perkenalkan dirimu' : 'Pengajuan kemitraan'}</h2>
- <label>${jobs ? 'Posisi' : 'Jenis kemitraan'}<select class="tc-select" name="choice">${choices.map(([name, fee, copy]) => '<option data-fee="' + escapeHtml(fee) + '" data-guide="' + escapeHtml(copy) + '">' + escapeHtml(name) + '</option>').join('')}</select></label>
- <div class="tc-company-pair"><label>${jobs ? 'Nama lengkap' : 'Nama lengkap'}<input required name="sender" maxlength="80" placeholder="${jobs ? 'Nama kamu' : 'Nama mitra'}"></label>
-  ${jobs ? regionField() : regionField({ id: 'work-city', label: 'Kabupaten atau kota', placeholder: 'Cari wilayah kerja' })}</div>
+  if (key === 'partnership') {
+    const plan = `<form class="tc-company-panel" data-plan><h2>Rencana kemitraan</h2>
+ <fieldset class="tc-plan-options"><legend>Jenis kemitraan</legend>${choices.map(([title, fee, guide], i) => `<label><input type="radio" name="choice" value="${i}" data-fee="${fee}" data-guide="${escapeHtml(guide)}" ${i === 0 ? 'checked' : ''}>${title}</label>`).join('')}</fieldset>
+ ${regionField({ id: 'work-city', label: 'Kabupaten atau kota', placeholder: 'Cari wilayah kerja' })}
+ <p data-choice-guide></p>
+ <p>Biaya pendaftaran · <strong data-fee-label></strong></p>
+ <p>Bayar untuk membuka formulir. Kamu bisa menggunakan akun pelanggan yang sudah ada.</p>
+ <button type="submit" class="${action}">Lanjut ke pendaftaran</button></form>`;
+    return partnership(plan, icon);
+  }
+  const form = `<form class="tc-company-panel" data-interest><h2>Perkenalkan dirimu</h2>
+ <label>Posisi<select class="tc-select" name="choice">${choices.map(([name, , copy]) => '<option data-guide="' + escapeHtml(copy) + '">' + escapeHtml(name) + '</option>').join('')}</select></label>
+ <div class="tc-company-pair"><label>Nama lengkap<input required name="sender" maxlength="80" placeholder="Nama kamu"></label>${regionField()}</div>
  ${contactField}
- <label>${jobs ? 'Pengalaman yang relevan' : 'Profil dan pengalaman'}<small id="choice-guide" data-choice-guide>${escapeHtml(choices[0][2])}</small><textarea aria-describedby="choice-guide" name="message" rows="3" maxlength="800" required placeholder="Ceritakan secara singkat"></textarea></label>
- ${jobs ? '' : '<p>Biaya awal dasar · <strong data-fee-label>' + choices[0][1] + '</strong></p>'}
- <button type="submit" class="${action}">Kirim ${jobs ? 'profil' : 'pengajuan'}</button>
+ <label>Pengalaman yang relevan<small id="choice-guide" data-choice-guide>${escapeHtml(choices[0][2])}</small><textarea aria-describedby="choice-guide" name="message" rows="3" maxlength="800" required placeholder="Ceritakan secara singkat"></textarea></label>
+ <button type="submit" class="${action}">Kirim profil</button>
  <section class="tc-company-review" data-review hidden tabindex="-1" aria-labelledby="review-title">
- <h2 id="review-title">${jobs ? 'Profil tercatat (pratinjau)' : 'Pengajuan tercatat (pratinjau)'}</h2><dl></dl>
+ <h2 id="review-title">Profil tercatat (pratinjau)</h2><dl></dl>
  <button type="button" class="tc-company-pick" data-edit>Ubah rincian</button></section></form>`;
-  if (!jobs) return partnership(form, icon);
   return `<div class="tc-company-split"><section class="tc-company-panel"><h2>Bidang pekerjaan</h2>
  <p>Pilih posisi untuk melihat tugas dan pengalaman yang dibutuhkan.</p>
  ${choices

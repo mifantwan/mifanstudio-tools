@@ -1,3 +1,7 @@
+import { addresses, contact as sharedContact } from '../../components/shared-profile.js';
+import { bindSearchSelect } from '../../components/search-select.js';
+import { mountProof, proofFor } from '../../components/payment-proof.js';
+import { bindDokuPreview } from '../../components/doku-preview.js';
 import { showDetails } from '../../components/details.js';
 import { orderStatus, renderProgress } from './progress.js';
 import { currentRole, personalPath } from '../../components/account-view.js';
@@ -75,18 +79,17 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
     const slug = source.read()[0]?.slug;
     back.href = slug ? 'products/' + encodeURIComponent(slug) + '.html' : 'collection/index.html';
   }
+  const savedAddresses = currentRole() ? addresses() : [];
   if (currentRole()) {
-    const defaults = {
-      recipient: 'Ayu Pratiwi',
-      contact: 'ayu@example.com',
-      street: 'Jl. Melati 12',
-      district: 'Lowokwaru',
-      city: 'Kota Malang',
-      province: 'Jawa Timur',
-      postal: '65141',
-    };
-    for (const [name, value] of Object.entries(defaults))
-      if (!fields[name].value) fields[name].value = value;
+    const profile = sharedContact();
+    const primary = savedAddresses[0];
+    fields.recipient.value = primary?.recipient || profile['full-name'];
+    fields.contact.value = profile['account-email'];
+    if (primary) {
+      form.querySelector('[data-shipping-phone]').hidden = false;
+      fields.shippingPhone.value = primary.mobile;
+    }
+    if (primary) for (const key of addressKeys) fields[key].value = primary[key];
   }
   const inspection = direct && source.read()[0];
   if (inspection?.booking) {
@@ -125,13 +128,51 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
     fields.contact.value = guestKey(saved) || '';
     fields.recipient.value = saved.recipient || '';
     if (saved.address) {
+      fields.shippingPhone.value = saved.address.mobile || '';
       for (const key of addressKeys) fields[key].value = saved.address[key] || '';
     }
   }
 
+  if (savedAddresses.length) {
+    const holder = form.querySelector('[data-address-choice]');
+    const select = holder.querySelector('select');
+    holder.hidden = false;
+    for (const [i, a] of savedAddresses.entries())
+      select.add(
+        new Option((i ? '' : 'Utama · ') + a.recipient + ' · ' + a.street + ', ' + a.city, a.id),
+      );
+    select.add(new Option('Alamat lain', 'other'));
+    const match = savedAddresses.find(
+      a =>
+        addressKeys.every(key => fields[key].value === a[key]) &&
+        a.recipient === fields.recipient.value,
+    );
+    select.value = match?.id || 'other';
+    bindSearchSelect(select, signal);
+    on(select, 'change', () => {
+      const a = savedAddresses.find(row => row.id === select.value);
+      for (const key of addressKeys) fields[key].value = a?.[key] || '';
+      fields.recipient.value = a?.recipient || '';
+      fields.shippingPhone.value = a?.mobile || '';
+      fields.city.dispatchEvent(new Event('change'));
+      render();
+    });
+    on(form, 'input', e => {
+      if (addressKeys.includes(e.target.name) || e.target.name === 'recipient') {
+        select.value = 'other';
+        select.closest('.tc-search-select').querySelector('input').value = 'Alamat lain';
+      }
+    });
+  }
   const validate = bindValidation(
     form,
     field => {
+      if (
+        field.name === 'shippingPhone' &&
+        field.value.trim() &&
+        guestContact(field.value)?.channel !== 'SMS'
+      )
+        return 'Masukkan nomor ponsel Indonesia yang valid.';
       if (field.name === 'recipient') {
         return /\p{L}/u.test(field.value) && field.value.trim().length >= 2
           ? ''
@@ -152,7 +193,7 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
       return '';
     },
     signal,
-    { selector: '[required], [name="gift"]' },
+    { selector: '[required], [name="gift"], [name="shippingPhone"]' },
   );
 
   function render(items = source.read()) {
@@ -177,6 +218,8 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
     const shipping = physical ? fields.shipping.value : 'none';
     const needsAddress = physical && shipping !== 'pickup';
     const address = needsAddress ? destination(fields) : null;
+    if (address && fields.shippingPhone.value.trim())
+      address.mobile = fields.shippingPhone.value.trim();
     const rates = estimate(address);
     for (const [id, label] of [
       ['regular', 'Reguler'],
@@ -337,6 +380,10 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on, signal }) {
     unavailable(page);
     return;
   }
+  if (form && id && proofFor(id) && order.status === 'pending') {
+    location.replace(orderRoute(order));
+    return;
+  }
   const result = page.querySelector('.tc-result');
   const account = result?.querySelector('[data-account-order]');
   const guest = result?.querySelector('[data-guest-order]');
@@ -409,6 +456,7 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on, signal }) {
       [...form.querySelectorAll('[name="method"]')].some(input => input.value === order.method)
     )
       form.elements.method.value = order.method;
+    bindDokuPreview(form, order.method, signal);
     on(form, 'submit', event => {
       event.preventDefault();
       const result = params.get('result');
@@ -417,10 +465,25 @@ export function bindPaymentOutcomeFlow({ page, root, progress, on, signal }) {
     });
   } else if (key === 'payment-pending') {
     const paidButton = page.querySelector('[data-paid]');
-    if (order.items.some(line => line.booking))
-      paidButton.textContent = 'Simulasikan pembayaran diterima';
+    bindDokuPreview(page, order.method, signal);
+    const host = document.createElement('div');
+    paidButton.before(host);
+    const proof = proofFor(order.id);
+    if (proof) {
+      result.querySelector('h2').textContent =
+        proof.status === 'revise' ? 'Ganti bukti pembayaran' : 'Bukti sedang diperiksa';
+      result.querySelector('p').textContent =
+        'Jangan bayar ulang. Pantau hasil verifikasi di halaman ini.';
+      result.querySelector('[data-doku]').hidden = true;
+    }
+    mountProof(
+      host,
+      { key: order.id, type: 'order', amount: money(order.due), method: order.method },
+      { block: [paidButton, retry] },
+    );
     on(paidButton, 'click', () => placeOrder(page, root, progress, order, 'paid'));
   }
+  if (result && order.status === 'paid') mountProof(result, { key: order.id }, { readOnly: true });
   return sync;
 }
 export function bindTrackingFlow({ page, on, signal }) {
@@ -432,12 +495,6 @@ export function bindTrackingFlow({ page, on, signal }) {
   const validate = bindValidation(
     form,
     field => {
-      if (
-        field.name === 'contact' &&
-        inspection?.booking?.sellerPhone &&
-        guestContact(field.value)?.value === inspection.booking.sellerPhone
-      )
-        return 'Gunakan kontak pembeli yang berbeda dari nomor penjual.';
       if (field.name === 'contact') return contactError(field.value);
       return field.value.trim() ? '' : 'Masukkan nomor pesanan.';
     },
@@ -463,6 +520,9 @@ export function bindTrackingFlow({ page, on, signal }) {
       : 'Nomor pesanan atau kontak tidak cocok.';
     if (!order) return;
     renderReceiptDetails(page, order);
+    const tracked = page.querySelector('[data-tracked]');
+    tracked.querySelector('.tc-proof')?.remove();
+    if (order.status !== 'cancelled') mountProof(tracked, { key: order.id }, { readOnly: true });
     renderSellerLinkCard(
       page.querySelector('[data-seller-handoff]'),
       order.status === 'cancelled' ? null : resolveVisitForSessionOrder(order),

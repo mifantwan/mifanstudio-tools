@@ -1,3 +1,6 @@
+import { bindRegionReview } from './admin-regions.js';
+import { bindApplicationReview } from './admin-applications.js';
+import { bindDeletionReview } from './admin-deletions.js';
 import { pagedResults } from '../components/paged-results.js';
 
 export function bindDirectory(root, button, signal) {
@@ -48,4 +51,9 @@ export function bindDirectory(root, button, signal) {
     input.addEventListener('input', () => render(), { signal });
   }
   render(pages.saved.page);
+  if (root.dataset.directoryAdmin === 'network' && group === 'Agen') bindRegionReview(root, signal);
+  if (root.dataset.directoryAdmin === 'network') {
+    bindDeletionReview(root, group.toLowerCase(), signal);
+    bindApplicationReview(root, group.toLowerCase(), signal);
+  }
 }

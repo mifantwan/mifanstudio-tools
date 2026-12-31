@@ -1,23 +1,17 @@
-/*!*******************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/layers.css ***!
-  \*******************************************************************************************************************************************************************************************************/
 @layer tokens, elements, components, sections, pages;
 
-/*!***********************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/home.css ***!
-  \***********************************************************************************************************************************************************************************************************/
 @layer pages {
   :root,
   [data-theme="light"] {
-    --tc-builder-art: url(/assets/images/rakit-pc.dc852137.webp);
+    --tc-builder-art: url(images/rakit-pc.dc852137.webp);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --tc-builder-art: url(/assets/images/rakit-pc-night.66e18c18.webp);
+      --tc-builder-art: url(images/rakit-pc-night.66e18c18.webp);
     }
   }
   [data-theme="dark"] {
-    --tc-builder-art: url(/assets/images/rakit-pc-night.66e18c18.webp);
+    --tc-builder-art: url(images/rakit-pc-night.66e18c18.webp);
   }
 
   .tc-home :is(.consult, .inspection, .builder) {
@@ -753,9 +747,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/catalog.css ***!
-  \**************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-page-catalog {
     font-size: var(--tc-small);
@@ -1021,9 +1012,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/product.css ***!
-  \**************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-page-product {
     font-size: var(--tc-small);
@@ -1694,9 +1682,6 @@
   }
 }
 
-/*!***************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/services.css ***!
-  \***************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-page-services {
     font-size: var(--tc-small);
@@ -1885,9 +1870,6 @@
   }
 }
 
-/*!*******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/seller-visit.css ***!
-  \*******************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-seller-handoff[hidden] {
     display: none;
@@ -2317,9 +2299,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/request.css ***!
-  \**************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-request-form p {
     color: var(--tc-muted);
@@ -2737,9 +2716,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/builder.css ***!
-  \**************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-pc {
     display: grid;
@@ -3282,9 +3258,6 @@
   }
 }
 
-/*!*********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/service-slides.css ***!
-  \*********************************************************************************************************************************************************************************************************************/
 @layer pages {
   @media (max-width: 58.75rem) {
     .tc-services .tc-service-slides {
@@ -3326,9 +3299,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/journal.css ***!
-  \**************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-page-journal {
     font-size: var(--tc-small);
@@ -3651,9 +3621,6 @@
   }
 }
 
-/*!***********************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/post.css ***!
-  \***********************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-post {
     padding-bottom: var(--tc-md);
@@ -4056,9 +4023,6 @@
   }
 }
 
-/*!**********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/journal-support.css ***!
-  \**********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-journal-support {
     grid-column: 1/-1;
@@ -4179,9 +4143,6 @@
   }
 }
 
-/*!*******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/publications.css ***!
-  \*******************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-journal-back,
   .tc-byline,
@@ -4316,9 +4277,6 @@
   }
 }
 
-/*!*****************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/storefront.css ***!
-  \*****************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-store-help {
     display: flex;
@@ -4598,9 +4556,6 @@
   }
 }
 
-/*!***************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/shopping.css ***!
-  \***************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-flow {
     padding-bottom: var(--tc-xl);
@@ -4947,9 +4902,172 @@
   }
 }
 
-/*!***********************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/help.css ***!
-  \***********************************************************************************************************************************************************************************************************/
+@layer pages {
+  .tc-doku {
+    display: grid;
+    gap: var(--tc-space-12);
+    min-width: 0;
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    color: var(--tc-ink);
+    text-align: left;
+    font-size: var(--tc-small);
+  }
+  .tc-doku-brand,
+  .tc-doku-number {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--tc-xs);
+  }
+  .tc-doku-brand strong {
+    font-size: var(--tc-title);
+    letter-spacing: -0.04em;
+    color: var(--tc-action);
+  }
+  .tc-doku-brand span,
+  .tc-doku-number button {
+    padding: var(--tc-xs) var(--tc-sm);
+    background: var(--tc-info-bg);
+    color: var(--tc-info);
+    border-radius: var(--tc-radius);
+    font-size: var(--tc-text-caption);
+    font-weight: 600;
+  }
+  .tc-doku-number button {
+    min-height: 2.25rem;
+    cursor: pointer;
+  }
+  .tc-doku-number strong {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .tc-doku [data-channel]:not([hidden]) {
+    display: grid;
+    gap: var(--tc-xs);
+  }
+  .tc-doku [data-channel="QRIS"] {
+    justify-items: center;
+    text-align: center;
+  }
+  .tc-doku [hidden] {
+    display: none;
+  }
+  .tc-doku small {
+    color: var(--tc-muted);
+    font-size: var(--tc-text-caption);
+  }
+  .tc-demo-qr {
+    display: block;
+    width: min(100%, 12rem);
+    height: auto;
+    border-radius: var(--tc-radius);
+  }
+}
+@layer pages {
+  .tc-proof,
+  .tc-proof > div,
+  .tc-proof details[open],
+  .tc-proof-log,
+  .tc-proof-log li {
+    display: grid;
+    gap: var(--tc-sm);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .tc-proof {
+    padding: var(--tc-md);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    border-radius: var(--tc-radius-xl);
+    text-align: left;
+    font-size: var(--tc-small);
+  }
+  .tc-proof small {
+    color: var(--tc-muted);
+  }
+  .tc-proof img {
+    max-width: 100%;
+    max-height: 18rem;
+    -o-object-fit: contain;
+       object-fit: contain;
+  }
+  .tc-proof a {
+    color: var(--tc-info);
+  }
+  .tc-proof label.tc-button {
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+  }
+  .tc-proof input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .tc-proof label:focus-within {
+    background: var(--tc-info-bg);
+  }
+  .tc-proof [role="alert"] {
+    color: var(--tc-danger);
+  }
+  .tc-proof-log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tc-proof-log li {
+    background: var(--tc-soft);
+    padding: var(--tc-space-10);
+    border-radius: var(--tc-radius);
+  }
+  .tc-proof-log li:last-child {
+    background: var(--tc-info-bg);
+  }
+  .tc-proof summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .tc-proof input[type="text"] {
+    width: 100%;
+    padding: var(--tc-space-10);
+    border: 0.0625rem solid var(--tc-line);
+    background: var(--tc-soft);
+    color: inherit;
+    border-radius: var(--tc-radius);
+  }
+  .tc-proof [hidden],
+  [data-pay-role][hidden],
+  [data-paid][hidden] {
+    display: none;
+  }
+}
+@layer pages {
+  .tc-proof-body {
+    display: grid;
+    gap: var(--tc-space-12);
+    min-width: 0;
+  }
+  .tc-proof-body label {
+    display: grid;
+    gap: var(--tc-xs);
+  }
+  .tc-doku[hidden],
+  .tc-result [hidden],
+  .tc-role-payment [hidden] {
+    display: none;
+  }
+  .tc-proof :is(summary, strong, small) {
+    overflow-wrap: anywhere;
+  }
+}
+
 @layer pages {
   .tc-help {
     padding-bottom: var(--tc-xl);
@@ -5179,9 +5297,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/company.css ***!
-  \**************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-page-company {
     font-size: var(--tc-small);
@@ -5505,9 +5620,6 @@
   }
 }
 
-/*!***************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/policies.css ***!
-  \***************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-policy-actions {
     display: flex;
@@ -5571,13 +5683,10 @@
   }
 }
 
-/*!*************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/system.css ***!
-  \*************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-system-art {
-    --tc-system-scene-day: url(/assets/images/system-day.ed7b11df.webp);
-    --tc-system-scene-night: url(/assets/images/system-night.64fe962f.webp);
+    --tc-system-scene-day: url(images/system-day.ed7b11df.webp);
+    --tc-system-scene-night: url(images/system-night.64fe962f.webp);
     --tc-system-scene: var(--tc-system-scene-day);
   }
   [data-theme="dark"] .tc-system-art {
@@ -5761,9 +5870,6 @@
   }
 }
 
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/account.css ***!
-  \**************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-page-account [hidden] {
     display: none;
@@ -5848,14 +5954,14 @@
     width: 100%;
     height: clamp(22rem, 65dvh, 35rem);
     border-radius: var(--tc-radius-2xl);
-    background: var(--tc-soft) url(/assets/images/store-day.d66dc5d7.webp) 87% center / cover no-repeat;
+    background: var(--tc-soft) url(images/store-day.d66dc5d7.webp) 87% center / cover no-repeat;
   }
   [data-theme="dark"] .tc-account-art {
-    background-image: url(/assets/images/store-night.2961d775.webp);
+    background-image: url(images/store-night.2961d775.webp);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .tc-account-art {
-      background-image: url(/assets/images/store-night.2961d775.webp);
+      background-image: url(images/store-night.2961d775.webp);
     }
   }
   .tc-account-panel {
@@ -6046,10 +6152,342 @@
     margin: 0 0 0 auto;
   }
 }
+@layer pages {
+  .tc-role-choices,
+  .tc-application,
+  .tc-apply-options,
+  .tc-application-queue,
+  .tc-application-queue details[open],
+  .tc-application-queue label {
+    display: grid;
+    gap: var(--tc-space-12);
+    min-width: 0;
+  }
+  .tc-role-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    margin: 0;
+    border: 0;
+    gap: var(--tc-sm);
+  }
+  .tc-role-choices legend {
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: var(--tc-sm);
+  }
+  .tc-role-choices label,
+  .tc-apply-options .tc-account-row,
+  .tc-account-row.tc-enroll-link,
+  .tc-application-queue details {
+    padding: var(--tc-space-12);
+    border-radius: var(--tc-radius-xl);
+    border: 0.0625rem solid var(--tc-line);
+    background: var(--tc-surface);
+  }
+  .tc-role-choices label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    align-items: center;
+    gap: var(--tc-xs);
+    cursor: pointer;
+  }
+  .tc-role-choices label:has(:checked) {
+    color: var(--tc-info);
+    background: var(--tc-info-bg);
+    border-color: var(--tc-info-border);
+  }
+  .tc-role-choices input {
+    grid-area: 1/2;
+    margin: 0;
+    accent-color: var(--tc-info);
+    width: 1rem;
+    height: 1rem;
+  }
+  .tc-role-choices .tc-icon {
+    grid-area: 1/1;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .tc-role-choices :is(strong, small) {
+    grid-column: 1/-1;
+  }
+  .tc-role-choices small {
+    font-size: var(--tc-text-caption);
+    color: var(--tc-muted);
+    line-height: 1.4;
+  }
+  .tc-apply-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-space-12);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-soft);
+  }
+  .tc-apply-summary .tc-icon {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+  .tc-apply-summary p {
+    margin: 0;
+    color: var(--tc-muted);
+  }
+  .tc-application [hidden] {
+    display: none;
+  }
+  .tc-apply-options [data-state-label] {
+    color: var(--tc-info);
+  }
+  .tc-application-queue,
+  .tc-application dd {
+    overflow-wrap: anywhere;
+  }
+  .tc-application-queue summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .tc-application-queue input {
+    min-width: 0;
+    padding: var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    border: 0.0625rem solid var(--tc-line);
+    background: var(--tc-soft);
+    color: inherit;
+  }
+}
+@layer pages {
+  @media (max-width: 58.75rem) {
+    .tc-application .tc-account-actions {
+      padding-inline-end: calc(var(--tc-switch-size) + var(--tc-sm));
+    }
+    .tc-application .tc-account-actions a {
+      flex: 0 1 auto;
+    }
+  }
+}
+@layer pages {
+  .tc-role-choices b {
+    grid-column: 1/-1;
+    font-size: var(--tc-text-caption);
+  }
+  .tc-role-payment,
+  .tc-role-paid,
+  .tc-role-payment fieldset {
+    display: grid;
+    gap: var(--tc-space-12);
+    min-width: 0;
+  }
+  .tc-role-payment fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+    gap: var(--tc-sm);
+  }
+  .tc-role-payment legend {
+    margin-bottom: var(--tc-sm);
+    font-weight: 600;
+  }
+  .tc-role-payment label,
+  .tc-payment-total {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-space-12);
+    padding: var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    background: var(--tc-surface);
+  }
+  .tc-role-payment label {
+    cursor: pointer;
+    accent-color: var(--tc-info);
+  }
+  .tc-role-payment label:has(:checked) {
+    background: var(--tc-info-bg);
+    color: var(--tc-info);
+  }
+  .tc-payment-total {
+    justify-content: space-between;
+    background: var(--tc-soft);
+  }
+  .tc-role-payment :is(h2, p) {
+    margin: 0;
+  }
+  .tc-role-paid [data-paid-note] {
+    background: var(--tc-info-bg);
+    color: var(--tc-info);
+    padding: var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    overflow-wrap: anywhere;
+  }
+  .tc-role-payment [data-pay-role] {
+    white-space: normal;
+    height: auto;
+    padding-block: var(--tc-space-12);
+  }
+}
+@layer pages {
+  .tc-plan-options {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    gap: var(--tc-sm);
+  }
+  .tc-plan-options legend {
+    margin-bottom: var(--tc-sm);
+  }
+  .tc-company-panel .tc-plan-options label {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    cursor: pointer;
+  }
+  .tc-company-panel .tc-plan-options input[type="radio"] {
+    width: 1rem;
+    height: 1rem;
+    min-height: 0;
+    accent-color: var(--tc-info);
+  }
+  @media (max-width: 58.75rem) {
+    .tc-role-payment [data-pay-role],
+    .tc-role-choices ~ .tc-account-actions {
+      margin-inline-end: calc(var(--tc-switch-size) + var(--tc-sm));
+    }
+  }
+}
+@layer pages {
+  .tc-profile-card,
+  .tc-address-book,
+  [data-address-list],
+  .tc-area-state,
+  .tc-profile-links,
+  .tc-profile-links a,
+  .tc-address-book article {
+    display: grid;
+    gap: var(--tc-md);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .tc-profile-card {
+    background: var(--tc-surface);
+    padding: clamp(var(--tc-md), 3vw, var(--tc-xl));
+    border-radius: var(--tc-radius-2xl);
+  }
+  .tc-profile-card .tc-profile-photo {
+    border: 0;
+    padding: 0;
+  }
+  .tc-address-book h2,
+  .tc-profile-card h2 {
+    font-size: var(--tc-body);
+  }
+  .tc-area-state,
+  .tc-profile-links a,
+  .tc-address-book article,
+  .tc-saved {
+    padding: var(--tc-md);
+    background: var(--tc-soft);
+    border-radius: var(--tc-radius-xl);
+    gap: var(--tc-xs);
+  }
+  .tc-address-book article {
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-address-book p,
+  .tc-area-state p {
+    margin: 0;
+  }
+  .tc-address-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-md);
+    flex-wrap: wrap;
+  }
+  .tc-address-actions :is(button, a),
+  .tc-profile-card > a,
+  .tc-profile-links a {
+    color: var(--tc-info);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tc-profile-links a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-decoration: none;
+  }
+  .tc-profile-links a::after {
+    content: "›";
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    font-size: var(--tc-title);
+  }
+  .tc-profile-links small {
+    grid-column: 1;
+    font-weight: 400;
+    color: var(--tc-muted);
+  }
+  .tc-area-state span,
+  .tc-saved {
+    color: var(--tc-info);
+  }
+  .tc-address-book .tc-account-between {
+    flex-wrap: wrap;
+  }
+  .tc-profile-card [role="alert"] {
+    color: var(--tc-danger);
+  }
+  @media (min-width: 48rem) {
+    .tc-profile-links,
+    .tc-profile-card .tc-account-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tc-profile-card .tc-account-form > :not(.tc-field-stack, .tc-search-select) {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 48rem) {
+    .tc-agent-profile .tc-account-actions {
+      margin-inline-end: calc(var(--tc-switch-size) + var(--tc-sm));
+    }
+    .tc-agent-profile .tc-account-actions a {
+      flex-basis: auto;
+    }
+  }
+}
+@layer pages {
+  .tc-admin .tc-agent-profile .tc-image-heading {
+    padding-inline-end: 40%;
+  }
+  .tc-address-actions button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+  }
+  .tc-address-actions :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tc-control);
+  }
+  .tc-address-actions a:last-child {
+    color: var(--tc-danger);
+  }
+  .tc-agent-profile :is(a, input, button) {
+    scroll-margin-block: var(--tc-xl) 12rem;
+  }
+  .tc-address-book [role="status"]:empty {
+    display: none;
+  }
+  .tc-profile-card .tc-account-form [role="alert"] {
+    grid-column: 1/-1;
+  }
+  .tc-application-queue details[open] > * {
+    margin-block-end: var(--tc-sm);
+  }
+}
 
-/*!****************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/dashboard.css ***!
-  \****************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-member {
     --tc-member-top: calc(var(--tc-sticky-top) + var(--tc-sm));
@@ -6341,9 +6779,6 @@
   }
 }
 
-/*!********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/profile-photo.css ***!
-  \********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-avatar {
     display: grid;
@@ -6460,9 +6895,6 @@
   }
 }
 
-/*!***********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/account-features.css ***!
-  \***********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-join:not([hidden]) {
     display: flex;
@@ -6598,9 +7030,6 @@
   }
 }
 
-/*!*********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/account-orders.css ***!
-  \*********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-member-layout > .tc-order-panel {
     width: 100%;
@@ -6941,9 +7370,6 @@
   }
 }
 
-/*!********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/administrator.css ***!
-  \********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-admin {
     --tc-admin-rail: 4.5rem;
@@ -7408,9 +7834,6 @@
   }
 }
 
-/*!*******************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/admin-orders.css ***!
-  \*******************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-admin-orders {
     container-type: inline-size;
@@ -8436,9 +8859,6 @@
   }
 }
 
-/*!*********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/admin-overview.css ***!
-  \*********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-admin-main {
     margin-inline: auto;
@@ -8939,9 +9359,6 @@
   }
 }
 
-/*!********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/admin-monthly.css ***!
-  \********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-monthly {
     container-type: inline-size;
@@ -9112,9 +9529,6 @@
   }
 }
 
-/*!*********************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages/admin-payments.css ***!
-  \*********************************************************************************************************************************************************************************************************************/
 @layer pages {
   .tc-payments {
     container-type: inline-size;
@@ -9363,8 +9777,956 @@
   }
 }
 
-/*!******************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[1].use[2]!./sources/tokocece/css/pages.css ***!
-  \******************************************************************************************************************************************************************************************************/
+@layer pages {
+  .tc-agent-profile .tc-profile-card {
+    gap: var(--tc-lg);
+  }
+  .tc-agent-profile .tc-profile-photo > div {
+    min-width: 0;
+  }
+  .tc-agent-profile .tc-profile-photo small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tc-agent-profile .tc-profile-photo h2 {
+    font-size: var(--tc-title);
+  }
+  .tc-agent-profile .tc-profile-links {
+    gap: var(--tc-space-12);
+  }
+  .tc-agent-profile .tc-profile-links a {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--tc-space-12);
+    color: var(--tc-action);
+    padding: var(--tc-md);
+  }
+  .tc-agent-profile .tc-profile-links a::after {
+    grid-area: 1/3;
+    color: var(--tc-muted);
+  }
+  .tc-profile-links span,
+  .tc-setting,
+  .tc-setting-row > div,
+  .tc-setting fieldset,
+  .tc-setting label span,
+  .tc-edit-agent[open] form {
+    display: grid;
+    gap: var(--tc-xs);
+    min-width: 0;
+  }
+  .tc-profile-links .tc-icon,
+  .tc-setting .tc-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  .tc-edit-agent summary,
+  .tc-setting fieldset label,
+  .tc-profile-links a {
+    cursor: pointer;
+  }
+  .tc-edit-agent summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-md);
+    min-height: var(--tc-control);
+    font-weight: 600;
+    color: var(--tc-info);
+  }
+  .tc-edit-agent[open] form,
+  .tc-setting,
+  .tc-setting fieldset {
+    gap: var(--tc-md);
+  }
+  .tc-edit-agent[open] form {
+    margin-top: var(--tc-md);
+  }
+  .tc-setting fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .tc-setting legend {
+    font-weight: 600;
+    margin-bottom: var(--tc-sm);
+  }
+  .tc-setting p,
+  .tc-agent-profile form p {
+    color: var(--tc-muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+  .tc-setting-row,
+  .tc-setting fieldset label {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-md);
+    background: var(--tc-soft);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-xl);
+  }
+  .tc-setting-row .tc-badge {
+    justify-self: start;
+  }
+  .tc-setting a:not(.tc-button, .tc-account-logout),
+  .tc-payout-link {
+    color: var(--tc-info);
+    font-weight: 600;
+  }
+  .tc-setting input[type="radio"] {
+    accent-color: var(--tc-info);
+    width: 1rem;
+    height: 1rem;
+  }
+  .tc-setting fieldset label:has(:checked),
+  .tc-profile-links a:is(:hover, :focus-visible) {
+    background: var(--tc-info-bg);
+  }
+  .tc-setting .tc-account-logout {
+    justify-self: start;
+  }
+  .tc-setting .tc-account-logout .tc-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+  .tc-setting [hidden],
+  .tc-edit-agent [hidden],
+  .tc-book-search[hidden],
+  .tc-address-book article[hidden] {
+    display: none;
+  }
+  .tc-area-state {
+    gap: var(--tc-sm);
+  }
+  .tc-book-search {
+    display: grid;
+    gap: var(--tc-xs);
+    font-weight: 600;
+  }
+  .tc-book-search input {
+    width: 100%;
+    border-radius: var(--tc-radius);
+    min-height: var(--tc-control);
+    padding-inline: var(--tc-space-12);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    color: inherit;
+  }
+  .tc-address-book article:first-child {
+    background: var(--tc-info-bg);
+    border-color: transparent;
+  }
+  .tc-address-book article .tc-badge {
+    background: var(--tc-surface);
+  }
+  .tc-profile-card .tc-address-actions {
+    gap: var(--tc-space-12);
+  }
+  .tc-profile-card .tc-agent-confirm {
+    grid-template-columns: 1fr;
+  }
+  .tc-agent-profile .tc-agent-confirm .tc-field-stack,
+  .tc-agent-profile form .tc-field-stack:has([id="street"]) {
+    grid-column: 1/-1;
+  }
+  @media (min-width: 64rem) {
+    .tc-agent-profile [data-address-list] {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    }
+    .tc-agent-profile .tc-setting {
+      max-width: 40rem;
+    }
+    .tc-agent-profile .tc-setting > .tc-button,
+    .tc-agent-profile .tc-setting > .tc-account-logout {
+      justify-self: start;
+    }
+  }
+  @media (max-width: 36rem) {
+    .tc-profile-card .tc-profile-photo {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--tc-sm);
+    }
+    .tc-agent-profile .tc-profile-photo h2 {
+      font-size: var(--tc-body);
+    }
+    .tc-agent-profile .tc-profile-photo .tc-avatar {
+      width: var(--tc-control);
+    }
+    .tc-agent-profile .tc-profile-links a {
+      padding: var(--tc-space-12);
+    }
+    .tc-agent-profile .tc-setting .tc-account-actions {
+      margin-inline-end: 0;
+    }
+    .tc-agent-profile .tc-account-actions .tc-button {
+      flex-basis: auto;
+      white-space: normal;
+    }
+  }
+}
+@layer pages {
+  .tc-proposed-area {
+    padding: var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    background: var(--tc-surface);
+  }
+  .tc-profile-card > .tc-account-between {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tc-sm);
+    color: var(--tc-info);
+    font-weight: 600;
+  }
+  .tc-agent-profile .tc-setting .tc-icon {
+    flex: none;
+  }
+  .tc-agent-profile .tc-setting .tc-button {
+    white-space: normal;
+    line-height: 1.4;
+    height: auto;
+    padding-block: var(--tc-space-10);
+  }
+  .tc-agent-profile [data-region-edit] .tc-area-state {
+    margin-block-start: var(--tc-md);
+  }
+  .tc-agent-profile .tc-setting .tc-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  @media (max-width: 24rem) {
+    .tc-agent-profile .tc-profile-photo .tc-button {
+      grid-column: 1/-1;
+      margin: 0;
+    }
+    .tc-agent-profile .tc-profile-photo {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .tc-profile-card .tc-account-actions {
+      margin-inline-end: 0;
+    }
+    .tc-agent-profile .tc-setting-row {
+      align-items: flex-start;
+    }
+  }
+}
+@layer pages {
+  @media (max-width: 40rem) {
+    .tc-agent-profile .tc-profile-card > .tc-account-between,
+    .tc-agent-profile .tc-edit-agent summary {
+      margin-inline-end: calc(var(--tc-switch-size) + var(--tc-sm));
+    }
+    .tc-agent-profile .tc-profile-card > .tc-account-between a {
+      display: flex;
+      align-items: center;
+      min-height: var(--tc-control);
+    }
+  }
+}
+@layer pages {
+  .tc-work-settings .tc-account-panel {
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    min-width: 0;
+  }
+  .tc-work-settings .tc-profile-card .tc-account-row {
+    border: 0;
+    background: var(--tc-soft);
+  }
+  .tc-work-settings .tc-account-list,
+  .tc-work-settings [data-profile-form] {
+    min-width: 0;
+  }
+  .tc-work-settings :is(a, button, input) {
+    scroll-margin-block: var(--tc-xl) 12rem;
+  }
+  .tc-work-settings .tc-account-panel .tc-profile-photo {
+    flex-wrap: wrap;
+  }
+  .tc-work-settings .tc-account-panel .tc-field-stack:has([id="street"]) {
+    grid-column: 1/-1;
+  }
+  @media (max-width: 40rem) {
+    .tc-admin .tc-work-settings .tc-image-heading {
+      padding-inline-end: 36%;
+    }
+    .tc-work-settings .tc-account-actions {
+      padding-inline-end: var(--tc-switch-size);
+    }
+    .tc-work-settings .tc-account-actions .tc-button {
+      white-space: normal;
+      flex-basis: auto;
+    }
+  }
+}
+@layer pages {
+  .tc-totp-card,
+  .tc-security-card,
+  .tc-delete-panel,
+  .tc-totp-wizard,
+  .tc-totp-steps,
+  .tc-totp-recovery,
+  .tc-payout-choices {
+    display: grid;
+    gap: var(--tc-md);
+    min-width: 0;
+  }
+  .tc-totp-card,
+  .tc-security-card,
+  .tc-delete-panel {
+    background: var(--tc-soft);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-xl);
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-totp-card h2,
+  .tc-security-card h2,
+  .tc-delete-panel h2 {
+    font-size: var(--tc-price);
+    margin: 0;
+  }
+  .tc-totp-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--tc-md);
+    align-items: start;
+    background: var(--tc-surface);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-lg);
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-totp-qr {
+    width: 9.5rem;
+    height: 9.5rem;
+    padding: var(--tc-xs);
+    border-radius: var(--tc-radius);
+    background: var(--tc-on-cta);
+    color: var(--tc-whatsapp-ink);
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-totp-qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentcolor;
+  }
+  .tc-totp-secret {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tc-sm);
+  }
+  .tc-totp-secret code {
+    font-family: var(--tc-font-mono);
+    font-size: var(--tc-text-sm);
+    font-weight: 600;
+    background: var(--tc-soft);
+    padding: var(--tc-xs) var(--tc-sm);
+    border-radius: var(--tc-radius);
+    border: 0.0625rem solid var(--tc-line);
+    word-break: break-all;
+  }
+  .tc-totp-preview-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tc-sm);
+    background: var(--tc-info-bg);
+    padding: var(--tc-sm) var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    font-size: var(--tc-text-sm);
+  }
+  .tc-totp-verify,
+  .tc-delete-request-form {
+    grid-template-columns: 1fr;
+    background: var(--tc-surface);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-lg);
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-totp-recovery {
+    background: var(--tc-surface);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-lg);
+    border: 0.0625rem solid var(--tc-warning-border);
+  }
+  .tc-totp-codes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: var(--tc-sm);
+  }
+  .tc-totp-codes li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-xs);
+    padding: var(--tc-xs) var(--tc-sm);
+    border-radius: var(--tc-radius);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    font-family: var(--tc-font-mono);
+    font-size: var(--tc-text-sm);
+  }
+  .tc-totp-codes li[data-code-used] {
+    opacity: 0.55;
+    text-decoration: line-through;
+  }
+  .tc-session-list,
+  .tc-delete-orders {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--tc-sm);
+  }
+  .tc-session-list li {
+    display: grid;
+    gap: var(--tc-space-2);
+    padding: var(--tc-sm) var(--tc-space-12);
+    border-radius: var(--tc-radius-lg);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-security-alerts {
+    display: grid;
+    gap: var(--tc-sm);
+  }
+  .tc-delete-orders a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-sm);
+    padding: var(--tc-sm) var(--tc-space-12);
+    border-radius: var(--tc-radius-lg);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-warning-border);
+    color: var(--tc-ink);
+    text-decoration: none;
+  }
+  .tc-delete-orders a:is(:hover, :focus-visible) {
+    background: var(--tc-warning-bg);
+  }
+  .tc-delete-orders span:first-child {
+    display: grid;
+    gap: var(--tc-space-2);
+    min-width: 0;
+  }
+  .tc-delete-orders small {
+    color: var(--tc-muted);
+    font-size: var(--tc-text-xs);
+  }
+  .tc-delete-rejected {
+    padding: var(--tc-sm) var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    background: var(--tc-danger-bg);
+    color: var(--tc-danger);
+    border: 0.0625rem solid var(--tc-danger-border);
+  }
+  .tc-payout-option {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+  }
+  .tc-payout-option label {
+    flex: 1;
+    min-width: 0;
+  }
+  .tc-payout-item {
+    display: grid;
+    gap: var(--tc-xs);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-payout-item.is-primary {
+    background: var(--tc-info-bg);
+    border-color: transparent;
+  }
+  .tc-payout-item .tc-badge {
+    background: var(--tc-surface);
+  }
+  .tc-payout-item .tc-address-actions button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--tc-info);
+    font: 600 var(--tc-text-sm)/1.4 var(--tc-font);
+    cursor: pointer;
+  }
+  .tc-payout-item .tc-address-actions [data-remove-payout] {
+    color: var(--tc-danger);
+  }
+  .tc-verify-channels,
+  .tc-delete-scopes {
+    display: grid;
+    gap: var(--tc-sm);
+    border: 0;
+    padding: 0;
+    margin: 0;
+    grid-column: 1/-1;
+  }
+  .tc-verify-channels legend,
+  .tc-delete-scopes legend {
+    font-weight: 600;
+    margin-bottom: var(--tc-xs);
+  }
+  .tc-verify-channels label,
+  .tc-delete-scopes label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--tc-space-12);
+    padding: var(--tc-space-12);
+    border-radius: var(--tc-radius-lg);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    cursor: pointer;
+  }
+  .tc-verify-channels label:has(:checked),
+  .tc-delete-scopes label:has(:checked) {
+    background: var(--tc-info-bg);
+    border-color: var(--tc-info-border);
+  }
+  .tc-verify-channels label span,
+  .tc-delete-scopes label span,
+  .tc-verify-preview {
+    display: grid;
+    gap: var(--tc-space-2);
+    min-width: 0;
+  }
+  .tc-verify-preview {
+    gap: var(--tc-sm);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-lg);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+  }
+  .tc-agent-availability {
+    align-items: flex-start;
+  }
+  .tc-agent-availability > div {
+    flex: 1;
+  }
+  .tc-agen-readiness {
+    grid-column: 1/-1;
+  }
+  .tc-readiness-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--tc-sm);
+  }
+  .tc-readiness-item {
+    display: grid;
+    gap: var(--tc-xs);
+    padding: var(--tc-space-12);
+    border-radius: var(--tc-radius-lg);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    color: var(--tc-ink);
+    text-decoration: none;
+  }
+  .tc-readiness-item:is(:hover, :focus-visible) {
+    background: var(--tc-info-bg);
+  }
+  .tc-readiness-item small {
+    color: var(--tc-muted);
+    font-size: var(--tc-text-xs);
+  }
+  .tc-readiness-item .tc-badge {
+    justify-self: start;
+  }
+  @media (max-width: 40rem) {
+    .tc-totp-grid {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+    .tc-payout-option {
+      flex-wrap: wrap;
+    }
+  }
+}
+@layer pages {
+  /* Sticky breadcrumb route across all administrator & Agen workspace views */
+  .tc-admin .tc-crumbs {
+    position: sticky;
+    top: env(safe-area-inset-top, 0);
+    z-index: var(--tc-z-crumbs);
+    background: color-mix(in srgb, var(--tc-surface) 92%, var(--tc-soft));
+    -webkit-backdrop-filter: blur(0.5rem);
+            backdrop-filter: blur(0.5rem);
+    padding-inline: var(--tc-space-12);
+    border-radius: var(--tc-radius);
+    border: 0.0625rem solid var(--tc-line);
+    box-shadow: var(--tc-shadow-xs);
+    margin-block: 0 var(--tc-space-12);
+  }
+
+  /* Submit & danger buttons paired with relevant icons */
+  .tc-button .tc-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+  .tc-account-danger .tc-icon {
+    filter: brightness(0) invert(1);
+  }
+
+  /* Ubah kata sandi: keep Kata sandi baru & Konfirmasi kata sandi baru on the same line */
+  .tc-password-pair {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tc-sm);
+    align-items: start;
+    min-width: 0;
+  }
+  .tc-password-pair .tc-field-stack {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+  .tc-password-pair .tc-field-stack > label {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.35em;
+    line-height: 1.2;
+  }
+  .tc-password-pair .tc-account-input:has([data-reveal]:not([hidden])) input {
+    padding-inline-end: 3.1rem;
+  }
+  .tc-password-pair .tc-account-input [data-reveal] {
+    min-width: 2.5rem;
+    padding-inline: var(--tc-xs);
+  }
+  .tc-password-meter {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tc-xs);
+  }
+  .tc-password-meter span {
+    padding: var(--tc-space-3) var(--tc-sm);
+    border-radius: var(--tc-radius-pill);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    color: var(--tc-muted);
+    font-size: var(--tc-text-xs);
+    font-weight: 600;
+  }
+  .tc-password-meter span[data-ok] {
+    background: var(--tc-success-bg);
+    border-color: var(--tc-success-border);
+    color: var(--tc-success);
+  }
+
+  /* Anti-account-theft behavioral banners, posture checks, and holder warnings */
+  .tc-antitheft-banner {
+    grid-column: 1/-1;
+    display: grid;
+    gap: var(--tc-space-2);
+    padding: var(--tc-space-10) var(--tc-space-12);
+    border-radius: var(--tc-radius-lg);
+    background: var(--tc-warning-bg);
+    border: 0.0625rem solid var(--tc-warning-border);
+    color: var(--tc-ink);
+    font-size: var(--tc-text-xs);
+    line-height: 1.45;
+  }
+  .tc-antitheft-banner strong {
+    color: var(--tc-warning);
+    font-size: var(--tc-text-caption);
+  }
+  .tc-antitheft-mismatch {
+    grid-column: 1/-1;
+    margin: 0;
+    padding: var(--tc-xs) var(--tc-space-10);
+    border-radius: var(--tc-radius);
+    background: var(--tc-danger-bg);
+    border: 0.0625rem solid var(--tc-danger-border);
+    color: var(--tc-danger);
+    font-size: var(--tc-text-xs);
+    font-weight: 600;
+  }
+  .tc-posture-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--tc-xs);
+  }
+  .tc-posture-checks li {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-xs);
+    padding: var(--tc-xs) var(--tc-space-10);
+    border-radius: var(--tc-radius);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    font-size: var(--tc-text-xs);
+    color: var(--tc-muted);
+  }
+  .tc-posture-checks li[data-ok="true"] {
+    background: var(--tc-success-bg);
+    border-color: var(--tc-success-border);
+    color: var(--tc-success);
+  }
+  .tc-security-audit summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--tc-info);
+    padding-block: var(--tc-xs);
+  }
+  .tc-security-audit[open] ul {
+    margin-top: var(--tc-xs);
+  }
+
+  /* Brand scene image pairing for Agen headers */
+  [data-agen-scene="inspeksi"] {
+    --tc-store-scene: url(images/header-inspeksi.47912c5f.webp);
+  }
+  [data-agen-scene="system"] {
+    --tc-store-scene: url(images/system-day.ed7b11df.webp);
+  }
+  [data-theme="dark"] [data-agen-scene="inspeksi"] {
+    --tc-store-scene: url(images/header-inspeksi-night.8c74131d.webp);
+  }
+  [data-theme="dark"] [data-agen-scene="system"] {
+    --tc-store-scene: url(images/system-night.64fe962f.webp);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) [data-agen-scene="inspeksi"] {
+      --tc-store-scene: url(images/header-inspeksi-night.8c74131d.webp);
+    }
+    :root:not([data-theme="light"]) [data-agen-scene="system"] {
+      --tc-store-scene: url(images/system-night.64fe962f.webp);
+    }
+  }
+
+  /* Upgrade Role Offer cards with paired brand scene illustrations */
+  .tc-role-offer-tile {
+    grid-column: 1/-1;
+  }
+  .tc-role-offer-section {
+    display: grid;
+    gap: var(--tc-sm);
+    padding-top: var(--tc-xs);
+    border-top: 0.0625rem solid var(--tc-line);
+  }
+  .tc-role-offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--tc-space-12);
+  }
+  .tc-role-offer-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-soft);
+    border: 0.0625rem solid var(--tc-line);
+    overflow: hidden;
+  }
+  .tc-role-offer-media {
+    position: relative;
+    height: 6.25rem;
+    overflow: hidden;
+    background: var(--tc-scene-fill);
+  }
+  .tc-role-offer-grid.is-compact .tc-role-offer-media {
+    height: 4.75rem;
+  }
+  .tc-role-offer-media picture,
+  .tc-role-offer-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: center 40%;
+       object-position: center 40%;
+  }
+  .tc-role-offer-media .tc-badge {
+    position: absolute;
+    inset: auto auto var(--tc-xs) var(--tc-xs);
+    box-shadow: var(--tc-shadow-xs);
+  }
+  .tc-role-offer-body {
+    display: grid;
+    align-content: space-between;
+    gap: var(--tc-xs);
+    padding: var(--tc-space-12);
+  }
+  .tc-role-offer-body strong {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tc-xs);
+    color: var(--tc-action);
+  }
+  .tc-role-offer-body p {
+    margin: 0;
+    color: var(--tc-muted);
+    font-size: var(--tc-text-xs);
+    line-height: 1.45;
+  }
+  .tc-role-offer-perks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tc-space-6);
+  }
+  .tc-role-offer-perks li {
+    padding: var(--tc-space-2) var(--tc-sm);
+    border-radius: var(--tc-radius-pill);
+    background: var(--tc-surface);
+    border: 0.0625rem solid var(--tc-line);
+    font-size: var(--tc-text-2xs);
+    font-weight: 600;
+    color: var(--tc-action);
+  }
+
+  /* Quick horizontal mobile tab bar (hidden on desktop where left rail is visible) */
+  .tc-agen-quicktabs {
+    display: none;
+  }
+
+  @media (max-width: 46.25rem) {
+    .tc-agen-quicktabs {
+      display: flex;
+      gap: var(--tc-xs);
+      overflow: auto hidden;
+      scrollbar-width: none;
+      padding-bottom: var(--tc-space-2);
+      margin-bottom: var(--tc-xs);
+    }
+    .tc-agen-quicktabs a {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--tc-space-6);
+      padding: var(--tc-space-6) var(--tc-space-10);
+      border-radius: var(--tc-radius-pill);
+      background: var(--tc-surface);
+      border: 0.0625rem solid var(--tc-line);
+      color: var(--tc-action);
+      font-size: var(--tc-text-xs);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .tc-agen-quicktabs a .tc-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+    .tc-agen-quicktabs a[aria-current="page"] {
+      background: var(--tc-info-bg);
+      border-color: var(--tc-info-border);
+      color: var(--tc-info);
+    }
+
+    /* Compact mobile spacing across Agen workspace */
+    .tc-admin .tc-admin-main {
+      padding-top: var(--tc-sm);
+      padding-inline: var(--tc-space-12);
+      gap: var(--tc-space-12);
+    }
+    .tc-admin .tc-crumbs {
+      height: 2.35rem;
+      font-size: var(--tc-text-xs);
+      margin-bottom: var(--tc-xs);
+    }
+    .tc-admin .tc-image-heading {
+      min-height: 5.75rem;
+      padding: var(--tc-space-12) 26% var(--tc-space-12) var(--tc-space-12);
+      --tc-heading-overlay: linear-gradient(
+        90deg,
+        var(--tc-soft) 18%,
+        var(--tc-fade) 66%,
+        transparent 98%
+      );
+      --tc-heading-position: center, 86% center;
+    }
+    .tc-admin .tc-image-heading h1 {
+      font-size: var(--tc-title);
+      margin-block: var(--tc-space-2);
+    }
+    .tc-admin .tc-image-heading p {
+      font-size: var(--tc-text-xs);
+      line-height: 1.35;
+      margin: 0;
+    }
+    .tc-agent-profile .tc-profile-card,
+    .tc-work-settings .tc-profile-card {
+      padding: var(--tc-space-12);
+      gap: var(--tc-space-12);
+      border-radius: var(--tc-radius-xl);
+    }
+    .tc-readiness-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--tc-xs);
+    }
+    .tc-readiness-item {
+      padding: var(--tc-space-10);
+      gap: var(--tc-space-3);
+      font-size: var(--tc-text-xs);
+    }
+    .tc-agent-profile .tc-profile-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--tc-xs);
+    }
+    .tc-agent-profile .tc-profile-links a {
+      padding: var(--tc-space-10);
+      gap: var(--tc-xs);
+      grid-template-columns: auto minmax(0, 1fr);
+      border-radius: var(--tc-radius-lg);
+    }
+    .tc-agent-profile .tc-profile-links a::after {
+      display: none;
+    }
+    .tc-agent-profile .tc-profile-links .tc-icon {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+    .tc-agent-profile .tc-profile-links strong {
+      font-size: var(--tc-text-xs);
+    }
+    .tc-agent-profile .tc-profile-links small {
+      font-size: var(--tc-text-2xs);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tc-totp-card,
+    .tc-security-card,
+    .tc-delete-panel,
+    .tc-setting-row,
+    .tc-payout-item {
+      padding: var(--tc-space-10) var(--tc-space-12);
+      gap: var(--tc-sm);
+    }
+    .tc-posture-checks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tc-password-pair {
+      gap: var(--tc-xs);
+    }
+    .tc-password-pair label {
+      font-size: var(--tc-text-xs);
+    }
+    .tc-password-pair small {
+      font-size: var(--tc-text-2xs);
+    }
+  }
+}
+
 
 

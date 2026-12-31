@@ -1,3 +1,4 @@
+import { signupRoles } from './enrollment.mjs';
 import { page, link, form, field, email, password, code } from './components.mjs';
 
 const privacy = `<p class="tc-account-note">Pelajari cara kami menggunakan data di <a href="${page('policies/privacy.html')}">Kebijakan Privasi</a>.</p>`;
@@ -7,7 +8,8 @@ function verification(from, next, label, title = 'Periksa emailmu') {
   return [
     title,
     'Masukkan 6 digit dari email Toko Cece. Kamu bisa menempelkan seluruh kode sekaligus.',
-    form(next, code(), label) +
+    '<p class="tc-account-note">Pratinjau privat · Gunakan kode contoh 123456. Email tidak dikirim.</p>' +
+      form(next, code(), label) +
       `<div class="tc-account-between">${link(from, 'Ubah email')}<button type="button" data-resend hidden>Kirim ulang kode</button></div>
     <details class="tc-account-hint"><summary>Kode belum masuk?</summary><p>Periksa folder spam dan ejaan alamat email. Jika kamu menerima beberapa kode, gunakan yang terbaru. ${help} jika masih terkendala.</p></details>`,
   ];
@@ -25,8 +27,8 @@ export const accessPages = {
   verify: verification('login', 'user/index', 'Verifikasi dan masuk'),
   signup: [
     'Buat akun',
-    'Temukan lagi produk favorit, bandingkan perangkat, dan pantau pesanan serta layananmu.',
-    form('verify-signup', email(), 'Kirim kode verifikasi') +
+    'Pilih peran awal dan verifikasi emailmu.',
+    form('verify-signup', signupRoles() + email(), 'Kirim kode verifikasi') +
       `<p class="tc-account-note">Dengan mendaftar, kamu menyetujui <a href="${page('policies/terms.html')}">Syarat dan Ketentuan</a>. Baca juga <a href="${page('policies/privacy.html')}">Kebijakan Privasi</a>.</p>
     <p class="tc-account-center">Sudah punya akun? ${link('login', 'Masuk')}</p>${guest}`,
   ],
@@ -72,7 +74,7 @@ export const accessPages = {
   'request-review': [
     'Peninjauan permintaan',
     'Tim Toko Cece perlu memeriksa kepemilikan akun dan transaksi yang masih berlangsung sebelum penghapusan.',
-    `<p>Periksa email untuk langkah berikutnya. Jika kamu berubah pikiran, hubungi tim sebelum penghapusan selesai.</p>
+    `<p data-request-review>Periksa email untuk langkah berikutnya. Jika kamu berubah pikiran, hubungi tim sebelum penghapusan selesai.</p>
     <a class="tc-button tc-button--primary" href="${page('support/contact.html')}">Hubungi tim Toko Cece</a>
     <a class="tc-account-center" href="${page('index.html')}">Kembali ke toko</a>` + privacy,
   ],

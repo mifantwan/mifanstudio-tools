@@ -102,6 +102,7 @@ export function writeSellerPages({ start, pages, guide, read }) {
   const sessionShell = applyPageShell(start, {
     bodyClass: 'tc-page-services tc-page-seller-visit',
     file: sessionFile,
+    privatePage: true,
     title: 'Info Kunjungan & Jadwal untuk Penjual · Toko Cece',
     description:
       'Halaman khusus bagi penjual COD dan Titip Cari di luar platform Toko Cece untuk melihat identitas agen pemeriksa dan jadwal pertemuan.',
