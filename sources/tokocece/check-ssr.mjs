@@ -127,6 +127,20 @@ let rendered = 0;
 for (const file of paths) {
   const url = new URL(file, pages);
   const html = read(url);
+  if (file === 'blogs/jurnal.html') {
+    const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1];
+    assert.ok(main, file);
+    assert.equal(main.match(/role="search"/g)?.length, 1, file);
+    const [front, list] = main.split('<div class="tc-journal-list">');
+    const featured = [...front.matchAll(/data-story="([^"]+)"/g)].map(match => match[1]);
+    const entries = [...list.matchAll(/data-story="([^"]+)"( hidden)?/g)];
+    assert.equal(new Set(featured).size, 3);
+    assert.equal(new Set(entries.map(match => match[1])).size, entries.length);
+    assert.deepEqual(
+      new Set(entries.filter(match => match[2]).map(match => match[1])),
+      new Set(featured),
+    );
+  }
   if (html.includes('<header class="tc-header ')) {
     assert.equal((html.match(/data-account-toggle/g) || []).length, 1, file);
     assert.equal((html.match(/id="account-menu"/g) || []).length, 1, file);

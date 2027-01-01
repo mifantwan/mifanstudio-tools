@@ -1,3 +1,4 @@
+import { mountBuyerReviews } from '../../components/buyer-review.js';
 import { addresses, contact as sharedContact } from '../../components/shared-profile.js';
 import { bindSearchSelect } from '../../components/search-select.js';
 import { mountProof, proofFor } from '../../components/payment-proof.js';
@@ -86,10 +87,9 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
     fields.recipient.value = primary?.recipient || profile['full-name'];
     fields.contact.value = profile['account-email'];
     if (primary) {
-      form.querySelector('[data-shipping-phone]').hidden = false;
-      fields.shippingPhone.value = primary.mobile;
+      fields.shippingPhone.value = primary.mobile || '';
+      for (const key of addressKeys) fields[key].value = primary[key];
     }
-    if (primary) for (const key of addressKeys) fields[key].value = primary[key];
   }
   const inspection = direct && source.read()[0];
   if (inspection?.booking) {
@@ -521,6 +521,7 @@ export function bindTrackingFlow({ page, on, signal }) {
     if (!order) return;
     renderReceiptDetails(page, order);
     const tracked = page.querySelector('[data-tracked]');
+    mountBuyerReviews(tracked, order);
     tracked.querySelector('.tc-proof')?.remove();
     if (order.status !== 'cancelled') mountProof(tracked, { key: order.id }, { readOnly: true });
     renderSellerLinkCard(

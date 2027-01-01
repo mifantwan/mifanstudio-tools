@@ -1,4 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-<defs><linearGradient id="blue" x2="0.35" y2="1"><stop stop-color="#62ACFF"/><stop offset="1" stop-color="#275BCD"/></linearGradient><linearGradient id="orange" x2="0.35" y2="1"><stop stop-color="#FFB343"/><stop offset="1" stop-color="#FF6726"/></linearGradient><linearGradient id="sky" x2="0.35" y2="1"><stop stop-color="#DCF6FF"/><stop offset="1" stop-color="#63BCFF"/></linearGradient></defs>
-<rect fill="#193B76" x="14" y="3" width="15" height="26" rx="3"/><rect fill="url(#blue)" x="14" y="1" width="15" height="26" rx="3"/><rect fill="#193B76" x="17" y="4" width="10" height="20" rx="2"/><circle fill="url(#orange)" cx="22" cy="9" r="4"/><circle fill="url(#sky)" cx="22" cy="18" r="4"/><rect fill="#28529E" x="9" y="24" width="4" height="5" rx="2"/><rect fill="url(#orange)" x="4" y="27" width="14" height="3" rx="2"/><rect fill="#193B76" x="1" y="13" width="19" height="13" rx="2"/><rect fill="url(#blue)" x="1" y="11" width="19" height="13" rx="2"/><rect fill="url(#sky)" x="3" y="13" width="15" height="9" rx="2"/>
+  <defs>
+    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
+    <linearGradient id="ice" x2=".45" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#a6e6ff"/><stop offset="1" stop-color="#5bafff"/></linearGradient>
+    <linearGradient id="ink" x2=".45" y2="1"><stop stop-color="#456eb7"/><stop offset=".48" stop-color="#1b3778"/><stop offset="1" stop-color="#101e49"/></linearGradient>
+    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+  </defs>
+  <g transform="translate(0 1.25)">
+  <rect x="16" y="2" width="14" height="25" rx="3" fill="#173e98"/></g>
+  <rect x="16" y="2" width="14" height="25" rx="3" fill="url(#ink)"/>
+  <circle cx="23" cy="9" r="4.5" fill="url(#amber)"/>
+  <circle cx="23" cy="9" r="2" fill="url(#ink)"/>
+  <circle cx="23" cy="20" r="4.5" fill="url(#ice)"/>
+  <circle cx="23" cy="20" r="2" fill="url(#ink)"/>
+  <rect x="8" y="22" width="5" height="6" rx="1" fill="url(#ink)"/>
+  <rect x="4" y="27" width="13" height="3" rx="1.5" fill="url(#blue)"/>
+  <g transform="translate(0 1.25)">
+  <rect x="1" y="11" width="19" height="13" rx="3.5" fill="#0f2053"/></g>
+  <rect x="1" y="11" width="19" height="13" rx="3.5" fill="url(#ink)"/>
+  <rect x="3" y="13" width="15" height="9" rx="2" fill="url(#blue)"/>
+  <path fill="url(#ice)" d="M3 20q4.75 -8.06 15 -7v7q0 2-2 2h-11q-2 0-2-2"/>
 </svg>

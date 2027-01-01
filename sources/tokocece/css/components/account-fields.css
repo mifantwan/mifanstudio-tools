@@ -2,11 +2,11 @@
   .tc-account-form {
     display: grid;
     gap: var(--tc-md);
-    font: var(--tc-small)/1.45 var(--tc-font);
+    font: var(--tc-small)/var(--tc-leading-default) var(--tc-font);
     min-width: 0;
   }
   .tc-account-form label {
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     color: var(--tc-action);
   }
   .tc-account-form .tc-field-stack > label:not(.tc-account-check) {
@@ -18,7 +18,7 @@
     font-size: var(--tc-text-caption);
     margin-top: var(--tc-xs);
     color: var(--tc-muted);
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
   }
   .tc-account-input {
     position: relative;
@@ -27,13 +27,13 @@
     width: 100%;
   }
   .tc-account-input input[data-code] {
-    font: 700 var(--tc-title)/1.3 var(--tc-font-mono);
+    font: var(--tc-weight-bold) var(--tc-title)/var(--tc-leading-compact) var(--tc-font-mono);
     text-align: center;
-    letter-spacing: 0.45em;
-    padding-inline-start: calc(var(--tc-space-14) + 0.45em);
+    letter-spacing: var(--tc-tracking-code);
+    padding-inline-start: calc(var(--tc-space-14) + var(--tc-tracking-code));
   }
   .tc-account-input:has([data-reveal]:not([hidden])) input {
-    padding-inline-end: 5.75rem;
+    padding-inline-end: var(--tc-space-92);
   }
   .tc-account-input [data-reveal],
   .tc-account-panel [data-resend] {
@@ -42,7 +42,7 @@
     color: var(--tc-info);
     cursor: pointer;
     min-height: var(--tc-control);
-    font: 600 var(--tc-text-sm)/1.3 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-sm)/var(--tc-leading-compact) var(--tc-font);
     padding: 0;
   }
   .tc-account-input [data-reveal] {
@@ -64,7 +64,7 @@
     gap: var(--tc-sm);
   }
   .tc-account-actions > * {
-    flex: 1 1 9rem;
+    flex: 1 1 var(--tc-size-144);
   }
   .tc-account-actions .tc-account-danger {
     background: var(--tc-danger);
@@ -80,7 +80,7 @@
     padding: var(--tc-space-12) var(--tc-space-10);
     border-radius: var(--tc-radius);
     color: var(--tc-action);
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
     text-decoration: none;
     transition:
       background-color var(--tc-fast) var(--tc-ease-in-out),
@@ -91,8 +91,8 @@
     min-width: 0;
   }
   .tc-account-row .tc-icon {
-    width: 2rem;
-    height: 2rem;
+    width: var(--tc-xl);
+    height: var(--tc-xl);
   }
   .tc-account-row [aria-hidden] {
     font-size: var(--tc-title);

@@ -9,7 +9,7 @@
     overflow: hidden;
     color: var(--tc-on-action);
     background: var(--tc-action);
-    font: 800 var(--tc-body)/1 var(--tc-font-title);
+    font: var(--tc-weight-heavy) var(--tc-body)/var(--tc-leading-single) var(--tc-font-title);
   }
   .tc-avatar img {
     width: 100%;
@@ -20,14 +20,14 @@
     display: flex;
     align-items: center;
     gap: var(--tc-space-12);
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
     padding-bottom: var(--tc-md);
   }
   .tc-profile-photo > div {
     min-width: 0;
   }
   .tc-profile-photo .tc-avatar {
-    width: 3.5rem;
+    width: var(--tc-space-56);
   }
   .tc-profile-photo h2 {
     font-size: var(--tc-body);
@@ -43,13 +43,13 @@
     padding-inline: var(--tc-space-12);
   }
   .tc-photo-editor {
-    width: min(calc(100% - 2 * var(--tc-gutter)), 26rem);
+    width: min(calc(100% - 2 * var(--tc-gutter)), var(--tc-size-416));
     background: var(--tc-surface);
     color: var(--tc-action);
-    font: var(--tc-small)/1.45 var(--tc-font);
+    font: var(--tc-small)/var(--tc-leading-default) var(--tc-font);
   }
   .tc-photo-editor h2 {
-    font: 800 var(--tc-title)/1.25 var(--tc-font-title);
+    font: var(--tc-weight-heavy) var(--tc-title)/var(--tc-leading-title) var(--tc-font-title);
     margin: 0;
   }
   .tc-photo-body {
@@ -60,7 +60,7 @@
     text-align: center;
   }
   .tc-photo-body .tc-avatar {
-    width: clamp(6rem, 24dvh, 9rem);
+    width: clamp(var(--tc-space-96), 24dvh, var(--tc-size-144));
     font-size: var(--tc-heading);
     box-shadow: var(--tc-shadow-sm);
   }
@@ -79,7 +79,7 @@
     border: 0;
     background: none;
     font: inherit;
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     cursor: pointer;
     min-height: var(--tc-control);
     padding-inline: var(--tc-sm);
@@ -108,7 +108,7 @@
   }
   .tc-photo-actions {
     padding-top: var(--tc-md);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-photo-actions button {
     flex: 1 1 auto;

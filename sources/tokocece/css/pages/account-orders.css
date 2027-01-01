@@ -11,16 +11,18 @@
     min-width: 0;
   }
   .tc-member-order {
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
   }
   .tc-member .tc-member-activity .tc-order-link,
   .tc-order-heading {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(8rem, auto) 12rem auto;
+    grid-template-columns:
+      auto minmax(0, 1fr) minmax(var(--tc-size-128), auto) var(--tc-size-192)
+      auto;
     gap: var(--tc-space-12);
     align-items: center;
     color: var(--tc-action);
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
     padding: var(--tc-space-12) var(--tc-space-10);
     border-radius: var(--tc-radius);
     transition: background-color var(--tc-fast) var(--tc-ease-in-out);
@@ -44,8 +46,8 @@
     border-radius: var(--tc-radius);
   }
   .tc-order-link img:last-child {
-    width: 1rem;
-    height: 1rem;
+    width: var(--tc-md);
+    height: var(--tc-md);
   }
   .tc-order-name,
   .tc-order-cost {
@@ -94,16 +96,16 @@
     justify-content: space-between;
     gap: var(--tc-sm);
     padding-block-end: var(--tc-space-12);
-    border-block-end: var(--tc-hairline) solid var(--tc-line);
+    border-block-end: var(--tc-divider);
   }
   .tc-order-tools .tc-search-field {
-    flex-basis: 16rem;
+    flex-basis: var(--tc-size-256);
   }
   .tc-order-count {
     position: absolute;
     clip-path: inset(50%);
-    width: 1rem;
-    height: 1rem;
+    width: var(--tc-md);
+    height: var(--tc-md);
     overflow: hidden;
   }
   .tc-member-activity [data-order-empty]:not([hidden]) {
@@ -123,7 +125,7 @@
   }
   .tc-order-tools button,
   .tc-order-tabs a {
-    font: 600 var(--tc-text-caption)/1.25 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-caption)/var(--tc-leading-title) var(--tc-font);
     color: var(--tc-action);
     background: transparent;
     border: none;
@@ -145,8 +147,8 @@
     background: var(--tc-info-bg);
   }
   .tc-order-tabs .tc-icon {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: var(--tc-space-20);
+    height: var(--tc-space-20);
   }
   .tc-order-tabs a {
     font-size: var(--tc-small);
@@ -191,8 +193,8 @@
     }
     .tc-order-link > img:last-child {
       grid-column: 4;
-      width: 0.875rem;
-      height: 0.875rem;
+      width: var(--tc-space-14);
+      height: var(--tc-space-14);
     }
     .tc-order-link .tc-order-name {
       grid-row: 1/3;
@@ -202,10 +204,10 @@
     }
     .tc-order-link .tc-badge {
       grid-column: 3;
-      max-width: 8rem;
+      max-width: var(--tc-size-128);
       align-self: start;
       font-size: var(--tc-text-xs);
-      line-height: 1.2;
+      line-height: var(--tc-leading-display);
     }
     .tc-order-cost small {
       display: none;
@@ -233,8 +235,8 @@
     }
     .tc-order-link > img:first-child,
     .tc-order-link > .tc-product-placeholder {
-      width: 2.375rem;
-      height: 2.375rem;
+      width: var(--tc-space-38);
+      height: var(--tc-space-38);
     }
     .tc-order-cost {
       font-size: var(--tc-text-caption);
@@ -247,7 +249,7 @@
     container-type: inline-size;
   }
   .tc-order-tabs {
-    border-block: var(--tc-hairline) solid var(--tc-line);
+    border-block: var(--tc-divider);
     margin-bottom: var(--tc-sm);
   }
   .tc-order-view .tc-order-tabs {
@@ -303,16 +305,16 @@
   .tc-order-timeline li:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: 0.3125rem;
-    top: 0.625rem;
-    bottom: -0.625rem;
+    left: var(--tc-xs);
+    top: var(--tc-space-10);
+    bottom: calc(-1 * var(--tc-space-10));
     width: var(--tc-space-2);
     background: var(--tc-line);
   }
   .tc-order-timeline li::before {
-    width: 0.75rem;
-    height: 0.75rem;
-    top: 0.25rem;
+    width: var(--tc-space-12);
+    height: var(--tc-space-12);
+    top: var(--tc-xs);
     left: 0;
     border-radius: var(--tc-radius-round);
     z-index: var(--tc-z-float);
@@ -326,7 +328,7 @@
   }
   .tc-order-timeline li[aria-current]::before {
     background: var(--tc-info);
-    box-shadow: 0 0 0 0.25rem var(--tc-info-bg);
+    box-shadow: 0 0 0 var(--tc-xs) var(--tc-info-bg);
   }
   .tc-order-timeline small {
     display: block;

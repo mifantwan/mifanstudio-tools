@@ -11,6 +11,14 @@
     --tc-theme-moon-glow: #ffc572;
     --tc-theme-moon-shade: #ff9138;
 
+    /* Availability control */
+    --tc-availability-paused: #914308;
+    --tc-availability-paused-light: #ed941f;
+    --tc-availability-available: #006246;
+    --tc-availability-available-light: #16bb89;
+    --tc-availability-locked: #35445b;
+    --tc-availability-locked-light: #8999ae;
+
     /* Interface colors */
     --tc-primary: #23395b;
     --tc-coral: #ff6f61;

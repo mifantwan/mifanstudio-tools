@@ -7,7 +7,7 @@
     gap: var(--tc-xs);
   }
   .tc-search-select > label {
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-search-select[data-choice-only] :is(.tc-search-field, input) {
     cursor: pointer;
@@ -34,10 +34,13 @@
   .tc-search-select .tc-search-field:has([aria-invalid="true"]) {
     border-color: var(--tc-danger);
   }
+  .tc-search-select .tc-search-field:has(input[aria-invalid="true"]:focus) {
+    box-shadow: var(--tc-field-ring-danger);
+  }
   .tc-search-select .tc-search-field:has(button[hidden]) {
-    padding-inline-end: 2rem;
+    padding-inline-end: var(--tc-xl);
     background: var(--tc-surface) url("../../images/icons/down.svg") right var(--tc-sm) center /
-      0.875rem no-repeat;
+      var(--tc-space-14) no-repeat;
   }
   .tc-search-select .tc-search-field button {
     flex: none;
@@ -55,7 +58,7 @@
     z-index: var(--tc-z-float);
     inset-inline: 0;
     top: calc(100% + var(--tc-xs));
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-md);
     background: var(--tc-surface);
     box-shadow: var(--tc-shadow-popover);
@@ -67,14 +70,14 @@
   }
   .tc-search-select [role="listbox"] {
     position: relative;
-    max-height: min(17rem, 42dvh, calc(var(--tc-control) * var(--tc-list-space, 5)));
+    max-height: min(var(--tc-size-272), 42dvh, calc(var(--tc-control) * var(--tc-list-space, 5)));
     overflow: auto;
     overscroll-behavior: contain;
   }
   .tc-search-select [role="option"] {
     cursor: pointer;
     color: var(--tc-action);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     display: grid;
     align-content: center;
     padding: var(--tc-sm) var(--tc-space-10);

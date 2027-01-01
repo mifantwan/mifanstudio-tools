@@ -34,31 +34,23 @@
 <body class="tc-page-admin tc-admin" data-expanded="false">
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" class="tc-floating-action tc-inspection-switch tc-availability-toggle" data-inspection-switch data-mode="paused" aria-pressed="false" aria-label="Penerimaan jasa inspeksi" hidden>
-    <svg class="tc-availability-graphic" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <g class="tc-availability-on">
-    <path fill="var(--tc-mark-shadow)" d="M16 3.5 27.5 8v6.8C26.8 23 22.3 27.3 16 29.2 9.7 27.3 5.2 23 4.5 14.8V8Z"/>
-    <path fill="var(--tc-mark-base)" d="M16 2 27.5 6.5v6.8C26.8 21.5 22.3 25.8 16 27.7 9.7 25.8 5.2 21.5 4.5 13.3V6.5Z"/>
-    <path fill="var(--tc-mark-facet)" d="M16 2 4.5 6.5v6.8C5.2 21.5 9.7 25.8 16 27.7Z"/>
-    <circle cx="16" cy="14.5" r="7.2" fill="var(--tc-mark-disc)"/>
-    <path fill="var(--tc-mark-glyph)" d="m11.4 14.7 1.9-1.9 2.1 2.1 4.9-5 1.9 1.9-6.8 6.9Z"/>
-  </g>
-  <g class="tc-availability-off">
-    <path fill="var(--tc-mark-shadow)" d="M16 3.5 27.5 8v6.8C26.8 23 22.3 27.3 16 29.2 9.7 27.3 5.2 23 4.5 14.8V8Z"/>
-    <path fill="var(--tc-mark-base)" d="M16 2 27.5 6.5v6.8C26.8 21.5 22.3 25.8 16 27.7 9.7 25.8 5.2 21.5 4.5 13.3V6.5Z"/>
-    <path fill="var(--tc-mark-facet)" d="M16 2 4.5 6.5v6.8C5.2 21.5 9.7 25.8 16 27.7Z"/>
-    <circle cx="16" cy="14.5" r="7.2" fill="var(--tc-mark-disc)"/>
-    <rect x="12.6" y="10.8" width="2.4" height="7.4" rx="1" fill="var(--tc-mark-glyph)"/>
-    <rect x="17" y="10.8" width="2.4" height="7.4" rx="1" fill="var(--tc-mark-glyph)"/>
-  </g>
-  <g class="tc-availability-locked">
-    <path fill="var(--tc-mark-shadow)" d="M16 3.5 27.5 8v6.8C26.8 23 22.3 27.3 16 29.2 9.7 27.3 5.2 23 4.5 14.8V8Z"/>
-    <path fill="var(--tc-mark-base)" d="M16 2 27.5 6.5v6.8C26.8 21.5 22.3 25.8 16 27.7 9.7 25.8 5.2 21.5 4.5 13.3V6.5Z"/>
-    <path fill="var(--tc-mark-facet)" d="M16 2 4.5 6.5v6.8C5.2 21.5 9.7 25.8 16 27.7Z"/>
-    <path fill="var(--tc-mark-glyph)" d="M12.5 13v-1.8a3.5 3.5 0 0 1 7 0V13h-2v-1.8a1.5 1.5 0 0 0-3 0V13Z"/>
-    <rect x="11" y="13" width="10" height="7.5" rx="2" fill="var(--tc-mark-disc)"/>
-    <circle cx="16" cy="16.8" r="1.3" fill="var(--tc-mark-shadow)"/>
-  </g>
-</svg>
+    <svg class="tc-availability-graphic" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+      <path d="M12 11V8q0-3 3-3h6q3 0 3 3v3"/>
+      <rect x="3" y="11" width="30" height="21" rx="5"/>
+      <path d="M3 18q15 7 30 0M18 20v5" stroke-linecap="round"/>
+    </g>
+    <circle cx="29" cy="29" r="11" fill="var(--tc-service-ink)"/>
+    <circle cx="29" cy="29" r="9" fill="currentColor"/>
+    <g fill="none" stroke="var(--tc-service-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path class="tc-availability-on" d="m24.5 29 3 3 6-6"/>
+      <path class="tc-availability-off" d="M26.5 25.5v7m5-7v7"/>
+      <g class="tc-availability-locked">
+        <path stroke-width="2" d="M26 29v-2a3 3 0 0 1 6 0v2"/>
+        <rect x="24.5" y="28" width="9" height="6" rx="1.5" fill="var(--tc-service-ink)" stroke="none"/>
+      </g>
+    </g>
+  </svg>
   </button>
   <span class="tc-sr-only" data-inspection-feedback role="status"></span>
   <div class="tc-availability-notice" data-inspection-notice hidden>
@@ -70,20 +62,21 @@
   <button class="tc-theme-switch" type="button" aria-label="Tema tampilan" hidden>
   <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <g class="tc-theme-system">
-      <path fill="currentColor" d="M13 22h6v4h5v2H8v-2h5Z"/>
-      <rect x="2" y="4" width="28" height="19" rx="3" fill="currentColor"/>
-      <rect x="4.5" y="6.5" width="23" height="14" rx="1.5" fill="var(--tc-primary)"/>
-      <path fill="var(--tc-theme-sun-glow)" d="M6 6.5h10v14H6A1.5 1.5 0 0 1 4.5 19V8A1.5 1.5 0 0 1 6 6.5Z"/>
+      <rect x="1" y="4" width="30" height="20" rx="4" fill="currentColor"/>
+      <rect x="4" y="7" width="24" height="14" rx="2" fill="var(--tc-primary)"/>
+      <path fill="var(--tc-theme-sun-glow)" d="M4 19Q11 9 26 7H6a2 2 0 0 0-2 2Z"/>
+      <path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M16 24v4m-6 0h12"/>
     </g>
     <g class="tc-theme-moon">
-      <path fill="var(--tc-theme-moon-glow)" d="M17 3a13 13 0 1 0 12 17A12 12 0 0 1 17 3Z"/>
-      <path fill="var(--tc-theme-moon-shade)" d="M4 11a13 13 0 0 0 25 9C21 29 5 24 4 11Z"/>
-      <path fill="currentColor" d="m24 3 1.4 4.6L30 9l-4.6 1.4L24 15l-1.4-4.6L18 9l4.6-1.4Z"/>
+      <path fill="var(--tc-theme-moon-glow)" d="M16 2a14 14 0 1 0 14 17A12 12 0 0 1 16 2Z"/>
+      <path fill="var(--tc-theme-moon-shade)" d="M3 11a14 14 0 0 0 27 8Q12 35 3 11Z"/>
+      <path fill="currentColor" d="m24 2 1.8 5.2L31 9l-5.2 1.8L24 16l-1.8-5.2L17 9l5.2-1.8Z"/>
     </g>
     <g class="tc-theme-sun">
-      <path fill="currentColor" d="M14 6 16 0l2 6Zm0 20 2 6 2-6ZM6 14l-6 2 6 2Zm20 0 6 2-6 2ZM7.5 10 4.7 4.7 10 7.5Zm17 12 2.8 5.3-5.3-2.8Zm-17 0-2.8 5.3 5.3-2.8Zm17-12 2.8-5.3L22 7.5Z"/>
-      <circle cx="16" cy="16" r="8" fill="var(--tc-theme-sun-core)"/>
-      <circle cx="15" cy="14.5" r="6.5" fill="var(--tc-theme-sun-glow)"/>
+      <path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M6 26l2-2M24 8l2-2"/>
+      <circle cx="16" cy="16" r="8.5" fill="var(--tc-theme-sun-core)"/>
+      <circle cx="15.5" cy="15" r="7.4" fill="var(--tc-theme-sun-glow)"/>
+      <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 15q1-4 5-4"/>
     </g>
   </svg>
 </button>
@@ -304,7 +297,7 @@
  <div class="tc-work-title">
  <div class="tc-order-product"><span class="tc-product-placeholder" aria-hidden="true"></span><div><header><h1>TC-1042</h1><span class="tc-badge tc-badge--info">Dalam pengiriman</span></header>
  <small data-detail-sub>27 Des 2026 · MacBook Air M1 · Rp 9.520.000</small></div></div>
- <button class="tc-button tc-button--outline" data-documents type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>Cetak</button></div>
+ <button class="tc-button tc-button--outline" data-documents type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="3" fill="currentColor" fill-opacity=".15"/><path d="M6 7V2h12v5M6 14h12v8H6z" fill="var(--tc-surface)"/><circle cx="17.5" cy="10.5" r="1.4" fill="var(--tc-theme-sun-core)" stroke="none"/></svg>Cetak</button></div>
  <section class="tc-order-actions">
  <div class="tc-work-title"><h2>Tindakan berikutnya</h2><span data-source></span></div>
  <p data-reason></p>

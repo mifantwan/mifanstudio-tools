@@ -1,3 +1,4 @@
+import {onDuty} from '../js/components/regional-directory.js';
 import { storeBrand } from '../js/components/store-brand.js';
 import {
   approvedCity,
@@ -67,7 +68,7 @@ export function operatorCode(role, email = owner()) {
   );
 }
 
-function approvedOperators(role, assigned = false) {
+export function approvedOperators(role, assigned = false) {
   const entries = applications.read();
   const mitraOwners = new Set(
     entries
@@ -125,7 +126,7 @@ export function availableStores(area, requester = '') {
   return [...stores, ...approvedOperators('mitra')]
     .filter(
       p =>
-        p.area === area &&
+        p.area === area && onDuty(area,p.code) &&
         (!p.email || (!isAccountClosed(p.email, 'mitra') && p.email !== requester)) &&
         agenAvailability(p.email || 'preview-' + p.code) === 'available',
     )
@@ -187,7 +188,7 @@ export function candidates(
     );
   return [...agents, ...approvedOperators('agen', assigned)].filter(
     p =>
-      (!assigned || !agentCode || p.code === agentCode) &&
+      (assigned || onDuty(area,p.code)) && (!assigned || !agentCode || p.code === agentCode) &&
       (assigned ||
         !p.email ||
         (!isAccountClosed(p.email, 'agen') &&

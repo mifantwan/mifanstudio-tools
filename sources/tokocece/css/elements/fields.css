@@ -19,7 +19,7 @@
     background-color: var(--tc-field-fill);
     color: var(--tc-ink);
     caret-color: var(--tc-info);
-    font: 400 var(--tc-text-md)/1.4 var(--tc-font);
+    font: var(--tc-weight-regular) var(--tc-text-md)/var(--tc-leading-small) var(--tc-font);
     text-overflow: ellipsis;
   }
   textarea {
@@ -32,7 +32,9 @@
   :is(input, textarea, select):enabled:hover {
     border-color: var(--tc-action);
   }
-  :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus:not(
+      :where([data-restored-focus])
+    ) {
     outline: var(--tc-space-2) solid transparent;
     border-color: var(--tc-info);
     box-shadow: var(--tc-field-ring);

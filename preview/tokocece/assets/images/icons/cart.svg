@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-<defs><linearGradient id="blue" x2="0.35" y2="1"><stop stop-color="#62ACFF"/><stop offset="1" stop-color="#275BCD"/></linearGradient><linearGradient id="orange" x2="0.35" y2="1"><stop stop-color="#FFB343"/><stop offset="1" stop-color="#FF6726"/></linearGradient><linearGradient id="sky" x2="0.35" y2="1"><stop stop-color="#DCF6FF"/><stop offset="1" stop-color="#63BCFF"/></linearGradient></defs>
-<circle fill="url(#orange)" cx="11" cy="26" r="3.5"/><circle fill="url(#orange)" cx="24" cy="26" r="3.5"/><path fill="#28529E" d="M4 8H31L27 22H8Z"/><path fill="url(#sky)" d="M4 6H31L27 19H8Z"/><path fill="url(#orange)" d="M1 1H7L12 19H8L4 5H1Z"/><rect fill="url(#blue)" x="14" y="11" width="11" height="4" rx="2"/>
+  <defs>
+    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
+    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+  </defs>
+  <path fill="none" stroke="#214bbb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2q2 0 2.5 2l3.2 14q.4 2 3 2H26"/>
+  <g transform="translate(0 1.25)">
+  <path fill="#173e98" d="M8 7h20q3 0 2 3l-2 6q-.6 2-3 2.3L11 20Z"/></g>
+  <path fill="url(#blue)" d="M8 7h20q3 0 2 3l-2 6q-.6 2-3 2.3L11 20Z"/>
+  <path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M14 10.5h10"/>
+  <circle cx="13" cy="27" r="3" fill="url(#amber)"/>
+  <circle cx="25" cy="27" r="3" fill="url(#amber)"/>
 </svg>

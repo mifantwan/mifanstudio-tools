@@ -3,6 +3,7 @@
     padding-bottom: var(--tc-xl);
     min-height: 60dvh;
   }
+  .tc-flow [hidden][data-address-choice],
   .tc-flow [hidden],
   .tc-flow :empty:is(p, small, [data-lines]) {
     display: none;
@@ -13,18 +14,18 @@
   .tc-flow :is(h1, h2, legend) {
     color: var(--tc-action);
     font-family: var(--tc-font-title);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-flow h1 {
     font-size: var(--tc-page);
-    line-height: 1.18;
+    line-height: var(--tc-leading-display);
   }
   .tc-flow :is(h2, legend) {
     font-size: var(--tc-title);
   }
   .tc-flow :is(small, p):not(.tc-brand-tag) {
     color: var(--tc-muted);
-    line-height: 1.5;
+    line-height: var(--tc-leading-body);
   }
   .tc-flow small:not(.tc-brand-tag) {
     font-size: var(--tc-text-caption);
@@ -41,14 +42,14 @@
     justify-content: space-between;
   }
   .tc-flow-title .tc-icon {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: var(--tc-space-20);
+    height: var(--tc-space-20);
   }
   .tc-flow-steps {
     padding: 0;
     list-style: none;
     color: var(--tc-muted);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     font-size: var(--tc-text-caption);
   }
   .tc-flow-steps li {
@@ -71,7 +72,7 @@
   }
   .tc-flow-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(20rem, 1fr);
+    grid-template-columns: minmax(0, 1.65fr) minmax(var(--tc-size-320), 1fr);
     align-items: start;
     gap: var(--tc-lg);
   }
@@ -86,7 +87,7 @@
 
     border: 0;
     padding: var(--tc-md) 0 0;
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-flow .tc-flow-box {
     gap: var(--tc-space-12);
@@ -97,7 +98,8 @@
     padding: 0;
     margin-bottom: var(--tc-space-12);
   }
-  .tc-flow legend + * {
+  .tc-flow legend + *,
+  .tc-flow [data-address] > .tc-flow-fields {
     clear: both;
   }
   .tc-flow [data-address] {
@@ -106,15 +108,16 @@
     min-width: 0;
   }
   .tc-flow [data-address] .tc-flow-fields {
+    align-items: start;
     margin-bottom: var(--tc-md);
   }
   .tc-flow label:not(.tc-flow-option) {
     display: grid;
     gap: var(--tc-xs);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     min-width: 0;
   }
-  .tc-flow :is(input:not([type="radio"]), select) {
+  .tc-flow :is(input:not([type="radio"]), select, textarea) {
     width: 100%;
     scroll-margin-top: calc(var(--tc-sticky-top) + var(--tc-md));
   }
@@ -124,7 +127,7 @@
   .tc-flow .tc-flow-option {
     cursor: pointer;
     gap: var(--tc-space-12);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius);
     padding: var(--tc-space-12);
     transition:
@@ -159,18 +162,18 @@
   }
   .tc-flow :is([data-totals], [data-receipt]) dd {
     text-align: right;
-    font: 700 var(--tc-body)/1.35 var(--tc-font-title);
-    max-width: 14rem;
+    font: var(--tc-weight-bold) var(--tc-body)/var(--tc-leading-label) var(--tc-font-title);
+    max-width: var(--tc-size-224);
   }
   .tc-flow [data-receipt] dd:first-of-type {
     font-family: var(--tc-font-mono);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--tc-tracking-wide);
   }
   .tc-flow [data-totals] :nth-last-child(-n + 2) {
     padding-top: var(--tc-space-12);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     color: var(--tc-action);
-    font: 700 var(--tc-price)/1.25 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-price)/var(--tc-leading-title) var(--tc-font-title);
   }
   .tc-flow-notice {
     padding: var(--tc-space-12) var(--tc-md);
@@ -186,7 +189,7 @@
     margin-bottom: var(--tc-space-2);
   }
   .tc-flow .tc-button {
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     text-align: center;
   }
   .tc-flow .tc-button:disabled {
@@ -202,13 +205,13 @@
     cursor: pointer;
     color: var(--tc-accent-text);
     padding: 0;
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-flow .tc-cancel-link,
   .tc-member .tc-order-view .tc-cancel-link {
     color: var(--tc-danger);
     font-size: var(--tc-small);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-flow .tc-cancel-confirm {
     background: var(--tc-danger-bg);
@@ -230,7 +233,7 @@
   }
   .tc-flow .tc-cart-items article {
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     box-shadow: none;
   }
 
@@ -253,11 +256,11 @@
     color: var(--tc-danger);
   }
   .tc-result > img {
-    width: 4rem;
+    width: var(--tc-space-64);
   }
   .tc-result dl {
     padding-block: var(--tc-md);
-    border-block: var(--tc-hairline) solid var(--tc-line);
+    border-block: var(--tc-divider);
   }
   .tc-flow[data-flow="payment-failed"] .tc-result h2 {
     color: var(--tc-danger);
@@ -281,14 +284,14 @@
   .tc-timeline [aria-current] {
     background: var(--tc-success-bg);
     border-color: var(--tc-success);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-success);
   }
   .tc-gift {
     display: grid;
     gap: var(--tc-sm);
     align-content: center;
-    padding: clamp(var(--tc-lg), 5vw, 4rem);
+    padding: clamp(var(--tc-lg), 5vw, var(--tc-space-64));
     border-radius: var(--tc-radius-2xl);
     background:
       radial-gradient(circle at 95% 100%, var(--tc-brand-coral) 0 17%, transparent 17.2%),
@@ -303,20 +306,20 @@
     font-size: var(--tc-title);
   }
   .tc-gift img {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--tc-space-44);
+    height: var(--tc-space-44);
   }
   .tc-gift > small {
     color: inherit;
   }
   .tc-gift strong {
-    font: 800 var(--tc-display)/1.05 var(--tc-font-display);
+    font: var(--tc-weight-heavy) var(--tc-display)/var(--tc-leading-single) var(--tc-font-display);
     font-variant-numeric: tabular-nums;
   }
   .tc-gift code,
   .tc-flow :is([data-code], input[name="number"], input[name="gift"]) {
     font-family: var(--tc-font-mono);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tc-tracking-overline);
   }
   .tc-flow [data-destination] {
     overflow-wrap: anywhere;
@@ -342,7 +345,7 @@
       font-size: var(--tc-text-xs);
     }
     .tc-flow [data-receipt] dd {
-      max-width: 10rem;
+      max-width: var(--tc-size-160);
     }
   }
   @media (max-width: 40rem) {

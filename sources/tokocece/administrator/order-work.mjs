@@ -35,7 +35,7 @@ export function acceptsOrder(role, order) {
     return order.type === 'inspection' && order.venue === 'seller' && order.category === 'laptop';
   if (role === 'mitra')
     return order.type === 'purchase' || (order.type === 'inspection' && order.venue === 'store');
-  return role === 'administrator' || role === 'partner';
+  return role === 'administrator';
 }
 
 export function workState(record, state, steps) {

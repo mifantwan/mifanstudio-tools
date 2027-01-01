@@ -46,6 +46,12 @@ The guest wishlist, comparison and order confirmation link into registration wit
 
 The templates in `accounts/` render individual HTML files. The forms accept a sample six-digit code and do not store credentials, send email, grant permissions or change account data. Rust SSR will supply the identity, authorized roles, activity and form actions.
 
+### Shared interface rules
+
+- Choose a type role, spacing step and control size from the tokens first. Extended sizes describe layout bounds at a 16px root. Prefer the core steps for padding and gaps. Keep media and container query thresholds literal because custom properties cannot resolve in those conditions.
+- Storefront, accounts, administration, system and installation screens share elements and form controls. Account panels and dashboard section headings live in `css/components/workspace.css`. Use the same heading action for the same destination. Keep a repeated action only where a different context makes it useful, such as a mobile checkout control outside the original scroll position.
+- `journal/story.mjs` renders one story pattern. `journal/front-page.mjs` selects the lead and two supporting stories. The journal page composes those sections with the archive. The article list excludes picks until a reader searches or filters. The same search and category controls apply to the complete collection.
+
 ### SOLID review
 
 | Principle | Current evidence | What to keep separate in Rust |

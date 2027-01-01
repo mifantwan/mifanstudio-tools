@@ -103,8 +103,8 @@ function checkout() {
  ])}
  ${link('support/pickup', 'Cara mengambil pesanan →')}
  <fieldset data-address><legend>Alamat penerima</legend>
- <div data-address-choice hidden>${searchSelect({ id: 'saved-address', label: 'Alamat tersimpan', placeholder: 'Pilih alamat', choiceOnly: true, select: '<select id="saved-address" class="tc-select"></select>' })}</div>
- <label data-shipping-phone hidden>Nomor penerima<input type="tel" name="shippingPhone" autocomplete="tel" maxlength="24"></label>
+ <div class="tc-flow-fields" data-address-choice hidden>${searchSelect({ id: 'saved-address', label: 'Alamat tersimpan', placeholder: 'Pilih alamat', choiceOnly: true, select: '<select id="saved-address" class="tc-select"></select>' })}
+ <label data-shipping-phone>Nomor penerima<input type="tel" name="shippingPhone" autocomplete="shipping tel" maxlength="24" placeholder="08…"></label></div>
  ${addressFields}<small role="status" data-quote>Lengkapi alamat untuk menghitung ongkir.</small>
  </fieldset></fieldset>
  ${box('Kartu hadiah', `<label>Kode voucher <small>Opsional</small><input name="gift" placeholder="Contoh: ${giftCode}" maxlength="32"></label><small data-gift-note role="status"></small>`)}

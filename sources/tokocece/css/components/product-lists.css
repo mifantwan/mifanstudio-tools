@@ -18,7 +18,7 @@
   [data-list-action]::before {
     content: "";
     display: block;
-    width: 1.2rem;
+    width: var(--tc-space-20);
     aspect-ratio: 1;
     flex: none;
     background: var(--tc-list-image) center / contain no-repeat;
@@ -33,7 +33,7 @@
     flex: none;
   }
   .tc-list-link::before {
-    width: 1.5rem;
+    width: var(--tc-lg);
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .tc-list-link:hover::before,
@@ -46,12 +46,12 @@
     inset: 0 0 auto auto;
     display: grid;
     place-items: center;
-    min-width: 1.125rem;
-    height: 1.125rem;
+    min-width: var(--tc-space-18);
+    height: var(--tc-space-18);
     padding-inline: var(--tc-space-3);
     background: var(--tc-cta);
     color: var(--tc-on-cta);
-    font: 700 var(--tc-text-2xs)/1 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-text-2xs)/var(--tc-leading-single) var(--tc-font);
     font-variant-numeric: tabular-nums;
     border-radius: var(--tc-radius-pill);
   }
@@ -61,7 +61,7 @@
   }
   .tc-product-card .placeholder {
     position: relative;
-    min-height: 5.75rem;
+    min-height: var(--tc-space-92);
   }
   .tc-card-tools {
     display: flex;
@@ -79,10 +79,10 @@
         var(--tc-card-inset, var(--tc-xs))
     );
     background: color-mix(in srgb, var(--tc-surface) 90%, transparent);
-    backdrop-filter: blur(0.375rem);
+    backdrop-filter: blur(var(--tc-space-6));
     box-shadow: var(--tc-shadow-xs);
-    width: 2.125rem;
-    height: 2.125rem;
+    width: var(--tc-space-34);
+    height: var(--tc-space-34);
     transition:
       opacity var(--tc-fast) var(--tc-ease-in-out),
       transform var(--tc-fast) var(--tc-ease),
@@ -106,8 +106,8 @@
 
   @media (max-width: 46.25rem) {
     .tc-product-card .tc-card-tools button {
-      width: 2.25rem;
-      height: 2.25rem;
+      width: var(--tc-space-36);
+      height: var(--tc-space-36);
     }
   }
 }

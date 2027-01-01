@@ -102,7 +102,11 @@ export function bindInspectionSwitch(shell, role, signal) {
       control.dataset.mode = visualMode;
       control.setAttribute('aria-pressed', String(available));
       control.setAttribute('aria-disabled', String(state.locked));
-      control.title = hint;
+      if (control.hasAttribute('data-inspection-switch')) {
+        control.setAttribute('aria-description', hint);
+      } else {
+        control.title = hint;
+      }
     }
     if (badge) {
       badge.textContent = state.locked ? 'Penutupan ditinjau' : status[state.mode];

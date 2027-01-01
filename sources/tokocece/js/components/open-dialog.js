@@ -1,32 +1,14 @@
-// Use a non-interactive title so native focus never lands on Close during opening.
+// Give the dialog's own title initial focus. The browser restores the opener
+// on close and decides whether keyboard focus needs a visible indicator.
 export default function openDialog(dialog) {
-  const target = dialog.querySelector(
-    '[autofocus]:not([data-dialog-close], [data-cart-close], .tc-close)',
-  );
-  if (!target) {
-    const title = dialog.querySelector('h2, strong, [role="heading"]');
-    if (title) {
-      title.tabIndex = -1;
-      title.autofocus = true;
-    }
+  if (dialog.open) return;
+  const label = dialog.getAttribute('aria-labelledby')?.split(/\s+/)[0];
+  const title =
+    (label && dialog.querySelector('#' + CSS.escape(label))) ||
+    dialog.querySelector('h2, [role="heading"], strong');
+  if (title && !dialog.querySelector('[autofocus]')) {
+    title.tabIndex = -1;
+    title.autofocus = true;
   }
-  const doc = dialog.ownerDocument;
-  const opener = doc.activeElement;
   dialog.showModal();
-  if (!opener || opener === doc.body || dialog.contains(opener)) return;
-
-  // Native close restores focus before the close event, including on Escape.
-  const clear = () => opener.removeAttribute('data-dialog-return');
-  const restored = () => {
-    opener.setAttribute('data-dialog-return', '');
-    opener.addEventListener('blur', clear, { once: true });
-  };
-  opener.addEventListener('focus', restored, { once: true });
-  dialog.addEventListener(
-    'close',
-    () => {
-      opener.removeEventListener('focus', restored);
-    },
-    { once: true },
-  );
 }

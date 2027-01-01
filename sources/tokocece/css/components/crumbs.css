@@ -23,7 +23,7 @@
     gap: var(--tc-xs);
     margin: 0 0 var(--tc-sm);
     font-size: var(--tc-small);
-    line-height: 1.4;
+    line-height: var(--tc-leading-small);
     color: var(--tc-muted);
   }
 
@@ -47,7 +47,7 @@
 
   .tc-crumbs [aria-current="page"] {
     color: var(--tc-ink);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
 
   .tc-crumbs [aria-hidden="true"] {

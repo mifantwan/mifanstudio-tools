@@ -1,19 +1,6 @@
-// Keep activation separate from keyboard navigation and validation feedback.
+// Keep focused controls clear of the dashboard toolbar and dock.
 export function bindDashboardFocus(shell, signal) {
   const listen = { capture: true, signal };
-  shell.addEventListener('pointerdown', () => (shell.dataset.pointer = ''), listen);
-  shell.addEventListener(
-    'keydown',
-    event => {
-      if (
-        event.key === 'Tab' ||
-        event.key.startsWith('Arrow') ||
-        ['Home', 'End'].includes(event.key)
-      )
-        delete shell.dataset.pointer;
-    },
-    listen,
-  );
   shell.addEventListener(
     'focusin',
     event => {

@@ -10,7 +10,7 @@
   .tc-policy .tc-help-links [aria-current] {
     color: var(--tc-info);
     background: var(--tc-info-bg);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-policy article {
     min-width: 0;
@@ -18,14 +18,14 @@
   }
   .tc-policy article section {
     padding-block: var(--tc-md);
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
   }
   .tc-policy article section:first-child {
     padding-top: var(--tc-sm);
   }
   .tc-policy article p {
     margin-top: var(--tc-sm);
-    line-height: 1.65;
+    line-height: var(--tc-leading-loose);
   }
   .tc-policy-options label {
     display: flex;
@@ -42,8 +42,8 @@
   .tc-policy-options input {
     flex: none;
     accent-color: var(--tc-cta);
-    width: 1.2rem;
-    height: 1.2rem;
+    width: var(--tc-space-20);
+    height: var(--tc-space-20);
   }
   .tc-policy-options output {
     display: block;

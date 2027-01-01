@@ -3,7 +3,11 @@ import { mountLayer } from './runtime.js';
 // Each HTML page contains its own content. Only load the enhancements it uses.
 const enhancements = [
   [
-    '.tc-admin',
+    '[data-regional]',
+    () => import(/* webpackChunkName: "tc-regional" */ './pages/regional.js'),
+  ],
+  [
+    '.tc-admin:not(:has([data-regional]))',
     () => import(/* webpackChunkName: "tc-administrator" */ './pages/administrator.js'),
   ],
   [
@@ -11,7 +15,7 @@ const enhancements = [
     () => import(/* webpackChunkName: "tc-profile-photo" */ './pages/profile-photo.js'),
   ],
   [
-    '[data-recent-order], [data-recent-view], [data-sample-visit]',
+    '.tc-order-view, [data-recent-order], .tc-review-index',
     () => import(/* webpackChunkName: "tc-receipt" */ './pages/receipt.js'),
   ],
   [

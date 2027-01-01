@@ -1,0 +1,201 @@
+@layer pages {
+  .tc-buyer-reviews {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tc-sm);
+    padding: var(--tc-sm) var(--tc-space-10) var(--tc-md);
+    font-size: var(--tc-small);
+  }
+
+  .tc-buyer-reviews .tc-button {
+    min-height: var(--tc-touch-target);
+    padding-inline: var(--tc-md);
+    gap: var(--tc-sm);
+    font-size: var(--tc-small);
+  }
+
+  .tc-buyer-reviews [role="status"] {
+    color: var(--tc-success);
+  }
+
+  .tc-buyer-reviews [role="status"]:empty {
+    display: none;
+  }
+
+  .tc-review-index .tc-buyer-reviews {
+    margin-bottom: var(--tc-lg);
+    padding: var(--tc-md);
+    border-radius: var(--tc-radius-xl);
+    background: var(--tc-soft);
+    gap: var(--tc-md);
+  }
+
+  .tc-review-index .tc-buyer-reviews strong {
+    margin-inline-end: auto;
+  }
+
+  .tc-review-editor form,
+  .tc-review-subject,
+  .tc-review-comment {
+    display: grid;
+    gap: var(--tc-xs);
+    min-inline-size: 0;
+  }
+
+  .tc-review-editor form {
+    padding: var(--tc-inset);
+    gap: var(--tc-md);
+    font-size: var(--tc-small);
+  }
+
+  .tc-review-editor header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tc-review-editor h2 {
+    font-size: var(--tc-lg);
+    margin: 0;
+  }
+
+  .tc-review-subject {
+    padding: var(--tc-space-12) var(--tc-md);
+    border-radius: var(--tc-radius);
+    background: var(--tc-soft);
+    overflow-wrap: anywhere;
+  }
+
+  .tc-review-editor small,
+  .tc-review-editor output {
+    color: var(--tc-muted);
+    font-size: var(--tc-text-caption);
+  }
+
+  .tc-review-editor fieldset {
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+    text-align: center;
+    border: 0;
+  }
+
+  .tc-review-editor legend {
+    margin-inline: auto;
+    font-weight: var(--tc-weight-bold);
+  }
+
+  .tc-review-rating {
+    display: flex;
+    justify-content: center;
+    margin-block: var(--tc-xs);
+  }
+
+  .tc-review-rating label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: min(20%, var(--tc-space-56));
+    min-block-size: max(var(--tc-touch-min), var(--tc-space-48));
+    color: var(--tc-muted);
+    cursor: pointer;
+  }
+
+  .tc-review-rating input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .tc-review-rating svg {
+    width: min(80%, var(--tc-space-36));
+    fill: none;
+    stroke: currentcolor;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+
+  .tc-review-rating .is-rated svg {
+    fill: var(--tc-theme-sun-glow);
+    stroke: var(--tc-warning);
+  }
+
+  .tc-review-rating input:focus-visible + svg {
+    outline: var(--tc-space-2) solid var(--tc-info);
+    outline-offset: var(--tc-xs);
+  }
+
+  .tc-review-comment textarea {
+    width: 100%;
+    min-width: 0;
+    background: var(--tc-surface);
+    border: var(--tc-hairline) solid var(--tc-neutral-border);
+    border-radius: var(--tc-radius);
+    font: inherit;
+    font-size: var(--tc-touch-field-min);
+    color: var(--tc-ink);
+    padding: var(--tc-space-12);
+    resize: vertical;
+  }
+
+  .tc-review-editor [role="alert"] {
+    color: var(--tc-danger);
+  }
+
+  .tc-review-photos .tc-button {
+    width: 100%;
+    gap: var(--tc-sm);
+    min-height: var(--tc-touch-min);
+    font-size: var(--tc-small);
+  }
+
+  .tc-review-photos span {
+    font-weight: var(--tc-weight-regular);
+  }
+
+  .tc-review-photos ul:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--tc-xs);
+    padding: 0;
+    margin: var(--tc-sm) 0 0;
+    list-style: none;
+  }
+
+  .tc-review-photos li {
+    position: relative;
+  }
+
+  .tc-review-photos img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--tc-radius);
+  }
+
+  .tc-review-photos .tc-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--tc-xl);
+    height: var(--tc-xl);
+  }
+
+  .tc-review-photos [role="status"]:not(:empty) {
+    display: block;
+    margin-top: var(--tc-sm);
+    color: var(--tc-warning);
+  }
+
+  @media (max-height: 48rem) {
+    .tc-review-editor form {
+      gap: var(--tc-sm);
+    }
+  }
+}

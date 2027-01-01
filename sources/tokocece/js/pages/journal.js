@@ -41,6 +41,9 @@ export default function initJournal(root = document) {
   const search = find('input[type=search]');
   const category = find('select');
   const picks = find('.tc-journal-picks');
+  const featured = new Set(
+    [...page.querySelectorAll('.tc-journal-picks [data-story]')].map(node => node.dataset.story),
+  );
   const heading = find('#journal-title').textContent;
   const reset = find('[data-reset]');
   const size = Number(find('[data-page-size]').dataset.pageSize);
@@ -55,7 +58,8 @@ export default function initJournal(root = document) {
     const query = search.value.trim().toLowerCase();
     const active = Boolean(query || selected);
     const matches = stories.filter(
-      ({ title, topic }) =>
+      ({ title, topic, node }) =>
+        (active || !featured.has(node.dataset.story)) &&
         (!selected || topic === selected) &&
         (title.includes(query) || topic.toLowerCase().includes(query)),
     );

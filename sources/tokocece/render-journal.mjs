@@ -7,28 +7,11 @@ import { layouts } from './journal/layouts.mjs';
 import { articles } from './journal/articles.mjs';
 import { escapeHtml, renderBreadcrumbs } from './ssr/format.mjs';
 
+import { story } from './journal/story.mjs';
+import { editorialPicks, frontPage } from './journal/front-page.mjs';
+
 const assets = '../../assets/images/';
 const escapeText = escapeHtml;
-
-const headlines = {
-  laptop: 'Laptop kuliah Rp5 jutaan, pilih spek apa?',
-  rakit: 'Rakit PC gaming Rp7 juta',
-  inspeksi: '6 cek wajib saat COD laptop',
-};
-
-function story(item, featured = false) {
-  const { id, title, category, minutes } = item;
-  return `<article class="tc-story" data-story="${id}">
-    <a class="tc-story-link" href="../pages/${postFile(item)}">
-      ${themePicture(assets + 'journal/' + item.topic + '.webp', `class="tc-story-art" width="762" height="506" ${featured ? '' : 'loading="lazy"'}`)}
-      <div class="tc-story-copy">
-      <span class="tc-story-category">${escapeText(category)}</span>
-      <h3>${escapeText(featured ? headlines[id] || title : title)}</h3>
-      <small><time datetime="${item.iso}">${item.date}</time> · ${minutes} menit baca</small>
-    </div>
-    </a>
-  </article>`;
-}
 
 function links(entries, current, label) {
   return `<nav class="tc-journal-links" aria-label="${label}">${entries
@@ -52,23 +35,12 @@ function introduction(entry) {
 
 export function journalPage(support, entry) {
   const items = entry?.items ?? articles;
-  const picks = ['laptop', 'rakit', 'inspeksi'].map(id => articles.find(item => item.id === id));
+  const picks = entry ? [] : editorialPicks(items);
   const choices = [...new Set(items.map(item => item.category))].sort();
   const showCategories = entry?.topic;
   const heading =
-    entry === author ? 'Artikel penulis' : entry ? 'Artikel terbaru' : 'Semua artikel';
-  const crumbs = entry
-    ? renderBreadcrumbs([
-        ['Beranda', '../pages/index.html'],
-        ['Jurnal', '../pages/' + journalFile],
-        [entry.name],
-      ])
-    : renderBreadcrumbs([['Beranda', '../pages/index.html'], ['Jurnal']]);
-  return `<main id="main-content" class="tc-container tc-journal">
-    ${crumbs}
-    <header class="tc-journal-title">
-      ${entry ? `<a class="tc-journal-back" href="../pages/${journalFile}">‹ Artikel</a>` : '<h1>Jurnal Toko Cece</h1>'}
-      <div class="tc-journal-filters" role="search" aria-label="Pencarian artikel">
+    entry === author ? 'Artikel penulis' : entry ? 'Artikel terbaru' : 'Artikel lainnya';
+  const filters = `<div class="tc-journal-filters" role="search" aria-label="Pencarian artikel">
         ${searchField('Cari artikel')}
         ${
           choices.length > 1
@@ -78,30 +50,43 @@ export function journalPage(support, entry) {
         </select>`
             : ''
         }
-      </div>
-    </header>
+      </div>`;
+  const crumbs = entry
+    ? renderBreadcrumbs([
+        ['Beranda', '../pages/index.html'],
+        ['Jurnal', '../pages/' + journalFile],
+        [entry.name],
+      ])
+    : renderBreadcrumbs([['Beranda', '../pages/index.html'], ['Jurnal']]);
+  return `<main id="main-content" class="tc-container tc-journal${entry ? '' : ' tc-edition'}">
+    ${crumbs}
+    ${entry ? '' : '<h1 class="tc-sr-only">Artikel</h1>' + frontPage(picks)}
     ${
       entry
-        ? introduction(entry)
-        : `<section class="tc-journal-picks" aria-labelledby="journal-picks-title">
-      <h2 id="journal-picks-title" class="tc-sr-only">Pilihan redaksi</h2>
-      ${picks.map(item => story(item, true)).join('\n')}
-    </section>`
+        ? `<header class="tc-journal-title">
+      <a class="tc-journal-back" href="../pages/${journalFile}">‹ Artikel</a>
+      ${filters}
+    </header>`
+        : ''
     }
-    ${showCategories ? links(categories, entry, 'Kategori jurnal') : links(entry ? tags : [...tags, author], entry, 'Jelajahi jurnal')}
+    ${entry ? introduction(entry) + links(showCategories ? categories : tags, entry, showCategories ? 'Kategori jurnal' : 'Jelajahi jurnal') : ''}
     <section aria-labelledby="journal-title" data-page-size="9">
+      <div class="tc-journal-bar">
       <div class="tc-journal-tools">
         <h2 id="journal-title">${heading}</h2>
-        <output aria-live="polite">${items.length} artikel</output>
+        <output aria-live="polite">${items.length - picks.length} artikel</output>
         ${choices.length > 1 ? '<a data-category-link hidden>Buka kategori →</a>' : ''}
         <button type="button" data-reset hidden>Hapus filter</button>
       </div>
+        ${entry ? '' : filters}
+      </div>
       <div class="tc-journal-list">
-        ${items.map(item => story(item)).join('\n')}
+        ${items.map(item => story(item, { hidden: picks.includes(item) })).join('\n')}
       </div>
       <nav class="tc-pagination" aria-label="Halaman artikel" hidden></nav>
       <p data-empty hidden>Tidak ada artikel yang cocok. Coba kata kunci lain atau hapus filter.</p>
     </section>
+    ${entry ? '' : links([...tags, author], entry, 'Jelajahi jurnal')}
     ${support(showCategories ? items[0] : undefined)}
   </main>`;
 }

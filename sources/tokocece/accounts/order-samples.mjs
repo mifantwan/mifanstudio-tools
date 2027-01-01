@@ -25,6 +25,7 @@ export const samples = [
   },
   {
     id: 'TC-1041',
+    agentCode: 'AG-104',
     date: '26 Des 2026',
     name: 'Inspeksi laptop',
     category: 'laptop',

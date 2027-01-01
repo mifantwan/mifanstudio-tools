@@ -4,7 +4,7 @@ Use Node 22.18+ on the 22.x line, 24.11+ on 24.x, or Node 26+. Run `npm ci` from
 
 | Command | Result |
 | --- | --- |
-| `npm run dev` | Serve locally on the first available port starting at 8081 (`PORT` overrides the starting port) with live reload and in-memory assets |
+| `npm run dev` | Serve locally on the first available port starting at 8080 (`PORT` overrides the starting port) with live reload and in-memory assets |
 | `THEME=mifan OPEN=false PORT=8090 npm run dev` | Preview Mifan without opening a browser |
 | `THEME=tokocece npm run watch` | Write development assets to disk on changes |
 | `THEME=local-dists npm run build` | Build production assets in dists/local/assets |

@@ -11,7 +11,7 @@
   }
   .tc-help :is(h1, h2) {
     color: var(--tc-action);
-    line-height: 1.2;
+    line-height: var(--tc-leading-display);
   }
   .tc-help h1 {
     font-size: var(--tc-page);
@@ -21,7 +21,7 @@
   }
   .tc-help :is(p, small) {
     color: var(--tc-muted);
-    line-height: 1.55;
+    line-height: var(--tc-leading-reading);
   }
   .tc-help small,
   .tc-help-search output {
@@ -29,7 +29,7 @@
   }
   .tc-help a:not(.tc-button) {
     color: var(--tc-accent-text);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-help a:not(.tc-button):hover {
     color: var(--tc-action);
@@ -54,11 +54,11 @@
     z-index: var(--tc-z-float);
   }
   .tc-help-search .tc-search-field {
-    max-width: 38rem;
+    max-width: var(--tc-size-608);
   }
   .tc-help .tc-crumbs a {
     color: inherit;
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
   }
   .tc-help .tc-crumbs a:hover {
     color: var(--tc-info);
@@ -69,7 +69,7 @@
   }
   .tc-help-layout {
     display: grid;
-    grid-template-columns: minmax(14rem, 22%) minmax(0, 1fr);
+    grid-template-columns: minmax(var(--tc-size-224), 22%) minmax(0, 1fr);
     gap: var(--tc-lg);
     margin-top: var(--tc-md);
     align-items: start;
@@ -80,10 +80,10 @@
   }
   .tc-help-steps li::marker {
     color: var(--tc-accent-text);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-help-steps li + li {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-top: var(--tc-sm);
   }
   .tc-help-steps p {
@@ -110,12 +110,12 @@
     padding: var(--tc-sm);
     min-height: var(--tc-control);
 
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
   }
   [data-help] .tc-help-links a[aria-current="page"] {
     color: var(--tc-info);
     background: var(--tc-info-bg);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-help-links a:hover {
     color: var(--tc-accent-text);
@@ -123,8 +123,8 @@
   }
   .tc-help-links .tc-icon,
   .tc-help details .tc-icon {
-    width: 1.4rem;
-    height: 1.4rem;
+    width: var(--tc-space-22);
+    height: var(--tc-space-22);
     flex: none;
   }
   .tc-help-form,
@@ -137,7 +137,7 @@
   }
   .tc-help-form {
     margin-bottom: var(--tc-lg);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-block: var(--tc-md);
   }
   .tc-help .tc-flow-fields {
@@ -145,7 +145,7 @@
   }
   .tc-help-form label {
     gap: var(--tc-xs);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-help-form :is(input, select, textarea) {
     width: 100%;
@@ -166,13 +166,13 @@
     margin-bottom: var(--tc-sm);
   }
   .tc-help details {
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
     scroll-margin-top: var(--tc-help-top);
   }
   .tc-help summary {
     min-height: var(--tc-control);
     padding-block: var(--tc-space-12);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
   }
   .tc-help details p {

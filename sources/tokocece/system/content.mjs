@@ -39,6 +39,16 @@ export const states = {
     'Server membutuhkan waktu lebih lama untuk merespons. Coba muat ulang halaman.',
     'retry',
   ],
+  'coming-soon': [
+    'Toko Cece versi baru',
+    'Kami sedang memperbarui situs. Kamu tetap bisa pesan layanan dan daftar untuk bergabung lewat WhatsApp.',
+    'store',
+  ],
+  'coming-soon-store': [
+    'Layanan tetap buka',
+    'Pesan inspeksi COD, Titip Cari, dan rakit PC atau daftar sebagai Agen, Mitra, atau Partner lewat WhatsApp.',
+    'store',
+  ],
   offline: [
     'Koneksi terputus',
     'Periksa Wi-Fi atau data selulermu, lalu coba lagi setelah terhubung.',

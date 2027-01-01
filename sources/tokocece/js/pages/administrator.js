@@ -145,6 +145,7 @@ function bindSignOut(shell, signal) {
 }
 
 export default function initAdministrator(root = document) {
+  if(root.querySelector('[data-regional]'))return ()=>{};
   const shell = root.querySelector('.tc-admin');
   if (!shell || mounted.has(shell)) return () => {};
   const agentPage = shell.querySelector('[data-agent-profile]');
@@ -152,6 +153,14 @@ export default function initAdministrator(root = document) {
     activeRole.write(preferredWork());
   const pageRole = agentPage?.dataset.workProfileRole;
   const role = currentRole() || (pageRole ?? 'administrator');
+  if(role==='partner'){
+   rememberWork(role);
+   shell.querySelector('.tc-admin-main').replaceChildren();
+   const key=shell.querySelector('.tc-admin-item[aria-pressed=true]')?.dataset.item;
+   const dest={order:'orders',payments:'payments',profile:'profile',network:'team'}[key]||'index';
+   location.replace('../partner/'+dest+'.html');
+   return ()=>{};
+  }
   const limited = role === 'agen' || role === 'mitra';
   if (agentPage && role !== pageRole) {
     const file = location.pathname

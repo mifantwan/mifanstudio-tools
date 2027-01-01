@@ -32,6 +32,14 @@
     --tc-theme-moon-glow: #ffc572;
     --tc-theme-moon-shade: #ff9138;
 
+    /* Availability control */
+    --tc-availability-paused: #914308;
+    --tc-availability-paused-light: #ed941f;
+    --tc-availability-available: #006246;
+    --tc-availability-available-light: #16bb89;
+    --tc-availability-locked: #35445b;
+    --tc-availability-locked-light: #8999ae;
+
     /* Interface colors */
     --tc-primary: #23395b;
     --tc-coral: #ff6f61;
@@ -148,6 +156,39 @@
     --tc-text-story: 1.5rem;
     --tc-text-fluid-title: clamp(1.5rem, 2.15vw, 2rem);
     --tc-text-fluid-product: clamp(1.375rem, 2.2vw, 2rem);
+    --tc-lead-size: var(--tc-heading);
+
+    --tc-weight-regular: 400;
+    --tc-weight-medium: 500;
+    --tc-weight-semibold: 600;
+    --tc-weight-bold: 700;
+    --tc-weight-heavy: 800;
+    --tc-leading-single: 1;
+    --tc-leading-tight: 1.15;
+    --tc-leading-display: 1.2;
+    --tc-leading-title: 1.25;
+    --tc-leading-compact: 1.3;
+    --tc-leading-label: 1.35;
+    --tc-leading-small: 1.4;
+    --tc-leading-default: 1.45;
+    --tc-leading-body: 1.5;
+    --tc-leading-reading: 1.55;
+    --tc-leading-relaxed: 1.6;
+    --tc-leading-loose: 1.65;
+    --tc-leading-spacious: 1.75;
+    --tc-tracking-masthead: -0.045em;
+    --tc-tracking-display: -0.04em;
+    --tc-tracking-page: -0.03em;
+    --tc-tracking-title: -0.025em;
+    --tc-tracking-heading: -0.02em;
+    --tc-tracking-snug: -0.015em;
+    --tc-tracking-tight: -0.01em;
+    --tc-tracking-loose: 0.01em;
+    --tc-tracking-label: 0.03em;
+    --tc-tracking-wide: 0.04em;
+    --tc-tracking-caps: 0.05em;
+    --tc-tracking-overline: 0.08em;
+    --tc-tracking-code: 0.45em;
   }
 }
 
@@ -169,6 +210,86 @@
     --tc-space-14: 0.875rem;
     --tc-space-20: 1.25rem;
     --tc-space-48: 3rem;
+  }
+}
+@layer tokens {
+  :root {
+    /* Extended spacing and layout lengths, named in pixels at the default root. */
+    --tc-space-18: 1.125rem;
+    --tc-space-22: 1.375rem;
+    --tc-space-26: 1.625rem;
+    --tc-space-28: 1.75rem;
+    --tc-space-30: 1.875rem;
+    --tc-space-34: 2.125rem;
+    --tc-space-36: 2.25rem;
+    --tc-space-38: 2.375rem;
+    --tc-space-40: 2.5rem;
+    --tc-space-42: 2.625rem;
+    --tc-space-44: 2.75rem;
+    --tc-space-46: 2.875rem;
+    --tc-space-52: 3.25rem;
+    --tc-space-56: 3.5rem;
+    --tc-space-60: 3.75rem;
+    --tc-space-64: 4rem;
+    --tc-space-68: 4.25rem;
+    --tc-space-72: 4.5rem;
+    --tc-space-76: 4.75rem;
+    --tc-space-80: 5rem;
+    --tc-space-88: 5.5rem;
+    --tc-space-92: 5.75rem;
+    --tc-space-96: 6rem;
+    --tc-size-100: 6.25rem;
+    --tc-size-104: 6.5rem;
+    --tc-size-116: 7.25rem;
+    --tc-size-120: 7.5rem;
+    --tc-size-128: 8rem;
+    --tc-size-136: 8.5rem;
+    --tc-size-140: 8.75rem;
+    --tc-size-144: 9rem;
+    --tc-size-148: 9.25rem;
+    --tc-size-150: 9.375rem;
+    --tc-size-152: 9.5rem;
+    --tc-size-160: 10rem;
+    --tc-size-168: 10.5rem;
+    --tc-size-176: 11rem;
+    --tc-size-184: 11.5rem;
+    --tc-size-192: 12rem;
+    --tc-size-200: 12.5rem;
+    --tc-size-208: 13rem;
+    --tc-size-224: 14rem;
+    --tc-size-230: 14.375rem;
+    --tc-size-240: 15rem;
+    --tc-size-256: 16rem;
+    --tc-size-272: 17rem;
+    --tc-size-285: 17.8125rem;
+    --tc-size-288: 18rem;
+    --tc-size-300: 18.75rem;
+    --tc-size-304: 19rem;
+    --tc-size-320: 20rem;
+    --tc-size-336: 21rem;
+    --tc-size-352: 22rem;
+    --tc-size-368: 23rem;
+    --tc-size-384: 24rem;
+    --tc-size-400: 25rem;
+    --tc-size-416: 26rem;
+    --tc-size-448: 28rem;
+    --tc-size-464: 29rem;
+    --tc-size-496: 31rem;
+    --tc-size-512: 32rem;
+    --tc-size-544: 34rem;
+    --tc-size-560: 35rem;
+    --tc-size-608: 38rem;
+    --tc-size-624: 39rem;
+    --tc-size-640: 40rem;
+    --tc-size-768: 48rem;
+    --tc-size-920: 57.5rem;
+    --tc-size-960: 60rem;
+    --tc-size-992: 62rem;
+    --tc-size-1120: 70rem;
+    --tc-size-1152: 72rem;
+    --tc-size-1184: 74rem;
+    --tc-size-1408: 88rem;
+    --tc-size-1600: 100rem;
   }
 }
 
@@ -226,6 +347,19 @@
     :root {
       --tc-header-height: 3.5rem;
     }
+  }
+}
+@layer tokens {
+  :root {
+    --tc-wordmark-shadow: 0.05em 0.075em 0 var(--tc-brand-shadow);
+    --tc-wordmark-width: 5.65em;
+    --tc-editorial-ratio: 3 / 2;
+    --tc-select-max: var(--tc-size-224);
+    --tc-search-max: var(--tc-size-608);
+    --tc-sidebar-width: clamp(var(--tc-size-256), 20vw, var(--tc-size-304));
+    --tc-divider: var(--tc-hairline) solid var(--tc-line);
+    --tc-touch-min: 44px;
+    --tc-touch-target: max(var(--tc-touch-min), var(--tc-control));
   }
 }
 
@@ -288,10 +422,14 @@
 @layer tokens {
   :root,
   [data-theme] {
+    --tc-error-icon-size: 1.15em;
+    --tc-error-icon-offset: 0.1em;
+    --tc-error-icon-stroke: 0.09em;
     --tc-field-height: max(var(--tc-control), 2.875rem);
     --tc-field-edge: color-mix(in srgb, var(--tc-muted) 68%, var(--tc-line));
     --tc-field-fill: color-mix(in srgb, var(--tc-neutral-bg) 30%, var(--tc-surface));
     --tc-field-radius: var(--tc-radius);
+    --tc-focus-outline: var(--tc-space-2) solid var(--tc-action);
     --tc-field-ring: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-info) 24%, transparent);
     --tc-field-ring-action: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-action) 10%, transparent);
     --tc-field-ring-danger: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-danger) 16%, transparent);
@@ -340,7 +478,7 @@
     margin: 0;
     background: var(--tc-soft);
     color: var(--tc-ink);
-    font: var(--tc-body)/1.5 var(--tc-font);
+    font: var(--tc-body)/var(--tc-leading-body) var(--tc-font);
     transition:
       background-color var(--tc-normal) var(--tc-ease-in-out),
       color var(--tc-normal) var(--tc-ease-in-out);
@@ -361,14 +499,36 @@
   }
 
   :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: var(--tc-space-2) solid var(--tc-action);
+    outline: var(--tc-focus-outline);
     outline-offset: var(--tc-space-2);
   }
 
-  /* Keep automatic focus transfers quiet without hiding subsequent Tab stops. */
+  /* Headings, result counts and step containers announce a change without
+     drawing a frame around the entire region. Interactive tab stops keep theirs. */
   dialog:focus,
-  dialog [autofocus][tabindex="-1"]:focus,
-  [data-dialog-return]:focus {
+  :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      strong,
+      output,
+      fieldset,
+      section,
+      div,
+      p,
+      [role="heading"],
+      [role="status"]
+    )[tabindex="-1"]:not(
+      [contenteditable],
+      [role="button"],
+      [role="tab"],
+      [role="listbox"],
+      [role="option"]
+    ):focus,
+  [data-restored-focus]:focus {
     outline: none;
   }
 
@@ -381,8 +541,8 @@
   .tc-title,
   .tc-display {
     font-family: var(--tc-font-title);
-    font-weight: 700;
-    line-height: 1.25;
+    font-weight: var(--tc-weight-bold);
+    line-height: var(--tc-leading-title);
     overflow-wrap: anywhere;
   }
 
@@ -415,13 +575,13 @@
   .tc-display {
     font-family: var(--tc-font-display);
     font-size: var(--tc-display);
-    font-weight: 800;
+    font-weight: var(--tc-weight-heavy);
   }
 
   .tc-price {
     font-family: var(--tc-font-title);
     font-size: var(--tc-price);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     font-variant-numeric: tabular-nums;
   }
 
@@ -440,7 +600,7 @@
     border-radius: var(--tc-radius);
     background: var(--tc-primary);
     color: var(--tc-on-cta);
-    font: 700 var(--tc-small)/1.3 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-compact) var(--tc-font);
     text-decoration: none;
     box-shadow: var(--tc-shadow-lg);
     transform: translateY(-200%);
@@ -515,9 +675,9 @@
   }
 
   .tc-brand-wordmark {
-    filter: drop-shadow(0.05em 0.075em 0 var(--tc-brand-shadow));
+    filter: drop-shadow(var(--tc-wordmark-shadow));
     display: block;
-    width: 5.65em;
+    width: var(--tc-wordmark-width);
     max-width: 100%;
     height: auto;
     font-size: var(--tc-title);
@@ -528,8 +688,8 @@
   }
   .tc-brand-tag {
     display: block;
-    font: 600 var(--tc-text-2xs)/1.15 var(--tc-font);
-    letter-spacing: 0.03em;
+    font: var(--tc-weight-semibold) var(--tc-text-2xs)/var(--tc-leading-tight) var(--tc-font);
+    letter-spacing: var(--tc-tracking-label);
     color: var(--tc-brand-sub);
     white-space: nowrap;
     overflow: hidden;
@@ -657,7 +817,7 @@
     background-color: var(--tc-field-fill);
     color: var(--tc-ink);
     caret-color: var(--tc-info);
-    font: 400 var(--tc-text-md)/1.4 var(--tc-font);
+    font: var(--tc-weight-regular) var(--tc-text-md)/var(--tc-leading-small) var(--tc-font);
     text-overflow: ellipsis;
   }
   textarea {
@@ -670,7 +830,9 @@
   :is(input, textarea, select):enabled:hover {
     border-color: var(--tc-action);
   }
-  :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus:not(
+      :where([data-restored-focus])
+    ) {
     outline: var(--tc-space-2) solid transparent;
     border-color: var(--tc-info);
     box-shadow: var(--tc-field-ring);
@@ -918,7 +1080,7 @@
     background: var(--tc-cta);
     color: var(--tc-on-cta);
     font-family: var(--tc-font);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     border: 0;
   }
 
@@ -934,7 +1096,7 @@
   .tc-button--outline {
     background: var(--tc-surface);
     color: var(--tc-ink);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
 
   .tc-button--outline:hover:not(:disabled) {
@@ -973,7 +1135,7 @@
       color-mix(in srgb, var(--tc-whatsapp-teal) 24%, var(--tc-whatsapp));
     border-radius: var(--tc-radius-pill);
     padding-inline: var(--tc-space-20);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     font-size: var(--tc-small);
     gap: var(--tc-space-10);
     box-shadow: var(--tc-shadow-xs);
@@ -1028,7 +1190,7 @@
   .tc-close::after {
     inline-size: var(--tc-switch-half);
     block-size: var(--tc-switch-half);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-round);
     background: var(--tc-soft);
   }
@@ -1118,13 +1280,13 @@
     transform: translateY(-50%);
     padding-right: var(--tc-space-10);
     border-right: var(--tc-hairline) solid var(--tc-field-edge);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
     pointer-events: none;
   }
   .tc-currency input {
     width: 100%;
-    padding-inline-start: 3.5rem;
+    padding-inline-start: var(--tc-space-56);
   }
   .tc-currency:focus-within > span {
     color: var(--tc-info);
@@ -1148,7 +1310,7 @@
     gap: var(--tc-xs);
     margin-top: var(--tc-xs);
     color: var(--tc-danger);
-    font: 500 var(--tc-text-caption)/1.35 var(--tc-font);
+    font: var(--tc-weight-medium) var(--tc-text-caption)/var(--tc-leading-label) var(--tc-font);
     overflow-wrap: anywhere;
   }
   .tc-field-error:not(:empty)::before {
@@ -1156,12 +1318,12 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: 1.15em;
+    width: var(--tc-error-icon-size);
     aspect-ratio: 1;
-    margin-top: 0.1em;
-    border: 0.09em solid currentcolor;
+    margin-top: var(--tc-error-icon-offset);
+    border: var(--tc-error-icon-stroke) solid currentcolor;
     border-radius: var(--tc-radius-round);
-    font: 800 var(--tc-text-xs)/1 var(--tc-font-title);
+    font: var(--tc-weight-heavy) var(--tc-text-xs)/var(--tc-leading-single) var(--tc-font-title);
   }
   .tc-field-error:empty {
     display: none;
@@ -1192,7 +1354,7 @@
   .tc-search-field:has(.tc-button) {
     border-radius: var(--tc-radius-lg);
   }
-  .tc-search-field:focus-within {
+  .tc-search-field:has(input:focus:not(:where([data-restored-focus]))) {
     border-color: var(--tc-info);
     box-shadow: var(--tc-field-ring);
   }
@@ -1213,7 +1375,7 @@
     margin-bottom: var(--tc-md);
   }
   @media (forced-colors: active) {
-    .tc-search-field:focus-within {
+    .tc-search-field:has(input:focus:not(:where([data-restored-focus]))) {
       outline: var(--tc-space-2) solid Highlight;
     }
   }
@@ -1223,11 +1385,11 @@
   .tc-account-form {
     display: grid;
     gap: var(--tc-md);
-    font: var(--tc-small)/1.45 var(--tc-font);
+    font: var(--tc-small)/var(--tc-leading-default) var(--tc-font);
     min-width: 0;
   }
   .tc-account-form label {
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     color: var(--tc-action);
   }
   .tc-account-form .tc-field-stack > label:not(.tc-account-check) {
@@ -1239,7 +1401,7 @@
     font-size: var(--tc-text-caption);
     margin-top: var(--tc-xs);
     color: var(--tc-muted);
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
   }
   .tc-account-input {
     position: relative;
@@ -1248,13 +1410,13 @@
     width: 100%;
   }
   .tc-account-input input[data-code] {
-    font: 700 var(--tc-title)/1.3 var(--tc-font-mono);
+    font: var(--tc-weight-bold) var(--tc-title)/var(--tc-leading-compact) var(--tc-font-mono);
     text-align: center;
-    letter-spacing: 0.45em;
-    padding-inline-start: calc(var(--tc-space-14) + 0.45em);
+    letter-spacing: var(--tc-tracking-code);
+    padding-inline-start: calc(var(--tc-space-14) + var(--tc-tracking-code));
   }
   .tc-account-input:has([data-reveal]:not([hidden])) input {
-    padding-inline-end: 5.75rem;
+    padding-inline-end: var(--tc-space-92);
   }
   .tc-account-input [data-reveal],
   .tc-account-panel [data-resend] {
@@ -1263,7 +1425,7 @@
     color: var(--tc-info);
     cursor: pointer;
     min-height: var(--tc-control);
-    font: 600 var(--tc-text-sm)/1.3 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-sm)/var(--tc-leading-compact) var(--tc-font);
     padding: 0;
   }
   .tc-account-input [data-reveal] {
@@ -1285,7 +1447,7 @@
     gap: var(--tc-sm);
   }
   .tc-account-actions > * {
-    flex: 1 1 9rem;
+    flex: 1 1 var(--tc-size-144);
   }
   .tc-account-actions .tc-account-danger {
     background: var(--tc-danger);
@@ -1301,7 +1463,7 @@
     padding: var(--tc-space-12) var(--tc-space-10);
     border-radius: var(--tc-radius);
     color: var(--tc-action);
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
     text-decoration: none;
     transition:
       background-color var(--tc-fast) var(--tc-ease-in-out),
@@ -1312,8 +1474,8 @@
     min-width: 0;
   }
   .tc-account-row .tc-icon {
-    width: 2rem;
-    height: 2rem;
+    width: var(--tc-xl);
+    height: var(--tc-xl);
   }
   .tc-account-row [aria-hidden] {
     font-size: var(--tc-title);
@@ -1364,7 +1526,7 @@
     height: var(--tc-switch-half);
   }
 
-  :is(.tc-theme-switch, .tc-floating-action):focus-visible {
+  :is(.tc-theme-switch, .tc-floating-action):focus-visible:not([data-restored-focus]) {
     outline: var(--tc-space-3) solid var(--tc-action);
     outline-offset: var(--tc-space-2);
     box-shadow: 0 0 0 var(--tc-space-6) var(--tc-surface);
@@ -1420,7 +1582,7 @@
     grid-template-rows: auto 1fr auto;
     min-height: 100vh;
     min-height: 100dvh;
-    padding-inline: clamp(var(--tc-md), 5vw, 6rem);
+    padding-inline: clamp(var(--tc-md), 5vw, var(--tc-space-96));
     background: var(--tc-soft);
     color: var(--tc-action);
     font-size: var(--tc-small);
@@ -1433,7 +1595,7 @@
     padding-block: var(--tc-md);
   }
   footer.tc-system-bar {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     font-size: var(--tc-text-caption);
     color: var(--tc-muted);
     flex-wrap: wrap;
@@ -1456,16 +1618,16 @@
     align-self: center;
     justify-self: center;
     align-items: center;
-    width: min(100%, 62rem);
+    width: min(100%, var(--tc-size-992));
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: clamp(var(--tc-lg), 6vw, 6rem);
+    gap: clamp(var(--tc-lg), 6vw, var(--tc-space-96));
     padding-block: var(--tc-lg);
   }
   .tc-system-art {
     position: relative;
     isolation: isolate;
     justify-self: center;
-    width: min(100%, 48vh, 25rem);
+    width: min(100%, 48vh, var(--tc-size-400));
     aspect-ratio: 1;
   }
   .tc-system-art::before,
@@ -1480,27 +1642,30 @@
   .tc-system-art::after {
     inset: 0;
     background: var(--tc-system-scene) var(--tc-scene-position, 0% 0%) / 500% 200% no-repeat;
-    filter: drop-shadow(0 0.8rem 0.7rem color-mix(in srgb, var(--tc-brand-navy) 12%, transparent));
+    filter: drop-shadow(
+      0 var(--tc-space-12) var(--tc-space-10)
+        color-mix(in srgb, var(--tc-brand-navy) 12%, transparent)
+    );
   }
   .tc-system-copy {
     min-width: 0;
   }
   .tc-system small {
-    font: 700 var(--tc-small)/1.3 var(--tc-font-mono);
-    letter-spacing: 0.08em;
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-compact) var(--tc-font-mono);
+    letter-spacing: var(--tc-tracking-overline);
     text-transform: uppercase;
     color: var(--tc-accent-text);
   }
   .tc-system h1 {
-    font: 800 var(--tc-display)/1.1 var(--tc-font-display);
-    letter-spacing: -0.025em;
+    font: var(--tc-weight-heavy) var(--tc-display)/var(--tc-leading-tight) var(--tc-font-display);
+    letter-spacing: var(--tc-tracking-title);
     text-wrap: balance;
     margin: var(--tc-sm) 0 var(--tc-md);
   }
   .tc-system p,
   .tc-system aside {
     color: var(--tc-muted);
-    line-height: 1.6;
+    line-height: var(--tc-leading-relaxed);
     margin: 0;
     max-width: 46ch;
   }
@@ -1535,7 +1700,7 @@
   }
   .tc-system a:not(.tc-button) {
     color: var(--tc-action);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-system a:not(.tc-button):hover,
   .tc-system aside a:not(.tc-button) {
@@ -1546,11 +1711,11 @@
       grid-template-columns: minmax(0, 1fr);
       text-align: center;
       gap: var(--tc-md);
-      max-width: 29rem;
+      max-width: var(--tc-size-464);
       padding-block: var(--tc-sm);
     }
     .tc-system-art {
-      width: min(62vw, 30svh, 17rem);
+      width: min(62vw, 30svh, var(--tc-size-272));
     }
     .tc-system h1 {
       margin-block: var(--tc-xs) var(--tc-sm);
@@ -1588,14 +1753,223 @@
 }
 
 @layer pages {
+  .tc-page-system:has(.tc-upgrade) .tc-system-bar {
+    width: min(100%, var(--tc-size-1600));
+    margin-inline: auto;
+  }
+  .tc-page-system:has(.tc-upgrade) .tc-theme-switch {
+    position: static;
+    grid-area: 1 / 1;
+    place-self: center end;
+    margin-inline-end: max(0px, (100% - var(--tc-size-1600)) / 2);
+  }
+  .tc-page-system:has(.tc-upgrade) header {
+    grid-area: 1 / 1;
+    padding-inline-end: var(--tc-switch-edge);
+  }
+  .tc-page-system:has(.tc-upgrade) {
+    position: relative;
+    isolation: isolate;
+    --tc-backdrop: light-dark(
+      color-mix(in srgb, var(--tc-warning-bg), var(--tc-promo) 35%),
+      var(--tc-soft)
+    );
+    --tc-haze: color-mix(in srgb, var(--tc-backdrop) 88%, transparent);
+    background: var(--tc-backdrop);
+  }
+  .tc-page-system:has(.tc-upgrade) footer {
+    border-color: transparent;
+    color: var(--tc-action);
+  }
+  .tc-upgrade {
+    place-self: center;
+    width: min(100%, var(--tc-size-1600));
+    padding-block: var(--tc-md);
+  }
+  .tc-upgrade-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .tc-upgrade-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+  .tc-upgrade-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg, var(--tc-haze), transparent 14%),
+      linear-gradient(90deg, var(--tc-backdrop), var(--tc-haze) 37%, transparent 54%);
+  }
+  .tc-upgrade small {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    color: var(--tc-positive);
+    font: var(--tc-weight-bold) var(--tc-body)/var(--tc-leading-body) var(--tc-font-title);
+  }
+  .tc-upgrade small::before {
+    content: "";
+    width: var(--tc-sm);
+    aspect-ratio: 1;
+    border-radius: var(--tc-radius-round);
+    background: currentcolor;
+    box-shadow: 0 0 0 var(--tc-xs) var(--tc-positive-bg);
+  }
+  .tc-upgrade h1 {
+    font: var(--tc-weight-heavy)
+      clamp(var(--tc-text-5xl), 5vw, calc(2 * var(--tc-text-5xl)))/var(--tc-leading-single)
+      var(--tc-font-display);
+    letter-spacing: var(--tc-tracking-masthead);
+    margin: var(--tc-md) 0;
+  }
+  .tc-upgrade em {
+    display: block;
+    font-style: normal;
+    color: var(--tc-accent-text);
+  }
+  .tc-upgrade p {
+    color: var(--tc-action);
+    margin: 0;
+    max-width: min(38vw, 43ch);
+    font: var(--tc-weight-regular) var(--tc-body)/var(--tc-leading-reading) var(--tc-font);
+  }
+  .tc-upgrade-contact {
+    display: flex;
+    align-items: center;
+    gap: 0 var(--tc-lg);
+    flex-wrap: wrap;
+    margin-top: var(--tc-md);
+  }
+  .tc-upgrade-contact a {
+    min-height: var(--tc-touch-target);
+    display: inline-flex;
+    align-items: center;
+  }
+  .tc-upgrade-contact a,
+  .tc-upgrade-choice {
+    font: var(--tc-weight-regular) var(--tc-body)/var(--tc-leading-small) var(--tc-font);
+  }
+  .tc-upgrade-contact a:last-child {
+    color: var(--tc-action);
+    text-decoration: underline;
+    text-underline-offset: var(--tc-xs);
+  }
+
+  .tc-upgrade-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(36vw, var(--tc-size-512));
+    gap: var(--tc-lg);
+    margin-top: var(--tc-xl);
+  }
+  .tc-upgrade h2 {
+    font: var(--tc-weight-bold) var(--tc-title)/var(--tc-leading-compact) var(--tc-font-title);
+    margin: 0 0 var(--tc-sm);
+  }
+  .tc-upgrade-choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-xs);
+    min-height: var(--tc-touch-target);
+    border-top: var(--tc-hairline) solid color-mix(in srgb, var(--tc-action) 22%, transparent);
+    text-decoration: none;
+    color: var(--tc-action);
+  }
+  .tc-upgrade-choice svg {
+    flex: none;
+    color: var(--tc-accent-text);
+    width: var(--tc-md);
+  }
+  .tc-upgrade-choice:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: var(--tc-xs);
+    color: var(--tc-accent-text);
+  }
+  .tc-upgrade a:focus-visible {
+    outline: var(--tc-space-3) solid var(--tc-action);
+    outline-offset: var(--tc-xs);
+  }
+  @media (max-aspect-ratio: 3/2) {
+    .tc-upgrade-scene::after {
+      background:
+        linear-gradient(0deg, var(--tc-haze), transparent 16%),
+        linear-gradient(90deg, var(--tc-backdrop), var(--tc-haze) 46%, transparent 60%);
+    }
+    .tc-upgrade-options,
+    .tc-upgrade-contact {
+      width: min(41vw, var(--tc-size-512));
+    }
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .tc-upgrade-scene img {
+      object-position: center top;
+      height: min(100%, 160vw);
+    }
+    .tc-upgrade-scene::after {
+      background:
+        linear-gradient(var(--tc-backdrop), transparent var(--tc-space-96)),
+        radial-gradient(
+          ellipse 64% var(--tc-space-80) at left top,
+          var(--tc-backdrop) 30%,
+          transparent
+        ),
+        linear-gradient(transparent 57vw, var(--tc-haze) 67vw, var(--tc-backdrop) 160vw);
+    }
+    .tc-upgrade {
+      padding-top: max(0px, 66vw - var(--tc-bar-height));
+      width: min(100%, var(--tc-size-544));
+      text-align: center;
+    }
+    .tc-upgrade h1 {
+      margin-block: var(--tc-sm);
+    }
+    .tc-upgrade p {
+      margin-inline: auto;
+      max-width: 42ch;
+    }
+    .tc-upgrade-contact,
+    .tc-upgrade-options {
+      width: 100%;
+      gap: 0 var(--tc-md);
+      justify-content: center;
+      margin-top: var(--tc-md);
+    }
+    .tc-upgrade-options {
+      text-align: left;
+    }
+  }
+  @media (max-width: 46.25rem) and (orientation: landscape) {
+    .tc-upgrade-options,
+    .tc-upgrade-contact {
+      width: 58vw;
+    }
+    .tc-upgrade-scene::after {
+      background: linear-gradient(
+        90deg,
+        var(--tc-backdrop) 34%,
+        var(--tc-haze) 59%,
+        transparent 80%
+      );
+    }
+  }
+}
+
+@layer pages {
   .tc-install {
     --tc-scene-position: 25% 100%;
     align-self: center;
     justify-self: center;
-    width: min(100%, 70rem);
+    width: min(100%, var(--tc-size-1120));
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(32rem, 1.38fr);
-    gap: clamp(var(--tc-xl), 4.5vw, 4.5rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(var(--tc-size-512), 1.38fr);
+    gap: clamp(var(--tc-xl), 4.5vw, var(--tc-space-72));
     align-items: center;
     padding-block: var(--tc-lg);
   }
@@ -1606,18 +1980,19 @@
     text-align: center;
   }
   .tc-install .tc-system-art {
-    width: min(100%, 21rem, 42vh);
+    width: min(100%, var(--tc-size-336), 42vh);
     margin: auto;
   }
   .tc-install h1 {
-    font: 800 var(--tc-text-fluid-title)/1.18 var(--tc-font-display);
-    letter-spacing: -0.02em;
+    font: var(--tc-weight-heavy) var(--tc-text-fluid-title)/var(--tc-leading-display)
+      var(--tc-font-display);
+    letter-spacing: var(--tc-tracking-heading);
     text-wrap: balance;
     margin: var(--tc-lg) 0 var(--tc-sm);
   }
   .tc-install p {
     color: var(--tc-muted);
-    line-height: 1.6;
+    line-height: var(--tc-leading-relaxed);
     font-size: var(--tc-body);
     margin: 0;
   }
@@ -1628,7 +2003,7 @@
   .tc-install-panel {
     padding: clamp(var(--tc-md), 3vw, var(--tc-xl));
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-2xl);
     box-shadow: var(--tc-shadow-card);
     min-width: 0;
@@ -1636,11 +2011,11 @@
   .tc-install-noscript {
     margin: 0 0 var(--tc-md);
     padding: var(--tc-space-12) var(--tc-md);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     border-radius: var(--tc-radius);
     background: var(--tc-warning-bg);
     color: var(--tc-warning);
-    font: 600 var(--tc-small)/1.45 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-small)/var(--tc-leading-default) var(--tc-font);
   }
   .tc-install-status,
   .tc-install-actions,
@@ -1652,7 +2027,7 @@
   .tc-install-status {
     justify-content: space-between;
     flex-wrap: wrap;
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
   }
   .tc-install-steps {
@@ -1676,11 +2051,11 @@
     gap: var(--tc-xs);
     padding: var(--tc-sm) var(--tc-space-2) var(--tc-xs);
     border: 0;
-    border-top: 0.25rem solid var(--tc-neutral-border);
+    border-top: var(--tc-xs) solid var(--tc-neutral-border);
     border-radius: 0 0 var(--tc-radius-xs) var(--tc-radius-xs);
     background: transparent;
     color: var(--tc-muted);
-    font: 600 var(--tc-text-xs)/1.25 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-xs)/var(--tc-leading-title) var(--tc-font);
     text-align: center;
     cursor: pointer;
     transition:
@@ -1698,13 +2073,13 @@
   .tc-install-step-num {
     display: grid;
     place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: var(--tc-lg);
+    height: var(--tc-lg);
     border-radius: var(--tc-radius-round);
-    border: 0.0625rem solid var(--tc-neutral-border);
+    border: var(--tc-hairline) solid var(--tc-neutral-border);
     background: var(--tc-soft);
     color: var(--tc-neutral);
-    font: 700 var(--tc-text-xs)/1 var(--tc-font-mono);
+    font: var(--tc-weight-bold) var(--tc-text-xs)/var(--tc-leading-single) var(--tc-font-mono);
   }
   .tc-install-step-label {
     max-width: 100%;
@@ -1715,7 +2090,7 @@
   .tc-install-step[aria-current="step"] {
     border-top-color: var(--tc-cta);
     color: var(--tc-accent-text);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-install-step[aria-current="step"] .tc-install-step-num {
     border-color: var(--tc-cta);
@@ -1732,11 +2107,8 @@
     color: var(--tc-success);
   }
   .tc-install h2 {
-    font: 700 var(--tc-heading)/1.25 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-heading)/var(--tc-leading-title) var(--tc-font-title);
     margin: 0;
-  }
-  .tc-install h2:focus {
-    outline: none;
   }
   .tc-install-heading {
     margin-bottom: var(--tc-xs);
@@ -1745,7 +2117,7 @@
     margin-top: var(--tc-md);
   }
   [data-install-icon="keydb"] {
-    filter: drop-shadow(0 0 0.06rem light-dark(transparent, var(--tc-ink)));
+    filter: drop-shadow(0 0 var(--tc-hairline) light-dark(transparent, var(--tc-ink)));
   }
   .tc-install-heading .tc-icon {
     width: var(--tc-xl);
@@ -1767,13 +2139,13 @@
   .tc-install-optional {
     display: inline;
     margin-inline-start: var(--tc-xs);
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
     color: var(--tc-muted);
     font-size: var(--tc-text-caption);
   }
   .tc-install-actions {
     justify-content: space-between;
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-top: var(--tc-md);
     margin-top: var(--tc-xs);
   }
@@ -1787,7 +2159,7 @@
     gap: var(--tc-md);
     padding: var(--tc-md);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-lg);
     overflow-wrap: anywhere;
   }
@@ -1796,18 +2168,18 @@
     margin-inline: auto;
     padding: var(--tc-xs);
     background: var(--tc-on-cta);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius);
   }
   .tc-install-qr {
     display: block;
-    width: 9.5rem;
+    width: var(--tc-size-152);
     max-width: 100%;
     height: auto;
     fill: var(--tc-brand-navy);
   }
   .tc-install-totp-copy {
-    flex: 1 1 14rem;
+    flex: 1 1 var(--tc-size-224);
     display: grid;
     gap: var(--tc-sm);
   }
@@ -1821,20 +2193,20 @@
     gap: var(--tc-sm);
   }
   .tc-install-secret {
-    flex: 1 1 11rem;
+    flex: 1 1 var(--tc-size-176);
     padding: var(--tc-sm) var(--tc-space-12);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius);
     color: var(--tc-ink);
-    font: 700 var(--tc-small)/1.4 var(--tc-font-mono);
-    letter-spacing: 0.08em;
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-small) var(--tc-font-mono);
+    letter-spacing: var(--tc-tracking-overline);
     user-select: all;
   }
   .tc-install-copy {
     padding-inline: var(--tc-space-12);
     font-size: var(--tc-text-caption);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-install-recovery-note {
     font-size: var(--tc-text-caption);
@@ -1847,13 +2219,13 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius);
     background: var(--tc-info-bg);
-    border: 0.0625rem solid var(--tc-info-border);
+    border: var(--tc-hairline) solid var(--tc-info-border);
     color: var(--tc-ink);
     font-size: var(--tc-text-caption);
   }
   .tc-install-hint strong {
     font-family: var(--tc-font-mono);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tc-tracking-overline);
   }
   .tc-install-summary {
     display: grid;
@@ -1861,7 +2233,7 @@
     margin: var(--tc-md) 0 var(--tc-lg);
     padding: var(--tc-sm) var(--tc-md);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-lg);
   }
   .tc-install-service {
@@ -1871,7 +2243,7 @@
     justify-content: space-between;
     gap: var(--tc-xs) var(--tc-sm);
     padding-block: var(--tc-sm);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-divider);
   }
   .tc-install-service:last-child {
     border-bottom: 0;
@@ -1885,7 +2257,7 @@
     min-width: 0;
   }
   .tc-install-service dt {
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
   }
   .tc-install-service dd {
@@ -1899,7 +2271,7 @@
   }
   .tc-install-recovery {
     padding: var(--tc-md);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     border-radius: var(--tc-radius-lg);
     background: color-mix(in srgb, var(--tc-warning-bg) 48%, var(--tc-surface));
     margin-bottom: var(--tc-lg);
@@ -1913,7 +2285,7 @@
     margin-bottom: var(--tc-xs);
   }
   .tc-install-recovery h3 {
-    font: 700 var(--tc-body)/1.3 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-body)/var(--tc-leading-compact) var(--tc-font-title);
     margin: 0;
   }
   .tc-install-recovery p {
@@ -1931,12 +2303,12 @@
     padding: var(--tc-sm);
     text-align: center;
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius);
   }
   .tc-install-codes code {
-    font: 700 var(--tc-text-caption)/1.3 var(--tc-font-mono);
-    letter-spacing: 0.06em;
+    font: var(--tc-weight-bold) var(--tc-text-caption)/var(--tc-leading-compact) var(--tc-font-mono);
+    letter-spacing: var(--tc-tracking-caps);
     color: var(--tc-ink);
     user-select: all;
   }
@@ -1947,12 +2319,12 @@
   }
   .tc-install-help {
     margin-top: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-install-help summary {
     min-height: var(--tc-control);
     padding-block: var(--tc-sm);
-    font: 700 var(--tc-small)/1.4 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-small) var(--tc-font);
     color: var(--tc-action);
   }
   .tc-install-help summary:is(:hover, :focus-visible) {
@@ -1973,13 +2345,13 @@
     padding-inline-start: var(--tc-space-20);
     display: grid;
     gap: var(--tc-xs);
-    line-height: 1.5;
+    line-height: var(--tc-leading-body);
   }
   .tc-install-help-body code {
-    padding: 0.0625rem var(--tc-xs);
+    padding: var(--tc-hairline) var(--tc-xs);
     border-radius: var(--tc-radius-xs);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     color: var(--tc-ink);
     font-size: var(--tc-text-xs);
   }
@@ -1997,7 +2369,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font: 700 var(--tc-text-caption)/1 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-text-caption)/var(--tc-leading-single) var(--tc-font);
     border-radius: inherit;
     color: var(--tc-ink);
     background: var(--tc-soft);
@@ -2008,10 +2380,10 @@
     content: "";
     position: absolute;
     z-index: var(--tc-z-raised);
-    inset-inline-start: calc(50% - 2.75rem);
-    width: 0.875rem;
-    height: 0.875rem;
-    border: 0.125rem solid var(--tc-line);
+    inset-inline-start: calc(50% - var(--tc-space-44));
+    width: var(--tc-space-14);
+    height: var(--tc-space-14);
+    border: var(--tc-space-2) solid var(--tc-line);
     border-top-color: var(--tc-cta);
     border-right-color: var(--tc-cta);
     border-radius: var(--tc-radius-round);
@@ -2021,7 +2393,7 @@
     padding: 0;
     color: var(--tc-success);
     background: var(--tc-success-bg);
-    box-shadow: inset 0 0 0 0.0625rem var(--tc-success-border);
+    box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-success-border);
   }
   .tc-install-submit[data-submit-state="error"] {
     pointer-events: auto;
@@ -2031,7 +2403,7 @@
     padding: 0;
     color: var(--tc-danger);
     background: var(--tc-danger-bg);
-    box-shadow: inset 0 0 0 0.0625rem var(--tc-danger-border);
+    box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-danger-border);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -2053,7 +2425,7 @@
   @media (max-width: 58.75rem) {
     .tc-install {
       grid-template-columns: minmax(0, 1fr);
-      max-width: 39rem;
+      max-width: var(--tc-size-624);
       gap: var(--tc-md);
       padding-top: 0;
     }
@@ -2065,7 +2437,7 @@
     }
     .tc-install .tc-system-art {
       margin: 0;
-      width: min(24%, 6.5rem);
+      width: min(24%, var(--tc-size-104));
       flex: none;
     }
     .tc-install h1 {
@@ -2106,7 +2478,7 @@
       flex-wrap: wrap-reverse;
     }
     .tc-install-actions .tc-button {
-      flex: 1 1 10rem;
+      flex: 1 1 var(--tc-size-160);
       padding-inline: var(--tc-sm);
     }
   }
@@ -2138,20 +2510,21 @@
   <button class="tc-theme-switch" type="button" aria-label="Tema tampilan" hidden>
   <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <g class="tc-theme-system">
-      <path fill="currentColor" d="M13 22h6v4h5v2H8v-2h5Z"/>
-      <rect x="2" y="4" width="28" height="19" rx="3" fill="currentColor"/>
-      <rect x="4.5" y="6.5" width="23" height="14" rx="1.5" fill="var(--tc-primary)"/>
-      <path fill="var(--tc-theme-sun-glow)" d="M6 6.5h10v14H6A1.5 1.5 0 0 1 4.5 19V8A1.5 1.5 0 0 1 6 6.5Z"/>
+      <rect x="1" y="4" width="30" height="20" rx="4" fill="currentColor"/>
+      <rect x="4" y="7" width="24" height="14" rx="2" fill="var(--tc-primary)"/>
+      <path fill="var(--tc-theme-sun-glow)" d="M4 19Q11 9 26 7H6a2 2 0 0 0-2 2Z"/>
+      <path stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M16 24v4m-6 0h12"/>
     </g>
     <g class="tc-theme-moon">
-      <path fill="var(--tc-theme-moon-glow)" d="M17 3a13 13 0 1 0 12 17A12 12 0 0 1 17 3Z"/>
-      <path fill="var(--tc-theme-moon-shade)" d="M4 11a13 13 0 0 0 25 9C21 29 5 24 4 11Z"/>
-      <path fill="currentColor" d="m24 3 1.4 4.6L30 9l-4.6 1.4L24 15l-1.4-4.6L18 9l4.6-1.4Z"/>
+      <path fill="var(--tc-theme-moon-glow)" d="M16 2a14 14 0 1 0 14 17A12 12 0 0 1 16 2Z"/>
+      <path fill="var(--tc-theme-moon-shade)" d="M3 11a14 14 0 0 0 27 8Q12 35 3 11Z"/>
+      <path fill="currentColor" d="m24 2 1.8 5.2L31 9l-5.2 1.8L24 16l-1.8-5.2L17 9l5.2-1.8Z"/>
     </g>
     <g class="tc-theme-sun">
-      <path fill="currentColor" d="M14 6 16 0l2 6Zm0 20 2 6 2-6ZM6 14l-6 2 6 2Zm20 0 6 2-6 2ZM7.5 10 4.7 4.7 10 7.5Zm17 12 2.8 5.3-5.3-2.8Zm-17 0-2.8 5.3 5.3-2.8Zm17-12 2.8-5.3L22 7.5Z"/>
-      <circle cx="16" cy="16" r="8" fill="var(--tc-theme-sun-core)"/>
-      <circle cx="15" cy="14.5" r="6.5" fill="var(--tc-theme-sun-glow)"/>
+      <path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M6 26l2-2M24 8l2-2"/>
+      <circle cx="16" cy="16" r="8.5" fill="var(--tc-theme-sun-core)"/>
+      <circle cx="15.5" cy="15" r="7.4" fill="var(--tc-theme-sun-glow)"/>
+      <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 15q1-4 5-4"/>
     </g>
   </svg>
 </button>
@@ -2171,14 +2544,14 @@
         <span class="tc-badge tc-badge--success">Aktif &amp; terlindungi</span>
       </div>
       <div class="tc-install-heading tc-install-complete-head">
-        <img class="tc-icon" width="32" height="32" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4Mj0iMC4zNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM2MkFDRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNzVCQ0QiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ib3JhbmdlIiB4Mj0iMC4zNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNGRkIzNDMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRjY3MjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMC4zNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNEQ0Y2RkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2M0JDRkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZmlsbD0iIzE5M0I3NiIgZD0iTTE2IDNMMjkgOFYxNVEyOCAyNiAxNiAzMVE0IDI2IDMgMTVWOFoiLz48cGF0aCBmaWxsPSJ1cmwoI2JsdWUpIiBkPSJNMTYgMUwyOSA2VjEzUTI4IDI0IDE2IDI5UTQgMjQgMyAxM1Y2WiIvPjxwYXRoIGZpbGw9InVybCgjc2t5KSIgZD0iTTE2IDFMMyA2VjEzUTQgMjQgMTYgMjlaIi8+PGNpcmNsZSBmaWxsPSJ1cmwoI29yYW5nZSkiIGN4PSIxNiIgY3k9IjE0LjUiIHI9IjkiLz48cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMTAgMTVMMTIgMTNMMTUgMTZMMjAgMTBMMjIgMTJMMTUgMjBaIi8+Cjwvc3ZnPgo=">
+        <img class="tc-icon" width="32" height="32" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDI9Ii40NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM5M2U2ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzM5OGRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIwNDVjNyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImljZSIgeDI9Ii40NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2E2ZTZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzViYWZmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFtYmVyIiB4Mj0iLjQ1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZTQ5NCIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjZmY5ZDM2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWQ1MDFiIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAxLjI1KSI+CiAgPHBhdGggZmlsbD0iIzE3M2U5OCIgZD0iTTE2IDEgMjkgNnY3cTAgMTEtMTMgMTdRMyAyNCAzIDEzVjZaIi8+PC9nPgogIDxwYXRoIGZpbGw9InVybCgjYmx1ZSkiIGQ9Ik0xNiAxIDI5IDZ2N3EwIDExLTEzIDE3UTMgMjQgMyAxM1Y2WiIvPgogIDxwYXRoIGZpbGw9InVybCgjaWNlKSIgZD0iTTE2IDMgNSA3LjRWMTNxMCA5IDExIDE1WiIvPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTQuNSIgcj0iOC41IiBmaWxsPSJ1cmwoI2FtYmVyKSIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyIDE1bDMgMyA1LjUtNiIvPgo8L3N2Zz4K">
         <h2>Instalasi awal selesai</h2>
       </div>
       <p>Simpan kode pemulihan darurat di tempat aman sebelum masuk ke dasbor administrator.</p>
 
       <dl class="tc-install-summary">
         <div class="tc-install-service">
-          <dt><img class="tc-icon" width="20" height="20" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4Mj0iMC4zNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM2MkFDRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNzVCQ0QiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ib3JhbmdlIiB4Mj0iMC4zNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNGRkIzNDMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRjY3MjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMC4zNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNEQ0Y2RkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2M0JDRkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3QgZmlsbD0iIzE5M0I3NiIgeD0iMyIgeT0iMTkiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMSIgcng9IjUiLz48cmVjdCBmaWxsPSJ1cmwoI2JsdWUpIiB4PSIzIiB5PSIxNyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjExIiByeD0iNSIvPjxjaXJjbGUgZmlsbD0iI0Q4NUQyMiIgY3g9IjE2IiBjeT0iMTAiIHI9IjcuNSIvPjxjaXJjbGUgZmlsbD0idXJsKCNvcmFuZ2UpIiBjeD0iMTYiIGN5PSI4LjUiIHI9IjcuNSIvPjxwYXRoIGZpbGw9InVybCgjc2t5KSIgZD0iTTEwIDE3SDIyTDE2IDI0WiIvPgo8L3N2Zz4K"><span>Administrator</span></dt>
+          <dt><img class="tc-icon" width="20" height="20" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDI9Ii40NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM5M2U2ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzM5OGRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIwNDVjNyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFtYmVyIiB4Mj0iLjQ1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZTQ5NCIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjZmY5ZDM2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWQ1MDFiIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAxLjI1KSI+CiAgPHBhdGggZmlsbD0iIzE3M2U5OCIgZD0iTTMgMjVjMC01IDYtOCAxMy04czEzIDMgMTMgOHEwIDQtNSA0SDhxLTUgMC01LTQiLz48L2c+CiAgPHBhdGggZmlsbD0idXJsKCNibHVlKSIgZD0iTTMgMjVjMC01IDYtOCAxMy04czEzIDMgMTMgOHEwIDQtNSA0SDhxLTUgMC01LTQiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEuMjUpIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjguNSIgcj0iNy4yIiBmaWxsPSIjZGM2MDI1Ii8+PC9nPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iOC41IiByPSI3LjIiIGZpbGw9InVybCgjYW1iZXIpIi8+CiAgPGcgb3BhY2l0eT0iLjU4Ij4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTIgN3ExLTMgNC0zTTcgMjNxMi0zIDYtMyIvPjwvZz4KPC9zdmc+Cg=="><span>Administrator</span></dt>
           <dd><code data-summary-admin>admin@contoh.com</code><span class="tc-badge tc-badge--info">2FA aktif</span></dd>
         </div>
         <div class="tc-install-service">
@@ -2249,6 +2622,6 @@ K7T5-W4M8" aria-controls="recovery-codes-list">Salin semua kode</button>
     <a href="../docs/index.html">Pustaka desain</a>
   </nav>
   </footer>
-  <script>!function(){"use strict";const e=new Map;function t(t){let a=e.get(t);return a||(a=new Map,e.set(t,a)),{getItem:e=>a.has(e)?a.get(e):null,setItem:(e,t)=>{a.set(e,String(t))},removeItem:e=>{a.delete(e)}}}function a(e){try{if("string"!=typeof e)return e;const a=globalThis[e];return a&&"function"==typeof a.getItem&&"function"==typeof a.setItem?a:"undefined"==typeof document?t(e):null}catch{return"undefined"==typeof document&&"string"==typeof e?t(e):null}}function n(e,t="",n="localStorage"){return{read(){try{return a(n)?.getItem(e)??t}catch{return t}},write(t){try{const r=a(n);return!!r&&(r.setItem(e,String(t)),!0)}catch{return!1}}}}function r(e,t=()=>[],n="sessionStorage",r=null){return{read(){try{const i=a(n)?.getItem(e);if(!i)return t();const o=JSON.parse(i);return r&&!r(o)?t():o}catch{return t()}},write(t,{throwOnError:r=!1}={}){try{const r=a(n);if(!r)throw new Error("Storage unavailable");return r.setItem(e,JSON.stringify(t)),!0}catch(e){if(r)throw e;return!1}}}}r("tc.preview.work-area",()=>({})),n("tc.preview.identity","","sessionStorage"),n("tc.preview.demo","","sessionStorage"),n("tc.preview.email","","sessionStorage"),r("tc.preview.names",()=>({})),r("tc.preview.paid-applications",()=>[],"sessionStorage",Array.isArray),r("tokocece.account.deleted.v1",()=>[],"sessionStorage",Array.isArray);const i="undefined"!=typeof location&&"file:"===location.protocol?"localStorage":"sessionStorage",o=n("tc-account-view","",i);function s(e,t){const a=e.closest(".tc-search-select"),n=a.querySelector(".tc-search-select-control"),r=a.querySelector("label"),i=a.querySelector("input"),o=a.hasAttribute("data-choice-only"),s=n.querySelector("button"),l=n.querySelector(".tc-search-select-popup"),d=l.querySelector("[role=listbox]"),c=l.querySelector("small"),u=(e,a,n)=>e.addEventListener(a,n,{signal:t}),m=e=>e.trim().toLocaleLowerCase("id").replace(/\s+/g," "),p=Array.from(e.options).filter(t=>t.value||!e.required).map(e=>{const t=e.closest("optgroup")?.label||"";return{option:e,group:t,words:m(e.text+" "+t).split(" ")}}),f=e.hasAttribute("data-region")&&e.form?.elements.namedItem("province");if(f){const{required:e,readOnly:a,placeholder:n}=f;f.readOnly=!0,f.required=!1,f.placeholder="Otomatis dari pilihan wilayah",t.addEventListener("abort",()=>Object.assign(f,{required:e,readOnly:a,placeholder:n}),{once:!0})}function v(){f&&(f.value=e.selectedOptions[0]?.closest("optgroup")?.label||"")}r.htmlFor=i.id,e.hidden=!0;const g=e.required;o&&g?i.setAttribute("aria-required","true"):g&&(i.required=!0,e.required=!1,i.dataset.error=e.id+"-error"),n.hidden=!1;let h=[],y=-1,b=e.value;function k(){v(),i.value=e.value||o&&!g?e.selectedOptions[0]?.text??"":"",s.hidden=o||!i.value}function w(){l.hidden=!0,i.setAttribute("aria-expanded","false"),i.removeAttribute("aria-activedescendant"),y=-1}function S(t){e.value=t,k(),b=t,w(),e.dispatchEvent(new Event("input",{bubbles:!0})),e.dispatchEvent(new Event("change",{bubbles:!0})),o||i.dispatchEvent(new Event("change",{bubbles:!0}))}function E(e){d.children[y]?.classList.remove("is-active"),y=e;const t=d.children[e];t?(t.classList.add("is-active"),i.setAttribute("aria-activedescendant",t.id),t.offsetTop<d.scrollTop?d.scrollTop=t.offsetTop:t.offsetTop+t.offsetHeight>d.scrollTop+d.clientHeight&&(d.scrollTop=t.offsetTop+t.offsetHeight-d.clientHeight)):i.removeAttribute("aria-activedescendant")}function q(){if(l.hidden)return;const e=n.getBoundingClientRect(),t=window.visualViewport,a=t?.offsetTop||0,r=a+(t?.height||innerHeight)-e.bottom,o=e.top-a-(parseFloat(getComputedStyle(i).scrollMarginTop)||0),s=r<4*e.height&&o>r;l.classList.toggle("is-above",s),l.style.setProperty("--tc-list-space",Math.max(2,(s?o:r)/e.height-.3)+"")}function A(e=""){const t=m(e).split(" ");h=p.filter(e=>t.every(t=>e.words.some(e=>e.startsWith(t))));const a=h.map(({option:e,group:t})=>{const a=document.createElement("div");if(a.id=d.id+"-"+e.index,a.dataset.value=e.value,a.setAttribute("role","option"),a.setAttribute("aria-selected",String(e.selected)),a.textContent=e.text,t){const e=document.createElement("small");e.textContent=t,a.append(e)}return a});d.replaceChildren(...a),d.scrollTop=0,d.hidden=0===a.length,c.textContent=a.length?"":"Wilayah tidak ditemukan. Coba nama lain.",l.hidden=!1,i.setAttribute("aria-expanded","true"),q(),E(e&&a.length?0:h.findIndex(e=>e.option.selected))}function x(){l.hidden&&(b=e.value,A(o||e.value?"":i.value),!o&&e.value&&i.select())}o?u(i.closest(".tc-search-field"),"click",e=>{e.target!==i&&(i.focus(),l.hidden?x():w())}):u(i,"focus",x),u(i,"click",()=>o&&!l.hidden?w():x()),u(i,"input",()=>{e.value="",v(),s.hidden=o||!i.value,e.dispatchEvent(new Event("change",{bubbles:!0})),A(i.value)}),u(i,"keydown",e=>{e.isComposing||("Escape"!==e.key||l.hidden?o&&["Enter"," "].includes(e.key)?(e.preventDefault(),l.hidden?x():h[y]&&S(h[y].option.value)):o&&["Home","End"].includes(e.key)?(e.preventDefault(),x(),E("Home"===e.key?0:h.length-1)):["ArrowDown","ArrowUp"].includes(e.key)?(e.preventDefault(),x(),h.length&&E("ArrowDown"===e.key?Math.min(y+1,h.length-1):y<0?h.length-1:Math.max(0,y-1))):"Enter"!==e.key||l.hidden||(e.preventDefault(),h[y]&&S(h[y].option.value)):(e.preventDefault(),o?w():S(b)))}),u(i,"blur",()=>{if(l.hidden)return;if(o)return w();const t=h.find(e=>m(e.option.text)===m(i.value));t&&!e.value?S(t.option.value):(w(),i.required||k())}),u(n,"mousedown",e=>{e.target!==i&&e.preventDefault()}),u(s,"click",()=>{S(""),i.focus(),x()}),u(d,"click",e=>{const t=e.target.closest("[role=option]");t&&S(t.dataset.value)}),u(e,"change",()=>{(o||i!==document.activeElement)&&(k(),i.dispatchEvent(new Event("change",{bubbles:!0})))}),u(window,"resize",q),u(window,"scroll",q),window.visualViewport&&u(window.visualViewport,"resize",q),u(window,"pageshow",k),e.form&&u(e.form,"reset",()=>queueMicrotask(()=>{w(),k()})),t.addEventListener("abort",()=>{r.htmlFor=e.id,n.hidden=!0,e.hidden=!1,e.required=g,i.removeAttribute("aria-required"),i.required=!1,w()},{once:!0}),k()}n("tc-account-order","",i),n("tc-account-pending-role","",i);let l=0;function d(e){const t=e.ownerDocument,a=e.dataset.error||e.dataset.autoErrorId;let n=a&&t.getElementById(a);if(!n){n=t.createElement("span"),n.className="tc-field-error",n.setAttribute("aria-live","polite");do{n.id="tc-field-error-"+ ++l}while(t.getElementById(n.id));e.dataset.autoErrorId=n.id;const a=e.closest("label")||e,r=t.createElement("div");r.className="tc-field-stack",a.before(r),r.append(a,n)}const r=new Set((e.getAttribute("aria-describedby")||"").split(/\s+/).filter(Boolean));return r.has(n.id)||(r.add(n.id),e.setAttribute("aria-describedby",[...r].join(" "))),n}function c(e,t){if(!t&&!e.hasAttribute("aria-invalid"))return;const a=d(e);a.textContent!==t&&(a.textContent=t),t?e.setAttribute("aria-invalid","true"):e.removeAttribute("aria-invalid")}function u(e){for(const t of e.querySelectorAll("[data-reveal]")){const e=t.previousElementSibling;e&&(e.type="password",e.removeAttribute("data-reveal-active"),t.textContent="Lihat",t.setAttribute("aria-label","Tampilkan kata sandi"),t.setAttribute("aria-pressed","false"))}}const m={system:{label:"Ikuti sistem",next:"light"},light:{label:"Terang",next:"dark"},dark:{label:"Gelap",next:"system"}},p=new WeakSet,f="tokocece.theme.v1",v=new WeakSet,g=new WeakSet,h=r("tokocece.install.draft.v1",()=>({step:0,unlocked:0,values:{}}),"sessionStorage",e=>Boolean(e&&"object"==typeof e&&"object"==typeof e.values)),y=r("tokocece.install.summary.v1",()=>null,"sessionStorage",e=>Boolean(e&&"object"==typeof e));function b(e){return"password"===e.type||e.hasAttribute("data-reveal-active")||e.hasAttribute("data-code")}function k(e){const t=e.value,a=t.trim(),n=e.dataset.fieldKind||"";if(e.hasAttribute("data-code")){if(!a)return"Masukkan 6 digit kode verifikasi.";if(!/^[0-9]{6}$/.test(a))return"Masukkan 6 digit angka dari aplikasi autentikator.";const t=e.dataset.sampleCode||"246810";return a===t?"":`Gunakan kode contoh ${t} pada mode pratinjau.`}if("db-password"===n)return"wrong_password"===t?"Autentikasi gagal. Periksa kata sandi layanan.":"";if(!e.required&&!a)return"";if(!a)return"host"===n?"Isi alamat host layanan.":"port"===n?"Isi nomor port layanan.":"db-index"===n?"Isi indeks basis data.":"database"===n?"Isi nama basis data.":"db-username"===n?"Isi nama pengguna layanan.":"admin-name"===n?"Isi nama lengkap administrator.":"admin-email"===n?"Isi alamat email administrator.":"admin-password"===n?"Isi kata sandi administrator.":"admin-password-confirm"===n?"Ketik ulang kata sandi administrator.":"Isi kolom ini.";if("host"===n)return/^[^\s/]+$/.test(a)?"invalid.host"===a?"Server tidak ditemukan. Periksa nama host.":"timeout.test"===a?"Waktu koneksi habis saat menghubungi server.":"":"Masukkan host tanpa spasi atau garis miring.";if("port"===n){if(!/^[0-9]+$/.test(a))return"Masukkan nomor port berupa angka.";const e=Number(a);return e<1||e>65535?"Masukkan nomor port dari 1 hingga 65535.":9999===e?"Koneksi ditolak pada port 9999.":""}if("db-index"===n){const t=Number(e.dataset.min??0),n=Number(e.dataset.max??15);if(!/^[0-9]+$/.test(a))return`Masukkan bilangan bulat dari ${t} hingga ${n}.`;const r=Number(a);return r>=t&&r<=n?"":`Masukkan indeks basis data dari ${t} hingga ${n}.`}if("database"===n)return/^[^\s/]+$/.test(a)?"unknown_db"===a?"Basis data tidak ditemukan pada server.":"":"Masukkan nama basis data tanpa spasi atau garis miring.";if("db-username"===n)return"wrong_user"===a?"Autentikasi gagal. Nama pengguna tidak dikenali.":"";if("admin-email"===n)return!e.validity.typeMismatch&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)?"":"Masukkan alamat email yang valid, misalnya admin@contoh.com.";if("admin-password"===n){const a=e.minLength>0?e.minLength:12;return t.length>=a?"":`Gunakan minimal ${a} karakter.`}if("admin-password-confirm"===n){const a=e.dataset.confirmFor,n=a?e.form?.querySelector(`#${a}`):null;return n&&t!==n.value?"Kata sandi tidak sama.":""}return e.validity.valid?"":"Periksa kembali nilai kolom ini."}function w(e,t,a,n="✓ Tersalin"){if(!e)return;const r=e.textContent;let i;a.addEventListener("abort",()=>clearTimeout(i),{once:!0}),e.addEventListener("click",async()=>{const a=e.dataset.copyText||e.dataset.copyCodes||"",o=e.getAttribute("aria-controls"),s=o?e.ownerDocument.getElementById(o):null,l=await async function(e,t){try{return await navigator.clipboard.writeText(e),!0}catch{return"function"==typeof t?.select?t.select():t&&t.ownerDocument?.defaultView?.getSelection()?.selectAllChildren(t),!1}}(a,s);clearTimeout(i),e.textContent=l?n:"Pilih & salin",t&&(t.textContent=l?"Berhasil disalin ke papan klip.":"Teks dipilih. Tekan Salin untuk menyalin."),i=setTimeout(()=>{e.textContent=r},1800)},{signal:a})}(function(e=document){const t="history"in e?e:e.defaultView||window,{history:a,location:n}=t,r=(a.scrollRestoration,t.performance?.getEntriesByType?.("navigation")[0]),i=n.hash&&"navigate"===r?.type;if(a.scrollRestoration="manual",n.hash&&"reload"===r?.type){const e=new URL(n.href);e.hash="",a.replaceState(a.state,"",e)}t.addEventListener("pageshow",function(e){i&&!e.persisted||t.scrollTo({top:0,left:0,behavior:"instant"})})})(document),function(e,t=document){let a=[];const n=t.ownerDocument||t,r=()=>{a=e.map(e=>e(t)).filter(e=>"function"==typeof e)};"loading"===n.readyState?n.addEventListener("DOMContentLoaded",r,{once:!0}):r()}([function(e=document){const t=e.ownerDocument||e;if(p.has(t))return;p.add(t);const a=t.defaultView,r=a.matchMedia("(prefers-color-scheme: dark)"),i=n(f,"system"),o=t.querySelector(".tc-theme-switch"),s=t.querySelector("[data-theme-picker]"),l=[...t.querySelectorAll('link[rel="icon"][media], meta[name="theme-color"][media]')].map(e=>{const t=e.media.includes("dark")?"dark":e.media.includes("light")?"light":"";return t?[e,t]:null}).filter(Boolean);let d;function c(e){d="light"===e||"dark"===e?e:"system";const a=("system"===d?r.matches:"dark"===d)?"dark":"light";t.documentElement.dataset.theme=a;for(const[e,t]of l){const n="system"===d?`(prefers-color-scheme: ${t})`:t===a?"all":"not all";e.media!==n&&(e.media=n)}if(s&&(s.value=d),o){const{label:e,next:t}=m[d];o.dataset.mode=d,o.setAttribute("aria-label",`Tema ${e}. Ganti ke ${m[t].label}`),o.hidden=!1}}function u(e){c(e),i.write(d)}const v=()=>u(m[d].next),g=()=>u(s.value),h=()=>{"system"===d&&c(d)},y=e=>{e.key!==f&&null!==e.key||c(i.read())};return c(i.read()),o?.addEventListener("click",v),s?.addEventListener("change",g),r.addEventListener("change",h),a.addEventListener("storage",y),()=>{o?.removeEventListener("click",v),s?.removeEventListener("change",g),r.removeEventListener("change",h),a.removeEventListener("storage",y),p.delete(t)}},function(e=document){const t=e.querySelector?.("[data-install-wizard]");if(!t||v.has(t))return;v.add(t);const a=new AbortController,{signal:n}=a,r=t.ownerDocument.defaultView,i=[...t.querySelectorAll("section[data-step]")],l=[...t.querySelectorAll("[data-step-target]")],m=t.querySelector("[data-count]"),p=t.querySelector("[data-wizard-live]"),f=i.map(e=>e.querySelector("form"));let g=0,S=0;function E(){const e={};for(const t of f)for(const a of t.querySelectorAll("input[name]"))b(a)||(e[a.name]=a.value);h.write({step:g,unlocked:S,values:e})}function q(){const e=i[g],a=e?.dataset.stepTitle||"";i.forEach((e,t)=>{e.hidden=t!==g}),l.forEach((e,t)=>{const a=t<S&&t!==g,n=e.querySelector(".tc-install-step-num");e.classList.toggle("is-complete",t<S),e.disabled=t>S,n&&(n.textContent=a?"✓":String(t+1)),t===g?e.setAttribute("aria-current","step"):e.removeAttribute("aria-current")}),m&&(m.textContent=`Langkah ${g+1} dari ${i.length} · ${a}`),e?.dataset.scene&&t.style.setProperty("--tc-scene-position",e.dataset.scene)}function A(e,{focusHeading:a=!0,announce:n=!0}={}){const r=Math.max(0,Math.min(e,i.length-1));u(i[g]),g=r,g>S&&(S=g),q(),E();const o=i[g];if(n&&p){const e=o.querySelector("h2")?.textContent||"";p.textContent=`Langkah ${g+1} dari ${i.length}: ${e}.`}a&&(o.querySelector("h2")?.focus({preventScroll:!0}),t.querySelector(".tc-install-panel")?.scrollIntoView({block:"nearest"}))}!function(e,t){for(const a of e.querySelectorAll("[data-reveal]")){const e=a.previousElementSibling;e&&(a.hidden=!1,a.addEventListener("click",()=>{const t="password"===e.type;e.type=t?"text":"password",t?e.setAttribute("data-reveal-active",""):e.removeAttribute("data-reveal-active"),a.textContent=t?"Tutup":"Lihat",a.setAttribute("aria-label",t?"Sembunyikan kata sandi":"Tampilkan kata sandi"),a.setAttribute("aria-pressed",String(t))},{signal:t}))}}(t,n),w(t.querySelector("[data-copy-text]"),p,n);for(const e of t.querySelectorAll("[data-code]"))e.addEventListener("input",()=>{const t=e.value.replace(/[\s-]/g,"").slice(0,6);e.value!==t&&(e.value=t)},{signal:n});const x=t.querySelector("#admin-password"),L=t.querySelector('[data-confirm-for="admin-password"]');x&&L&&x.addEventListener("input",()=>{(L.hasAttribute("aria-invalid")||L.value)&&c(L,k(L))},{signal:n});const C=f.map((e,a)=>{const l=function(e,t,a,{selector:n="[data-error], [required], [data-validate]"}={}){for(const t of e.querySelectorAll("select[data-region]"))s(t,a);const r=e=>{const a=e.closest(".tc-search-select")?.querySelector("select[data-region]");return a?a.value?"":"Pilih kota atau kabupaten dari daftar.":t(e)},i=()=>[...e.querySelectorAll(n)].filter(e=>e.matches("input, select, textarea")),o=e=>!e.matches(":disabled")&&!e.closest("[hidden]"),l=e.noValidate;e.noValidate=!0;for(const e of i())d(e);const u=()=>{for(const e of i())c(e,"")};a.addEventListener("abort",()=>{u(),e.noValidate=l},{once:!0}),e.addEventListener("reset",u,{signal:a});const m=e=>{const t=e.target;!e.isComposing&&t.matches(n)&&t.hasAttribute("aria-invalid")&&(o(t)&&r(t)||c(t,""))};return e.addEventListener("input",m,{signal:a}),e.addEventListener("change",m,{signal:a}),()=>{let e;for(const t of i()){const a=o(t)&&r(t)||"";c(t,a),a&&(e??=t)}return e&&function(e){for(let t=e.closest("details");t;t=t.parentElement?.closest("details"))t.open=!0;e.focus({preventScroll:!0});const t=e.getBoundingClientRect(),a=e.ownerDocument.defaultView,n=parseFloat(a.getComputedStyle(e).scrollMarginTop)||0,r=e.ownerDocument.getElementById(e.dataset.error||e.dataset.autoErrorId)?.getBoundingClientRect().bottom||t.bottom,i=a.visualViewport,o=i?.offsetTop||0;(e.closest("dialog")||t.top<o+n||r>o+(i?.height||a.innerHeight))&&e.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"})}(e),!e}}(e,k,n,{selector:"[data-validate], [required], [data-error]"});return e.addEventListener("input",E,{signal:n}),function(e,t,a,n,r){const i=e.querySelector('[type="submit"]'),o=e.querySelector("[data-back]"),s=e.querySelectorAll("input"),l=e.ownerDocument.defaultView;let d;function c(){clearTimeout(d),delete i.dataset.submitState,i.removeAttribute("aria-busy"),i.removeAttribute("aria-disabled");for(const e of s)e.readOnly=!1;o&&(o.disabled=!1)}function m(){"error"===i.dataset.submitState&&c()}i.disabled=!1,e.addEventListener("input",m,{signal:n}),o?.addEventListener("click",m,{signal:n}),l?.addEventListener("pagehide",c,{signal:n}),n.addEventListener("abort",c,{once:!0}),e.addEventListener("submit",n=>{if(n.preventDefault(),m(),!i.dataset.submitState){u(e),i.dataset.submitState="pending",i.setAttribute("aria-busy","true"),i.setAttribute("aria-disabled","true"),a&&(a.textContent="Memeriksa pengaturan…"),o&&(o.disabled=!0);for(const e of s)e.readOnly=!0;d=setTimeout(()=>{for(const e of s)e.readOnly=!1;if(!t())return c(),i.dataset.submitState="error",void(a&&(a.textContent="Pemeriksaan gagal. Periksa kolom yang ditandai."));for(const e of s)e.readOnly=!0;i.removeAttribute("aria-busy"),i.dataset.submitState="success",a&&(a.textContent="Pengaturan terverifikasi."),d=setTimeout(()=>{c(),r()},420)},550)}},{signal:n})}(e,l,p,n,()=>{if(a===f.length-1){y.write(function(e){const t={};for(const a of e){if("database"!==a.dataset.stepKind)continue;const e=a.dataset.step,n=a.querySelector('[data-field-kind="host"]')?.value.trim()||"localhost",r=a.querySelector('[data-field-kind="port"]')?.value.trim()||"",i=a.querySelector('[data-field-kind="db-index"]')?.value.trim(),o=a.querySelector('[data-field-kind="database"]')?.value.trim(),s=void 0!==i?`db ${i}`:o||"tokocece";t[e]=`${n}:${r} · ${s}`}const a=e.find(e=>"administrator"===e.dataset.stepKind)?.querySelector('[data-field-kind="admin-email"]')?.value.trim()||"admin@contoh.com",n=e.find(e=>"administrator"===e.dataset.stepKind)?.querySelector('[data-field-kind="admin-name"]')?.value.trim()||"";return{admin:n?`${n} (${a})`:a,services:t}}(i)),h.write({step:0,unlocked:0,values:{}}),o.write("administrator");const a=t.dataset.completeRoute||e.getAttribute("action")||"./administrator.html";return void r?.location.assign(a)}S=Math.max(S,a+1),A(a+1)}),e.querySelector("[data-back]")?.addEventListener("click",()=>{if(a===f.length-1){const t=e.querySelector("[data-code]");t&&(t.value="",c(t,""))}A(a-1)},{signal:n}),l});l.forEach((e,t)=>{e.addEventListener("click",()=>{t===g||t>S||t>g&&!C[g]()||A(t)},{signal:n})});const T=h.read();if(T?.values){for(const e of f)for(const t of e.querySelectorAll("input[name]"))b(t)||"string"==typeof T.values[t.name]&&(t.value=T.values[t.name]);S=Math.max(0,Math.min(Number(T.unlocked)||0,i.length-1)),A(Math.max(0,Math.min(Number(T.step)||0,S)),{focusHeading:!1,announce:!1})}else q();return r?.addEventListener("pagehide",()=>u(t),{signal:n}),()=>{a.abort(),v.delete(t)}},function(e=document){const t=e.querySelector?.("[data-install-complete]");if(!t||g.has(t))return;g.add(t);const a=new AbortController,{signal:n}=a,r=t.ownerDocument.defaultView,i=t.querySelector("[data-complete-live]"),s=y.read();if(s){const e=t.querySelector("[data-summary-admin]");if(e&&s.admin&&(e.textContent=s.admin),s.services&&"object"==typeof s.services)for(const[e,a]of Object.entries(s.services)){const n=t.querySelector(`[data-summary-service="${e}"]`);n&&"string"==typeof a&&(n.textContent=a)}}w(t.querySelector("[data-copy-codes]"),i,n,"✓ Kode tersalin"),t.querySelector("[data-print-codes]")?.addEventListener("click",()=>r?.print(),{signal:n}),t.querySelector("[data-restart-install]")?.addEventListener("click",()=>h.write({step:0,unlocked:0,values:{}}),{signal:n});for(const e of t.ownerDocument.querySelectorAll("[data-open-admin]"))e.addEventListener("click",()=>o.write("administrator"),{signal:n});return()=>{a.abort(),g.delete(t)}}])}();</script>
+  <script>!function(){"use strict";const e=new Map;function t(t){let a=e.get(t);return a||(a=new Map,e.set(t,a)),{getItem:e=>a.has(e)?a.get(e):null,setItem:(e,t)=>{a.set(e,String(t))},removeItem:e=>{a.delete(e)}}}function a(e){try{if("string"!=typeof e)return e;const a=globalThis[e];return a&&"function"==typeof a.getItem&&"function"==typeof a.setItem?a:"undefined"==typeof document?t(e):null}catch{return"undefined"==typeof document&&"string"==typeof e?t(e):null}}function n(e,t="",n="localStorage"){return{read(){try{return a(n)?.getItem(e)??t}catch{return t}},write(t){try{const r=a(n);return!!r&&(r.setItem(e,String(t)),!0)}catch{return!1}}}}function r(e,t=()=>[],n="sessionStorage",r=null){return{read(){try{const i=a(n)?.getItem(e);if(!i)return t();const o=JSON.parse(i);return r&&!r(o)?t():o}catch{return t()}},write(t,{throwOnError:r=!1}={}){try{const r=a(n);if(!r)throw new Error("Storage unavailable");return r.setItem(e,JSON.stringify(t)),!0}catch(e){if(r)throw e;return!1}}}}r("tc.preview.work-area",()=>({})),n("tc.preview.identity","","sessionStorage"),n("tc.preview.demo","","sessionStorage"),n("tc.preview.email","","sessionStorage"),r("tc.preview.names",()=>({})),r("tc.preview.paid-applications",()=>[],"sessionStorage",Array.isArray),r("tokocece.account.deleted.v1",()=>[],"sessionStorage",Array.isArray);const i="undefined"!=typeof location&&"file:"===location.protocol?"localStorage":"sessionStorage",o=n("tc-account-view","",i);function s(e,t){const a=e.closest(".tc-search-select"),n=a.querySelector(".tc-search-select-control"),r=a.querySelector("label"),i=a.querySelector("input"),o=a.hasAttribute("data-choice-only"),s=n.querySelector("button"),l=n.querySelector(".tc-search-select-popup"),d=l.querySelector("[role=listbox]"),c=l.querySelector("small"),u=(e,a,n)=>e.addEventListener(a,n,{signal:t}),m=e=>e.trim().toLocaleLowerCase("id").replace(/\s+/g," "),f=Array.from(e.options).filter(t=>t.value||!e.required).map(e=>{const t=e.closest("optgroup")?.label||"";return{option:e,group:t,words:m(e.text+" "+t).split(" ")}}),p=e.hasAttribute("data-region")&&e.form?.elements.namedItem("province");if(p){const{required:e,readOnly:a,placeholder:n}=p;p.readOnly=!0,p.required=!1,p.placeholder="Otomatis dari pilihan wilayah",t.addEventListener("abort",()=>Object.assign(p,{required:e,readOnly:a,placeholder:n}),{once:!0})}function v(){p&&(p.value=e.selectedOptions[0]?.closest("optgroup")?.label||"")}r.htmlFor=i.id,e.hidden=!0;const g=e.required;o&&g?i.setAttribute("aria-required","true"):g&&(i.required=!0,e.required=!1,i.dataset.error=e.id+"-error"),n.hidden=!1;let h=[],y=-1,b=e.value;function k(){v(),i.value=e.value||o&&!g?e.selectedOptions[0]?.text??"":"",s.hidden=o||!i.value}function w(){l.hidden=!0,i.setAttribute("aria-expanded","false"),i.removeAttribute("aria-activedescendant"),y=-1}function S(t){e.value=t,k(),b=t,w(),e.dispatchEvent(new Event("input",{bubbles:!0})),e.dispatchEvent(new Event("change",{bubbles:!0})),o||i.dispatchEvent(new Event("change",{bubbles:!0}))}function E(e){d.children[y]?.classList.remove("is-active"),y=e;const t=d.children[e];t?(t.classList.add("is-active"),i.setAttribute("aria-activedescendant",t.id),t.offsetTop<d.scrollTop?d.scrollTop=t.offsetTop:t.offsetTop+t.offsetHeight>d.scrollTop+d.clientHeight&&(d.scrollTop=t.offsetTop+t.offsetHeight-d.clientHeight)):i.removeAttribute("aria-activedescendant")}function q(){if(l.hidden)return;const e=n.getBoundingClientRect(),t=window.visualViewport,a=t?.offsetTop||0,r=a+(t?.height||innerHeight)-e.bottom,o=e.top-a-(parseFloat(getComputedStyle(i).scrollMarginTop)||0),s=r<4*e.height&&o>r;l.classList.toggle("is-above",s),l.style.setProperty("--tc-list-space",Math.max(2,(s?o:r)/e.height-.3)+"")}function A(e=""){const t=m(e).split(" ");h=f.filter(e=>t.every(t=>e.words.some(e=>e.startsWith(t))));const a=h.map(({option:e,group:t})=>{const a=document.createElement("div");if(a.id=d.id+"-"+e.index,a.dataset.value=e.value,a.setAttribute("role","option"),a.setAttribute("aria-selected",String(e.selected)),a.textContent=e.text,t){const e=document.createElement("small");e.textContent=t,a.append(e)}return a});d.replaceChildren(...a),d.scrollTop=0,d.hidden=0===a.length,c.textContent=a.length?"":"Wilayah tidak ditemukan. Coba nama lain.",l.hidden=!1,i.setAttribute("aria-expanded","true"),q(),E(e&&a.length?0:h.findIndex(e=>e.option.selected))}function L(){l.hidden&&(b=e.value,A(o||e.value?"":i.value),!o&&e.value&&i.select())}o?u(i.closest(".tc-search-field"),"click",e=>{e.target!==i&&(i.focus(),l.hidden?L():w())}):u(i,"focus",L),u(i,"click",()=>o&&!l.hidden?w():L()),u(i,"input",()=>{e.value="",v(),s.hidden=o||!i.value,e.dispatchEvent(new Event("change",{bubbles:!0})),A(i.value)}),u(i,"keydown",e=>{e.isComposing||("Escape"!==e.key||l.hidden?o&&["Enter"," "].includes(e.key)?(e.preventDefault(),l.hidden?L():h[y]&&S(h[y].option.value)):o&&["Home","End"].includes(e.key)?(e.preventDefault(),L(),E("Home"===e.key?0:h.length-1)):["ArrowDown","ArrowUp"].includes(e.key)?(e.preventDefault(),L(),h.length&&E("ArrowDown"===e.key?Math.min(y+1,h.length-1):y<0?h.length-1:Math.max(0,y-1))):"Enter"!==e.key||l.hidden||(e.preventDefault(),h[y]&&S(h[y].option.value)):(e.preventDefault(),o?w():S(b)))}),u(i,"blur",()=>{if(l.hidden)return;if(o)return w();const t=h.find(e=>m(e.option.text)===m(i.value));t&&!e.value?S(t.option.value):(w(),i.required||k())}),u(n,"mousedown",e=>{e.target!==i&&e.preventDefault()}),u(s,"click",()=>{S(""),i.focus(),L()}),u(d,"click",e=>{const t=e.target.closest("[role=option]");t&&S(t.dataset.value)}),u(e,"change",()=>{(o||i!==document.activeElement)&&(k(),i.dispatchEvent(new Event("change",{bubbles:!0})))}),u(window,"resize",q),u(window,"scroll",q),window.visualViewport&&u(window.visualViewport,"resize",q),u(window,"pageshow",k),e.form&&u(e.form,"reset",()=>queueMicrotask(()=>{w(),k()})),t.addEventListener("abort",()=>{r.htmlFor=e.id,n.hidden=!0,e.hidden=!1,e.required=g,i.removeAttribute("aria-required"),i.required=!1,w()},{once:!0}),k()}n("tc-account-order","",i),n("tc-account-pending-role","",i);let l=0;function d(e){const t=e.ownerDocument,a=e.dataset.error||e.dataset.autoErrorId;let n=a&&t.getElementById(a);if(!n){n=t.createElement("span"),n.className="tc-field-error",n.setAttribute("aria-live","polite");do{n.id="tc-field-error-"+ ++l}while(t.getElementById(n.id));e.dataset.autoErrorId=n.id;const a=e.closest("label")||e,r=t.createElement("div");r.className="tc-field-stack",a.before(r),r.append(a,n)}const r=new Set((e.getAttribute("aria-describedby")||"").split(/\s+/).filter(Boolean));return r.has(n.id)||(r.add(n.id),e.setAttribute("aria-describedby",[...r].join(" "))),n}function c(e,t){if(!t&&!e.hasAttribute("aria-invalid"))return;const a=d(e);a.textContent!==t&&(a.textContent=t),t?e.setAttribute("aria-invalid","true"):e.removeAttribute("aria-invalid")}function u(e){for(const t of e.querySelectorAll("[data-reveal]")){const e=t.previousElementSibling;e&&(e.type="password",e.removeAttribute("data-reveal-active"),t.textContent="Lihat",t.setAttribute("aria-label","Tampilkan kata sandi"),t.setAttribute("aria-pressed","false"))}}const m={system:{label:"Ikuti sistem",next:"light"},light:{label:"Terang",next:"dark"},dark:{label:"Gelap",next:"system"}},f=new WeakSet,p="tokocece.theme.v1",v=new WeakSet,g=new WeakSet,h=r("tokocece.install.draft.v1",()=>({step:0,unlocked:0,values:{}}),"sessionStorage",e=>Boolean(e&&"object"==typeof e&&"object"==typeof e.values)),y=r("tokocece.install.summary.v1",()=>null,"sessionStorage",e=>Boolean(e&&"object"==typeof e));function b(e){return"password"===e.type||e.hasAttribute("data-reveal-active")||e.hasAttribute("data-code")}function k(e){const t=e.value,a=t.trim(),n=e.dataset.fieldKind||"";if(e.hasAttribute("data-code")){if(!a)return"Masukkan 6 digit kode verifikasi.";if(!/^[0-9]{6}$/.test(a))return"Masukkan 6 digit angka dari aplikasi autentikator.";const t=e.dataset.sampleCode||"246810";return a===t?"":`Gunakan kode contoh ${t} pada mode pratinjau.`}if("db-password"===n)return"wrong_password"===t?"Autentikasi gagal. Periksa kata sandi layanan.":"";if(!e.required&&!a)return"";if(!a)return"host"===n?"Isi alamat host layanan.":"port"===n?"Isi nomor port layanan.":"db-index"===n?"Isi indeks basis data.":"database"===n?"Isi nama basis data.":"db-username"===n?"Isi nama pengguna layanan.":"admin-name"===n?"Isi nama lengkap administrator.":"admin-email"===n?"Isi alamat email administrator.":"admin-password"===n?"Isi kata sandi administrator.":"admin-password-confirm"===n?"Ketik ulang kata sandi administrator.":"Isi kolom ini.";if("host"===n)return/^[^\s/]+$/.test(a)?"invalid.host"===a?"Server tidak ditemukan. Periksa nama host.":"timeout.test"===a?"Waktu koneksi habis saat menghubungi server.":"":"Masukkan host tanpa spasi atau garis miring.";if("port"===n){if(!/^[0-9]+$/.test(a))return"Masukkan nomor port berupa angka.";const e=Number(a);return e<1||e>65535?"Masukkan nomor port dari 1 hingga 65535.":9999===e?"Koneksi ditolak pada port 9999.":""}if("db-index"===n){const t=Number(e.dataset.min??0),n=Number(e.dataset.max??15);if(!/^[0-9]+$/.test(a))return`Masukkan bilangan bulat dari ${t} hingga ${n}.`;const r=Number(a);return r>=t&&r<=n?"":`Masukkan indeks basis data dari ${t} hingga ${n}.`}if("database"===n)return/^[^\s/]+$/.test(a)?"unknown_db"===a?"Basis data tidak ditemukan pada server.":"":"Masukkan nama basis data tanpa spasi atau garis miring.";if("db-username"===n)return"wrong_user"===a?"Autentikasi gagal. Nama pengguna tidak dikenali.":"";if("admin-email"===n)return!e.validity.typeMismatch&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)?"":"Masukkan alamat email yang valid, misalnya admin@contoh.com.";if("admin-password"===n){const a=e.minLength>0?e.minLength:12;return t.length>=a?"":`Gunakan minimal ${a} karakter.`}if("admin-password-confirm"===n){const a=e.dataset.confirmFor,n=a?e.form?.querySelector(`#${a}`):null;return n&&t!==n.value?"Kata sandi tidak sama.":""}return e.validity.valid?"":"Periksa kembali nilai kolom ini."}function w(e,t,a,n="✓ Tersalin"){if(!e)return;const r=e.textContent;let i;a.addEventListener("abort",()=>clearTimeout(i),{once:!0}),e.addEventListener("click",async()=>{const a=e.dataset.copyText||e.dataset.copyCodes||"",o=e.getAttribute("aria-controls"),s=o?e.ownerDocument.getElementById(o):null,l=await async function(e,t){try{return await navigator.clipboard.writeText(e),!0}catch{return"function"==typeof t?.select?t.select():t&&t.ownerDocument?.defaultView?.getSelection()?.selectAllChildren(t),!1}}(a,s);clearTimeout(i),e.textContent=l?n:"Pilih & salin",t&&(t.textContent=l?"Berhasil disalin ke papan klip.":"Teks dipilih. Tekan Salin untuk menyalin."),i=setTimeout(()=>{e.textContent=r},1800)},{signal:a})}(function(e=document){const t="history"in e?e:e.defaultView||window,{history:a,location:n}=t,r=(a.scrollRestoration,t.performance?.getEntriesByType?.("navigation")[0]),i=n.hash&&"navigate"===r?.type;if(a.scrollRestoration="manual",n.hash&&"reload"===r?.type){const e=new URL(n.href);e.hash="",a.replaceState(a.state,"",e)}t.addEventListener("pageshow",function(e){i&&!e.persisted||t.scrollTo({top:0,left:0,behavior:"instant"})})})(document),function(e,t=document){let a=[];const n=t.ownerDocument||t,r=()=>{a=e.map(e=>e(t)).filter(e=>"function"==typeof e)};"loading"===n.readyState?n.addEventListener("DOMContentLoaded",r,{once:!0}):r()}([function(e=document){const t=e.ownerDocument||e,a=t.defaultView;let n,r=!1;function i(){r=!0,o()}function o(){n&&(n.removeAttribute("data-restored-focus"),n.removeEventListener("blur",o),n=null)}function s(e){o();const i=a.performance.getEntriesByType("navigation")[0]?.type;if(!e.persisted&&(r||!["reload","back_forward"].includes(i)))return;const s=t.activeElement;s&&s!==t.body&&!s.closest('dialog, [aria-invalid="true"]')&&(n=s,n.setAttribute("data-restored-focus",""),n.addEventListener("blur",o))}return t.addEventListener("keydown",i,!0),t.addEventListener("pointerdown",i,!0),a.addEventListener("pageshow",s),()=>{t.removeEventListener("keydown",i,!0),t.removeEventListener("pointerdown",i,!0),a.removeEventListener("pageshow",s),o()}},function(e=document){const t=e.ownerDocument||e;if(f.has(t))return;f.add(t);const a=t.defaultView,r=a.matchMedia("(prefers-color-scheme: dark)"),i=n(p,"system"),o=t.querySelector(".tc-theme-switch"),s=t.querySelector("[data-theme-picker]"),l=[...t.querySelectorAll('link[rel="icon"][media], meta[name="theme-color"][media]')].map(e=>{const t=e.media.includes("dark")?"dark":e.media.includes("light")?"light":"";return t?[e,t]:null}).filter(Boolean);let d;function c(e){d="light"===e||"dark"===e?e:"system";const a=("system"===d?r.matches:"dark"===d)?"dark":"light";t.documentElement.dataset.theme=a;for(const[e,t]of l){const n="system"===d?`(prefers-color-scheme: ${t})`:t===a?"all":"not all";e.media!==n&&(e.media=n)}if(s&&(s.value=d),o){const{label:e,next:t}=m[d];o.dataset.mode=d,o.setAttribute("aria-label",`Tema ${e}. Ganti ke ${m[t].label}`),o.hidden=!1}}function u(e){c(e),i.write(d)}const v=()=>u(m[d].next),g=()=>u(s.value),h=()=>{"system"===d&&c(d)},y=e=>{e.key!==p&&null!==e.key||c(i.read())};return c(i.read()),o?.addEventListener("click",v),s?.addEventListener("change",g),r.addEventListener("change",h),a.addEventListener("storage",y),()=>{o?.removeEventListener("click",v),s?.removeEventListener("change",g),r.removeEventListener("change",h),a.removeEventListener("storage",y),f.delete(t)}},function(e=document){const t=e.querySelector?.("[data-install-wizard]");if(!t||v.has(t))return;v.add(t);const a=new AbortController,{signal:n}=a,r=t.ownerDocument.defaultView,i=[...t.querySelectorAll("section[data-step]")],l=[...t.querySelectorAll("[data-step-target]")],m=t.querySelector("[data-count]"),f=t.querySelector("[data-wizard-live]"),p=i.map(e=>e.querySelector("form"));let g=0,S=0;function E(){const e={};for(const t of p)for(const a of t.querySelectorAll("input[name]"))b(a)||(e[a.name]=a.value);h.write({step:g,unlocked:S,values:e})}function q(){const e=i[g],a=e?.dataset.stepTitle||"";i.forEach((e,t)=>{e.hidden=t!==g}),l.forEach((e,t)=>{const a=t<S&&t!==g,n=e.querySelector(".tc-install-step-num");e.classList.toggle("is-complete",t<S),e.disabled=t>S,n&&(n.textContent=a?"✓":String(t+1)),t===g?e.setAttribute("aria-current","step"):e.removeAttribute("aria-current")}),m&&(m.textContent=`Langkah ${g+1} dari ${i.length} · ${a}`),e?.dataset.scene&&t.style.setProperty("--tc-scene-position",e.dataset.scene)}function A(e,{focusHeading:a=!0,announce:n=!0}={}){const r=Math.max(0,Math.min(e,i.length-1));u(i[g]),g=r,g>S&&(S=g),q(),E();const o=i[g];if(n&&f){const e=o.querySelector("h2")?.textContent||"";f.textContent=`Langkah ${g+1} dari ${i.length}: ${e}.`}a&&(o.querySelector("h2")?.focus({preventScroll:!0}),t.querySelector(".tc-install-panel")?.scrollIntoView({block:"nearest"}))}!function(e,t){for(const a of e.querySelectorAll("[data-reveal]")){const e=a.previousElementSibling;e&&(a.hidden=!1,a.addEventListener("click",()=>{const t="password"===e.type;e.type=t?"text":"password",t?e.setAttribute("data-reveal-active",""):e.removeAttribute("data-reveal-active"),a.textContent=t?"Tutup":"Lihat",a.setAttribute("aria-label",t?"Sembunyikan kata sandi":"Tampilkan kata sandi"),a.setAttribute("aria-pressed",String(t))},{signal:t}))}}(t,n),w(t.querySelector("[data-copy-text]"),f,n);for(const e of t.querySelectorAll("[data-code]"))e.addEventListener("input",()=>{const t=e.value.replace(/[\s-]/g,"").slice(0,6);e.value!==t&&(e.value=t)},{signal:n});const L=t.querySelector("#admin-password"),x=t.querySelector('[data-confirm-for="admin-password"]');L&&x&&L.addEventListener("input",()=>{(x.hasAttribute("aria-invalid")||x.value)&&c(x,k(x))},{signal:n});const C=p.map((e,a)=>{const l=function(e,t,a,{selector:n="[data-error], [required], [data-validate]"}={}){for(const t of e.querySelectorAll("select[data-region]"))s(t,a);const r=e=>{const a=e.closest(".tc-search-select")?.querySelector("select[data-region]");return a?a.value?"":"Pilih kota atau kabupaten dari daftar.":t(e)},i=()=>[...e.querySelectorAll(n)].filter(e=>e.matches("input, select, textarea")),o=e=>!e.matches(":disabled")&&!e.closest("[hidden]"),l=e.noValidate;e.noValidate=!0;for(const e of i())d(e);const u=()=>{for(const e of i())c(e,"")};a.addEventListener("abort",()=>{u(),e.noValidate=l},{once:!0}),e.addEventListener("reset",u,{signal:a});const m=e=>{const t=e.target;!e.isComposing&&t.matches(n)&&t.hasAttribute("aria-invalid")&&(o(t)&&r(t)||c(t,""))};return e.addEventListener("input",m,{signal:a}),e.addEventListener("change",m,{signal:a}),()=>{let e;for(const t of i()){const a=o(t)&&r(t)||"";c(t,a),a&&(e??=t)}return e&&function(e){for(let t=e.closest("details");t;t=t.parentElement?.closest("details"))t.open=!0;e.focus({preventScroll:!0});const t=e.getBoundingClientRect(),a=e.ownerDocument.defaultView,n=parseFloat(a.getComputedStyle(e).scrollMarginTop)||0,r=e.ownerDocument.getElementById(e.dataset.error||e.dataset.autoErrorId)?.getBoundingClientRect().bottom||t.bottom,i=a.visualViewport,o=i?.offsetTop||0;(e.closest("dialog")||t.top<o+n||r>o+(i?.height||a.innerHeight))&&e.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"})}(e),!e}}(e,k,n,{selector:"[data-validate], [required], [data-error]"});return e.addEventListener("input",E,{signal:n}),function(e,t,a,n,r){const i=e.querySelector('[type="submit"]'),o=e.querySelector("[data-back]"),s=e.querySelectorAll("input"),l=e.ownerDocument.defaultView;let d;function c(){clearTimeout(d),delete i.dataset.submitState,i.removeAttribute("aria-busy"),i.removeAttribute("aria-disabled");for(const e of s)e.readOnly=!1;o&&(o.disabled=!1)}function m(){"error"===i.dataset.submitState&&c()}i.disabled=!1,e.addEventListener("input",m,{signal:n}),o?.addEventListener("click",m,{signal:n}),l?.addEventListener("pagehide",c,{signal:n}),n.addEventListener("abort",c,{once:!0}),e.addEventListener("submit",n=>{if(n.preventDefault(),m(),!i.dataset.submitState){u(e),i.dataset.submitState="pending",i.setAttribute("aria-busy","true"),i.setAttribute("aria-disabled","true"),a&&(a.textContent="Memeriksa pengaturan…"),o&&(o.disabled=!0);for(const e of s)e.readOnly=!0;d=setTimeout(()=>{for(const e of s)e.readOnly=!1;if(!t())return c(),i.dataset.submitState="error",void(a&&(a.textContent="Pemeriksaan gagal. Periksa kolom yang ditandai."));for(const e of s)e.readOnly=!0;i.removeAttribute("aria-busy"),i.dataset.submitState="success",a&&(a.textContent="Pengaturan terverifikasi."),d=setTimeout(()=>{c(),r()},420)},550)}},{signal:n})}(e,l,f,n,()=>{if(a===p.length-1){y.write(function(e){const t={};for(const a of e){if("database"!==a.dataset.stepKind)continue;const e=a.dataset.step,n=a.querySelector('[data-field-kind="host"]')?.value.trim()||"localhost",r=a.querySelector('[data-field-kind="port"]')?.value.trim()||"",i=a.querySelector('[data-field-kind="db-index"]')?.value.trim(),o=a.querySelector('[data-field-kind="database"]')?.value.trim(),s=void 0!==i?`db ${i}`:o||"tokocece";t[e]=`${n}:${r} · ${s}`}const a=e.find(e=>"administrator"===e.dataset.stepKind)?.querySelector('[data-field-kind="admin-email"]')?.value.trim()||"admin@contoh.com",n=e.find(e=>"administrator"===e.dataset.stepKind)?.querySelector('[data-field-kind="admin-name"]')?.value.trim()||"";return{admin:n?`${n} (${a})`:a,services:t}}(i)),h.write({step:0,unlocked:0,values:{}}),o.write("administrator");const a=t.dataset.completeRoute||e.getAttribute("action")||"./administrator.html";return void r?.location.assign(a)}S=Math.max(S,a+1),A(a+1)}),e.querySelector("[data-back]")?.addEventListener("click",()=>{if(a===p.length-1){const t=e.querySelector("[data-code]");t&&(t.value="",c(t,""))}A(a-1)},{signal:n}),l});l.forEach((e,t)=>{e.addEventListener("click",()=>{t===g||t>S||t>g&&!C[g]()||A(t)},{signal:n})});const T=h.read();if(T?.values){for(const e of p)for(const t of e.querySelectorAll("input[name]"))b(t)||"string"==typeof T.values[t.name]&&(t.value=T.values[t.name]);S=Math.max(0,Math.min(Number(T.unlocked)||0,i.length-1)),A(Math.max(0,Math.min(Number(T.step)||0,S)),{focusHeading:!1,announce:!1})}else q();return r?.addEventListener("pagehide",()=>u(t),{signal:n}),()=>{a.abort(),v.delete(t)}},function(e=document){const t=e.querySelector?.("[data-install-complete]");if(!t||g.has(t))return;g.add(t);const a=new AbortController,{signal:n}=a,r=t.ownerDocument.defaultView,i=t.querySelector("[data-complete-live]"),s=y.read();if(s){const e=t.querySelector("[data-summary-admin]");if(e&&s.admin&&(e.textContent=s.admin),s.services&&"object"==typeof s.services)for(const[e,a]of Object.entries(s.services)){const n=t.querySelector(`[data-summary-service="${e}"]`);n&&"string"==typeof a&&(n.textContent=a)}}w(t.querySelector("[data-copy-codes]"),i,n,"✓ Kode tersalin"),t.querySelector("[data-print-codes]")?.addEventListener("click",()=>r?.print(),{signal:n}),t.querySelector("[data-restart-install]")?.addEventListener("click",()=>h.write({step:0,unlocked:0,values:{}}),{signal:n});for(const e of t.ownerDocument.querySelectorAll("[data-open-admin]"))e.addEventListener("click",()=>o.write("administrator"),{signal:n});return()=>{a.abort(),g.delete(t)}}])}();</script>
 </body>
 </html>

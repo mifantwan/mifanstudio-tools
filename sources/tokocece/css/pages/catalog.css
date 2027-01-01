@@ -3,7 +3,7 @@
     font-size: var(--tc-small);
   }
   .tc-catalog {
-    --tc-tools-height: calc(var(--tc-control) + 1.75rem);
+    --tc-tools-height: calc(var(--tc-control) + var(--tc-space-28));
     --tc-catalog-top: calc(var(--tc-sticky-top) + var(--tc-tools-height) + var(--tc-sm));
     padding-bottom: var(--tc-xl);
     min-height: 70dvh;
@@ -34,15 +34,15 @@
     scroll-snap-type: x proximity;
   }
   .tc-category-list a {
-    flex: 1 0 5.6rem;
+    flex: 1 0 var(--tc-space-88);
     display: grid;
     justify-items: center;
     align-content: center;
     gap: var(--tc-xs);
     text-align: center;
-    min-height: 5.5rem;
+    min-height: var(--tc-space-88);
     padding: var(--tc-sm) var(--tc-xs);
-    font: 600 var(--tc-text-caption)/1.15 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-caption)/var(--tc-leading-tight) var(--tc-font);
 
     scroll-snap-align: center;
     transition:
@@ -59,8 +59,8 @@
     }
   }
   .tc-category-list .tc-icon {
-    width: 2rem;
-    height: 2rem;
+    width: var(--tc-xl);
+    height: var(--tc-xl);
   }
   .tc-category-list a:is(:hover, [aria-current]) {
     border-color: var(--tc-accent-text);
@@ -68,7 +68,7 @@
     background: var(--tc-promo);
   }
   .tc-category-list a:focus-visible {
-    outline-offset: -0.2rem;
+    outline-offset: calc(-1 * var(--tc-space-3));
   }
   .tc-catalog-tools {
     position: sticky;
@@ -79,7 +79,7 @@
   }
   .tc-filter-rail,
   .tc-no-results {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-catalog-search {
     padding: var(--tc-xs) var(--tc-xs) var(--tc-xs) var(--tc-md);
@@ -87,21 +87,21 @@
     min-width: 0;
   }
   .tc-catalog .tc-button {
-    font: 700 var(--tc-small)/1.25 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-title) var(--tc-font);
   }
   .tc-catalog-search .tc-button {
     padding-inline: var(--tc-lg);
   }
   .tc-catalog-layout {
     display: grid;
-    grid-template-columns: clamp(13rem, 18vw, 17rem) minmax(0, 1fr);
+    grid-template-columns: clamp(var(--tc-size-208), 18vw, var(--tc-size-272)) minmax(0, 1fr);
     align-items: start;
     gap: var(--tc-md);
   }
   .tc-filter-rail {
     position: sticky;
     top: var(--tc-catalog-top);
-    max-height: max(10rem, 100dvh - var(--tc-catalog-top) - var(--tc-md));
+    max-height: max(var(--tc-size-160), 100dvh - var(--tc-catalog-top) - var(--tc-md));
     overflow-y: auto;
 
     padding-block: var(--tc-md);
@@ -118,7 +118,7 @@
     background: none;
     border: 0;
     color: var(--tc-accent-text);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     cursor: pointer;
     padding: var(--tc-xs);
   }
@@ -126,12 +126,12 @@
     margin-bottom: var(--tc-sm);
   }
   .tc-filters details {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-filters summary {
     gap: var(--tc-xs);
     min-height: var(--tc-control);
-    font: 700 var(--tc-small)/1.4 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-small) var(--tc-font);
     transition: color var(--tc-fast) var(--tc-ease);
   }
   .tc-filters summary:is(:hover, :focus-visible),
@@ -146,13 +146,13 @@
     min-height: var(--tc-control);
   }
   .tc-filters label:has(:checked) {
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-info);
   }
   .tc-filters .tc-range label {
     display: grid;
     cursor: text;
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     font-size: var(--tc-text-caption);
     gap: var(--tc-field-spacing);
   }
@@ -171,7 +171,7 @@
     margin-block: var(--tc-sm) var(--tc-md);
   }
   .tc-results-head h1 {
-    font: 700 var(--tc-heading)/1.25 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-heading)/var(--tc-leading-title) var(--tc-font-title);
   }
   .tc-results-head span {
     color: var(--tc-muted);
@@ -182,7 +182,7 @@
     cursor: pointer;
   }
   .tc-catalog .tc-product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tc-size-184)), 1fr));
     gap: var(--tc-gap);
   }
   .tc-catalog .tc-load-more {
@@ -258,7 +258,7 @@
       font-size: var(--tc-text-caption);
     }
     .tc-catalog .tc-product-grid {
-      grid-template-columns: repeat(auto-fill, minmax(min(42%, 10.5rem), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(42%, var(--tc-size-168)), 1fr));
     }
   }
 }

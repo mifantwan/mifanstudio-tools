@@ -1,10 +1,14 @@
 @layer tokens {
   :root,
   [data-theme] {
+    --tc-error-icon-size: 1.15em;
+    --tc-error-icon-offset: 0.1em;
+    --tc-error-icon-stroke: 0.09em;
     --tc-field-height: max(var(--tc-control), 2.875rem);
     --tc-field-edge: color-mix(in srgb, var(--tc-muted) 68%, var(--tc-line));
     --tc-field-fill: color-mix(in srgb, var(--tc-neutral-bg) 30%, var(--tc-surface));
     --tc-field-radius: var(--tc-radius);
+    --tc-focus-outline: var(--tc-space-2) solid var(--tc-action);
     --tc-field-ring: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-info) 24%, transparent);
     --tc-field-ring-action: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-action) 10%, transparent);
     --tc-field-ring-danger: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-danger) 16%, transparent);

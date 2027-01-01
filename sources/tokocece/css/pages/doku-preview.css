@@ -6,7 +6,7 @@
     padding: var(--tc-md);
     border-radius: var(--tc-radius-xl);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     color: var(--tc-ink);
     text-align: left;
     font-size: var(--tc-small);
@@ -21,7 +21,7 @@
   }
   .tc-doku-brand strong {
     font-size: var(--tc-title);
-    letter-spacing: -0.04em;
+    letter-spacing: var(--tc-tracking-display);
     color: var(--tc-action);
   }
   .tc-doku-brand span,
@@ -31,11 +31,11 @@
     color: var(--tc-info);
     border-radius: var(--tc-radius);
     font-size: var(--tc-text-caption);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-doku-number button {
     border: 0;
-    min-height: 2.25rem;
+    min-height: var(--tc-space-36);
     cursor: pointer;
   }
   .tc-doku-number strong {
@@ -59,7 +59,7 @@
   }
   .tc-demo-qr {
     display: block;
-    width: min(100%, 12rem);
+    width: min(100%, var(--tc-size-192));
     height: auto;
     border-radius: var(--tc-radius);
   }
@@ -78,7 +78,7 @@
   .tc-proof {
     padding: var(--tc-md);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-xl);
     text-align: left;
     font-size: var(--tc-small);
@@ -88,7 +88,7 @@
   }
   .tc-proof img {
     max-width: 100%;
-    max-height: 18rem;
+    max-height: var(--tc-size-288);
     object-fit: contain;
   }
   .tc-proof a {
@@ -111,7 +111,7 @@
     background: var(--tc-info-bg);
   }
   .tc-proof label.tc-button:has(:focus-visible) {
-    outline: var(--tc-space-2) solid var(--tc-action);
+    outline: var(--tc-focus-outline);
     outline-offset: var(--tc-space-2);
   }
   .tc-proof [role="alert"] {
@@ -132,12 +132,12 @@
   }
   .tc-proof summary {
     cursor: pointer;
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-proof input[type="text"] {
     width: 100%;
     padding: var(--tc-space-10);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     background: var(--tc-soft);
     color: inherit;
     border-radius: var(--tc-radius);

@@ -4,6 +4,7 @@ import { bindValidation, feedback } from '../js/components/feedback.js';
 import { bindPasswordReveals, resetPasswordReveals } from '../js/components/password-reveal.js';
 import { createJsonStorage } from '../js/components/storage.js';
 import initThemeSwitchers from '../js/components/theme.js';
+import initRestoredFocus from '../js/elements/restored-focus.js';
 import initPagePosition from '../js/elements/page-position.js';
 import { mountLayer } from '../js/runtime.js';
 
@@ -452,7 +453,12 @@ export function initInstallComplete(root = document) {
 }
 
 const restorePosition = initPagePosition(document);
-const stopLayer = mountLayer([initThemeSwitchers, initInstallWizard, initInstallComplete]);
+const stopLayer = mountLayer([
+  initRestoredFocus,
+  initThemeSwitchers,
+  initInstallWizard,
+  initInstallComplete,
+]);
 
 export const cleanup = () => {
   stopLayer();

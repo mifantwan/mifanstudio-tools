@@ -1,0 +1,48 @@
+@layer components {
+  .tc-account-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-self: center;
+    width: min(100%, var(--tc-size-416));
+    gap: var(--tc-space-12);
+    overflow-wrap: anywhere;
+  }
+  .tc-account-panel :is(h1, h2, p, ul) {
+    margin: 0;
+  }
+  .tc-account-panel :is(.tc-button, a) {
+    font-weight: var(--tc-weight-semibold);
+  }
+  .tc-account-panel a:not(.tc-button, .tc-account-row) {
+    color: var(--tc-info);
+  }
+  .tc-account-panel a.tc-account-warn:not(.tc-button, .tc-account-row) {
+    color: var(--tc-danger);
+  }
+  .tc-account-panel a:not(.tc-button, .tc-account-row):hover {
+    color: var(--tc-action);
+  }
+  .tc-member-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--tc-space-10);
+    justify-content: space-between;
+    margin-bottom: var(--tc-sm);
+    flex-wrap: wrap;
+  }
+  .tc-member-heading h2 {
+    font-size: var(--tc-title);
+    color: var(--tc-action);
+  }
+
+  .tc-member-heading a {
+    margin-inline-start: auto;
+    color: var(--tc-accent-text);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-compact) var(--tc-font);
+    transition: color var(--tc-fast) var(--tc-ease-in-out);
+  }
+  .tc-member-heading a:is(:hover, :focus-visible) {
+    color: var(--tc-info);
+    text-decoration: underline;
+  }
+}

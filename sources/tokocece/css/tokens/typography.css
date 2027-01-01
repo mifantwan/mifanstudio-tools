@@ -37,5 +37,38 @@
     --tc-text-story: 1.5rem;
     --tc-text-fluid-title: clamp(1.5rem, 2.15vw, 2rem);
     --tc-text-fluid-product: clamp(1.375rem, 2.2vw, 2rem);
+    --tc-lead-size: var(--tc-heading);
+
+    --tc-weight-regular: 400;
+    --tc-weight-medium: 500;
+    --tc-weight-semibold: 600;
+    --tc-weight-bold: 700;
+    --tc-weight-heavy: 800;
+    --tc-leading-single: 1;
+    --tc-leading-tight: 1.15;
+    --tc-leading-display: 1.2;
+    --tc-leading-title: 1.25;
+    --tc-leading-compact: 1.3;
+    --tc-leading-label: 1.35;
+    --tc-leading-small: 1.4;
+    --tc-leading-default: 1.45;
+    --tc-leading-body: 1.5;
+    --tc-leading-reading: 1.55;
+    --tc-leading-relaxed: 1.6;
+    --tc-leading-loose: 1.65;
+    --tc-leading-spacious: 1.75;
+    --tc-tracking-masthead: -0.045em;
+    --tc-tracking-display: -0.04em;
+    --tc-tracking-page: -0.03em;
+    --tc-tracking-title: -0.025em;
+    --tc-tracking-heading: -0.02em;
+    --tc-tracking-snug: -0.015em;
+    --tc-tracking-tight: -0.01em;
+    --tc-tracking-loose: 0.01em;
+    --tc-tracking-label: 0.03em;
+    --tc-tracking-wide: 0.04em;
+    --tc-tracking-caps: 0.05em;
+    --tc-tracking-overline: 0.08em;
+    --tc-tracking-code: 0.45em;
   }
 }

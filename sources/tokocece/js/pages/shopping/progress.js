@@ -1,3 +1,4 @@
+import { fulfillment } from '../../components/review-targets.js';
 import { proofFor, proofLabels } from '../../components/payment-proof.js';
 import { sellerNotice } from '../../../services/seller-notice.mjs';
 import { readAdminOrderPatch } from '../../components/seller-link.js';
@@ -7,10 +8,12 @@ export function orderStatus(order) {
   const assembly = order.items.some(item => item.prepaidService);
   const service = order.items.some(item => item.service) || assembly;
   const pickup = order.shipping === 'pickup';
-  const pending = order.status === 'pending';
+  const completed = fulfillment(order);
+  const pending = !completed && order.status === 'pending';
   const failed = order.status === 'failed';
   const cancelled = order.status === 'cancelled';
-  const paid = order.status === 'paid' || Boolean(order.demo) || !order.status;
+  const paid =
+    Boolean(completed) || order.status === 'paid' || Boolean(order.demo) || !order.status;
   const waiting = (pending && proofLabels[proofFor(order.id)?.status]) || 'Menunggu verifikasi';
   const payment = cancelled ? 'Dibatalkan' : failed ? 'Gagal' : pending ? waiting : 'Lunas';
   let label = cancelled
@@ -74,14 +77,27 @@ export function orderStatus(order) {
         ...(pickup ? ['Siap diambil', 'Sudah diambil'] : ['Dalam pengiriman', 'Paket diterima']),
       ]);
   }
+  if (completed) {
+    label = completed.label;
+    for (const track of tracks) track.current = track.events.length - 1;
+  }
   return {
+    completed: Boolean(completed),
     cancelled,
     physical,
     service,
     paid,
     payment,
     label,
-    tone: cancelled ? 'neutral' : failed ? 'danger' : pending ? 'warning' : 'info',
+    tone: completed
+      ? 'success'
+      : cancelled
+        ? 'neutral'
+        : failed
+          ? 'danger'
+          : pending
+            ? 'warning'
+            : 'info',
     tracks,
     kind: service ? (physical ? 'product service' : 'service') : 'product',
   };

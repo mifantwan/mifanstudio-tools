@@ -54,3 +54,16 @@
     }
   }
 }
+@layer tokens {
+  :root {
+    --tc-wordmark-shadow: 0.05em 0.075em 0 var(--tc-brand-shadow);
+    --tc-wordmark-width: 5.65em;
+    --tc-editorial-ratio: 3 / 2;
+    --tc-select-max: var(--tc-size-224);
+    --tc-search-max: var(--tc-size-608);
+    --tc-sidebar-width: clamp(var(--tc-size-256), 20vw, var(--tc-size-304));
+    --tc-divider: var(--tc-hairline) solid var(--tc-line);
+    --tc-touch-min: 44px;
+    --tc-touch-target: max(var(--tc-touch-min), var(--tc-control));
+  }
+}

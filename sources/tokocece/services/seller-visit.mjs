@@ -1,3 +1,4 @@
+import {routeFor} from '../js/components/regional-directory.js';
 import { sellerNotice } from './seller-notice.mjs';
 import { appointmentLabel } from '../administrator/booking.mjs';
 
@@ -164,6 +165,7 @@ export function sessionOrderToAdminRecord(order) {
   );
   const agent = assigned || assignAgent({ id: order.id, address: sellerLocation });
   return {
+    regional:routeFor(order)?.cluster,
     id: order.id,
     date: createdDate,
     name:

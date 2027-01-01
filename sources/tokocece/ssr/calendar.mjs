@@ -1,7 +1,6 @@
 import { escapeHtml } from './format.mjs';
 
-const symbol = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1"/></svg>`;
+const symbol = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="17" rx="4" fill="currentColor" fill-opacity=".12"/><path d="M7 2v5m10-5v5M3 10h18M7 15h2m-2 3h2"/><path stroke="var(--tc-theme-sun-core)" stroke-width="2.5" stroke-linejoin="round" d="m13 16 2 2 4-5"/></svg>`;
 
 export function calendarField(id, label, attrs) {
   return `<div class="tc-date-field"><label for="${id}">${escapeHtml(label)}</label>

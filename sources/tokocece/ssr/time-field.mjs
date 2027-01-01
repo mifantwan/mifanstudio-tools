@@ -2,7 +2,7 @@ export function timeField() {
   return `<div class="tc-date-field"><label for="booking-time">Jam (WIB)</label>
  <input id="booking-time" type="time" data-booking-time name="timing">
  <button id="booking-time-trigger" data-time-trigger type="button" hidden aria-haspopup="dialog" aria-expanded="false"><span>Pilih jam</span>
- <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button></div>`;
+ <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 6v6l4 2.5"/><circle cx="12" cy="12" r="2" fill="var(--tc-theme-sun-core)" stroke="none"/></svg></button></div>`;
 }
 export function timeDialog() {
   return `<dialog class="tc-dialog tc-time" id="meeting-time" aria-labelledby="time-title">

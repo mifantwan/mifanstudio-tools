@@ -3,10 +3,10 @@
     --tc-scene-position: 25% 100%;
     align-self: center;
     justify-self: center;
-    width: min(100%, 70rem);
+    width: min(100%, var(--tc-size-1120));
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(32rem, 1.38fr);
-    gap: clamp(var(--tc-xl), 4.5vw, 4.5rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(var(--tc-size-512), 1.38fr);
+    gap: clamp(var(--tc-xl), 4.5vw, var(--tc-space-72));
     align-items: center;
     padding-block: var(--tc-lg);
   }
@@ -17,18 +17,19 @@
     text-align: center;
   }
   .tc-install .tc-system-art {
-    width: min(100%, 21rem, 42vh);
+    width: min(100%, var(--tc-size-336), 42vh);
     margin: auto;
   }
   .tc-install h1 {
-    font: 800 var(--tc-text-fluid-title)/1.18 var(--tc-font-display);
-    letter-spacing: -0.02em;
+    font: var(--tc-weight-heavy) var(--tc-text-fluid-title)/var(--tc-leading-display)
+      var(--tc-font-display);
+    letter-spacing: var(--tc-tracking-heading);
     text-wrap: balance;
     margin: var(--tc-lg) 0 var(--tc-sm);
   }
   .tc-install p {
     color: var(--tc-muted);
-    line-height: 1.6;
+    line-height: var(--tc-leading-relaxed);
     font-size: var(--tc-body);
     margin: 0;
   }
@@ -39,7 +40,7 @@
   .tc-install-panel {
     padding: clamp(var(--tc-md), 3vw, var(--tc-xl));
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-2xl);
     box-shadow: var(--tc-shadow-card);
     min-width: 0;
@@ -47,11 +48,11 @@
   .tc-install-noscript {
     margin: 0 0 var(--tc-md);
     padding: var(--tc-space-12) var(--tc-md);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     border-radius: var(--tc-radius);
     background: var(--tc-warning-bg);
     color: var(--tc-warning);
-    font: 600 var(--tc-small)/1.45 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-small)/var(--tc-leading-default) var(--tc-font);
   }
   .tc-install-status,
   .tc-install-actions,
@@ -63,7 +64,7 @@
   .tc-install-status {
     justify-content: space-between;
     flex-wrap: wrap;
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
   }
   .tc-install-steps {
@@ -87,11 +88,11 @@
     gap: var(--tc-xs);
     padding: var(--tc-sm) var(--tc-space-2) var(--tc-xs);
     border: 0;
-    border-top: 0.25rem solid var(--tc-neutral-border);
+    border-top: var(--tc-xs) solid var(--tc-neutral-border);
     border-radius: 0 0 var(--tc-radius-xs) var(--tc-radius-xs);
     background: transparent;
     color: var(--tc-muted);
-    font: 600 var(--tc-text-xs)/1.25 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-xs)/var(--tc-leading-title) var(--tc-font);
     text-align: center;
     cursor: pointer;
     transition:
@@ -109,13 +110,13 @@
   .tc-install-step-num {
     display: grid;
     place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: var(--tc-lg);
+    height: var(--tc-lg);
     border-radius: var(--tc-radius-round);
-    border: 0.0625rem solid var(--tc-neutral-border);
+    border: var(--tc-hairline) solid var(--tc-neutral-border);
     background: var(--tc-soft);
     color: var(--tc-neutral);
-    font: 700 var(--tc-text-xs)/1 var(--tc-font-mono);
+    font: var(--tc-weight-bold) var(--tc-text-xs)/var(--tc-leading-single) var(--tc-font-mono);
   }
   .tc-install-step-label {
     max-width: 100%;
@@ -126,7 +127,7 @@
   .tc-install-step[aria-current="step"] {
     border-top-color: var(--tc-cta);
     color: var(--tc-accent-text);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-install-step[aria-current="step"] .tc-install-step-num {
     border-color: var(--tc-cta);
@@ -143,11 +144,8 @@
     color: var(--tc-success);
   }
   .tc-install h2 {
-    font: 700 var(--tc-heading)/1.25 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-heading)/var(--tc-leading-title) var(--tc-font-title);
     margin: 0;
-  }
-  .tc-install h2:focus {
-    outline: none;
   }
   .tc-install-heading {
     margin-bottom: var(--tc-xs);
@@ -156,7 +154,7 @@
     margin-top: var(--tc-md);
   }
   [data-install-icon="keydb"] {
-    filter: drop-shadow(0 0 0.06rem light-dark(transparent, var(--tc-ink)));
+    filter: drop-shadow(0 0 var(--tc-hairline) light-dark(transparent, var(--tc-ink)));
   }
   .tc-install-heading .tc-icon {
     width: var(--tc-xl);
@@ -178,13 +176,13 @@
   .tc-install-optional {
     display: inline;
     margin-inline-start: var(--tc-xs);
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
     color: var(--tc-muted);
     font-size: var(--tc-text-caption);
   }
   .tc-install-actions {
     justify-content: space-between;
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-top: var(--tc-md);
     margin-top: var(--tc-xs);
   }
@@ -198,7 +196,7 @@
     gap: var(--tc-md);
     padding: var(--tc-md);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-lg);
     overflow-wrap: anywhere;
   }
@@ -207,18 +205,18 @@
     margin-inline: auto;
     padding: var(--tc-xs);
     background: var(--tc-on-cta);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius);
   }
   .tc-install-qr {
     display: block;
-    width: 9.5rem;
+    width: var(--tc-size-152);
     max-width: 100%;
     height: auto;
     fill: var(--tc-brand-navy);
   }
   .tc-install-totp-copy {
-    flex: 1 1 14rem;
+    flex: 1 1 var(--tc-size-224);
     display: grid;
     gap: var(--tc-sm);
   }
@@ -232,20 +230,20 @@
     gap: var(--tc-sm);
   }
   .tc-install-secret {
-    flex: 1 1 11rem;
+    flex: 1 1 var(--tc-size-176);
     padding: var(--tc-sm) var(--tc-space-12);
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius);
     color: var(--tc-ink);
-    font: 700 var(--tc-small)/1.4 var(--tc-font-mono);
-    letter-spacing: 0.08em;
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-small) var(--tc-font-mono);
+    letter-spacing: var(--tc-tracking-overline);
     user-select: all;
   }
   .tc-install-copy {
     padding-inline: var(--tc-space-12);
     font-size: var(--tc-text-caption);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-install-recovery-note {
     font-size: var(--tc-text-caption);
@@ -258,13 +256,13 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius);
     background: var(--tc-info-bg);
-    border: 0.0625rem solid var(--tc-info-border);
+    border: var(--tc-hairline) solid var(--tc-info-border);
     color: var(--tc-ink);
     font-size: var(--tc-text-caption);
   }
   .tc-install-hint strong {
     font-family: var(--tc-font-mono);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tc-tracking-overline);
   }
   .tc-install-summary {
     display: grid;
@@ -272,7 +270,7 @@
     margin: var(--tc-md) 0 var(--tc-lg);
     padding: var(--tc-sm) var(--tc-md);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-lg);
   }
   .tc-install-service {
@@ -282,7 +280,7 @@
     justify-content: space-between;
     gap: var(--tc-xs) var(--tc-sm);
     padding-block: var(--tc-sm);
-    border-bottom: 0.0625rem solid var(--tc-line);
+    border-bottom: var(--tc-divider);
   }
   .tc-install-service:last-child {
     border-bottom: 0;
@@ -296,7 +294,7 @@
     min-width: 0;
   }
   .tc-install-service dt {
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
   }
   .tc-install-service dd {
@@ -310,7 +308,7 @@
   }
   .tc-install-recovery {
     padding: var(--tc-md);
-    border: 0.0625rem solid var(--tc-warning-border);
+    border: var(--tc-hairline) solid var(--tc-warning-border);
     border-radius: var(--tc-radius-lg);
     background: color-mix(in srgb, var(--tc-warning-bg) 48%, var(--tc-surface));
     margin-bottom: var(--tc-lg);
@@ -324,7 +322,7 @@
     margin-bottom: var(--tc-xs);
   }
   .tc-install-recovery h3 {
-    font: 700 var(--tc-body)/1.3 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-body)/var(--tc-leading-compact) var(--tc-font-title);
     margin: 0;
   }
   .tc-install-recovery p {
@@ -342,12 +340,12 @@
     padding: var(--tc-sm);
     text-align: center;
     background: var(--tc-surface);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius);
   }
   .tc-install-codes code {
-    font: 700 var(--tc-text-caption)/1.3 var(--tc-font-mono);
-    letter-spacing: 0.06em;
+    font: var(--tc-weight-bold) var(--tc-text-caption)/var(--tc-leading-compact) var(--tc-font-mono);
+    letter-spacing: var(--tc-tracking-caps);
     color: var(--tc-ink);
     user-select: all;
   }
@@ -358,12 +356,12 @@
   }
   .tc-install-help {
     margin-top: var(--tc-md);
-    border-top: 0.0625rem solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-install-help summary {
     min-height: var(--tc-control);
     padding-block: var(--tc-sm);
-    font: 700 var(--tc-small)/1.4 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-small) var(--tc-font);
     color: var(--tc-action);
   }
   .tc-install-help summary:is(:hover, :focus-visible) {
@@ -384,13 +382,13 @@
     padding-inline-start: var(--tc-space-20);
     display: grid;
     gap: var(--tc-xs);
-    line-height: 1.5;
+    line-height: var(--tc-leading-body);
   }
   .tc-install-help-body code {
-    padding: 0.0625rem var(--tc-xs);
+    padding: var(--tc-hairline) var(--tc-xs);
     border-radius: var(--tc-radius-xs);
     background: var(--tc-soft);
-    border: 0.0625rem solid var(--tc-line);
+    border: var(--tc-divider);
     color: var(--tc-ink);
     font-size: var(--tc-text-xs);
   }
@@ -408,7 +406,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font: 700 var(--tc-text-caption)/1 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-text-caption)/var(--tc-leading-single) var(--tc-font);
     border-radius: inherit;
     color: var(--tc-ink);
     background: var(--tc-soft);
@@ -419,10 +417,10 @@
     content: "";
     position: absolute;
     z-index: var(--tc-z-raised);
-    inset-inline-start: calc(50% - 2.75rem);
-    width: 0.875rem;
-    height: 0.875rem;
-    border: 0.125rem solid var(--tc-line);
+    inset-inline-start: calc(50% - var(--tc-space-44));
+    width: var(--tc-space-14);
+    height: var(--tc-space-14);
+    border: var(--tc-space-2) solid var(--tc-line);
     border-top-color: var(--tc-cta);
     border-right-color: var(--tc-cta);
     border-radius: var(--tc-radius-round);
@@ -432,7 +430,7 @@
     padding: 0;
     color: var(--tc-success);
     background: var(--tc-success-bg);
-    box-shadow: inset 0 0 0 0.0625rem var(--tc-success-border);
+    box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-success-border);
   }
   .tc-install-submit[data-submit-state="error"] {
     pointer-events: auto;
@@ -442,7 +440,7 @@
     padding: 0;
     color: var(--tc-danger);
     background: var(--tc-danger-bg);
-    box-shadow: inset 0 0 0 0.0625rem var(--tc-danger-border);
+    box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-danger-border);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -464,7 +462,7 @@
   @media (max-width: 58.75rem) {
     .tc-install {
       grid-template-columns: minmax(0, 1fr);
-      max-width: 39rem;
+      max-width: var(--tc-size-624);
       gap: var(--tc-md);
       padding-top: 0;
     }
@@ -476,7 +474,7 @@
     }
     .tc-install .tc-system-art {
       margin: 0;
-      width: min(24%, 6.5rem);
+      width: min(24%, var(--tc-size-104));
       flex: none;
     }
     .tc-install h1 {
@@ -517,7 +515,7 @@
       flex-wrap: wrap-reverse;
     }
     .tc-install-actions .tc-button {
-      flex: 1 1 10rem;
+      flex: 1 1 var(--tc-size-160);
       padding-inline: var(--tc-sm);
     }
   }

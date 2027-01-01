@@ -8,13 +8,13 @@ This is a review of the static Indonesian wireframe. The design uses published u
 | --- | --- |
 | Decide what to read | [Nielsen Norman Group’s eye-tracking research](https://www.nngroup.com/articles/layer-cake-pattern-scanning/) describes how readers move between headings. List entries keep titles intact, with category above and publication details below. More specific post headings help readers find a decision or action. |
 | Find a specific story | [Baymard’s mobile list research](https://baymard.com/research-articles/mobile-ux-ecommerce) reports difficulty recalling active filters. We applied this finding from commerce to editorial browsing. Search and category remain together beneath the site header. Show the count and Hapus filter whenever a filter is active. |
-| Compare nearby results | [NN/g’s recognition heuristic](https://www.nngroup.com/articles/ten-usability-heuristics/) supports displaying relevant choices together. The bento keeps all three picks visible. Related reading uses the same thumbnail and heading order as the full list. |
+| Compare nearby results | [NN/g’s recognition heuristic](https://www.nngroup.com/articles/ten-usability-heuristics/) supports displaying relevant choices together. One illustrated lead and two supporting headlines appear above the list. The three stories rejoin the results during search and filtering. Related reading uses the same thumbnail and heading order as the full list. |
 | Start reading quickly | [NN/g’s guidance on mobile imagery](https://www.nngroup.com/videos/mobile-images/) highlights the cost of large decorative illustrations. The title comes first. A smaller category illustration sits beside the summary on phones. |
 | Read across devices | [GOV.UK layout guidance](https://design-system.service.gov.uk/styles/layout/) recommends limiting line length. Body copy uses the existing base type size, 1.55 line height and a 68ch maximum measure. Use [W3C reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow) for the 320 CSS pixel test. |
 | Compare prices or models | [W3C table guidance](https://www.w3.org/WAI/tutorials/tables/) informed captions and scoped row and column headings. Keep labels attached to their values and allow text to wrap. |
 | Browse more results | [GOV.UK pagination guidance](https://design-system.service.gov.uk/components/pagination/) informed numbered links, current page indication, and previous and next links. The project brief sets the page size at 9. Filter the complete set before slicing it. |
 
-## Measurements
+## Historical measurements before the compact front page
 
 Chromium at 320 × 640 CSS pixels, light theme, default text scale and fonts loaded. Distances are measured from the viewport top at initial load. The post sample is the same 12 original category examples in both runs.
 
@@ -28,7 +28,7 @@ These values describe layout. They do not measure comprehension, reading speed o
 
 ## Reuse and testing
 
-- The journal renderer owns the shell, article links and featured picks. Category layouts and content fixtures are in the journal source folder. The additional 12 short examples reuse category artwork.
+- The journal renderer composes the shell. The front page module selects the picks and the story module renders links across all layouts. Category layouts and content fixtures are in the journal source folder. The additional 12 short examples reuse category artwork.
 - The same entry pattern renders the main list and Baca juga. The toolbar uses the shared sticky header offset, search element, select control and theme tokens. The page module handles search, paging and browser history.
 - The preview paginates in the browser. For Rust SSR, apply the same filters and ordering before selecting each page, and emit the visible range, total and links in HTML.
 - Exercise pages two and three, browser Back, clearing a zero-result search, and switching categories while scrolled. Test at 320, 390, 768, 1024 and 1440 CSS pixels.

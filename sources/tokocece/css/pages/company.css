@@ -11,17 +11,17 @@
   }
   .tc-company :is(h1, h2) {
     color: var(--tc-action);
-    line-height: 1.2;
+    line-height: var(--tc-leading-display);
   }
   .tc-company h1 {
     font-size: var(--tc-text-fluid-title);
-    letter-spacing: -0.025em;
+    letter-spacing: var(--tc-tracking-title);
   }
   .tc-company h2 {
     font-size: var(--tc-title);
   }
   .tc-company :is(p, li, address, small) {
-    line-height: 1.55;
+    line-height: var(--tc-leading-reading);
     color: var(--tc-muted);
     font-style: normal;
   }
@@ -32,7 +32,7 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--tc-control);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-accent-text);
   }
   .tc-company :is(a:not(.tc-button), .tc-company-pick):hover {
@@ -40,7 +40,7 @@
   }
   .tc-company .tc-crumbs a {
     min-height: 0;
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
     color: inherit;
   }
   .tc-company-nav {
@@ -96,14 +96,14 @@
   .tc-company-services,
   .tc-company-split,
   .tc-company-note {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-top: var(--tc-lg);
   }
   .tc-company-split {
     gap: var(--tc-xl);
   }
   .tc-company-services section + section {
-    border-inline-start: var(--tc-hairline) solid var(--tc-line);
+    border-inline-start: var(--tc-divider);
     padding-inline-start: var(--tc-md);
   }
   .tc-company-services section {
@@ -120,8 +120,8 @@
     grid-column: 1/-1;
   }
   .tc-company .tc-icon:not(.tc-search-select *) {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: var(--tc-space-36);
+    height: var(--tc-space-36);
   }
   .tc-company-note {
     grid-template-columns: auto minmax(0, 1fr) auto auto;
@@ -139,7 +139,7 @@
     min-width: 0;
   }
   .tc-company-panel label {
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     gap: var(--tc-xs);
   }
   .tc-company-pair {
@@ -152,10 +152,10 @@
     scroll-margin-top: var(--tc-company-offset);
   }
   .tc-company-panel [data-choice-guide] {
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
   }
   .tc-company-review {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-top: var(--tc-md);
   }
   .tc-company-review dl {
@@ -173,13 +173,13 @@
     overflow-wrap: anywhere;
   }
   .tc-company-panel details {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-company-panel summary {
     cursor: pointer;
     min-height: var(--tc-control);
     padding-block: var(--tc-space-12);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
   }
   .tc-company-panel details p {
@@ -207,13 +207,13 @@
       grid-template-columns: minmax(0, 1fr);
     }
     .tc-company-panel + .tc-company-panel {
-      border-top: var(--tc-hairline) solid var(--tc-line);
+      border-top: var(--tc-divider);
       padding-top: var(--tc-md);
     }
     .tc-company-services {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: min(84%, 20rem);
+      grid-auto-columns: min(84%, var(--tc-size-320));
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       overscroll-behavior-inline: contain;
@@ -265,7 +265,7 @@
   }
   .tc-partner-roles strong {
     color: var(--tc-action);
-    line-height: 1.45;
+    line-height: var(--tc-leading-default);
   }
   .tc-company .tc-partner-application,
   .tc-company [data-regions] button {
@@ -290,11 +290,11 @@
   .tc-regions [data-regions] button {
     background: none;
     border: 0;
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     text-align: start;
     cursor: pointer;
     padding: var(--tc-sm) var(--tc-xs);
-    font: 700 var(--tc-small)/1.4 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-small) var(--tc-font-title);
     color: var(--tc-action);
     overflow-wrap: anywhere;
     transition:
@@ -303,7 +303,7 @@
   }
   .tc-regions [data-regions] small {
     display: block;
-    font-weight: 400;
+    font-weight: var(--tc-weight-regular);
   }
   .tc-regions [data-regions] button:is(:hover, [aria-pressed="true"]) {
     color: var(--tc-accent-text);

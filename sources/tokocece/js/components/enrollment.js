@@ -132,7 +132,7 @@ export function destination(form) {
     pendingEmail.write('');
     const demo =
       page !== 'verify-signup.html' &&
-      new URL(target).pathname.endsWith('/administrator/index.html');
+      /\/(administrator|partner)\/index\.html$/.test(new URL(target).pathname);
     identity.write(email);
     demoLogin.write(demo ? 'yes' : '');
     const rawWork = demo ? activeRole.read() : preferredWork();

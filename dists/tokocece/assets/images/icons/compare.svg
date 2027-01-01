@@ -1,16 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".2" y2="1">
-      <stop stop-color="#62ACFF"/>
-      <stop offset="1" stop-color="#275BCD"/>
-    </linearGradient>
-    <linearGradient id="orange" x2=".3" y2="1">
-      <stop stop-color="#FFB343"/>
-      <stop offset="1" stop-color="#FF6726"/>
-    </linearGradient>
+    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
+    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
   </defs>
-  <path fill="#193B76" d="M3 9H20V4L31 12 20 20V15H3Z"/>
-  <path fill="url(#blue)" d="M3 7H20V2L31 10 20 18V13H3Z"/>
-  <path fill="#C9461C" d="M29 21H12V16L1 24 12 32V27H29Z"/>
-  <path fill="url(#orange)" d="M29 19H12V14L1 22 12 30V25H29Z"/>
+  <path fill="url(#blue)" d="M4 7h16V3q0-2 2-.7l8 6.2q2 1.5 0 3L22 17q-2 1-2-1v-3H4a3 3 0 0 1 0-6"/>
+  <path fill="url(#amber)" d="M28 25H12v4q0 2-2 .7l-8-6.2q-2-1.5 0-3L10 15q2-1 2 1v3h16a3 3 0 0 1 0 6"/>
 </svg>

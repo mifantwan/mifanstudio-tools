@@ -1,17 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".35" y2="1"><stop stop-color="#62ACFF"/><stop offset="1" stop-color="#275BCD"/></linearGradient>
-    <linearGradient id="orange" x2=".35" y2="1"><stop stop-color="#FFB343"/><stop offset="1" stop-color="#FF6726"/></linearGradient>
-    <path id="rails" d="M4 6H28M4 15H28M4 24H28"/>
+    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
+    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
   </defs>
-  <g stroke-width="4" stroke-linecap="round">
-    <use href="#rails" stroke="#193B76" y="2"/>
-    <use href="#rails" stroke="url(#blue)"/>
-  </g>
-  <g fill="#D85D22">
-    <circle cx="10" cy="8" r="4.5"/><circle cx="22" cy="17" r="4.5"/><circle cx="12" cy="26" r="4.5"/>
-  </g>
-  <g fill="url(#orange)">
-    <circle cx="10" cy="6" r="4.5"/><circle cx="22" cy="15" r="4.5"/><circle cx="12" cy="24" r="4.5"/>
-  </g>
+  <rect x="2" y="5" width="28" height="3.8" rx="1.9" fill="url(#blue)"/>
+  <g transform="translate(0 1.25)">
+  <circle cx="10" cy="6.5" r="4.4" fill="#bc5122"/></g>
+  <circle cx="10" cy="6.5" r="4.4" fill="url(#amber)"/>
+  <rect x="2" y="14" width="28" height="3.8" rx="1.9" fill="url(#blue)"/>
+  <g transform="translate(0 1.25)">
+  <circle cx="22" cy="15.5" r="4.4" fill="#bc5122"/></g>
+  <circle cx="22" cy="15.5" r="4.4" fill="url(#amber)"/>
+  <rect x="2" y="23" width="28" height="3.8" rx="1.9" fill="url(#blue)"/>
+  <g transform="translate(0 1.25)">
+  <circle cx="10" cy="24.5" r="4.4" fill="#bc5122"/></g>
+  <circle cx="10" cy="24.5" r="4.4" fill="url(#amber)"/>
 </svg>

@@ -1,15 +1,15 @@
 @layer pages {
   .tc-monthly {
     container-type: inline-size;
-    --tc-chart-height: 9rem;
-    --tc-chart-caption: 2rem;
+    --tc-chart-height: var(--tc-size-144);
+    --tc-chart-caption: var(--tc-xl);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--tc-md);
     padding: var(--tc-space-20);
     border-radius: var(--tc-radius-xl);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     box-shadow: var(--tc-shadow-subtle);
     font-variant-numeric: tabular-nums;
   }
@@ -30,7 +30,7 @@
   }
   .tc-month-nav strong {
     text-align: center;
-    min-width: 10rem;
+    min-width: var(--tc-size-160);
   }
   .tc-month-nav button {
     width: var(--tc-control);
@@ -56,7 +56,7 @@
   }
   .tc-month-totals dd {
     margin: var(--tc-xs) 0 0;
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
     font-size: var(--tc-title);
     overflow-wrap: anywhere;
@@ -104,7 +104,7 @@
   .tc-month-plot button:is(:hover, [aria-pressed="true"]) {
     background: var(--tc-soft);
     color: var(--tc-action);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-month-bars {
     display: flex;
@@ -118,19 +118,19 @@
       linear-gradient(var(--tc-line), var(--tc-line)) bottom/100% var(--tc-hairline) no-repeat;
   }
   .tc-month-bars i {
-    width: min(30%, 2rem);
+    width: min(30%, var(--tc-xl));
     border-radius: var(--tc-radius-xs) var(--tc-radius-xs) 0 0;
   }
   .tc-month-footer {
     flex-wrap: wrap;
     justify-content: space-between;
-    line-height: 1.6;
+    line-height: var(--tc-leading-relaxed);
   }
   .tc-month-footer > div {
-    flex: 1 1 18rem;
+    flex: 1 1 var(--tc-size-288);
   }
   .tc-month-footer output {
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-action);
   }
   .tc-monthly [data-empty-month] {

@@ -9,7 +9,7 @@
     padding: var(--tc-space-12) var(--tc-gutter)
       calc(var(--tc-space-12) + env(safe-area-inset-bottom));
     background: var(--tc-surface);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     box-shadow: var(--tc-shadow-dock);
     transition:
       transform var(--tc-normal) var(--tc-ease),
@@ -28,7 +28,7 @@
     text-align: right;
   }
   .tc-buy-bar strong {
-    font: 700 var(--tc-body)/1.4 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-body)/var(--tc-leading-small) var(--tc-font-title);
     font-variant-numeric: tabular-nums;
   }
   .tc-buy-bar span,

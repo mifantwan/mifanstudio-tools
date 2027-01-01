@@ -143,7 +143,7 @@ if (layered) config.optimization.usedExports = 'global';
 config.optimization.emitOnErrors = false;
 config.devtool = production ? false : 'eval-cheap-module-source-map';
 if (Encore.isDevServer()) {
-    process.env.WEBPACK_DEV_SERVER_BASE_PORT = process.env.PORT || '8081';
+    process.env.WEBPACK_DEV_SERVER_BASE_PORT = process.env.PORT || '8080';
     config.devServer = {
         ...config.devServer,
         host: process.env.DEV_BIND || '127.0.0.1',

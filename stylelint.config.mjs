@@ -32,6 +32,24 @@ export default {
   },
   overrides: [
     {
+      files: [
+        'sources/tokocece/css/{components,sections,pages}/**/*.css',
+        'sources/tokocece/css/elements/!(fonts).css',
+        'sources/tokocece/install/**/*.css',
+      ],
+      rules: {
+        'declaration-property-value-disallowed-list': {
+          '/.*/': ['/\\b[0-9.]*[1-9][0-9.]*(?:rem|px|ms)\\b/'],
+          'font-weight': ['/^[0-9]/'],
+          'line-height': ['/^[1-9]/'],
+          'letter-spacing': ['/em$/'],
+          font: ['/^[0-9]/', '/\\/[0-9]/'],
+          '/^border(-[a-z]+)*-radius$/': ['/\\b\\d*\\.?\\d+(?:(?:rem|px|em)\\b|%)/'],
+          'z-index': ['/^[1-9]\\d*$/'],
+        },
+      },
+    },
+    {
       files: ['sources/tokocece/css/tokens/**/*.css'],
       rules: {
         'color-no-hex': null,

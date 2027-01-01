@@ -9,7 +9,6 @@
 @import "./pages/service-slides.css";
 @import "./pages/journal.css";
 @import "./pages/post.css";
-@import "./pages/journal-support.css";
 @import "./pages/publications.css";
 @import "./pages/storefront.css";
 @import "./pages/shopping.css";
@@ -30,3 +29,4 @@
 @import "./pages/admin-payments.css";
 @import "./pages/agent-profile.css";
 @import "./pages/inspection-dashboard.css";
+@import "./pages/buyer-review.css";

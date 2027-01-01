@@ -5,7 +5,7 @@
     --tc-disclosure-open-color: var(--tc-coral);
     background: light-dark(var(--tc-primary), var(--tc-surface));
     color: var(--tc-on-dark-muted);
-    font: var(--tc-small)/1.45 var(--tc-font);
+    font: var(--tc-small)/var(--tc-leading-default) var(--tc-font);
     overflow-wrap: anywhere;
     container-type: inline-size;
   }
@@ -33,7 +33,7 @@
 
   .tc-footer-brand img {
     /* The masked artwork occupies 996 of the original 1254 units, starting at y=101. */
-    --tc-mark-height: var(--tc-footer-copy-height, 4rem);
+    --tc-mark-height: var(--tc-footer-copy-height, var(--tc-space-64));
     width: calc(var(--tc-mark-height) * 1254 / 996);
     height: var(--tc-mark-height);
     margin-inline: calc(var(--tc-mark-height) * -129 / 996);
@@ -46,7 +46,7 @@
   .tc-footer-brand p {
     margin: var(--tc-space-3) 0 0;
     color: var(--tc-on-dark-muted);
-    font: var(--tc-small)/1.4 var(--tc-font);
+    font: var(--tc-small)/var(--tc-leading-small) var(--tc-font);
   }
 
   .tc-footer address {
@@ -56,14 +56,14 @@
 
   .tc-footer strong {
     display: block;
-    font: 700 var(--tc-small)/1.5 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-body) var(--tc-font);
     color: var(--tc-on-cta);
   }
 
   .tc-footer h2 {
     color: var(--tc-on-cta);
     margin: 0;
-    font: 700 var(--tc-body)/1.4 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-body)/var(--tc-leading-small) var(--tc-font-title);
   }
 
   .tc-footer h2 button {
@@ -85,7 +85,7 @@
     border: 0;
     font: inherit;
     font-size: var(--tc-text-sm);
-    line-height: 1.4;
+    line-height: var(--tc-leading-small);
     padding-block: var(--tc-space-2);
     transition: color var(--tc-fast) var(--tc-ease-in-out);
   }
@@ -96,9 +96,9 @@
   .tc-footer a {
     display: inline-flex;
     align-items: center;
-    min-height: 1.75rem;
+    min-height: var(--tc-space-28);
     color: inherit;
-    font-weight: 500;
+    font-weight: var(--tc-weight-medium);
     transition:
       color var(--tc-fast),
       transform var(--tc-fast) var(--tc-ease);
@@ -106,7 +106,7 @@
   @media (hover: hover) {
     .tc-footer a:hover {
       color: var(--tc-on-cta);
-      transform: translateX(0.25rem);
+      transform: translateX(var(--tc-xs));
     }
   }
 
@@ -130,7 +130,7 @@
   .tc-footer-legal a {
     display: inline-flex;
     align-items: center;
-    min-height: 1.75rem;
+    min-height: var(--tc-space-28);
   }
 
   .tc-footer-legal span:first-child {
@@ -200,7 +200,7 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      min-height: 2.5rem;
+      min-height: var(--tc-space-40);
       border: 0;
       background: transparent;
       padding: 0;
@@ -213,7 +213,7 @@
     }
 
     .tc-footer a {
-      min-height: 2.25rem;
+      min-height: var(--tc-space-36);
     }
     .tc-footer ul {
       margin: 0 0 var(--tc-xs);
@@ -221,7 +221,7 @@
 
     .tc-footer-ready h2 + ul {
       interpolate-size: allow-keywords;
-      max-height: 16rem;
+      max-height: var(--tc-size-256);
       opacity: 1;
       overflow: clip;
       visibility: visible;

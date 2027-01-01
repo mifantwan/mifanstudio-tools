@@ -39,9 +39,9 @@
   }
 
   .tc-brand-wordmark {
-    filter: drop-shadow(0.05em 0.075em 0 var(--tc-brand-shadow));
+    filter: drop-shadow(var(--tc-wordmark-shadow));
     display: block;
-    width: 5.65em;
+    width: var(--tc-wordmark-width);
     max-width: 100%;
     height: auto;
     font-size: var(--tc-title);
@@ -52,8 +52,8 @@
   }
   .tc-brand-tag {
     display: block;
-    font: 600 var(--tc-text-2xs)/1.15 var(--tc-font);
-    letter-spacing: 0.03em;
+    font: var(--tc-weight-semibold) var(--tc-text-2xs)/var(--tc-leading-tight) var(--tc-font);
+    letter-spacing: var(--tc-tracking-label);
     color: var(--tc-brand-sub);
     white-space: nowrap;
     overflow: hidden;

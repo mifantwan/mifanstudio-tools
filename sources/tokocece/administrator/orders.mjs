@@ -263,7 +263,7 @@ export function renderOrders(page) {
  ${orderSelect('progress', 'Progres', progressOptions())}
  ${orderSelect('sort', 'Urutkan', `<option value="new">Terbaru</option><option value="schedule">Jadwal terdekat</option><option value="old">Terlama</option><option value="high">Total tertinggi</option><option value="low">Total terendah</option>`)}
  <button type="button" class="tc-button tc-button--outline tc-order-filter-trigger" aria-haspopup="dialog" aria-controls="order-options" aria-expanded="false" aria-label="Filter dan urutkan">
- <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m6 0h8M3 18h8m6 0h4"/><circle cx="10" cy="6" r="3"/><circle cx="14" cy="18" r="3"/></svg>
+ <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path stroke-width="3" d="M2 7h20M2 17h20"/><g fill="var(--tc-theme-sun-glow)" stroke="none"><circle cx="8" cy="7" r="4"/><circle cx="16" cy="17" r="4"/></g></svg>
  Filter<span hidden></span></button>
  <dialog class="tc-drawer tc-order-filter-drawer" id="order-options" aria-labelledby="order-options-title">
  <div class="tc-dialog-top"><h2 id="order-options-title">Filter dan urutkan</h2><button class="tc-close" aria-label="Tutup" data-dialog-close type="button">×</button></div>

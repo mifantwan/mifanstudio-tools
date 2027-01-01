@@ -34,7 +34,7 @@
     height: var(--tc-switch-half);
   }
 
-  :is(.tc-theme-switch, .tc-floating-action):focus-visible {
+  :is(.tc-theme-switch, .tc-floating-action):focus-visible:not([data-restored-focus]) {
     outline: var(--tc-space-3) solid var(--tc-action);
     outline-offset: var(--tc-space-2);
     box-shadow: 0 0 0 var(--tc-space-6) var(--tc-surface);

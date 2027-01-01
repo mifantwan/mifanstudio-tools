@@ -1,3 +1,5 @@
+import { mountBuyerReviews } from '../components/buyer-review.js';
+import { fulfillment, sampleOrder } from '../components/review-targets.js';
 import { mountProof } from '../components/payment-proof.js';
 import { bindOrderSearch } from './order-search.js';
 import { showDetails } from '../components/details.js';
@@ -8,7 +10,7 @@ import {
   ownsOrder,
   canCancel,
 } from '../components/order-store.js';
-import { lastOrder } from '../components/account-view.js';
+import { lastOrder, personalPath, currentRole } from '../components/account-view.js';
 import { demoOrder, deliveryLabels } from './shopping/state.js';
 import { formatRupiah as money } from '../components/amount.js';
 import { orderStatus, renderProgress, cancelledTime } from './shopping/progress.js';
@@ -73,6 +75,30 @@ function orderRow(template, order) {
   row.hidden = false;
   return row;
 }
+function reviewRow(row, order) {
+  const completed = fulfillment(order);
+  if (!completed) return;
+  mountBuyerReviews(row, order);
+  if (order.items) return;
+  const badge = row.querySelector('.tc-badge');
+  if (badge) {
+    badge.textContent = completed.label;
+    badge.className = 'tc-badge tc-badge--success';
+  }
+  const current = row.querySelector('.tc-order-timeline [aria-current]');
+  const end = row.querySelector('.tc-order-timeline li:last-child');
+  if (current && end && current !== end) {
+    current.removeAttribute('aria-current');
+    for (const item of end.parentElement.children) {
+      if (item === end) break;
+      if (!item.classList.contains('tc-order-done')) item.querySelector('small').textContent = '';
+      item.classList.add('tc-order-done');
+    }
+    end.setAttribute('aria-current', 'step');
+    end.querySelector('small').textContent = 'Selesai';
+  }
+}
+
 function renderList(root, orders) {
   const template = root.querySelector('[data-recent-order]');
   const history = root.querySelector('[data-order-history]');
@@ -90,6 +116,7 @@ function renderList(root, orders) {
     entries.push({
       kinds: [
         ...state.kind.split(' '),
+        ...(state.completed ? ['review'] : []),
         state.cancelled ? 'cancelled' : state.paid ? 'paid' : 'payment',
       ],
       text: [order.id, order.date, state.label, ...order.items.map(item => item.name)]
@@ -98,20 +125,41 @@ function renderList(root, orders) {
       render() {
         const row = orderRow(template, order);
         if (sample) row.querySelector('a').href = sample.querySelector('a').href;
+        reviewRow(row, order);
         return row;
       },
     });
     if (!history && entries.length === 3) break;
   }
-  for (const row of samples.values())
+  for (const [id, row] of samples) {
+    const order = sampleOrder(id);
+    reviewRow(row, order);
     entries.push({
-      kinds: row.dataset.kind.split(' '),
+      kinds: [
+        ...row.dataset.kind.split(' '),
+        ...(row.querySelector('.tc-buyer-reviews') ? ['review'] : []),
+      ],
       text: row.textContent.toLowerCase(),
       render: () => row,
     });
+  }
   if (!history) {
     list.replaceChildren(...entries.slice(0, 3).map(entry => entry.render()));
+    const all = list.parentElement.querySelector('.tc-member-heading a');
+    if (all && !list.querySelector('.tc-buyer-reviews')) {
+      const link = all.cloneNode(false);
+      link.href += '?filter=review';
+      link.textContent = 'Ulas pesanan';
+      all.before(link);
+    }
     return;
+  }
+  if (entries.some(entry => entry.kinds.includes('review'))) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.orderFilter = 'review';
+    button.textContent = 'Ulasan';
+    history.querySelector('[data-order-filter="all"]').after(button);
   }
   return bindOrderSearch(history, entries);
 }
@@ -238,22 +286,44 @@ function renderReceipt(view, order) {
   }
 }
 export default function initReceipt(root = document) {
+  const index = root.querySelector('.tc-review-index');
+  if (index) {
+    const links = document.createElement('div');
+    links.className = 'tc-buyer-reviews';
+    links.innerHTML =
+      '<strong>Tulis ulasan dari pesananmu</strong><a class="tc-button tc-button--outline">Pilih pesanan</a><a href="../tracking.html">Lacak pesanan tamu</a>';
+    links.querySelector('a').href = '../' + personalPath(currentRole()) + '?filter=review';
+    index.querySelector('.tc-reviews-head').after(links);
+    return () => links.remove();
+  }
   const id = lastOrder.read();
   if (id) attachOrder(id);
   const orders = readOrders().filter(order => ownsOrder(order));
   const snapshot = JSON.stringify(orders);
+  const reviewState = () =>
+    [...root.querySelectorAll('[data-order-id]')].map(el => readAdminOrderPatch(el.textContent));
+  let savedState;
+  window.addEventListener('pagehide', remember);
+  function remember() {
+    savedState = JSON.stringify(reviewState());
+  }
   if (id === demoOrder.id) orders.unshift(demoOrder);
   const view = root.querySelector('[data-recent-view]');
   const restore = e => {
     if (
       e.persisted &&
-      (orders.some(order => order.items.some(line => line.booking)) ||
+      (savedState !== JSON.stringify(reviewState()) ||
+        root.querySelector('.tc-buyer-reviews') ||
+        orders.some(order => order.items.some(line => line.booking)) ||
         JSON.stringify(readOrders().filter(order => ownsOrder(order))) !== snapshot)
     )
       location.reload();
   };
   window.addEventListener('pageshow', restore);
-  const cleanup = () => window.removeEventListener('pageshow', restore);
+  const cleanup = () => {
+    window.removeEventListener('pageshow', restore);
+    window.removeEventListener('pagehide', remember);
+  };
   if (!view) {
     const sampleHandoffs = [...root.querySelectorAll('[data-sample-visit]')];
     for (const host of sampleHandoffs) {
@@ -261,6 +331,8 @@ export default function initReceipt(root = document) {
       const visit = sellerVisitFromRecord(record, readAdminOrderPatch(record.id));
       renderSellerLinkCard(host, visit, { pagesPrefix: host.dataset.store || './' });
     }
+    const detail = root.querySelector('.tc-order-view');
+    if (detail) reviewRow(detail, sampleOrder(detail.querySelector('[data-order-id]').textContent));
     if (!root.querySelector('[data-recent-order]')) return cleanup;
     const dispose = renderList(root, orders);
     return () => {
@@ -277,5 +349,6 @@ export default function initReceipt(root = document) {
         ? orders.find(order => order.id === key)
         : orders[0] || demoOrder;
   renderReceipt(view, selected);
+  reviewRow(view, selected);
   return cleanup;
 }

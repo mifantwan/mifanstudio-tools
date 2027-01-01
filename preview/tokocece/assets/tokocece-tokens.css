@@ -13,6 +13,14 @@
     --tc-theme-moon-glow: #ffc572;
     --tc-theme-moon-shade: #ff9138;
 
+    /* Availability control */
+    --tc-availability-paused: #914308;
+    --tc-availability-paused-light: #ed941f;
+    --tc-availability-available: #006246;
+    --tc-availability-available-light: #16bb89;
+    --tc-availability-locked: #35445b;
+    --tc-availability-locked-light: #8999ae;
+
     /* Interface colors */
     --tc-primary: #23395b;
     --tc-coral: #ff6f61;
@@ -129,6 +137,39 @@
     --tc-text-story: 1.5rem;
     --tc-text-fluid-title: clamp(1.5rem, 2.15vw, 2rem);
     --tc-text-fluid-product: clamp(1.375rem, 2.2vw, 2rem);
+    --tc-lead-size: var(--tc-heading);
+
+    --tc-weight-regular: 400;
+    --tc-weight-medium: 500;
+    --tc-weight-semibold: 600;
+    --tc-weight-bold: 700;
+    --tc-weight-heavy: 800;
+    --tc-leading-single: 1;
+    --tc-leading-tight: 1.15;
+    --tc-leading-display: 1.2;
+    --tc-leading-title: 1.25;
+    --tc-leading-compact: 1.3;
+    --tc-leading-label: 1.35;
+    --tc-leading-small: 1.4;
+    --tc-leading-default: 1.45;
+    --tc-leading-body: 1.5;
+    --tc-leading-reading: 1.55;
+    --tc-leading-relaxed: 1.6;
+    --tc-leading-loose: 1.65;
+    --tc-leading-spacious: 1.75;
+    --tc-tracking-masthead: -0.045em;
+    --tc-tracking-display: -0.04em;
+    --tc-tracking-page: -0.03em;
+    --tc-tracking-title: -0.025em;
+    --tc-tracking-heading: -0.02em;
+    --tc-tracking-snug: -0.015em;
+    --tc-tracking-tight: -0.01em;
+    --tc-tracking-loose: 0.01em;
+    --tc-tracking-label: 0.03em;
+    --tc-tracking-wide: 0.04em;
+    --tc-tracking-caps: 0.05em;
+    --tc-tracking-overline: 0.08em;
+    --tc-tracking-code: 0.45em;
   }
 }
 
@@ -150,6 +191,86 @@
     --tc-space-14: 0.875rem;
     --tc-space-20: 1.25rem;
     --tc-space-48: 3rem;
+  }
+}
+@layer tokens {
+  :root {
+    /* Extended spacing and layout lengths, named in pixels at the default root. */
+    --tc-space-18: 1.125rem;
+    --tc-space-22: 1.375rem;
+    --tc-space-26: 1.625rem;
+    --tc-space-28: 1.75rem;
+    --tc-space-30: 1.875rem;
+    --tc-space-34: 2.125rem;
+    --tc-space-36: 2.25rem;
+    --tc-space-38: 2.375rem;
+    --tc-space-40: 2.5rem;
+    --tc-space-42: 2.625rem;
+    --tc-space-44: 2.75rem;
+    --tc-space-46: 2.875rem;
+    --tc-space-52: 3.25rem;
+    --tc-space-56: 3.5rem;
+    --tc-space-60: 3.75rem;
+    --tc-space-64: 4rem;
+    --tc-space-68: 4.25rem;
+    --tc-space-72: 4.5rem;
+    --tc-space-76: 4.75rem;
+    --tc-space-80: 5rem;
+    --tc-space-88: 5.5rem;
+    --tc-space-92: 5.75rem;
+    --tc-space-96: 6rem;
+    --tc-size-100: 6.25rem;
+    --tc-size-104: 6.5rem;
+    --tc-size-116: 7.25rem;
+    --tc-size-120: 7.5rem;
+    --tc-size-128: 8rem;
+    --tc-size-136: 8.5rem;
+    --tc-size-140: 8.75rem;
+    --tc-size-144: 9rem;
+    --tc-size-148: 9.25rem;
+    --tc-size-150: 9.375rem;
+    --tc-size-152: 9.5rem;
+    --tc-size-160: 10rem;
+    --tc-size-168: 10.5rem;
+    --tc-size-176: 11rem;
+    --tc-size-184: 11.5rem;
+    --tc-size-192: 12rem;
+    --tc-size-200: 12.5rem;
+    --tc-size-208: 13rem;
+    --tc-size-224: 14rem;
+    --tc-size-230: 14.375rem;
+    --tc-size-240: 15rem;
+    --tc-size-256: 16rem;
+    --tc-size-272: 17rem;
+    --tc-size-285: 17.8125rem;
+    --tc-size-288: 18rem;
+    --tc-size-300: 18.75rem;
+    --tc-size-304: 19rem;
+    --tc-size-320: 20rem;
+    --tc-size-336: 21rem;
+    --tc-size-352: 22rem;
+    --tc-size-368: 23rem;
+    --tc-size-384: 24rem;
+    --tc-size-400: 25rem;
+    --tc-size-416: 26rem;
+    --tc-size-448: 28rem;
+    --tc-size-464: 29rem;
+    --tc-size-496: 31rem;
+    --tc-size-512: 32rem;
+    --tc-size-544: 34rem;
+    --tc-size-560: 35rem;
+    --tc-size-608: 38rem;
+    --tc-size-624: 39rem;
+    --tc-size-640: 40rem;
+    --tc-size-768: 48rem;
+    --tc-size-920: 57.5rem;
+    --tc-size-960: 60rem;
+    --tc-size-992: 62rem;
+    --tc-size-1120: 70rem;
+    --tc-size-1152: 72rem;
+    --tc-size-1184: 74rem;
+    --tc-size-1408: 88rem;
+    --tc-size-1600: 100rem;
   }
 }
 
@@ -207,6 +328,19 @@
     :root {
       --tc-header-height: 3.5rem;
     }
+  }
+}
+@layer tokens {
+  :root {
+    --tc-wordmark-shadow: 0.05em 0.075em 0 var(--tc-brand-shadow);
+    --tc-wordmark-width: 5.65em;
+    --tc-editorial-ratio: 3 / 2;
+    --tc-select-max: var(--tc-size-224);
+    --tc-search-max: var(--tc-size-608);
+    --tc-sidebar-width: clamp(var(--tc-size-256), 20vw, var(--tc-size-304));
+    --tc-divider: var(--tc-hairline) solid var(--tc-line);
+    --tc-touch-min: 44px;
+    --tc-touch-target: max(var(--tc-touch-min), var(--tc-control));
   }
 }
 
@@ -269,10 +403,14 @@
 @layer tokens {
   :root,
   [data-theme] {
+    --tc-error-icon-size: 1.15em;
+    --tc-error-icon-offset: 0.1em;
+    --tc-error-icon-stroke: 0.09em;
     --tc-field-height: max(var(--tc-control), 2.875rem);
     --tc-field-edge: color-mix(in srgb, var(--tc-muted) 68%, var(--tc-line));
     --tc-field-fill: color-mix(in srgb, var(--tc-neutral-bg) 30%, var(--tc-surface));
     --tc-field-radius: var(--tc-radius);
+    --tc-focus-outline: var(--tc-space-2) solid var(--tc-action);
     --tc-field-ring: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-info) 24%, transparent);
     --tc-field-ring-action: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-action) 10%, transparent);
     --tc-field-ring-danger: 0 0 0 0.1875rem color-mix(in srgb, var(--tc-danger) 16%, transparent);

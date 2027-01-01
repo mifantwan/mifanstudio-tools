@@ -4,7 +4,7 @@
       display: grid;
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: min(84%, 19rem);
+      grid-auto-columns: min(84%, var(--tc-size-304));
       gap: var(--tc-md);
       overflow-x: auto;
       overscroll-behavior-inline: contain;
@@ -24,7 +24,7 @@
       scroll-padding-inline: var(--tc-md);
     }
     .tc-service-slides > :not(:last-child) {
-      border-inline-end: var(--tc-hairline) solid var(--tc-line);
+      border-inline-end: var(--tc-divider);
       padding-inline-end: var(--tc-md);
     }
     .tc-trust.tc-service-slides > :not(:last-child) {

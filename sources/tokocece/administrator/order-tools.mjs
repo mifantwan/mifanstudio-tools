@@ -62,7 +62,7 @@ export function orderRecord(order, type) {
   };
   if (externalSeller) {
     const visit = sellerVisitFromRecord(base);
-    base.agentCode = assignAgent({ id, address }).code;
+    base.agentCode = order.agentCode || assignAgent({ id, address }).code;
     base.sellerName = visit.sellerName;
   }
   return base;
@@ -73,7 +73,7 @@ const queueNav = items =>
 
 export const workQueues = queueNav(queues);
 
-export const printButton = `<button class="tc-button tc-button--outline" data-documents type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>Cetak</button>`;
+export const printButton = `<button class="tc-button tc-button--outline" data-documents type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="3" fill="currentColor" fill-opacity=".15"/><path d="M6 7V2h12v5M6 14h12v8H6z" fill="var(--tc-surface)"/><circle cx="17.5" cy="10.5" r="1.4" fill="var(--tc-theme-sun-core)" stroke="none"/></svg>Cetak</button>`;
 
 export const batchBar = `<div class="tc-work-batch">
 <label><input type="checkbox" data-select-page><span>Pilih halaman ini</span></label>

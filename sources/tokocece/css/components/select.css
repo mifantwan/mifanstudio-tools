@@ -3,10 +3,10 @@
     appearance: none;
     width: 100%;
     min-width: 0;
-    padding-inline-end: 2.25rem;
+    padding-inline-end: var(--tc-space-36);
     background-image: url("../../images/icons/down.svg");
-    background-position: right 0.75rem center;
-    background-size: 0.875rem;
+    background-position: right var(--tc-space-12) center;
+    background-size: var(--tc-space-14);
     background-repeat: no-repeat;
     cursor: pointer;
   }
@@ -30,11 +30,11 @@
     .tc-select::picker(select) {
       margin-block: var(--tc-xs);
       padding: var(--tc-xs);
-      max-height: min(18rem, 45dvh);
+      max-height: min(var(--tc-size-288), 45dvh);
       overflow-y: auto;
       background: var(--tc-surface);
       color: var(--tc-ink);
-      border: var(--tc-hairline) solid var(--tc-line);
+      border: var(--tc-divider);
       border-radius: var(--tc-radius-md);
       box-shadow: var(--tc-shadow-popover);
     }
@@ -42,7 +42,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 2.625rem;
+      min-height: var(--tc-space-42);
       padding: var(--tc-sm);
       border-radius: var(--tc-radius-xs);
       cursor: pointer;
@@ -51,7 +51,7 @@
     .tc-select option:checked {
       background: color-mix(in srgb, var(--tc-action) 9%, var(--tc-surface));
       color: var(--tc-action);
-      font-weight: 700;
+      font-weight: var(--tc-weight-bold);
     }
     .tc-select option::checkmark {
       order: 1;

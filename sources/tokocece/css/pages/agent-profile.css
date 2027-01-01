@@ -41,8 +41,8 @@
   }
   .tc-profile-links .tc-icon,
   .tc-setting .tc-icon {
-    width: 2rem;
-    height: 2rem;
+    width: var(--tc-xl);
+    height: var(--tc-xl);
   }
   .tc-edit-agent summary,
   .tc-setting fieldset label,
@@ -55,7 +55,7 @@
     justify-content: space-between;
     gap: var(--tc-md);
     min-height: var(--tc-control);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     color: var(--tc-info);
   }
   .tc-edit-agent[open] form,
@@ -72,14 +72,14 @@
     margin: 0;
   }
   .tc-setting legend {
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     margin-bottom: var(--tc-sm);
   }
   .tc-setting p,
   .tc-agent-profile form p {
     color: var(--tc-muted);
     margin: 0;
-    line-height: 1.55;
+    line-height: var(--tc-leading-reading);
   }
   .tc-setting-row,
   .tc-setting fieldset label {
@@ -96,12 +96,12 @@
   .tc-setting a:not(.tc-button, .tc-account-logout),
   .tc-payout-link {
     color: var(--tc-info);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-setting input[type="radio"] {
     accent-color: var(--tc-info);
-    width: 1rem;
-    height: 1rem;
+    width: var(--tc-md);
+    height: var(--tc-md);
   }
   .tc-setting fieldset label:has(:checked),
   .tc-profile-links a:is(:hover, :focus-visible) {
@@ -126,7 +126,7 @@
   .tc-book-search {
     display: grid;
     gap: var(--tc-xs);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-book-search input {
     width: 100%;
@@ -134,7 +134,7 @@
     min-height: var(--tc-control);
     padding-inline: var(--tc-space-12);
     background: var(--tc-soft);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     color: inherit;
   }
   .tc-address-book article:first-child {
@@ -156,10 +156,10 @@
   }
   @media (min-width: 64rem) {
     .tc-agent-profile [data-address-list] {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tc-size-304)), 1fr));
     }
     .tc-agent-profile .tc-setting {
-      max-width: 40rem;
+      max-width: var(--tc-size-640);
     }
     .tc-agent-profile .tc-setting > .tc-button,
     .tc-agent-profile .tc-setting > .tc-account-logout {
@@ -203,9 +203,9 @@
     justify-content: space-between;
     gap: var(--tc-sm) var(--tc-md);
     padding-top: var(--tc-sm);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     color: var(--tc-info);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-profile-card > a[data-work-profile-link],
   .tc-profile-card > a.tc-agent-back {
@@ -214,7 +214,7 @@
     justify-self: start;
     gap: var(--tc-xs);
     min-height: var(--tc-control);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     text-decoration: none;
   }
   .tc-agent-profile .tc-setting .tc-icon {
@@ -222,7 +222,7 @@
   }
   .tc-agent-profile .tc-setting .tc-button {
     white-space: normal;
-    line-height: 1.4;
+    line-height: var(--tc-leading-small);
     height: auto;
     padding-block: var(--tc-space-10);
   }
@@ -262,7 +262,7 @@
 @layer pages {
   .tc-work-settings .tc-account-panel {
     width: 100%;
-    max-width: 48rem;
+    max-width: var(--tc-size-768);
     margin-inline: auto;
     min-width: 0;
   }
@@ -318,7 +318,7 @@
     background: var(--tc-soft);
     padding: var(--tc-md);
     border-radius: var(--tc-radius-xl);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-page-member .tc-account-panel :is(.tc-totp-card, .tc-security-card, .tc-delete-panel) {
     background: var(--tc-surface);
@@ -342,16 +342,16 @@
     background: var(--tc-surface);
     padding: var(--tc-md);
     border-radius: var(--tc-radius-lg);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-totp-qr {
-    width: 9.5rem;
-    height: 9.5rem;
+    width: var(--tc-size-152);
+    height: var(--tc-size-152);
     padding: var(--tc-xs);
     border-radius: var(--tc-radius);
     background: var(--tc-on-cta);
     color: var(--tc-whatsapp-ink);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-totp-qr svg {
     display: block;
@@ -368,11 +368,11 @@
   .tc-totp-secret code {
     font-family: var(--tc-font-mono);
     font-size: var(--tc-text-sm);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     background: var(--tc-soft);
     padding: var(--tc-xs) var(--tc-sm);
     border-radius: var(--tc-radius);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     word-break: break-all;
   }
   .tc-totp-preview-note {
@@ -391,7 +391,7 @@
     background: var(--tc-surface);
     padding: var(--tc-md);
     border-radius: var(--tc-radius-lg);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-totp-recovery {
     background: var(--tc-surface);
@@ -404,7 +404,7 @@
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(var(--tc-size-136), 1fr));
     gap: var(--tc-sm);
   }
   .tc-totp-codes li {
@@ -415,7 +415,7 @@
     padding: var(--tc-xs) var(--tc-sm);
     border-radius: var(--tc-radius);
     background: var(--tc-soft);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     font-family: var(--tc-font-mono);
     font-size: var(--tc-text-sm);
   }
@@ -437,7 +437,7 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-security-alerts {
     display: grid;
@@ -489,7 +489,7 @@
     padding: var(--tc-md);
     border-radius: var(--tc-radius-xl);
     background: var(--tc-soft);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-payout-item.is-primary {
     background: var(--tc-info-bg);
@@ -503,7 +503,7 @@
     background: transparent;
     padding: 0;
     color: var(--tc-info);
-    font: 600 var(--tc-text-sm)/1.4 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-sm)/var(--tc-leading-small) var(--tc-font);
     cursor: pointer;
   }
   .tc-payout-item .tc-address-actions [data-remove-payout] {
@@ -520,7 +520,7 @@
   }
   .tc-verify-channels legend,
   .tc-delete-scopes legend {
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     margin-bottom: var(--tc-xs);
   }
   .tc-verify-channels label,
@@ -531,7 +531,7 @@
     padding: var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-soft);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     cursor: pointer;
   }
   .tc-verify-channels label:has(:checked),
@@ -551,14 +551,14 @@
     padding: var(--tc-md);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-agen-readiness {
     grid-column: 1/-1;
   }
   .tc-readiness-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tc-size-208)), 1fr));
     gap: var(--tc-sm);
   }
   .tc-readiness-item {
@@ -567,7 +567,7 @@
     padding: var(--tc-space-12);
     border-radius: var(--tc-radius-lg);
     background: var(--tc-soft);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     color: var(--tc-ink);
     text-decoration: none;
   }
@@ -592,24 +592,10 @@
   }
 }
 @layer pages {
-  /* Sticky breadcrumb route across all administrator & Agen workspace views */
-  .tc-admin .tc-crumbs {
-    position: sticky;
-    top: env(safe-area-inset-top, 0);
-    z-index: var(--tc-z-crumbs);
-    background: color-mix(in srgb, var(--tc-surface) 92%, var(--tc-soft));
-    backdrop-filter: blur(0.5rem);
-    padding-inline: var(--tc-space-12);
-    border-radius: var(--tc-radius);
-    border: var(--tc-hairline) solid var(--tc-line);
-    box-shadow: var(--tc-shadow-xs);
-    margin-block: 0 var(--tc-space-12);
-  }
-
   /* Submit & danger buttons paired with relevant icons */
   :is(.tc-profile-card, .tc-account-panel, .tc-dialog) .tc-button .tc-icon {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--tc-space-18);
+    height: var(--tc-space-18);
     flex: none;
   }
   .tc-account-danger .tc-icon {
@@ -641,14 +627,14 @@
   .tc-password-pair .tc-field-stack > label {
     display: flex;
     align-items: flex-end;
-    min-height: 2.35em;
-    line-height: 1.2;
+    min-height: 2lh;
+    line-height: var(--tc-leading-display);
   }
   .tc-password-pair .tc-account-input:has([data-reveal]:not([hidden])) input {
-    padding-inline-end: 3.1rem;
+    padding-inline-end: var(--tc-space-48);
   }
   .tc-password-pair .tc-account-input [data-reveal] {
-    min-width: 2.5rem;
+    min-width: var(--tc-space-40);
     padding-inline: var(--tc-xs);
   }
   .tc-password-meter {
@@ -661,10 +647,10 @@
     padding: var(--tc-space-3) var(--tc-sm);
     border-radius: var(--tc-radius-pill);
     background: var(--tc-soft);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     color: var(--tc-muted);
     font-size: var(--tc-text-xs);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-password-meter span::before {
     content: "• ";
@@ -697,7 +683,7 @@
     border: var(--tc-hairline) solid var(--tc-warning-border);
     color: var(--tc-ink);
     font-size: var(--tc-text-xs);
-    line-height: 1.45;
+    line-height: var(--tc-leading-default);
   }
   .tc-antitheft-banner strong {
     color: var(--tc-warning);
@@ -712,14 +698,14 @@
     border: var(--tc-hairline) solid var(--tc-danger-border);
     color: var(--tc-danger);
     font-size: var(--tc-text-xs);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
   }
   .tc-posture-checks {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(var(--tc-size-152), 1fr));
     gap: var(--tc-xs);
   }
   .tc-posture-checks li {
@@ -729,7 +715,7 @@
     padding: var(--tc-xs) var(--tc-space-10);
     border-radius: var(--tc-radius);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     font-size: var(--tc-text-xs);
     color: var(--tc-muted);
   }
@@ -740,7 +726,7 @@
   }
   .tc-security-audit summary {
     cursor: pointer;
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     color: var(--tc-info);
     padding-block: var(--tc-xs);
   }
@@ -756,11 +742,11 @@
     display: grid;
     gap: var(--tc-sm);
     padding-top: var(--tc-xs);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-role-offer-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tc-size-256)), 1fr));
     gap: var(--tc-space-12);
   }
   .tc-role-offer-grid:has(> :only-child) {
@@ -771,17 +757,17 @@
     grid-template-rows: auto 1fr;
     border-radius: var(--tc-radius-xl);
     background: var(--tc-soft);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     overflow: hidden;
   }
   .tc-role-offer-media {
     position: relative;
-    height: 6.25rem;
+    height: var(--tc-size-100);
     overflow: hidden;
     background: var(--tc-scene-fill);
   }
   .tc-role-offer-grid.is-compact .tc-role-offer-media {
-    height: 4.75rem;
+    height: var(--tc-space-76);
   }
   .tc-role-offer-media picture,
   .tc-role-offer-media img {
@@ -812,7 +798,7 @@
     margin: 0;
     color: var(--tc-muted);
     font-size: var(--tc-text-xs);
-    line-height: 1.45;
+    line-height: var(--tc-leading-default);
   }
   .tc-role-offer-perks {
     list-style: none;
@@ -826,9 +812,9 @@
     padding: var(--tc-space-2) var(--tc-sm);
     border-radius: var(--tc-radius-pill);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     font-size: var(--tc-text-2xs);
-    font-weight: 600;
+    font-weight: var(--tc-weight-semibold);
     color: var(--tc-action);
   }
 
@@ -858,16 +844,16 @@
       padding: var(--tc-xs) var(--tc-space-12);
       border-radius: var(--tc-radius-pill);
       background: var(--tc-surface);
-      border: var(--tc-hairline) solid var(--tc-line);
+      border: var(--tc-divider);
       color: var(--tc-action);
       font-size: var(--tc-text-xs);
-      font-weight: 600;
+      font-weight: var(--tc-weight-semibold);
       text-decoration: none;
       white-space: nowrap;
     }
     .tc-agen-quicktabs a .tc-icon {
-      width: 1rem;
-      height: 1rem;
+      width: var(--tc-md);
+      height: var(--tc-md);
     }
     .tc-agen-quicktabs a[aria-current="page"] {
       background: var(--tc-info-bg);
@@ -877,17 +863,14 @@
 
     /* Compact mobile spacing across Agen workspace */
     .tc-admin .tc-admin-main {
-      padding-top: var(--tc-sm);
       padding-inline: var(--tc-space-12);
       gap: var(--tc-space-12);
     }
     .tc-admin .tc-crumbs {
-      min-height: calc(var(--tc-crumbs-height) - var(--tc-xs));
       font-size: var(--tc-text-xs);
-      margin-bottom: var(--tc-xs);
     }
     .tc-admin .tc-image-heading {
-      min-height: 5.75rem;
+      min-height: var(--tc-space-92);
       padding: var(--tc-space-12) 26% var(--tc-space-12) var(--tc-space-12);
       --tc-heading-overlay: linear-gradient(
         90deg,
@@ -903,7 +886,7 @@
     }
     .tc-admin .tc-image-heading p {
       font-size: var(--tc-text-xs);
-      line-height: 1.35;
+      line-height: var(--tc-leading-label);
       margin: 0;
     }
     .tc-agent-profile .tc-profile-card,
@@ -931,7 +914,7 @@
       grid-template-columns: auto minmax(0, 1fr) auto;
       min-height: var(--tc-control);
       border-radius: var(--tc-radius-lg);
-      border: var(--tc-hairline) solid var(--tc-line);
+      border: var(--tc-divider);
     }
     .tc-agent-profile .tc-profile-links .tc-icon {
       width: calc(var(--tc-xl) - var(--tc-xs));
@@ -939,11 +922,11 @@
     }
     .tc-agent-profile .tc-profile-links strong {
       font-size: var(--tc-small);
-      line-height: 1.3;
+      line-height: var(--tc-leading-compact);
     }
     .tc-agent-profile .tc-profile-links small {
       font-size: var(--tc-text-caption);
-      line-height: 1.4;
+      line-height: var(--tc-leading-small);
     }
     .tc-totp-card,
     .tc-security-card,

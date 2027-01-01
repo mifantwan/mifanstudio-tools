@@ -19,10 +19,11 @@ export function bindOrderSearch(history, entries) {
     entry.kinds.includes('cancelled'),
   );
   filters.hidden = false;
+  const initial = pages.saved.selected || new URLSearchParams(location.search).get('filter');
   let selected = [...buttons].some(
-    button => !button.hidden && button.dataset.orderFilter === pages.saved.selected,
+    button => !button.hidden && button.dataset.orderFilter === initial,
   )
-    ? pages.saved.selected
+    ? initial
     : 'all';
   function filter(page = 1) {
     const terms = search.value.toLowerCase().trim().split(/\s+/);

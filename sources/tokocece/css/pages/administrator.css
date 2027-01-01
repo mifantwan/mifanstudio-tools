@@ -4,8 +4,8 @@
     --tc-admin-logo: var(--tc-space-48);
     --tc-admin-head-height: calc(var(--tc-admin-logo) + 2 * var(--tc-md) + var(--tc-hairline));
     --tc-admin-tile: calc(var(--tc-switch-size) + var(--tc-switch-half));
-    --tc-admin-submenu: 14rem;
-    --tc-admin-full: min(clamp(16rem, 20vw, 19rem), 100vw - var(--tc-xl));
+    --tc-admin-submenu: var(--tc-size-224);
+    --tc-admin-full: min(var(--tc-sidebar-width), 100vw - var(--tc-xl));
     --tc-admin-width: var(--tc-admin-full);
     --tc-admin-motion: var(--tc-slow) var(--tc-ease-in-out);
   }
@@ -18,7 +18,8 @@
   .tc-admin-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    z-index: var(--tc-z-sticky);
+    /* The collapse button straddles the sidebar and the fixed breadcrumb. */
+    z-index: calc(var(--tc-z-crumbs) + 1);
     width: var(--tc-admin-width);
     transition:
       width var(--tc-admin-motion),
@@ -27,7 +28,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     background: var(--tc-surface);
-    border-right: var(--tc-hairline) solid var(--tc-line);
+    border-right: var(--tc-divider);
   }
 
   .tc-admin-sidebar header {
@@ -35,7 +36,7 @@
     display: flex;
     align-items: center;
     padding: var(--tc-md) var(--tc-space-12);
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
   }
 
   .tc-admin-sidebar .tc-brand {
@@ -75,7 +76,7 @@
     width: var(--tc-xl);
     height: var(--tc-xl);
     border-radius: var(--tc-radius-round);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     background: var(--tc-surface);
     box-shadow: var(--tc-shadow-xs);
   }
@@ -111,7 +112,7 @@
 
   .tc-admin-sidebar footer {
     padding: var(--tc-md) var(--tc-space-12) max(var(--tc-md), env(safe-area-inset-bottom));
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
 
   .tc-admin-item {
@@ -123,7 +124,7 @@
     padding: var(--tc-sm) var(--tc-space-12);
     border-radius: var(--tc-radius);
     text-align: left;
-    font: 600 var(--tc-small)/1.5 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-small)/var(--tc-leading-body) var(--tc-font);
   }
 
   .tc-admin-item .tc-icon {
@@ -134,7 +135,7 @@
   .tc-admin-item small {
     display: block;
     color: var(--tc-muted);
-    font: var(--tc-text-caption)/1.4 var(--tc-font);
+    font: var(--tc-text-caption)/var(--tc-leading-small) var(--tc-font);
   }
 
   :is(.tc-admin-item, .tc-admin-subitem):is(:hover, :focus-visible) {
@@ -145,7 +146,7 @@
   .tc-inspection-parts a[aria-current] {
     background: var(--tc-info-bg);
     color: var(--tc-info);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
 
   .tc-admin-item[aria-pressed="true"] small {
@@ -173,7 +174,7 @@
     width: var(--tc-admin-submenu);
     flex: none;
     background: var(--tc-surface);
-    border-right: var(--tc-hairline) solid var(--tc-line);
+    border-right: var(--tc-divider);
   }
 
   .tc-admin-shortcuts {
@@ -189,7 +190,7 @@
     place-items: center;
     min-height: var(--tc-admin-head-height);
     padding-inline: var(--tc-space-20);
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
     text-align: left;
     color: var(--tc-action);
   }
@@ -197,7 +198,7 @@
   .tc-admin-subhead h2 {
     justify-self: start;
     margin: 0;
-    font: 800 var(--tc-body)/1.25 var(--tc-font-title);
+    font: var(--tc-weight-heavy) var(--tc-body)/var(--tc-leading-title) var(--tc-font-title);
     text-wrap: balance;
   }
 
@@ -232,17 +233,17 @@
     background: transparent;
     border: 0;
     border-radius: var(--tc-radius);
-    font: 600 var(--tc-text-xs)/1.4 var(--tc-font);
+    font: var(--tc-weight-semibold) var(--tc-text-xs)/var(--tc-leading-small) var(--tc-font);
     gap: var(--tc-sm);
-    min-height: 2.375rem;
+    min-height: var(--tc-space-38);
     padding: var(--tc-sm);
     text-align: left;
     outline-offset: calc(-1 * var(--tc-space-2));
   }
 
   .tc-admin-subitem .tc-icon {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: var(--tc-space-18);
+    height: var(--tc-space-18);
   }
 
   .tc-admin-subitem span {
@@ -258,7 +259,10 @@
   }
 
   .tc-admin-drawer {
-    --tc-drawer-width: min(calc(16rem + env(safe-area-inset-left)), 100vw - 3.5rem);
+    --tc-drawer-width: min(
+      calc(var(--tc-size-256) + env(safe-area-inset-left)),
+      100vw - var(--tc-space-56)
+    );
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
     grid-template-rows: minmax(0, 1fr);
   }
@@ -291,19 +295,84 @@
     overflow-wrap: anywhere;
     padding: var(--tc-xl) clamp(var(--tc-lg), 4vw, calc(2 * var(--tc-xl)))
       calc(var(--tc-xl) + var(--tc-switch-size) + var(--tc-sm));
-    max-width: 72rem;
+    max-width: var(--tc-size-1152);
     display: grid;
     gap: var(--tc-lg);
+  }
+
+  .tc-admin .tc-admin-workspace {
+    --tc-work-breadcrumb-offset: var(--tc-admin-width);
+    --tc-work-breadcrumb-height: calc(env(safe-area-inset-top, 0rem) + var(--tc-crumbs-height));
+    --tc-work-breadcrumb-gutter: clamp(var(--tc-lg), 4vw, calc(2 * var(--tc-xl)));
+  }
+
+  .tc-admin .tc-admin-workspace:has(> .tc-admin-rail:not([hidden])) {
+    --tc-work-breadcrumb-offset: calc(var(--tc-admin-width) + var(--tc-admin-submenu));
+  }
+
+  .tc-admin .tc-admin-main {
+    padding-block-start: calc(var(--tc-work-breadcrumb-height) + var(--tc-md));
+  }
+
+  .tc-admin .tc-crumbs {
+    position: fixed;
+    z-index: var(--tc-z-crumbs);
+    inset-block-start: 0;
+    inset-inline: var(--tc-work-breadcrumb-offset) 0;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: var(--tc-work-breadcrumb-height);
+    margin: 0;
+    padding-block-start: env(safe-area-inset-top, 0);
+    padding-inline: var(--tc-work-breadcrumb-gutter);
+    border: 0;
+    border-bottom: var(--tc-divider);
+    border-radius: 0;
+    background: var(--tc-surface);
+    box-shadow: none;
+    backdrop-filter: none;
+    transition: inset-inline-start var(--tc-admin-motion);
+  }
+
+  .tc-admin .tc-work-toolbar {
+    top: var(--tc-work-breadcrumb-height);
+  }
+
+  @media (max-height: 30rem) {
+    .tc-admin .tc-admin-orders-filters {
+      top: var(--tc-work-breadcrumb-height);
+    }
+  }
+
+  @media (max-width: 46.25rem),
+    (max-width: 58.75rem) and (max-height: 30rem) and (pointer: coarse) {
+    .tc-admin .tc-admin-workspace {
+      --tc-work-breadcrumb-gutter: max(
+        var(--tc-space-12),
+        env(safe-area-inset-left, 0rem),
+        env(safe-area-inset-right, 0rem)
+      );
+    }
+
+    .tc-admin .tc-crumbs {
+      inset-inline-start: 0;
+      transition: none;
+    }
+  }
+
+  @media print {
+    .tc-admin .tc-admin-main {
+      padding-block-start: 0;
+    }
+
+    .tc-admin .tc-crumbs {
+      display: none;
+    }
   }
 
   @media (min-width: 46.3125rem) and (min-width: 58.8125rem),
     (min-width: 46.3125rem) and (min-height: 30.0625rem),
     (min-width: 46.3125rem) and (not (pointer: coarse)) {
-    .tc-admin:is([data-inspection-role="agen"], [data-inspection-role="mitra"]):has(.tc-work-home)
-      .tc-admin-sidebar {
-      z-index: calc(var(--tc-z-crumbs) + 1);
-    }
-
     .tc-admin-item span {
       flex: none;
     }
@@ -373,7 +442,7 @@
       padding: var(--tc-sm) calc(var(--tc-admin-gap) + env(safe-area-inset-right, 0rem))
         var(--tc-admin-bottom) calc(var(--tc-admin-gap) + env(safe-area-inset-left, 0rem));
       border: 0;
-      border-top: var(--tc-hairline) solid var(--tc-line);
+      border-top: var(--tc-divider);
       box-shadow: var(--tc-shadow-dock);
       transition: none;
     }
@@ -489,7 +558,7 @@
       padding: var(--tc-xs);
       text-align: center;
       font-size: var(--tc-text-xs);
-      line-height: 1.2;
+      line-height: var(--tc-leading-display);
       outline-offset: calc(-1 * var(--tc-space-2));
     }
 
@@ -511,7 +580,7 @@
   .tc-role-switch {
     --tc-floating-lift: calc(var(--tc-switch-size) + var(--tc-sm));
     font-size: var(--tc-small);
-    font-weight: 800;
+    font-weight: var(--tc-weight-heavy);
   }
   .tc-role-switch[hidden] {
     display: none;

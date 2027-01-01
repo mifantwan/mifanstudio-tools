@@ -3,7 +3,7 @@
   .tc-byline,
   .tc-journal-tools a {
     color: var(--tc-accent-text);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
   }
   .tc-journal-back,
   .tc-journal-tools a {
@@ -23,13 +23,13 @@
   }
   .tc-journal-intro .tc-author-image {
     aspect-ratio: 1;
-    width: clamp(5rem, 10vw, 8rem);
+    width: clamp(var(--tc-space-80), 10vw, var(--tc-size-128));
     object-fit: cover;
     border-radius: var(--tc-radius-round);
   }
   .tc-journal-intro small {
     font-size: var(--tc-text-caption);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-accent-text);
   }
   .tc-journal-intro h1 {
@@ -39,7 +39,7 @@
     margin: var(--tc-xs) 0 0;
     max-width: 65ch;
     color: var(--tc-muted);
-    line-height: 1.5;
+    line-height: var(--tc-leading-body);
   }
   .tc-journal-links {
     display: flex;
@@ -58,10 +58,10 @@
     padding-inline: var(--tc-space-12);
     color: var(--tc-action);
     font-size: var(--tc-text-caption);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     border-radius: var(--tc-radius);
     background: var(--tc-surface);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     scroll-snap-align: start;
     outline-offset: calc(-1 * var(--tc-space-2));
   }
@@ -94,7 +94,7 @@
     }
     .tc-journal-intro h1 {
       align-self: start;
-      line-height: 1.15;
+      line-height: var(--tc-leading-tight);
     }
     .tc-journal-intro p {
       grid-column: 1 / -1;
@@ -105,12 +105,12 @@
 @layer pages {
   .tc-comments {
     grid-column: 1 / -1;
-    border-block: var(--tc-hairline) solid var(--tc-line);
+    border-block: var(--tc-divider);
   }
   .tc-comments summary {
     cursor: pointer;
     color: var(--tc-action);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     padding-block: var(--tc-space-12);
   }
   .tc-comments form {

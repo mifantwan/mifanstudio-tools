@@ -1,3 +1,4 @@
+import { renderUpgrade } from './upgrade.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { applyPageShell, escapeHtml } from '../ssr/format.mjs';
 import { themeSwitch } from '../ssr/theme.mjs';
@@ -32,6 +33,7 @@ const scenes = {
 };
 
 function renderState(key, [title, description, action]) {
+  if (action === 'store') return renderUpgrade();
   const payment = ['500', '502', '504'].includes(key);
   const resolvedAction = key === '429' ? 'wait' : action;
   return `<main id="main-content" class="tc-system">

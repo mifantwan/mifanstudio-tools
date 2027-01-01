@@ -5,13 +5,13 @@
     gap: var(--tc-sm);
     justify-content: center;
     align-items: center;
-    font: 700 var(--tc-small)/1 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-single) var(--tc-font);
     font-variant-numeric: tabular-nums;
     color: var(--tc-action);
   }
   .tc-pagination:not(.tc-pagination--floating) {
     padding-top: var(--tc-md);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-pagination :is(a, button) {
     display: grid;
@@ -19,7 +19,7 @@
     min-width: var(--tc-control);
     min-height: var(--tc-control);
     padding: 0;
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     background: var(--tc-surface);
     color: var(--tc-action);
     border-radius: var(--tc-radius);
@@ -58,7 +58,7 @@
     border-radius: var(--tc-radius-lg);
     background: var(--tc-surface);
     box-shadow: var(--tc-shadow-dock);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
   .tc-pagination--floating button {
     width: var(--tc-control);
@@ -99,7 +99,7 @@
     outline: none;
     text-decoration: underline;
   }
-  .tc-page-position input[data-page-jump]:focus-visible {
+  .tc-page-position input[data-page-jump]:focus-visible:not([data-restored-focus]) {
     outline: var(--tc-space-2) solid var(--tc-info);
     outline-offset: var(--tc-space-2);
     border-radius: var(--tc-radius-xs);

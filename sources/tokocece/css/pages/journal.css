@@ -13,9 +13,9 @@
     margin: 0;
     color: var(--tc-action);
   }
-  .tc-journal h1 {
+  .tc-journal-intro h1 {
     font-size: var(--tc-page);
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tc-tracking-page);
   }
   .tc-journal h2 {
     font-size: var(--tc-title);
@@ -32,21 +32,21 @@
     top: var(--tc-sticky-top);
     z-index: var(--tc-z-float);
     background: var(--tc-soft);
-    padding-block: var(--tc-space-12);
+    padding-block: var(--tc-xs);
     justify-content: space-between;
   }
   .tc-journal-filters {
-    width: min(50%, 38rem);
+    width: min(50%, var(--tc-search-max));
   }
   .tc-journal .tc-select {
-    width: min(46%, 14rem);
+    width: min(46%, var(--tc-select-max));
     min-height: calc(var(--tc-control) + var(--tc-space-2));
     padding-inline-start: var(--tc-space-12);
     font-size: var(--tc-text-sm);
   }
   .tc-journal-tools {
     margin-top: var(--tc-md);
-    min-height: 2.5rem;
+    min-height: var(--tc-space-40);
     flex-wrap: wrap;
   }
   .tc-journal-tools output {
@@ -56,7 +56,7 @@
   }
   .tc-journal-tools button {
     color: var(--tc-accent-text);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     cursor: pointer;
     border: none;
     background: none;
@@ -76,159 +76,23 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--tc-lg);
   }
-  .tc-story {
-    min-width: 0;
-  }
-  .tc-story-link {
-    display: flex;
-    align-items: center;
-    gap: var(--tc-space-14);
-    height: 100%;
-    color: var(--tc-action);
-    border-radius: var(--tc-radius);
-  }
-  .tc-story-art {
-    display: block;
-    width: 34%;
-    max-width: 11rem;
-    height: auto;
-    aspect-ratio: 1.4;
-    object-fit: cover;
-    background: var(--tc-line);
-    border-radius: var(--tc-radius);
-    flex: none;
-    transition: filter var(--tc-normal);
-  }
-  .tc-story-copy {
-    display: grid;
-    gap: var(--tc-xs);
-    min-width: 0;
-  }
-  .tc-story-category {
-    font: 700 var(--tc-text-caption)/1.3 var(--tc-font);
-    color: var(--tc-accent-text);
-  }
-  .tc-story h3 {
-    font-size: var(--tc-body);
-    line-height: 1.3;
-    margin: 0;
-  }
-  .tc-story small {
-    color: var(--tc-muted);
-    font-size: var(--tc-text-caption);
-    line-height: 1.35;
-  }
-  @media (hover: hover) {
-    .tc-story:hover .tc-story-art {
-      filter: brightness(0.94);
-    }
-  }
   .tc-journal-list .tc-story {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-block: var(--tc-space-14);
   }
   .tc-journal-list .tc-story:hover h3 {
     color: var(--tc-info);
   }
-  .tc-journal-picks {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: var(--tc-gap);
-    grid-template-rows: repeat(2, minmax(clamp(9rem, 11.5vw, 16rem), auto));
-  }
-  .tc-journal-picks .tc-story-link {
-    --tc-feature-tone: var(--tc-primary);
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: var(--tc-radius-xl);
-    background: var(--tc-feature-tone);
-  }
-  .tc-journal-picks .tc-story-art {
-    position: absolute;
-    inset: 0 0 0 auto;
-    z-index: -2;
-    width: 53%;
-    max-width: none;
-    height: 100%;
-    border-radius: 0;
-  }
-  .tc-journal-picks .tc-story-link::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(90deg, var(--tc-feature-tone) 47%, transparent 61%);
-  }
-  .tc-journal-picks .tc-story:last-child a {
-    --tc-feature-tone: color-mix(in srgb, var(--tc-teal) 57%, var(--tc-brand-navy));
-  }
-  .tc-journal-picks .tc-story-copy {
-    width: 54%;
-    padding: clamp(0.875rem, 1.4vw, 2rem);
-    gap: var(--tc-sm);
-  }
-  .tc-journal-picks h3 {
-    font-size: clamp(var(--tc-price), 1.45vw, var(--tc-text-story));
-    line-height: 1.2;
-    color: var(--tc-on-cta);
-  }
-  .tc-journal-picks small {
-    color: var(--tc-on-cta);
-    opacity: 0.9;
-  }
-  .tc-journal-picks .tc-story-category {
-    color: var(--tc-on-cta);
-    display: flex;
-    align-items: center;
-    gap: var(--tc-space-6);
-  }
-  .tc-journal-picks .tc-story-category::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    background: var(--tc-coral);
-    border-radius: var(--tc-radius-round);
-  }
-  .tc-journal-picks .tc-story:first-child {
-    grid-row: span 2;
-  }
-  .tc-journal-picks .tc-story:first-child a {
-    align-items: end;
-  }
-  .tc-journal-picks .tc-story:first-child img {
-    width: 100%;
-    object-position: center 39%;
-  }
-  .tc-journal-picks .tc-story:first-child a::before {
-    background: linear-gradient(
-      0deg,
-      var(--tc-scene-scrim),
-      var(--tc-scene-scrim-soft) 32%,
-      transparent 72%
-    );
-  }
-  .tc-journal-picks .tc-story:first-child .tc-story-copy {
-    width: 100%;
-    padding: clamp(1rem, 1.65vw, 2rem);
-  }
-  .tc-journal-picks .tc-story:first-child h3 {
-    max-width: 23ch;
-    font-size: clamp(var(--tc-title), 2vw, var(--tc-text-5xl));
-  }
   @media (max-width: 72rem) {
     .tc-journal-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .tc-journal-picks {
-      grid-template-columns: 1.1fr 1fr;
     }
   }
   @media (max-width: 46.25rem) {
     .tc-journal-title {
       display: contents;
     }
-    .tc-journal h1 {
+    .tc-journal-intro h1 {
       font-size: var(--tc-heading);
       margin-top: var(--tc-space-12);
     }
@@ -247,70 +111,52 @@
       padding-inline: var(--tc-sm);
       gap: var(--tc-xs);
     }
-    .tc-journal-picks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto;
-    }
-    .tc-journal-picks .tc-story:first-child {
-      grid-column: 1/-1;
-      grid-row: auto;
-      min-height: clamp(11rem, 45vw, 16rem);
-    }
-    .tc-journal-picks .tc-story:not(:first-child) {
-      min-height: clamp(7.75rem, 30vw, 10rem);
-    }
-    .tc-journal-picks .tc-story:not(:first-child) a {
-      align-items: end;
-    }
-    .tc-journal-picks .tc-story:not(:first-child) img {
-      width: 100%;
-      object-position: center 38%;
-    }
-    .tc-journal-picks .tc-story:not(:first-child) a::before {
-      background: linear-gradient(
-        0deg,
-        var(--tc-scene-scrim),
-        var(--tc-scene-scrim-soft) 28%,
-        transparent 70%
-      );
-    }
-    .tc-journal-picks .tc-story-copy {
-      width: 100%;
-      padding: var(--tc-space-12);
-      gap: var(--tc-xs);
-    }
-    .tc-journal-picks .tc-story:not(:first-child) :is(.tc-story-category, small) {
-      display: none;
-    }
-    .tc-journal-picks h3 {
-      font-size: var(--tc-body);
-    }
     .tc-journal-list {
       column-gap: var(--tc-md);
     }
     .tc-journal-list .tc-story {
       padding-block: var(--tc-space-12);
     }
-    .tc-story-link {
-      gap: var(--tc-space-12);
-    }
-    .tc-story-art {
-      width: 31%;
-      aspect-ratio: 1.15;
-    }
-    .tc-story small {
-      font-size: var(--tc-text-xs);
-    }
   }
   @media (max-width: 40rem) {
-    .tc-journal-picks .tc-story:first-child .tc-story-category {
-      display: none;
-    }
     .tc-journal-list {
       grid-template-columns: minmax(0, 1fr);
     }
-    .tc-story-art {
-      max-width: 8.5rem;
+  }
+  .tc-edition .tc-journal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tc-sm);
+    flex-wrap: wrap;
+    position: sticky;
+    top: var(--tc-sticky-top);
+    z-index: var(--tc-z-float);
+    background: var(--tc-soft);
+    padding-block: var(--tc-sm);
+    border-bottom: var(--tc-divider);
+  }
+  .tc-edition .tc-journal-tools {
+    margin: 0;
+    min-height: 0;
+  }
+  .tc-edition .tc-journal-list .tc-story {
+    border: 0;
+    padding-block: var(--tc-space-12);
+  }
+  .tc-edition .tc-journal-links a {
+    background: none;
+    border: 0;
+    padding-inline: var(--tc-xs);
+  }
+  @media (max-width: 46.25rem) {
+    .tc-edition .tc-journal-filters {
+      position: static;
+      padding: 0;
+      order: -1;
+    }
+    .tc-edition {
+      --tc-journal-offset: calc(var(--tc-sticky-top) + 2 * var(--tc-control) + var(--tc-lg));
     }
   }
 }

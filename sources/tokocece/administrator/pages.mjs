@@ -1,3 +1,4 @@
+import {modules,regionalMain} from '../regional/pages.mjs';
 import { workAccounts } from './account.mjs';
 import { workLink } from '../accounts/work-path.mjs';
 import { agentProfiles } from '../accounts/profile.mjs';
@@ -11,7 +12,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { renderHeaderBrand } from '../ssr/brand.mjs';
 import { escapeHtml } from '../ssr/format.mjs';
 import { renderHeadMeta } from '../ssr/metadata.mjs';
-import { availabilityMark } from '../ssr/availability-mark.mjs';
+import { floatingAvailabilityMark } from '../ssr/availability-mark.mjs';
 import { themeSwitch } from '../ssr/theme.mjs';
 import { adminMenu, adminProfile, adminWorkspaces } from './content.mjs';
 
@@ -24,15 +25,16 @@ function renderSidebarButton(item, selected) {
       </button>`;
 }
 
-function renderPage(selected, order) {
+function renderPage(selected, order, regional=false) {
+ const label=regional?'Partner Wilayah':'Administrator';
   const brand = renderHeaderBrand({
     assetsPrefix: '../../../assets/',
-    tag: 'Administrator',
+    tag: label,
     href: '../index.html',
     size: 48,
   });
   const headMeta = renderHeadMeta({
-    title: `${order?.reportView ? 'Laporan · ' : ''}${order?.title ?? order?.id ?? selected.title} · Administrator · Toko Cece`,
+    title: `${order?.reportView ? 'Laporan · ' : ''}${order?.title ?? order?.id ?? selected.title} · ${label} · Toko Cece`,
     description: selected.summary || selected.title,
     viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
     assetsPrefix: '../../../assets/',
@@ -56,7 +58,7 @@ function renderPage(selected, order) {
 <body class="tc-page-admin tc-admin" data-expanded="false">
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" class="tc-floating-action tc-inspection-switch tc-availability-toggle" data-inspection-switch data-mode="paused" aria-pressed="false" aria-label="Penerimaan jasa inspeksi" hidden>
-    ${availabilityMark}
+    ${floatingAvailabilityMark}
   </button>
   <span class="tc-sr-only" data-inspection-feedback role="status"></span>
   <div class="tc-availability-notice" data-inspection-notice hidden>
@@ -67,20 +69,20 @@ function renderPage(selected, order) {
   </div>
   ${themeSwitch}
   <button type="button" class="tc-floating-action tc-role-switch" hidden></button>
-  <aside class="tc-admin-sidebar" aria-label="Administrator Toko Cece">
+  <aside class="tc-admin-sidebar" aria-label="${label} Toko Cece">
     <header>
       ${brand}
       <button type="button" class="tc-admin-toggle tc-disclosure-icon" aria-expanded="false" aria-controls="admin-menu" aria-label="Perluas menu"></button>
     </header>
-    <nav id="admin-menu" aria-label="Menu administrator">
-${adminMenu.map(item => renderSidebarButton(item, selected)).join('\n')}
+    <nav id="admin-menu" aria-label="Menu ${label}">
+${(regional?modules.slice(0,-1):adminMenu).map(item => renderSidebarButton(item, selected)).join('\n')}
     </nav>
     <footer>
-${renderSidebarButton(adminProfile, selected)}
+${regional?renderSidebarButton(modules.at(-1),selected).replace('</span>','<small>Partner Wilayah</small></span>'):renderSidebarButton(adminProfile, selected)}
     </footer>
   </aside>
   <main id="main-content" class="tc-admin-workspace">
-    <div class="tc-admin-rail"${selected.key === 'index' ? ' hidden' : ''}>
+    ${regional?'':`<div class="tc-admin-rail" ${selected.key === 'index' ? ' hidden' : ''}>
       <div class="tc-admin-shortcuts">
         <div class="tc-admin-subhead">
           <h2 id="admin-drawer-title">${escapeHtml(selected.label)}</h2>
@@ -93,9 +95,9 @@ ${adminWorkspaces.map(item => renderShortcuts(item, selected)).join('\n')}
       </div>
     </div>
     <dialog id="admin-shortcuts" class="tc-drawer tc-drawer--start tc-admin-drawer" aria-labelledby="admin-drawer-title">
-    </dialog>
+    </dialog>`}
     <div class="tc-admin-main">${
-      selected.key === 'order'
+      regional?regionalMain(selected):selected.key === 'order'
         ? (order?.personal ?? renderOrders(order))
         : selected.key === 'index'
           ? overview()
@@ -112,6 +114,9 @@ ${adminWorkspaces.map(item => renderShortcuts(item, selected)).join('\n')}
 }
 
 export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
+  const partner=new URL('partner/',pages);
+ mkdirSync(partner,{recursive:true});
+ for(const item of modules)writeFileSync(new URL(item.key+'.html',partner),renderPage(item,null,true));
   const directory = new URL('administrator/', pages);
   mkdirSync(directory, { recursive: true });
   for (const profile of [...agentProfiles, ...workAccounts(lists)])
@@ -134,6 +139,7 @@ export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
   if (guide && read) {
     const adminLinks = [
       ['index.html', 'Ringkasan dasbor'],
+      ['../partner/index.html','Partner Wilayah · Dasbor regional'],
       ['order.html', 'Pesanan kerja & jadwal layanan'],
       ['personal.html', 'Belanja pribadi'],
       ['order-tc-1041.html', 'Rincian pesanan & penjual luar'],

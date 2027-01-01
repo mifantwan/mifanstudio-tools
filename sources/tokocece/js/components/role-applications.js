@@ -43,6 +43,9 @@ export function permittedRoles() {
   const roles = mine
     .filter(a => a.payment && a.status === 'approved' && !isAccountClosed(email, a.role))
     .map(a => a.role);
+  if(roles.includes('partner') || (demoLogin.read() && email==='partner@contoh.com') || preference().read()==='partner'){
+    return new Set(['user','partner'].filter(role=>!isAccountClosed(email,role)));
+  }
   const closedAny = ['user', ...tracks].some(r => isAccountClosed(email, r));
   if (
     !closedAny &&

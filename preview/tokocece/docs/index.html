@@ -225,6 +225,8 @@
 <li><a href="pages/system/502.html" target="_blank" rel="noopener">502 · Layanan belum merespons <span>↗</span></a></li>
 <li><a href="pages/system/503.html" target="_blank" rel="noopener">503 · Toko sedang dalam pemeliharaan <span>↗</span></a></li>
 <li><a href="pages/system/504.html" target="_blank" rel="noopener">504 · Waktu tunggu habis <span>↗</span></a></li>
+<li><a href="pages/system/coming-soon.html" target="_blank" rel="noopener">Toko Cece versi baru <span>↗</span></a></li>
+<li><a href="pages/system/coming-soon-store.html" target="_blank" rel="noopener">Layanan tetap buka <span>↗</span></a></li>
 <li><a href="pages/system/offline.html" target="_blank" rel="noopener">Koneksi terputus <span>↗</span></a></li>
 <li><a href="pages/system/password.html" target="_blank" rel="noopener">Masuk dengan kata sandi toko <span>↗</span></a></li></ul></article>
       <article data-policy-guide><h3>Policies &amp; Legal</h3><ul><li><a href="pages/policies/privacy.html" target="_blank" rel="noopener">Kebijakan privasi <span>↗</span></a></li>
@@ -336,6 +338,7 @@
   </section>
   <p>For the examples below, load the layered bundles from <a href="../assets/entrypoints.json">entrypoints.json</a> (<code>tokocece-tokens.css</code>, <code>tokocece-elements.css</code>, <code>tokocece-components.css</code>, <code>tokocece-sections.css</code>, and matching <code>.js</code> files) and copy the HTML into your page.</p>
 <section id="tokens"><h2>Tokens</h2>
+  <p>Start with the shared spacing and type scales. Pair a size with a <code>--tc-weight-*</code> and <code>--tc-leading-*</code> role. Use <code>--tc-divider</code> only where spacing alone leaves a group unclear. The storefront, dashboards, system screens and installer share these foundations.</p>
 <article><h3><a href="../assets/tokocece-tokens.css">Colors ↗</a></h3><p>Load <code>tokocece-tokens.css</code> and set <code>data-theme="dark"</code> or <code>data-theme="light"</code> on the html element. Without a selection, the page follows the system theme.</p>
 <details><summary>Theme CSS</summary><pre><code>@layer tokens {
   :root {
@@ -739,6 +742,11 @@ small { font-size: var(--tc-small); }
  <h3>Profile photo</h3>
  <p>Open <a href="pages/accounts/user/profile-address.html">Profil dan alamat</a> and choose Ganti foto. The shared dialog accepts a JPG, PNG or WebP up to 5 MB and shows local read and processing progress. Saving updates the avatar for all roles in the current session. Cancel discards the preview. Sign-out clears the thumbnail.</p>
  <p>Use the <code>avatar</code>, <code>photoField</code> and <code>photoEditor</code> components from <code>accounts/photo.mjs</code>. The editor is loaded only on profile pages.</p>
+</article>
+<article id="shared-patterns">
+  <h3>Shared patterns</h3>
+  <p>The <a href="pages/accounts/user/index.html">customer dashboard</a> and <a href="pages/administrator/index.html">admin dashboard</a> use <code>.tc-member-heading</code> for a section title and its action. Repeat an action only when it keeps a task reachable, such as checkout on a long mobile page.</p>
+  <p>The <a href="pages/blogs/jurnal.html">journal</a> uses <code>.tc-story</code> for the lead, supporting headlines, archive and related reading. The lead uses <code>--tc-heading</code>. The list omits the three featured stories until a reader searches or filters.</p>
 </article>
 <article id="pagination">
   <h3>Pagination</h3>

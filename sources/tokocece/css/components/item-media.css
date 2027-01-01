@@ -7,7 +7,7 @@
     padding-block: var(--tc-sm);
   }
   .tc-line-summary + .tc-line-summary {
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
   }
   .tc-line-summary .tc-item-media {
     aspect-ratio: 1;

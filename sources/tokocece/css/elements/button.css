@@ -50,7 +50,7 @@
     background: var(--tc-cta);
     color: var(--tc-on-cta);
     font-family: var(--tc-font);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     border: 0;
   }
 
@@ -66,7 +66,7 @@
   .tc-button--outline {
     background: var(--tc-surface);
     color: var(--tc-ink);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
   }
 
   .tc-button--outline:hover:not(:disabled) {
@@ -105,7 +105,7 @@
       color-mix(in srgb, var(--tc-whatsapp-teal) 24%, var(--tc-whatsapp));
     border-radius: var(--tc-radius-pill);
     padding-inline: var(--tc-space-20);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     font-size: var(--tc-small);
     gap: var(--tc-space-10);
     box-shadow: var(--tc-shadow-xs);
@@ -160,7 +160,7 @@
   .tc-close::after {
     inline-size: var(--tc-switch-half);
     block-size: var(--tc-switch-half);
-    border: var(--tc-hairline) solid var(--tc-line);
+    border: var(--tc-divider);
     border-radius: var(--tc-radius-round);
     background: var(--tc-soft);
   }

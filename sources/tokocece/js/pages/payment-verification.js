@@ -1,3 +1,4 @@
+import {clusterId,routeFor} from '../components/regional-directory.js';
 import { currentRole } from '../components/account-view.js';
 import {
   proofs,
@@ -28,9 +29,14 @@ function verify(item) {
     saveOrder({ ...order, status: 'paid' });
   }
 }
+export function canVerify(item){
+ const role=currentRole()||'administrator';
+ const route=routeFor(findOrder(item.type==='order'?item.key:item.id));
+ return route?role==='partner' && route.cluster===clusterId():role==='administrator';
+}
 function decide(item, status, note) {
   if (
-    (currentRole() || 'administrator') !== 'administrator' ||
+    !canVerify(item) ||
     proofFor(item.key)?.status !== 'waiting'
   )
     throw Error('Muat ulang halaman untuk melihat status terbaru.');
@@ -56,7 +62,7 @@ export function bindVerification(root, signal) {
     'Periksa nominal, metode dan bukti sebelum menyetujui pembayaran simulasi.';
   const all = proofs
     .read()
-    .filter(p => p.type !== 'order' || findOrder(p.key)?.status !== 'cancelled');
+    .filter(canVerify).filter(p => p.type !== 'order' || findOrder(p.key)?.status !== 'cancelled');
   const items = all.filter(p => p.status === 'waiting');
   const panel = document.createElement('section');
   panel.className = 'tc-proof';

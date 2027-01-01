@@ -3,7 +3,7 @@
     font-family: var(--tc-font);
     border-radius: var(--tc-radius-xl);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.375rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tc-size-230)), 1fr));
     gap: var(--tc-md);
     max-width: var(--tc-width);
   }

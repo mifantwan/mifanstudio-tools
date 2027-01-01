@@ -14,7 +14,7 @@
     margin: 0;
     background: var(--tc-soft);
     color: var(--tc-ink);
-    font: var(--tc-body)/1.5 var(--tc-font);
+    font: var(--tc-body)/var(--tc-leading-body) var(--tc-font);
     transition:
       background-color var(--tc-normal) var(--tc-ease-in-out),
       color var(--tc-normal) var(--tc-ease-in-out);
@@ -35,14 +35,36 @@
   }
 
   :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: var(--tc-space-2) solid var(--tc-action);
+    outline: var(--tc-focus-outline);
     outline-offset: var(--tc-space-2);
   }
 
-  /* Keep automatic focus transfers quiet without hiding subsequent Tab stops. */
+  /* Headings, result counts and step containers announce a change without
+     drawing a frame around the entire region. Interactive tab stops keep theirs. */
   dialog:focus,
-  dialog [autofocus][tabindex="-1"]:focus,
-  [data-dialog-return]:focus {
+  :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      strong,
+      output,
+      fieldset,
+      section,
+      div,
+      p,
+      [role="heading"],
+      [role="status"]
+    )[tabindex="-1"]:not(
+      [contenteditable],
+      [role="button"],
+      [role="tab"],
+      [role="listbox"],
+      [role="option"]
+    ):focus,
+  [data-restored-focus]:focus {
     outline: none;
   }
 
@@ -55,8 +77,8 @@
   .tc-title,
   .tc-display {
     font-family: var(--tc-font-title);
-    font-weight: 700;
-    line-height: 1.25;
+    font-weight: var(--tc-weight-bold);
+    line-height: var(--tc-leading-title);
     overflow-wrap: anywhere;
   }
 
@@ -89,13 +111,13 @@
   .tc-display {
     font-family: var(--tc-font-display);
     font-size: var(--tc-display);
-    font-weight: 800;
+    font-weight: var(--tc-weight-heavy);
   }
 
   .tc-price {
     font-family: var(--tc-font-title);
     font-size: var(--tc-price);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     font-variant-numeric: tabular-nums;
   }
 
@@ -114,7 +136,7 @@
     border-radius: var(--tc-radius);
     background: var(--tc-primary);
     color: var(--tc-on-cta);
-    font: 700 var(--tc-small)/1.3 var(--tc-font);
+    font: var(--tc-weight-bold) var(--tc-small)/var(--tc-leading-compact) var(--tc-font);
     text-decoration: none;
     box-shadow: var(--tc-shadow-lg);
     transform: translateY(-200%);

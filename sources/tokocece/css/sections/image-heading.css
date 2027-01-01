@@ -24,7 +24,7 @@
     --tc-heading-position: center, 80% 41%;
     display: grid;
     align-content: center;
-    min-height: clamp(10rem, 18vw, 17rem);
+    min-height: clamp(var(--tc-size-160), 18vw, var(--tc-size-272));
     padding-block: var(--tc-lg);
     padding-inline-end: 42%;
     border-radius: var(--tc-radius-2xl);
@@ -44,7 +44,7 @@
       );
       --tc-heading-size: cover;
       --tc-heading-position: center, 70% center;
-      min-height: 10rem;
+      min-height: var(--tc-size-160);
       padding-inline-end: 34%;
       padding-block: var(--tc-md);
     }

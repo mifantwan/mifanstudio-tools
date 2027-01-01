@@ -19,6 +19,7 @@ export const workRoles = {
 };
 
 export function dashboardPath(role) {
+ if(role==='partner')return '../partner/index.html';
   return Object.hasOwn(workRoles, role) ? '../administrator/index.html' : 'user/index.html';
 }
 

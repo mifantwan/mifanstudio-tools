@@ -30,7 +30,7 @@
     .tc-related .tc-product-grid {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: clamp(11rem, 37%, 15rem);
+      grid-auto-columns: clamp(var(--tc-size-176), 37%, var(--tc-size-240));
       overflow-x: auto;
       scroll-snap-type: x proximity;
       padding-block: var(--tc-xs) var(--tc-sm);

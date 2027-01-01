@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-<defs><linearGradient id="blue" x2="0.35" y2="1"><stop stop-color="#62ACFF"/><stop offset="1" stop-color="#275BCD"/></linearGradient><linearGradient id="orange" x2="0.35" y2="1"><stop stop-color="#FFB343"/><stop offset="1" stop-color="#FF6726"/></linearGradient><linearGradient id="sky" x2="0.35" y2="1"><stop stop-color="#DCF6FF"/><stop offset="1" stop-color="#63BCFF"/></linearGradient></defs>
-<path fill="url(#blue)" d="M2 9L16 2L30 9V24L16 31L2 24Z"/><path fill="#28529E" d="M16 15L30 9V24L16 31Z"/><path fill="url(#sky)" d="M2 9L16 2L30 9L16 16Z"/><path fill="url(#orange)" d="M8 6L13 3.5L26 11V18L21 20V13Z"/><path fill="#FFFFFF" d="M5 17L11 20V23L5 20Z"/>
+  <defs>
+    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
+    <linearGradient id="ice" x2=".45" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#a6e6ff"/><stop offset="1" stop-color="#5bafff"/></linearGradient>
+    <linearGradient id="ink" x2=".45" y2="1"><stop stop-color="#456eb7"/><stop offset=".48" stop-color="#1b3778"/><stop offset="1" stop-color="#101e49"/></linearGradient>
+    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+  </defs>
+  <path fill="url(#blue)" d="M2 8.5 16 1.5l14 7v15l-14 7-14-7Z"/>
+  <path fill="url(#ink)" d="M16 15.5 30 8.5v15l-14 7Z"/>
+  <path fill="url(#ice)" d="M2 8.5l14-7 14 7-14 7Z"/>
+  <path fill="url(#amber)" d="M7 6l5-2.5 13.5 7V18L21 20.5v-7Z"/>
+  <path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M6 19l5 2.5"/>
 </svg>

@@ -6,12 +6,12 @@
     justify-content: space-between;
     gap: var(--tc-sm);
     margin-block: var(--tc-md);
-    border-top: var(--tc-hairline) solid var(--tc-line);
+    border-top: var(--tc-divider);
     padding-block: var(--tc-md);
   }
   .tc-promo-banner {
     margin-block: var(--tc-md);
-    min-height: 9rem;
+    min-height: var(--tc-size-144);
   }
   .tc-store {
     padding-bottom: var(--tc-xl);
@@ -34,11 +34,11 @@
   .tc-store p,
   .tc-promo-banner p {
     margin: var(--tc-xs) 0;
-    line-height: 1.5;
+    line-height: var(--tc-leading-body);
     color: var(--tc-muted);
   }
   .tc-store .tc-product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tc-size-184)), 1fr));
     gap: var(--tc-gap);
     margin-block: var(--tc-md);
   }
@@ -58,7 +58,7 @@
     padding-block: var(--tc-space-12);
   }
   .tc-directory-tools .tc-search-field {
-    max-width: 32rem;
+    max-width: var(--tc-size-512);
   }
   .tc-directory-tools output,
   .tc-directory small {
@@ -68,7 +68,7 @@
   }
   .tc-directory {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tc-size-176)), 1fr));
     gap: var(--tc-gap);
   }
   .tc-directory a {
@@ -81,7 +81,7 @@
     color: var(--tc-action);
 
     scroll-margin-top: calc(var(--tc-sticky-top) + var(--tc-control) + var(--tc-xl));
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
+    border-bottom: var(--tc-divider);
   }
   .tc-directory a:hover {
     border-color: var(--tc-action);
@@ -89,8 +89,8 @@
   .tc-directory img,
   .tc-brand-lead img {
     object-fit: contain;
-    height: 3rem;
-    width: 5rem;
+    height: var(--tc-space-48);
+    width: var(--tc-space-80);
     margin-bottom: var(--tc-sm);
   }
   .tc-directory img:not(.tc-category-art),
@@ -124,7 +124,7 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--tc-control);
-    font-weight: 700;
+    font-weight: var(--tc-weight-bold);
     color: var(--tc-accent-text);
     font-size: var(--tc-text-caption);
   }
@@ -179,22 +179,22 @@
   .tc-comparison :is(th, td) {
     text-align: left;
     padding: var(--tc-space-12);
-    border-bottom: var(--tc-hairline) solid var(--tc-line);
-    min-width: 12rem;
+    border-bottom: var(--tc-divider);
+    min-width: var(--tc-size-192);
     overflow-wrap: anywhere;
   }
   .tc-comparison tr > :first-child {
     position: sticky;
     left: 0;
-    width: 9rem;
-    min-width: 9rem;
+    width: var(--tc-size-144);
+    min-width: var(--tc-size-144);
 
     color: var(--tc-muted);
     font-size: var(--tc-text-caption);
     background: var(--tc-soft);
   }
   .tc-comparison tbody tr:first-child td {
-    font: 700 var(--tc-body)/1.3 var(--tc-font-title);
+    font: var(--tc-weight-bold) var(--tc-body)/var(--tc-leading-compact) var(--tc-font-title);
     font-variant-numeric: tabular-nums;
     color: var(--tc-action);
   }
@@ -227,19 +227,19 @@
     min-width: 0;
   }
   .tc-store .tc-compare-tools select {
-    max-width: 15rem;
+    max-width: var(--tc-size-240);
     flex: 1;
   }
   .tc-store [data-favorites] {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tc-size-192)), 1fr));
   }
   @media (max-width: 58.75rem) {
     .tc-comparison table {
       table-layout: auto;
     }
     .tc-comparison tr > :first-child {
-      width: 7.5rem;
-      min-width: 7.5rem;
+      width: var(--tc-size-120);
+      min-width: var(--tc-size-120);
     }
     .tc-comparison :is(th, td) {
       padding: var(--tc-sm);
@@ -248,7 +248,7 @@
   @media (max-width: 46.25rem) {
     .tc-store .tc-product-grid,
     .tc-directory {
-      grid-template-columns: repeat(auto-fill, minmax(min(42%, 10.5rem), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(42%, var(--tc-size-168)), 1fr));
     }
     .tc-promo-banner p {
       font-size: var(--tc-text-caption);
@@ -261,7 +261,7 @@
       font-size: var(--tc-heading);
     }
     .tc-store [data-favorites] {
-      grid-template-columns: repeat(auto-fill, minmax(min(42%, 10.5rem), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(42%, var(--tc-size-168)), 1fr));
     }
     .tc-store .tc-compare-tools label {
       width: 100%;

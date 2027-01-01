@@ -17,6 +17,7 @@ export const availabilityOwner = (role, email = owner()) =>
     : email;
 
 export function visibleOrder(role, order, email = owner()) {
+  if(role==="administrator" && order.regional)return false;
   if (!acceptsOrder(role, order)) return false;
   if (role === 'agen') {
     const assigned = order.sessionOrder
