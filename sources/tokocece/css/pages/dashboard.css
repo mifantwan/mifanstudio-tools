@@ -226,6 +226,9 @@
     height: var(--tc-icon-size);
   }
   @media (max-width: 58.75rem) {
+    body:has([data-account-toggle][data-ready]) .tc-role-switch {
+      --tc-floating-lift: calc(2 * (var(--tc-switch-size) + var(--tc-sm)));
+    }
     body:has([data-account-toggle][data-ready]) .tc-member-menu-button {
       display: grid;
       background: var(--tc-surface);
@@ -240,10 +243,7 @@
       }
     }
     .tc-member :where(input, textarea, select, button, summary, a) {
-      scroll-margin-bottom: calc(
-        2 * var(--tc-switch-size) + var(--tc-switch-gap) + var(--tc-md) +
-          env(safe-area-inset-bottom)
-      );
+      scroll-margin-bottom: calc(var(--tc-switch-stack-clearance) + env(safe-area-inset-bottom));
     }
     .tc-member-layout {
       grid-template-columns: minmax(0, 1fr);

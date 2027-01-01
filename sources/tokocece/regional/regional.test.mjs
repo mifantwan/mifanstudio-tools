@@ -1,14 +1,20 @@
+import { connectFixture } from './client-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  SERVICE_SHARES,
   capacity,
   limits,
   previewRegistration,
   regionalShare,
+  regionsByProvince,
   registration,
   serviceArea,
+  serviceFee,
+  tiers,
 } from './policy.mjs';
 import {
+  assignInitialPartnerRegion,
   assignments,
   clusterId,
   clusterStamp,
@@ -18,11 +24,20 @@ import {
   regionalStore,
   routeFor,
 } from '../js/components/regional-directory.js';
-import { workspace, updateWorkspace } from '../js/components/regional-work.js';
+import { eligible, workspace, updateWorkspace } from '../js/components/regional-work.js';
+import { setAgenAvailability } from '../js/components/agent-settings.js';
+import {
+  decideDeletionRequest,
+  submitDeletionRequest,
+  deletedAccounts,
+  deletionRequests,
+} from '../js/components/account-deletion.js';
+import { earnings } from '../js/pages/payment-ledger.js';
 import { buildRegionalLedgerCsv } from '../js/components/regional-operations.js';
 import { activeRole } from '../js/components/account-view.js';
 import {
   applications,
+  demoLogin,
   identity,
   payRegistration,
   permittedRoles,
@@ -87,6 +102,14 @@ test('Tier-based portfolio capacity enforces 2 to 5 region limits with strictest
   assert.equal(blockedExclusive.ok, false);
   assert.equal(blockedExclusive.nextCap, 2);
   assert.match(blockedExclusive.error, /Melebihi batas 2 wilayah/);
+
+  // All 514 official Indonesian regions from company/regions.json are supported while invalid names fail
+  const totalRegions = Object.values(regionsByProvince).flat().length;
+  assert.equal(totalRegions, 514);
+  assert.equal(Object.keys(tiers).length, 514);
+  assert.equal(tiers['Kabupaten Blitar'], 'Low');
+  assert.equal(tiers['Kota Denpasar'], 'Exclusive');
+  assert.equal(previewRegistration(['Kota Malang'], 'Kota Fiktif', []).ok, false);
 });
 
 test('Service orders and financial proofs route to Regional Partner cluster instead of Administrator, and mixed/unassigned baskets quarantine', () => {
@@ -209,7 +232,7 @@ test('Regional Partner cannot be upgraded to Administrator under any enrollment 
   }
 });
 
-test('End-to-end Regional Partner flows: notifications (Email & WhatsApp), outbox, payment settlement, single-partner Mitra mode, team & region drain', () => {
+test('End-to-end Regional Partner flows: notifications (Email & WhatsApp), outbox, payment settlement, single-partner Mitra mode, team & region drain', async () => {
   const partnerEmail = 'pw-flow@contoh.com';
   const partnerCluster = 'TC-PARTNER-FLOW';
   const prevApps = applications.read();
@@ -228,6 +251,7 @@ test('End-to-end Regional Partner flows: notifications (Email & WhatsApp), outbo
     identity.write(partnerEmail);
     activeRole.write('partner');
 
+    await connectFixture(partnerCluster);
     // 1. Register two regions (Kota Kediri Low + Kabupaten Sidoarjo Medium -> cap 4)
     updateWorkspace(partnerCluster, 'regions', formData({ area: 'Kota Kediri' }));
     updateWorkspace(partnerCluster, 'regions', formData({ area: 'Kabupaten Sidoarjo' }));
@@ -359,7 +383,7 @@ test('End-to-end Regional Partner flows: notifications (Email & WhatsApp), outbo
     );
     assert.equal(workspace().state.alerts.length, 4);
 
-    // 5. Register a regional Mitra, pause & unpause dispatch
+    // 5. Register a regional Mitra and protect independent dispatch
     updateWorkspace(
       partnerCluster,
       'create',
@@ -374,19 +398,19 @@ test('End-to-end Regional Partner flows: notifications (Email & WhatsApp), outbo
     const addedMember = workspace().team.find(m => m.name === 'Mitra Kediri Kota');
     assert.ok(addedMember);
     assert.equal(onDuty('Kota Kediri', addedMember.code), true);
-    updateWorkspace(partnerCluster, 'team', formData({ key: addedMember.key }));
-    assert.equal(onDuty('Kota Kediri', addedMember.code), false);
-    updateWorkspace(partnerCluster, 'team', formData({ key: addedMember.key, paused: '' }));
+    for (const action of ['team', 'remove', 'edit', 'restore']) {
+      assert.throws(
+        () => updateWorkspace(partnerCluster, action, formData({ key: addedMember.key })),
+        /pemilik/,
+      );
+    }
     assert.equal(onDuty('Kota Kediri', addedMember.code), true);
 
     // 6. Enable Single-Partner (Mitra) mode in Kabupaten Sidoarjo
     updateWorkspace(
       partnerCluster,
-      'profile',
+      'own-mitra',
       formData({
-        name: 'Dewi Lestari',
-        email: 'dewi@regional.contoh',
-        phone: '081234567891',
         direct: 'on',
         storeName: 'Dewi Tech Sidoarjo',
         storeArea: 'Kabupaten Sidoarjo',
@@ -465,12 +489,20 @@ test('End-to-end Regional Partner flows: notifications (Email & WhatsApp), outbo
     );
     assert.equal(workspace().state.outbox.find(j => j.id === waJob.id).closed, true);
 
-    // Finish service order
-    updateWorkspace(
-      partnerCluster,
-      'finish',
-      formData({ id: kediriOrderId, note: 'Unit ditemukan dan disetujui pembeli.' }),
+    // A coordinator cannot finish or take over the assigned worker's service.
+    assert.throws(() =>
+      updateWorkspace(partnerCluster, 'finish', formData({ id: kediriOrderId, note: 'Selesai' })),
     );
+    assert.throws(() =>
+      updateWorkspace(
+        partnerCluster,
+        'assign',
+        formData({ id: kediriOrderId, worker: partnerCluster }),
+      ),
+    );
+    const completed = regionalStore(partnerCluster).read();
+    completed.jobs[kediriOrderId].done = '1 Jan 2027';
+    regionalStore(partnerCluster).write(completed);
 
     // Configure & activate cluster payment destination, then reconcile settlement
     const paySave = formData({
@@ -558,26 +590,210 @@ test('End-to-end Regional Partner flows: notifications (Email & WhatsApp), outbo
       }),
     );
     work = workspace();
-    assert.equal(work.state.profile.direct, false);
+    assert.equal(work.state.profile.direct, true);
+    updateWorkspace(partnerCluster, 'own-mitra', formData({}));
+    assert.equal(workspace().state.profile.direct, false);
     assert.ok(work.state.alerts.every(a => !a.endsWith('WhatsApp')));
     assert.ok(work.state.alerts.some(a => a.endsWith('Email')));
 
-    // 9. Drain Kota Kediri team & release regions cleanly
-    for (const member of workspace().team.filter(m => m.area === 'Kota Kediri')) {
-      updateWorkspace(partnerCluster, 'remove', formData({ key: member.key }));
-    }
-    updateWorkspace(partnerCluster, 'release', formData({ previous: 'Kota Kediri' }));
-    for (const member of workspace().team.filter(m => m.area === 'Kabupaten Sidoarjo')) {
-      updateWorkspace(partnerCluster, 'remove', formData({ key: member.key }));
-    }
-    updateWorkspace(partnerCluster, 'release', formData({ previous: 'Kabupaten Sidoarjo' }));
-    assert.equal(
-      assignments().some(r => r.cluster === partnerCluster),
-      false,
+    // A coordinator cannot displace workers to free up a region.
+    assert.throws(
+      () => updateWorkspace(partnerCluster, 'release', formData({ previous: 'Kota Kediri' })),
+      /anggota aktif/,
     );
+    assert.ok(assignments().some(r => r.cluster === partnerCluster));
   } finally {
     regionalStore(partnerCluster).write({});
     applications.write(prevApps);
+    identity.write('');
+    activeRole.write('');
+  }
+});
+
+test('Cross-role conflict guards: mixed PC assembly service-only fee split, Mitra-only Rakit PC eligibility, operator pause sync, and Partner closure cleanup', async () => {
+  const prevApps = applications.read();
+  const prevDeleted = deletedAccounts.read();
+  const prevDelReqs = deletionRequests.read();
+  const cluster = 'TC-PARTNER-CONFLICT';
+  const partnerEmail = 'conflict-pw@contoh.com';
+  try {
+    applications.write([
+      {
+        id: cluster,
+        role: 'partner',
+        owner: partnerEmail,
+        status: 'approved',
+        payment: { fee: 'Rp 15.000.000', method: 'QRIS' },
+        data: [['Nama lengkap', 'Hendra Wijaya', 'applicant']],
+      },
+      ...prevApps,
+    ]);
+    assert.equal(assignInitialPartnerRegion(cluster, 'Kabupaten Blitar', 'Administrator'), '');
+    identity.write(partnerEmail);
+    activeRole.write('partner');
+    await connectFixture(cluster);
+
+    // Register both an Agen (laptop COD only) and a Mitra (workshop) in Kabupaten Blitar
+    updateWorkspace(
+      cluster,
+      'create',
+      formData({
+        area: 'Kabupaten Blitar',
+        operator: 'agen',
+        name: 'Agen Blitar',
+        phone: '081233334444',
+      }),
+    );
+    updateWorkspace(
+      cluster,
+      'create',
+      formData({
+        area: 'Kabupaten Blitar',
+        operator: 'mitra',
+        name: 'Mitra Blitar Rakitan',
+        phone: '081255556666',
+        address: 'Jl. Merdeka No. 9, Kabupaten Blitar',
+      }),
+    );
+
+    // Mixed Rakit PC order: Rp 6.000.000 physical PC hardware + Rp 200.000 Jasa rakit
+    const rakitOrderId = saveOrder({
+      owner: 'pembeli.blitar@contoh.com',
+      recipient: 'Fajar Blitar',
+      method: 'Transfer bank',
+      due: 6200000,
+      status: 'paid',
+      address: { city: 'Kabupaten Blitar', province: 'Jawa Timur' },
+      items: [
+        {
+          name: 'AMD Ryzen 5 5600G + Komponen PC',
+          price: 6000000,
+          quantity: 1,
+          requiresShipping: true,
+        },
+        {
+          name: 'Jasa rakit',
+          prepaidService: true,
+          price: 200000,
+          quantity: 1,
+          requiresShipping: true,
+        },
+      ],
+    });
+    assert.equal(
+      serviceFee({
+        due: 6200000,
+        items: [
+          { name: 'Hardware', price: 6000000, quantity: 1 },
+          { name: 'Jasa rakit', prepaidService: true, price: 200000, quantity: 1 },
+        ],
+      }),
+      200000,
+    );
+
+    let work = workspace();
+    const rakitOrder = work.orders.find(o => o.id === rakitOrderId);
+    assert.ok(rakitOrder);
+    assert.equal(rakitOrder.serviceDue, 200000);
+    // Ledger partner commission is 12% of Rp 200.000 (Rp 24.000), never 12% of Rp 6.200.000!
+    assert.equal(work.ledger.grossPaid, 6200000);
+    assert.equal(work.ledger.partnerCommission, (200000 * SERVICE_SHARES.partner) / 100);
+    assert.equal(work.ledger.operatorAllocation, (200000 * SERVICE_SHARES.operator) / 100);
+
+    // Only Mitra workshop is eligible for Rakit PC — laptop-only Agen is excluded
+    const candidates = eligible(work, rakitOrder);
+    assert.equal(candidates.length, 1);
+    assert.equal(candidates[0].operator, 'mitra');
+    const agenMember = work.team.find(p => p.operator === 'agen');
+    assert.throws(() =>
+      updateWorkspace(cluster, 'assign', formData({ id: rakitOrderId, worker: agenMember.code })),
+    );
+
+    // Operator self-pause sync: when AG-108 pauses availability, PW-01 cannot assign new work to AG-108
+    identity.write('partner@contoh.com');
+    activeRole.write('partner');
+    await connectFixture('PW-01');
+    setAgenAvailability('paused', 'agen@contoh.com');
+    const pw01Work = workspace();
+    const ag108 = pw01Work.team.find(p => p.code === 'AG-108' && p.area === 'Kota Malang');
+    assert.equal(ag108.paused, true);
+    const tc1901 = pw01Work.orders.find(o => o.id === 'TC-1901');
+    assert.equal(
+      eligible(pw01Work, tc1901).some(p => p.code === 'AG-108'),
+      false,
+    );
+    setAgenAvailability('available', 'agen@contoh.com');
+
+    // Dual-Mode Partner completing a non-booking service order sees 70% share in Mitra earnings
+    updateWorkspace(
+      'PW-01',
+      'own-mitra',
+      formData({
+        direct: 'on',
+        storeName: 'Mitra Malang Pusat',
+        storeArea: 'Kota Malang',
+        storeAddress: 'Jl. Ijen No. 1, Kota Malang',
+      }),
+    );
+    updateWorkspace('PW-01', 'assign', formData({ id: 'TC-1901', worker: 'PW-01' }));
+    updateWorkspace(
+      'PW-01',
+      'finish',
+      formData({ id: 'TC-1901', note: 'Unit siap diserahterimakan' }),
+    );
+    const mitraRows = earnings([], 'mitra', {});
+    const earnedRow = mitraRows.find(r => r.id === 'TC-1901');
+    assert.ok(earnedRow);
+    assert.equal(earnedRow.amount, 105000);
+    assert.equal(earnedRow.canRecord, true);
+
+    // Closing an empty Partner Wilayah account disables direct Mitra mode and clears clusterId
+    const emptyCluster = 'TC-PARTNER-CLOSE';
+    const closeEmail = 'close-pw@contoh.com';
+    applications.write([
+      {
+        id: emptyCluster,
+        role: 'partner',
+        owner: closeEmail,
+        status: 'approved',
+        payment: { fee: 'Rp 15.000.000', method: 'QRIS' },
+        data: [['Nama lengkap', 'Tutup Klaster', 'applicant']],
+      },
+      ...applications.read(),
+    ]);
+    const closeStore = regionalStore(emptyCluster);
+    closeStore.write({
+      ...closeStore.read(),
+      profile: {
+        ...closeStore.read().profile,
+        direct: true,
+        operator: closeEmail,
+        storeCode: emptyCluster,
+      },
+    });
+    identity.write(closeEmail);
+    activeRole.write('partner');
+    const delSub = submitDeletionRequest({
+      email: closeEmail,
+      role: 'partner',
+      scope: 'agen_only',
+      reason: 'Selesai kontrak wilayah',
+    });
+    assert.ok(delSub.record);
+    identity.write('admin@contoh.com');
+    demoLogin.write('yes');
+    activeRole.write('administrator');
+    const delDec = decideDeletionRequest(delSub.record.id, 'approved');
+    assert.equal(delDec.record.status, 'approved');
+    assert.equal(clusterId(closeEmail), '');
+    assert.equal(regionalStore(emptyCluster).read().profile.direct, false);
+  } finally {
+    setAgenAvailability('available', 'agen@contoh.com');
+    regionalStore(cluster).write({});
+    deletedAccounts.write(prevDeleted);
+    deletionRequests.write(prevDelReqs);
+    applications.write(prevApps);
+    demoLogin.write('');
     identity.write('');
     activeRole.write('');
   }

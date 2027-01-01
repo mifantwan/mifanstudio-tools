@@ -73,6 +73,12 @@ function bindCompare(page, items, on, root, doc) {
       remove.dataset.remove = item.slug;
       remove.textContent = 'Hapus';
       remove.setAttribute('aria-label', 'Hapus ' + item.title + ' dari perbandingan');
+      if (page.closest('[data-buyer-view]')) {
+        const slot = document.createElement('span');
+        slot.className = 'tc-product-placeholder tc-compare-slot';
+        slot.setAttribute('aria-hidden', 'true');
+        cell.append(slot);
+      }
       cell.append(select, remove);
       row.append(cell);
     }

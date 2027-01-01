@@ -1,6 +1,13 @@
+import { serviceReady } from './client-session.js';
 import { currentRole } from './account-view.js';
 import { createJsonStorage } from './storage.js';
-import { owner, approvedApplication, demoLogin, identity } from './role-applications.js';
+import {
+  owner,
+  approvedApplication,
+  demoLogin,
+  identity,
+  isAccountClosed,
+} from './role-applications.js';
 import { registration, serviceArea } from '../../regional/policy.mjs';
 
 const demo = 'PW-01';
@@ -11,11 +18,15 @@ const directory = createJsonStorage('tokocece.regional.directory.v1', () => [
   { area: 'Kota Batu', cluster: demo, version: 1 },
 ]);
 
-export const clusterId = (email = owner()) =>
-  approvedApplication('partner', email)?.id ||
-  ((email === owner() && (demoLogin.read() || !identity.read())) || email === 'partner@contoh.com'
-    ? demo
-    : '');
+export function clusterId(email = owner()) {
+  if (isAccountClosed(email, 'partner')) return '';
+  return (
+    approvedApplication('partner', email)?.id ||
+    ((email === owner() && (demoLogin.read() || !identity.read())) || email === 'partner@contoh.com'
+      ? demo
+      : '')
+  );
+}
 
 export function clusterStamp(cluster) {
   const rows = directory.read().filter(row => row.cluster === cluster);
@@ -31,6 +42,23 @@ export const assignments = () => directory.read().filter(row => !row.archived);
 
 export const hasRegionalPartner = area =>
   Boolean(area) && assignments().some(row => row.area === area);
+
+export function assignInitialPartnerRegion(cluster, area, actor = owner()) {
+  if (!cluster || !area) return '';
+  const current = directory.read();
+  const active = current.filter(row => !row.archived);
+  if (active.some(row => row.cluster === cluster && row.area === area)) return '';
+  const clusterAreas = active.filter(row => row.cluster === cluster).map(row => row.area);
+  const error = registration(
+    clusterAreas,
+    area,
+    active.map(row => row.area),
+  );
+  if (error) return error;
+  const nextVersion = clusterStamp(cluster).version + 1;
+  current.push({ area, cluster, version: nextVersion, created: { actor, at: Date.now() } });
+  return directory.write(current) ? '' : 'Gagal menyimpan penugasan wilayah awal.';
+}
 
 export function changeRegion(area, previous = '') {
   const cluster = clusterId();
@@ -191,12 +219,17 @@ export const regionalStore = cluster =>
   }));
 
 export function partnerStoreCode(cluster, email = owner()) {
-  return approvedApplication('mitra', email)?.id || (cluster === demo ? 'MT-201' : cluster);
+  return approvedApplication('mitra', email)?.id || (cluster === demo ? 'MT-PW-01' : cluster);
 }
 
 export function directPartner() {
   const cluster = clusterId();
-  return currentRole() === 'partner' && cluster && regionalStore(cluster).read().profile.direct
+  if (currentRole() !== 'partner' || !cluster || !serviceReady(cluster)) return '';
+  const p = regionalStore(cluster).read()?.profile;
+  return p?.direct &&
+    p.operator === owner() &&
+    p.storeCode === partnerStoreCode(cluster) &&
+    assignments().some(row => row.cluster === cluster && row.area === p.storeArea)
     ? cluster
     : '';
 }
@@ -210,5 +243,5 @@ export function onDuty(area, code) {
   if (!row) return true;
   const state = regionalStore(row.cluster).read();
   const key = area + '/' + code;
-  return !state.paused.includes(key) && !state.removed?.includes(key);
+  return !state?.paused?.includes(key) && !state?.removed?.includes(key);
 }

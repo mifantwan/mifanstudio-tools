@@ -1,4 +1,6 @@
+import { serviceReady } from './client-session.js';
 import {
+  directPartner,
   changeRegion,
   clusterStamp,
   partnerStoreCode,
@@ -9,9 +11,16 @@ import {
 } from './regional-directory.js';
 import { currentRole } from './account-view.js';
 import { readOrders, now, orderStore } from './order-store.js';
-import { approvedOperators, roster, findOperator } from '../../services/dispatch.mjs';
-import { owner, permittedRoles } from './role-applications.js';
+import { approvedOperators, roster, findOperator, operatorCode } from '../../services/dispatch.mjs';
+import {
+  approvedApplication,
+  isAccountClosed,
+  owner,
+  permittedRoles,
+} from './role-applications.js';
 import { proofs } from './payment-proof.js';
+import { agenAvailability } from './agent-settings.js';
+import { availabilityOwner, storeCode } from './preview-staff.js';
 import { regionRequests } from './agent-regions.js';
 import { storeBrand } from './store-brand.js';
 import { manageConnection, activeConnection, connectionLabel } from './regional-connections.js';
@@ -21,16 +30,59 @@ import {
   matchSettlement,
   summarizeRegionalLedger,
 } from './regional-operations.js';
-import { channels, notices } from '../../regional/policy.mjs';
+import { channels, notices, requiresMitraWorkshop, serviceFee } from '../../regional/policy.mjs';
+import { deletionRequests } from './account-deletion.js';
+
+const ROSTER_EMAILS = {
+  'AG-104': 'ayu@example.com',
+  'AG-108': 'agen@contoh.com',
+  'MT-202': 'mitra@contoh.com',
+};
+
+function resolveOperatorState(person) {
+  const email = person.email || ROSTER_EMAILS[person.code] || '';
+  const operator = person.operator || (person.code?.startsWith('MT-') ? 'mitra' : 'agen');
+  if (email && isAccountClosed(email, operator)) {
+    return { closed: true, paused: true, email };
+  }
+  if (
+    email &&
+    operator === 'agen' &&
+    person.code === 'AG-104' &&
+    approvedApplication('mitra', email)
+  ) {
+    return { closed: true, paused: true, email };
+  }
+  const pendingDeletion =
+    Boolean(email) &&
+    deletionRequests
+      .read()
+      .some(item => item.email === email && item.role === operator && item.status === 'pending');
+  const availabilityKey =
+    operator === 'mitra'
+      ? email && approvedApplication('mitra', email)
+        ? email
+        : email === 'mitra@contoh.com'
+          ? email
+          : 'preview-' + person.code
+      : email;
+  const pausedBySelf = Boolean(availabilityKey) && agenAvailability(availabilityKey) === 'paused';
+  return {
+    closed: false,
+    paused: pendingDeletion || pausedBySelf,
+    email,
+  };
+}
 
 export function regionalOrder(order) {
   const route = routeFor(order);
   const area = route?.area;
   const booking = order.items.find(line => line.booking)?.booking;
   const { ticket, report } = orderStore(order).read();
-  const job = (route?.cluster && regionalStore(route.cluster).read().jobs[order.id]) || {};
+  const job = (route?.cluster && regionalStore(route.cluster).read()?.jobs?.[order.id]) || {};
   const worker = booking?.agentCode || job.worker;
   const done = job.done || report?.time;
+  const completionNote = job.note || report?.note || '';
   const pendingProof = proofs
     .read()
     .some(p => (p.key === order.id || p.id === order.id) && p.status !== 'verified');
@@ -46,9 +98,11 @@ export function regionalOrder(order) {
     worker,
     report,
     done,
+    completionNote,
     blocked,
     held: Boolean(ticket?.open || pendingProof),
     settled: job.settled,
+    serviceDue: serviceFee(order),
     serviceName: order.items
       .filter(line => line.service || line.booking || line.prepaidService)
       .map(line => line.name)
@@ -67,8 +121,46 @@ export function clusterOrdersFor(cluster) {
   return [...byId.values()].map(regionalOrder);
 }
 
+// Non-booking jobs belong to the assigned operator. The coordinator can read
+// the resulting report after review, but has no completion action on their behalf.
+export function assignedServices() {
+  const role = currentRole();
+  if (!['agen', 'mitra'].includes(role)) return [];
+  const code = role === 'mitra' ? storeCode() : operatorCode(role);
+  if (!code) return [];
+  return [...new Set(assignments().map(r => r.cluster))].flatMap(cluster =>
+    clusterOrdersFor(cluster)
+      .filter(
+        order =>
+          !order.booking &&
+          order.worker === code &&
+          order.owner !== owner() &&
+          order.status === 'paid' &&
+          !order.done &&
+          !order.held &&
+          routeFor(order)?.cluster === cluster,
+      )
+      .map(order => ({ ...order, cluster })),
+  );
+}
+
+export function reportService(id, note) {
+  const task = assignedServices().find(o => o.id === id);
+  if (!task || !note.trim()) throw Error('Periksa tugas dan isi hasil layanan.');
+  const store = orderStore(task);
+  store.write(
+    {
+      ...store.read(),
+      regionalCompletion: { id, cluster: task.cluster, area: task.area, worker: task.worker },
+      report: { time: now(), note: note.trim() },
+    },
+    { throwOnError: true },
+  );
+}
+
 export function workspace() {
   const cluster = clusterId();
+  if (!serviceReady(cluster)) throw Error('Hubungkan dan sinkronkan server utama terlebih dahulu.');
   if (!cluster || currentRole() !== 'partner' || permittedRoles()?.has('partner') === false) {
     throw Error('Masuk sebagai Partner Wilayah.');
   }
@@ -77,6 +169,15 @@ export function workspace() {
   const areas = assignments()
     .filter(row => row.cluster === cluster)
     .map(row => row.area);
+  state.profile ??= {
+    name: '',
+    phone: '',
+    email: '',
+    direct: false,
+    storeName: '',
+    storeArea: '',
+    storeAddress: '',
+  };
   state.connections ??= [];
   state.outbox ??= [];
   state.members ??= [];
@@ -89,6 +190,11 @@ export function workspace() {
 
   const storeCode = partnerStoreCode(cluster);
   const store = findOperator(storeCode);
+  const syncedBrandName = storeBrand(storeCode).read().name;
+  if (state.profile.direct && syncedBrandName && syncedBrandName !== state.profile.storeName) {
+    state.profile.storeName = syncedBrandName;
+  }
+
   const people = [
     ...state.members,
     ...roster,
@@ -107,6 +213,8 @@ export function workspace() {
       .flatMap(person => {
         const key = area + '/' + person.code;
         if (seenKeys.has(key)) return [];
+        const opState = resolveOperatorState(person);
+        if (opState.closed) return [];
         seenKeys.add(key);
         const activeJobs = orders.filter(
           o => o.area === area && o.worker === person.code && o.status === 'paid' && !o.done,
@@ -114,11 +222,12 @@ export function workspace() {
         return [
           {
             ...person,
+            ...(opState.email && !person.email ? { email: opState.email } : {}),
             ...state.overrides[key],
             area,
             key,
             activeJobs,
-            paused: state.paused.includes(key),
+            paused: state.paused.includes(key) || opState.paused,
             removed: state.removed.includes(key),
           },
         ];
@@ -146,16 +255,45 @@ export function workspace() {
   };
 }
 
-function updateProfile({ state, areas, store, storeCode, cluster, orders }, data) {
+// Only validated store commands can mark a write as immediate.
+const ownService = Symbol('own-mitra');
+export const isOwnService = intent => intent === ownService;
+
+export function servesOrder(work, order) {
+  return (
+    directPartner() === work.cluster &&
+    order.area === work.state.profile.storeArea &&
+    routeFor(order)?.cluster === work.cluster &&
+    order.owner !== owner()
+  );
+}
+
+export function canTakeOrder(work, order) {
+  return servesOrder(work, order) && agenAvailability(availabilityOwner('mitra')) === 'available';
+}
+
+function updateProfile({ state }, data) {
+  const name = (data.get('name') || '').trim();
+  const phone = (data.get('phone') || '').trim();
+  const email = (data.get('email') || '').trim();
+  if (!name) throw Error('Isi nama koordinator.');
+  if (phone !== state.profile.phone)
+    state.alerts = state.alerts.filter(key => !key.endsWith('WhatsApp'));
+  if (email !== state.profile.email)
+    state.alerts = state.alerts.filter(key => !key.endsWith('Email'));
+  Object.assign(state.profile, { name, phone, email });
+  return 'Profil kerja diperbarui.';
+}
+
+function updateStore({ state, areas, store, storeCode, cluster, orders }, data) {
   const wantsDirect = data.has('direct');
-  const nextArea =
-    data.get('storeArea') || state.profile.storeArea || store?.area || areas[0] || '';
+  const nextArea = wantsDirect ? data.get('storeArea') : state.profile.storeArea;
   const nextAddress =
     data.get('storeAddress')?.trim() || state.profile.storeAddress || store?.address || '';
   const nextStoreName =
     data.get('storeName')?.trim() ||
-    state.profile.storeName ||
     storeBrand(storeCode).read().name ||
+    state.profile.storeName ||
     store?.name ||
     '';
 
@@ -170,9 +308,7 @@ function updateProfile({ state, areas, store, storeCode, cluster, orders }, data
   }
 
   const profile = {
-    name: (data.get('name') || '').trim(),
-    phone: (data.get('phone') || '').trim(),
-    email: (data.get('email') || '').trim(),
+    ...state.profile,
     direct: wantsDirect,
     storeCode,
     storeName: nextStoreName,
@@ -180,7 +316,7 @@ function updateProfile({ state, areas, store, storeCode, cluster, orders }, data
     storeArea: nextArea,
     storeAddress: nextAddress,
   };
-  if (!profile.name) throw Error('Isi nama koordinator.');
+  if (profile.direct && !profile.storeName) throw Error('Isi nama toko Mitra.');
   if (profile.direct) {
     if (!areas.length || !areas.includes(profile.storeArea)) {
       throw Error('Pilih wilayah aktif untuk lokasi toko Mitra.');
@@ -190,14 +326,11 @@ function updateProfile({ state, areas, store, storeCode, cluster, orders }, data
     }
     if (profile.storeName) {
       const currentBrand = storeBrand(storeCode).read();
-      storeBrand(storeCode).write({ ...currentBrand, name: profile.storeName });
+      storeBrand(storeCode).write(
+        { ...currentBrand, name: profile.storeName },
+        { intent: ownService, throwOnError: true },
+      );
     }
-  }
-  if (profile.phone !== state.profile.phone) {
-    state.alerts = state.alerts.filter(key => !key.endsWith('WhatsApp'));
-  }
-  if (profile.email !== state.profile.email) {
-    state.alerts = state.alerts.filter(key => !key.endsWith('Email'));
   }
   const previousDirect = Boolean(state.profile.direct);
   state.profile = profile;
@@ -206,22 +339,24 @@ function updateProfile({ state, areas, store, storeCode, cluster, orders }, data
       ? 'Mode Mitra tunggal diaktifkan · ' + storeCode + ' (' + profile.storeArea + ').'
       : 'Mode Mitra tunggal dinonaktifkan · Fokus koordinasi wilayah.';
   }
-  return 'Profil kerja diperbarui.';
+  return 'Pengaturan Mitra disimpan.';
 }
 
 export function eligible(work, order) {
+  const mitraOnly = requiresMitraWorkshop(order);
   return work.team.filter(
     person =>
       person.area === order.area &&
       !person.paused &&
+      (!mitraOnly || person.operator === 'mitra') &&
       person.code !== order.worker &&
       (!person.email || person.email !== order.owner),
   );
 }
 
 function manageMember(work, action, data) {
-  const { team, removed, state, areas, orders } = work;
-  const person = [...team, ...removed].find(p => p.key === data.get('key'));
+  const { team, removed, state, areas } = work;
+
   const name = data.get('name')?.trim();
   const phone = data.get('phone')?.trim();
   const address = data.get('address')?.trim();
@@ -252,44 +387,7 @@ function manageMember(work, action, data) {
     });
     return name + ' terdaftar di ' + area + '.';
   }
-  if (!person || person.removed !== (action === 'restore')) {
-    throw Error('Periksa kembali status anggota.');
-  }
-  if (action === 'edit') {
-    if (
-      [...team, ...removed].some(
-        p =>
-          p.area === person.area &&
-          p.key !== person.key &&
-          p.name.toLowerCase() === name?.toLowerCase(),
-      )
-    ) {
-      throw Error('Nama sudah terdaftar di wilayah ini.');
-    }
-    if (!name) throw Error('Isi nama anggota.');
-    state.overrides[person.key] = {
-      name,
-      phone,
-      ...(address ? { address } : {}),
-    };
-    return 'Kontak ' + name + ' diperbarui.';
-  }
-  if (action === 'restore') {
-    state.removed = state.removed.filter(key => key !== person.key);
-    return person.name + ' dipulihkan ke direktori ' + person.area + '.';
-  }
-  const blocker = orders.find(o => o.area === person.area && o.worker === person.code && o.blocked);
-  if (blocker) {
-    throw Error(blocker.id + ' belum tuntas. Selesaikan tugas, laporan, dan rekonsiliasi dahulu.');
-  }
-  if (
-    person.email &&
-    regionRequests.read().some(r => r.email === person.email && r.status === 'pending')
-  ) {
-    throw Error('Perubahan wilayah anggota ini masih menunggu keputusan.');
-  }
-  state.removed.push(person.key);
-  return person.name + ' diarsipkan dari tim ' + person.area + '.';
+  throw Error('Hanya pemilik yang dapat mengubah data dan kesiapan kerja.');
 }
 
 function decideRegionalTransfer(work, data) {
@@ -306,7 +404,8 @@ function decideRegionalTransfer(work, data) {
   const record = list.find(
     r => r.id === reqId && r.status === 'pending' && work.areas.includes(r.proposed?.city),
   );
-  if (!record) throw Error('Usulan wilayah sudah diproses atau berada di luar wilayah Anda.');
+  if (!record || record.email === owner())
+    throw Error('Usulan wilayah sudah diproses atau berada di luar wilayah Anda.');
   Object.assign(record, {
     status: decision,
     note: decision === 'rejected' ? note : '',
@@ -368,21 +467,28 @@ function handleOrderMutation(work, action, data) {
         reference,
     };
   }
-  if (action === 'assign' && !order.booking) {
+  if (action === 'assign' && !order.booking && !order.worker) {
     const worker = data.get('worker');
     if (
-      !(worker === cluster && state.profile.direct) &&
-      !eligible(work, order).some(person => person.code === worker)
+      worker === cluster
+        ? !canTakeOrder(work, order)
+        : !eligible(work, order).some(person => person.code === worker)
     ) {
       throw Error('Pilih petugas aktif di wilayah ' + order.area + '.');
     }
     state.jobs[order.id] = { ...state.jobs[order.id], worker };
     return {
+      immediate: worker === cluster,
       topic: 'orders',
       message: order.id + ' ditugaskan ke ' + worker + '.',
     };
   }
-  if (action === 'finish' && order.worker && !order.booking) {
+  if (
+    action === 'finish' &&
+    order.worker === cluster &&
+    servesOrder(work, order) &&
+    !order.booking
+  ) {
     const note = (data.get('note') || '').trim();
     if (!note) throw Error('Isi ringkasan hasil layanan.');
     state.jobs[order.id] = {
@@ -392,6 +498,7 @@ function handleOrderMutation(work, action, data) {
       note,
     };
     return {
+      immediate: true,
       topic: 'orders',
       message: order.id + ' selesai dikerjakan.',
     };
@@ -404,6 +511,8 @@ const silentOutboxActions = new Set(['notifications', 'connection', 'delivery', 
 export function updateWorkspace(cluster, action, data) {
   const work = workspace();
   if (work.cluster !== cluster) throw Error('Akun berubah. Muat ulang halaman.');
+  if (['team', 'edit', 'remove', 'restore'].includes(action))
+    throw Error('Hanya pemilik yang dapat mengubah data dan kesiapan kerja.');
   const { state, team, orders } = work;
 
   if (['regions', 'replace', 'release'].includes(action)) {
@@ -419,7 +528,9 @@ export function updateWorkspace(cluster, action, data) {
         throw Error('Tuntaskan pesanan layanan dan rekonsiliasi pembayaran di ' + previous + '.');
       }
       if (team.some(p => p.area === previous)) {
-        throw Error('Arsipkan seluruh anggota tim di ' + previous + ' sebelum melepas wilayah.');
+        throw Error(
+          'Masih ada anggota aktif di ' + previous + '. Tunggu permintaan pindah dari anggota.',
+        );
       }
       if (
         regionRequests.read().some(r => r.status === 'pending' && r.proposed?.city === previous)
@@ -453,16 +564,20 @@ export function updateWorkspace(cluster, action, data) {
 
   let message = '';
   let topic = 'team';
+  let immediate = false;
 
   if (action === 'delivery') {
     message = updateDelivery(state, data);
   } else if (action === 'connection') {
     message = manageConnection(work, data);
     topic = data.get('kind') === 'payment' ? 'payments' : 'team';
-  } else if (['create', 'edit', 'remove', 'restore'].includes(action)) {
+  } else if (action === 'create') {
     message = manageMember(work, action, data);
   } else if (action === 'region-transfer') {
     message = decideRegionalTransfer(work, data);
+  } else if (action === 'own-mitra') {
+    message = updateStore(work, data);
+    immediate = true;
   } else if (action === 'profile') {
     message = updateProfile(work, data);
   } else if (action === 'notifications') {
@@ -477,17 +592,9 @@ export function updateWorkspace(cluster, action, data) {
     );
     state.alerts = allowed.filter(value => data.getAll('alerts').includes(value));
     message = 'Preferensi notifikasi disimpan.';
-  } else if (action === 'team') {
-    const person = team.find(member => member.key === data.get('key'));
-    if (!person || person.paused !== data.has('paused')) {
-      throw Error('Status anggota berubah. Muat ulang halaman.');
-    }
-    state.paused = person.paused
-      ? state.paused.filter(key => key !== person.key)
-      : [...state.paused, person.key];
-    message = person.name + ' · ' + person.area + (person.paused ? ' aktif kembali.' : ' dijeda.');
   } else {
     const outcome = handleOrderMutation(work, action, data);
+    immediate = outcome.immediate;
     message = outcome.message;
     topic = outcome.topic;
   }
@@ -515,6 +622,9 @@ export function updateWorkspace(cluster, action, data) {
     evidence: data.get('reference')?.trim(),
     request: data.get('request'),
   });
-  regionalStore(cluster).write(state, { throwOnError: true });
+  regionalStore(cluster).write(state, {
+    throwOnError: true,
+    intent: immediate ? ownService : undefined,
+  });
   return message;
 }

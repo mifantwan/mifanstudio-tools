@@ -239,13 +239,37 @@ for (const file of paths) {
       assert.match(html, new RegExp(`data-directory-admin="${activeKey}"`), file);
     }
   } else if (file.startsWith('partner/')) {
-    const key = file.slice('partner/'.length, -'.html'.length);
+    const slug = file.slice('partner/'.length, -'.html'.length);
+    const key =
+      /^(personal-.*|expenses|wishlist|compare|addresses|(?:add|edit|remove)-address)$/.test(slug)
+        ? 'buyer'
+        : slug;
+    if (key === 'buyer') {
+      assert.match(html, /data-buyer-view=/, file);
+      assert.doesNotMatch(html, /href="[^"]*accounts\/user\//, file);
+    }
     assert.ok(
-      ['index', 'orders', 'payments', 'team', 'regions', 'notifications', 'profile'].includes(key),
+      [
+        'index',
+        'orders',
+        'payments',
+        'team',
+        'regions',
+        'notifications',
+        'buyer',
+        'profile',
+      ].includes(key),
       'Unexpected partner module ' + file,
     );
     assert.match(html, new RegExp('data-regional="' + key + '"'), file);
     assert.match(html, /class="tc-admin-sidebar"/, file);
+    assert.match(
+      html,
+      key === 'index' ? /class="tc-admin-rail" hidden>/ : /class="tc-admin-rail">/,
+      file,
+    );
+    assert.doesNotMatch(html, /data-section="index"/, file);
+    assert.match(html, /data-item="buyer"/, file);
     assert.match(html, /<dialog id="admin-shortcuts"/, file);
     assert.match(html, /name="robots" content="noindex, nofollow"/, file);
     assert.doesNotMatch(html, /data-directory-admin|data-work-settings|data-inspection-home/, file);
@@ -364,6 +388,7 @@ for (const file of paths) {
     sellerVisit ||
     html.includes('<body class="tc-page-member"') ||
     file.startsWith('partner/') ||
+    file.startsWith('accounts/client-') ||
     file.startsWith('administrator/');
   if (isPrivate) {
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, file);

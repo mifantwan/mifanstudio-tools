@@ -42,7 +42,7 @@ export function createTextStorage(key, fallback = '', area = 'localStorage') {
   return {
     read() {
       try {
-        return resolveArea(area)?.getItem(key) ?? fallback;
+        return readValue(area, key) ?? fallback;
       } catch {
         return fallback;
       }
@@ -51,7 +51,7 @@ export function createTextStorage(key, fallback = '', area = 'localStorage') {
       try {
         const store = resolveArea(area);
         if (!store) return false;
-        store.setItem(key, String(value));
+        writeValue(store, area, key, String(value));
         return true;
       } catch {
         return false;
@@ -70,7 +70,7 @@ export function createJsonStorage(
     key,
     read() {
       try {
-        const raw = resolveArea(area)?.getItem(key);
+        const raw = readValue(area, key);
         if (!raw) return createFallback();
         const parsed = JSON.parse(raw);
         if (validate && !validate(parsed)) return createFallback();
@@ -79,11 +79,11 @@ export function createJsonStorage(
         return createFallback();
       }
     },
-    write(value, { throwOnError = false } = {}) {
+    write(value, { throwOnError = false, intent } = {}) {
       try {
         const store = resolveArea(area);
         if (!store) throw new Error('Storage unavailable');
-        store.setItem(key, JSON.stringify(value));
+        writeValue(store, area, key, JSON.stringify(value), intent);
         return true;
       } catch (error) {
         if (throwOnError) throw error;
@@ -91,4 +91,23 @@ export function createJsonStorage(
       }
     },
   };
+}
+
+// A dashboard may stage related synchronous writes together before committing them.
+let transaction;
+export function useWriteReview(adapter, signal) {
+  transaction = adapter;
+  signal.addEventListener(
+    'abort',
+    () => {
+      if (transaction === adapter) transaction = null;
+    },
+    { once: true },
+  );
+}
+function readValue(area, key) {
+  return transaction?.peek(area, key) ?? resolveArea(area)?.getItem(key);
+}
+function writeValue(store, area, key, value, intent) {
+  if (!transaction?.stage(area, key, value, store.getItem(key), intent)) store.setItem(key, value);
 }

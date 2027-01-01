@@ -1,3 +1,4 @@
+import { serviceReady } from '../js/components/client-session.js';
 import { assignments, regionalStore, onDuty } from '../js/components/regional-directory.js';
 import { storeBrand } from '../js/components/store-brand.js';
 import {
@@ -64,7 +65,13 @@ export function operatorCode(role, email = owner()) {
   if (isAccountClosed(email, role)) return '';
   return (
     approvedApplication(role, email)?.id ||
-    (role === 'agen' && email === 'ayu@example.com' ? 'AG-104' : '')
+    (role === 'agen'
+      ? { 'ayu@example.com': 'AG-104', 'agen@contoh.com': email === owner() ? 'AG-108' : '' }[
+          email
+        ] || ''
+      : role === 'mitra' && email === 'mitra@contoh.com'
+        ? 'MT-202'
+        : '')
   );
 }
 
@@ -109,16 +116,17 @@ export function approvedOperators(role, assigned = false) {
 
 function managedStores() {
   return assignments().flatMap(({ cluster, area }) => {
-    const p = regionalStore(cluster).read().profile;
-    if (!p.direct || p.storeArea !== area || !p.storeCode) return [];
+    const p = regionalStore(cluster).read()?.profile;
+    if (!p?.direct || p.storeArea !== area || !p.storeCode) return [];
     const fixture = stores.find(store => store.code === p.storeCode);
     return [
       {
         area,
+        cluster,
         code: p.storeCode,
         operator: 'mitra',
         role: 'Mitra toko',
-        name: fixture?.name || p.name,
+        name: p.storeName || fixture?.name || p.name,
         address: p.storeAddress,
         email: fixture ? undefined : p.operator,
         availability: approvedApplication('mitra', p.operator)
@@ -160,6 +168,7 @@ export function availableStores(area, requester = '') {
     .filter(
       p =>
         p.area === area &&
+        (!p.cluster || serviceReady(p.cluster, p.email)) &&
         onDuty(area, p.code) &&
         (!p.email || (!isAccountClosed(p.email, 'mitra') && p.email !== requester)) &&
         agenAvailability(p.availability || p.email || 'preview-' + p.code) === 'available',
@@ -213,14 +222,12 @@ export function candidates(
       .map(p => ({ ...p, ...storeBrand(p.code).read() }));
   }
   if (venue !== 'seller' || category !== 'laptop') return [];
-  const demoEmail = 'ayu@example.com';
   const agents = roster
     .filter(p => p.operator === 'agen')
-    .map(p =>
-      p.code === 'AG-104'
-        ? { ...p, initialArea: p.area, area: approvedCity(demoEmail) || p.area, email: demoEmail }
-        : p,
-    );
+    .map(p => {
+      const email = { 'AG-104': 'ayu@example.com', 'AG-108': 'agen@contoh.com' }[p.code];
+      return email ? { ...p, initialArea: p.area, area: approvedCity(email) || p.area, email } : p;
+    });
   return [...agents, ...approvedOperators('agen', assigned)].filter(
     p =>
       (assigned || onDuty(area, p.code)) &&

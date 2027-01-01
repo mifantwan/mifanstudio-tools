@@ -40,7 +40,11 @@
   .tc-order-link > img:first-child,
   .tc-order-heading > img,
   .tc-order-link > .tc-product-placeholder,
-  .tc-order-heading > .tc-product-placeholder {
+  .tc-order-heading > .tc-product-placeholder,
+  .tc-regional-row > .tc-icon,
+  .tc-person-slot,
+  .tc-payment-item .tc-item-media,
+  .tc-compare-slot {
     width: var(--tc-control);
     height: var(--tc-control);
     border-radius: var(--tc-radius);

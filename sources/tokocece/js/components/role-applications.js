@@ -43,8 +43,21 @@ export function permittedRoles() {
   const roles = mine
     .filter(a => a.payment && a.status === 'approved' && !isAccountClosed(email, a.role))
     .map(a => a.role);
-  if (roles.includes('partner') || email === 'partner@contoh.com') {
+  if (
+    roles.includes('partner') ||
+    email === 'partner@contoh.com' ||
+    (!identity.read() && preference().read() === 'partner')
+  ) {
     return new Set(['user', 'partner'].filter(role => !isAccountClosed(email, role)));
+  }
+  if (demoLogin.read() && identity.read()) {
+    const demoRole = {
+      'agen@contoh.com': 'agen',
+      'mitra@contoh.com': 'mitra',
+      'administrator@contoh.com': 'administrator',
+      'admin@contoh.com': 'administrator',
+    }[email];
+    return new Set(['user', ...roles, demoRole].filter(r => r && !isAccountClosed(email, r)));
   }
   const closedAny = ['user', ...tracks].some(r => isAccountClosed(email, r));
   if (

@@ -123,7 +123,7 @@ export const enrollmentPages = {
             `<a class="tc-account-row" data-apply-option="${key}" href="${account(key + '/apply')}">${art(r.icon)}<span><strong>${r.title}</strong><small>${r.summary}</small><small data-state-label>Biaya awal ${r.fee}</small></span><span aria-hidden="true">›</span></a>`,
         )
         .join('')}</nav>
- <p class="tc-account-note">Bayar biaya pendaftaran untuk membuka formulir. Akses kerja aktif setelah persetujuan admin. Wilayah Partner ditetapkan oleh admin.</p>
+ <p class="tc-account-note">Bayar biaya pendaftaran untuk membuka formulir. Akses kerja aktif setelah persetujuan admin. Partner Wilayah mengelola 2–5 wilayah sesuai batas tingkat dengan peninjauan admin.</p>
  <a href="${page('company/partnership.html')}">Bandingkan ketentuan kemitraan →</a>
  ${link('roles', 'Ganti peran aktif', 'tc-button tc-button--outline')}${back}`,
   ],

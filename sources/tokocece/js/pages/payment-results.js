@@ -1,3 +1,4 @@
+import { itemMedia } from '../components/item-media.js';
 import { mountProof, payoutKey } from '../components/payment-proof.js';
 import { pageWindow } from '../components/page-window.js';
 import { bindPagination } from '../components/pagination.js';
@@ -123,6 +124,15 @@ export function paymentResults(root, shopping, load, signal, key) {
       ]
         .filter(Boolean)
         .join(' · ');
+      if (root.closest('[data-regional], .tc-admin:has([data-with-mitra])')) {
+        const info = link.firstElementChild;
+        const description = document.createElement('span');
+        description.append(...info.childNodes);
+        info.classList.add('tc-payment-item');
+        const service =
+          row.kind === 'product' ? null : row.icon === 'search' ? 'titip-cari' : 'inspeksi';
+        info.append(itemMedia(row.line || { service }), description);
+      }
       const badge = item.querySelector('.tc-badge');
       badge.textContent = labels[row.kind];
       badge.classList.add(

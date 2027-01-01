@@ -1,11 +1,16 @@
-import { assignments, directPartner, partnerStoreCode } from './regional-directory.js';
+import {
+  regionalStore,
+  assignments,
+  directPartner,
+  partnerStoreCode,
+} from './regional-directory.js';
 import { acceptsOrder } from '../../administrator/order-work.mjs';
 import { operatorCode } from '../../services/dispatch.mjs';
 import { orderStore } from './order-store.js';
 import { approvedApplication, owner } from './role-applications.js';
 import { createTextStorage } from './storage.js';
 
-// The private demo has one Agen account. Dispatch changes the job, never the account.
+// Dispatch changes the job, never the account.
 export const accountAgentCode = 'AG-104';
 export const previewStore = createTextStorage('tc.preview.operator.mitra', '', 'sessionStorage');
 
@@ -32,6 +37,13 @@ export function visibleOrder(role, order, email = owner(), assignment = null) {
   }
   if (role !== 'mitra') return !order.assignedRole || role === 'administrator';
   const cluster = assignment?.cluster || directPartner();
+  if (
+    cluster &&
+    !assignment &&
+    (order.sessionOrder ? order.regionalArea : 'Kota Malang') !==
+      regionalStore(cluster).read().profile.storeArea
+  )
+    return false;
   if (
     cluster &&
     (order.sessionOrder

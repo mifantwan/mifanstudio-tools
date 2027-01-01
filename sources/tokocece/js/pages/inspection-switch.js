@@ -1,4 +1,9 @@
-import { directPartner } from '../components/regional-directory.js';
+import {
+  syncClient,
+  clearClientSession,
+  syncedAvailability,
+} from '../components/client-session.js';
+import { directPartner, regionalStore } from '../components/regional-directory.js';
 import { latestDeletionRequest } from '../components/account-deletion.js';
 import { agenAvailability, setAgenAvailability } from '../components/agent-settings.js';
 import { availabilityOwner } from '../components/preview-staff.js';
@@ -58,6 +63,29 @@ export function bindInspectionSwitch(shell, role, signal) {
     };
   }
 
+  let syncing = false;
+  async function saveMode(mode, account) {
+    const cluster = directPartner();
+    if (!cluster) return setAgenAvailability(mode, account);
+    if (syncing) return false;
+    syncing = true;
+    const state = await syncClient(shell.dataset.connectionMode === 'preview', cluster, mode);
+    syncing = false;
+    if (signal?.aborted) return false;
+    if (
+      state !== 'connected' ||
+      syncedAvailability() !== mode ||
+      directPartner() !== cluster ||
+      !setAgenAvailability(mode, account)
+    ) {
+      clearClientSession();
+      shell.inert = true;
+      location.replace('../accounts/client-offline.html');
+      return false;
+    }
+    return true;
+  }
+
   function canUndo({ account, mode, locked }) {
     return !locked && change?.account === account && change?.next === mode;
   }
@@ -93,6 +121,8 @@ export function bindInspectionSwitch(shell, role, signal) {
 
   function render() {
     const state = readState();
+    const cluster = directPartner();
+    const area = cluster && regionalStore(cluster).read().profile.storeArea;
     const available = !state.locked && state.mode === 'available';
     const visualMode = state.locked ? 'locked' : available ? 'available' : 'paused';
     const hint = state.locked
@@ -106,6 +136,8 @@ export function bindInspectionSwitch(shell, role, signal) {
       control.setAttribute('aria-pressed', String(available));
       control.setAttribute('aria-disabled', String(state.locked));
       if (control.hasAttribute('data-inspection-switch')) {
+        if (area) control.setAttribute('aria-label', 'Penerimaan tugas Mitra · ' + area);
+        control.title = area ? area + ' · ' + hint : hint;
         control.setAttribute('aria-description', hint);
       } else {
         control.title = hint;
@@ -127,7 +159,8 @@ export function bindInspectionSwitch(shell, role, signal) {
   for (const control of controls) {
     control.addEventListener(
       'click',
-      () => {
+      async () => {
+        if (syncing) return;
         trigger = control;
         if (notice) {
           const card = control.closest('.tc-agent-availability');
@@ -137,7 +170,7 @@ export function bindInspectionSwitch(shell, role, signal) {
         const { account, mode, locked, explanation } = readState();
         if (locked) return announce({ ...message.locked, body: explanation });
         const next = mode === 'available' ? 'paused' : 'available';
-        if (!setAgenAvailability(next, account)) {
+        if (!(await saveMode(next, account))) {
           return announce(saveError('Coba lagi.'), change);
         }
         announce(message[next], { account, mode, next });
@@ -149,7 +182,8 @@ export function bindInspectionSwitch(shell, role, signal) {
 
   undo?.addEventListener(
     'click',
-    () => {
+    async () => {
+      if (syncing) return;
       const state = readState();
       if (!canUndo(state)) {
         trigger?.focus({ preventScroll: true });
@@ -165,7 +199,7 @@ export function bindInspectionSwitch(shell, role, signal) {
         );
       }
       const { account, mode } = change;
-      if (!setAgenAvailability(mode, account)) {
+      if (!(await saveMode(mode, account))) {
         return announce(saveError('Gagal mengurungkan perubahan. Coba lagi.'), change);
       }
       trigger?.focus({ preventScroll: true });

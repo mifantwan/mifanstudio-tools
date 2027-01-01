@@ -1,6 +1,6 @@
+import { readinessCard } from '../../ssr/workspace.mjs';
 import { directPartner } from '../components/regional-directory.js';
 import { workThumbnail } from '../../ssr/order-thumbnail.mjs';
-import { escapeHtml } from '../../ssr/format.mjs';
 import { latestDeletionRequest } from '../components/account-deletion.js';
 import { latestRegion } from '../components/agent-regions.js';
 import { agenAvailability, payoutName, twoStep } from '../components/agent-settings.js';
@@ -139,13 +139,7 @@ export function bindOverview(home, role, signal, regional = null) {
     ];
     readiness.hidden = false;
     const cards = items
-      .map(
-        ([href, label, val, tone]) => `<a class="tc-readiness-item" href="${settingUrl(href)}">
-            <small>${escapeHtml(label)}</small>
-            <strong>${escapeHtml(val)}</strong>
-            <span class="tc-badge tc-badge--${tone}">${tone === 'success' ? 'Aktif' : tone === 'warning' ? 'Periksa' : 'Tersimpan'}</span>
-          </a>`,
-      )
+      .map(([href, label, val, tone]) => readinessCard(settingUrl(href), label, val, tone))
       .join('');
     const track = readiness.querySelector('.tc-readiness-grid');
     if (track) {

@@ -166,6 +166,7 @@ export function sessionOrderToAdminRecord(order) {
   const agent = assigned || assignAgent({ id: order.id, address: sellerLocation });
   return {
     regional: routeFor(order)?.cluster,
+    regionalArea: routeFor(order)?.area,
     id: order.id,
     date: createdDate,
     name:

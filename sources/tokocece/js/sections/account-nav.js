@@ -26,6 +26,17 @@ function updateMenu(menu, drawer, role, account, base) {
   }
   const label = menu.querySelector('.tc-member-identity small');
   label.textContent = { user: 'Pelanggan', ...workRoles }[role] || '';
+  if (role === 'partner') {
+    for (const link of menu.querySelectorAll('a[href]')) {
+      const path = new URL(link.href).pathname.split('/accounts/')[1];
+      const route = {
+        'user/wishlist.html': 'wishlist',
+        'user/compare.html': 'compare',
+        'roles.html': 'buyer',
+      }[path];
+      if (route) link.href = new URL('../partner/' + route + '.html', base);
+    }
+  }
   const work = menu.querySelector('[data-work-profile]');
   work.hidden = !['agen', 'mitra', 'partner'].includes(role);
   if (!work.hidden)
@@ -37,6 +48,16 @@ function updateMenu(menu, drawer, role, account, base) {
     ).href;
   for (const link of menu.querySelectorAll('[data-login-next]')) {
     const next = link.dataset.loginNext;
+    if (role === 'partner' && !link.hasAttribute('data-account-home')) {
+      const path = {
+        orders: 'buyer.html',
+        'profile-address': 'addresses.html',
+        security: 'profile.html?view=3',
+      }[next];
+      link.hidden = !path;
+      if (path) link.href = new URL('../partner/' + path, base);
+      continue;
+    }
     link.href = signedIn
       ? link.hasAttribute('data-account-home')
         ? account.href
@@ -54,6 +75,7 @@ export default function initAccountNav(root = document) {
   if (mounted.has(root)) return () => {};
   const account = root.querySelector('.tc-header a.account');
   const member = root.querySelector('[data-member]');
+  if (root.querySelector('[data-client-page]')) return () => {};
   if (root.querySelector('.tc-page-account')) {
     if (/\/(login|signup|password)\.html$/.test(location.pathname)) {
       identity.write('');
@@ -77,6 +99,21 @@ export default function initAccountNav(root = document) {
   if (preferred && !currentRole()) activeRole.write(preferred);
   const role = currentRole();
   const key = location.pathname.split('/accounts/')[1]?.replace(/\.html$/, '');
+  if (member && role === 'partner' && key?.startsWith('user/')) {
+    const order = key.match(/^user\/orders\/([\w-]+)\/(details|tracking|payment)$/);
+    const page = order
+      ? 'personal-' + order[1] + '-' + order[2]
+      : {
+          'user/index': 'buyer',
+          'user/orders': 'buyer',
+          'user/wishlist': 'wishlist',
+          'user/compare': 'compare',
+          'user/profile-address': 'addresses',
+          'user/security': 'profile',
+        }[key] || 'index';
+    location.replace(new URL('../partner/' + page + '.html' + location.search, base));
+    return () => {};
+  }
   if (member && role !== 'partner' && Object.hasOwn(workRoles, role)) {
     const file = workFile(key);
     if (file) {
@@ -110,7 +147,11 @@ export default function initAccountNav(root = document) {
     activeRole.write(role);
   }
   for (const option of roleOptions) {
-    if (option.dataset.roleOption === 'user' && (preferred || demoLogin.read())) {
+    if (
+      option.dataset.roleOption === 'user' &&
+      !allowed?.has('partner') &&
+      (preferred || demoLogin.read())
+    ) {
       option.href = new URL('../administrator/personal.html', base).href;
       option.querySelector('strong').textContent = 'Belanja pribadi';
       option.removeAttribute('aria-current');

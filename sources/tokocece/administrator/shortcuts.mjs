@@ -55,7 +55,7 @@ const shortcuts = {
 };
 
 export function renderShortcuts(item, selected) {
-  const entries = item.sections || shortcuts[item.key];
+  const entries = item.sections || shortcuts[item.shortcutKey ?? item.key];
   if (!entries) return '';
   const hasOverview = item.overview !== false;
   const options = hasOverview ? [['Utama', 'menu', item.title], ...entries] : entries;

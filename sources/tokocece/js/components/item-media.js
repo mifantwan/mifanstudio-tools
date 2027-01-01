@@ -1,10 +1,21 @@
 import { resolveAssetsPrefix } from './asset-icon.js';
 
 // Catalog products keep a blank image slot. Services use the same artwork in every view.
-const services = { inspeksi: 'shield', 'titip-cari': 'search', 'rakit-pc': 'desktop' };
+const services = {
+  inspeksi: 'shield',
+  'titip-cari': 'search',
+  'rakit-pc': 'desktop',
+  'titip-beli': 'cart',
+};
+export function serviceIcon(line) {
+  return (
+    (Object.hasOwn(services, line.service) && services[line.service]) ||
+    (line.prepaidService ? 'desktop' : line.booking || line.service ? 'shield' : '')
+  );
+}
 
 export function itemMedia(line) {
-  const key = services[line.service] || (line.prepaidService ? 'desktop' : '');
+  const key = serviceIcon(line);
   const el = document.createElement(key ? 'img' : 'div');
   el.className = 'tc-item-media ' + (key ? 'tc-icon' : 'tc-product-placeholder');
   el.setAttribute('aria-hidden', 'true');

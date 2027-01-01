@@ -1,8 +1,25 @@
 import { applications, states, receipt } from '../components/role-applications.js';
 import { activeWorkOrders, latestDeletionRequest } from '../components/account-deletion.js';
+import { assignInitialPartnerRegion } from '../components/regional-directory.js';
+import { storeCode } from '../components/preview-staff.js';
 import { readOrders } from '../components/order-store.js';
 import { operatorCode } from '../../services/dispatch.mjs';
 import { currentRole, workRoles } from '../components/account-view.js';
+
+function hasActiveOperatorWork(ownerEmail, role) {
+  const code = role === 'mitra' ? storeCode(ownerEmail) : operatorCode('agen', ownerEmail);
+  const reserved =
+    Boolean(code) &&
+    readOrders().some(
+      order =>
+        order.status === 'pending' && order.items.some(item => item.booking?.agentCode === code),
+    );
+  return (
+    reserved ||
+    activeWorkOrders(role, ownerEmail).length > 0 ||
+    latestDeletionRequest(ownerEmail, role)?.status === 'pending'
+  );
+}
 
 export function bindApplicationReview(root, track, signal) {
   if ((currentRole() || 'administrator') !== 'administrator') return;
@@ -58,22 +75,60 @@ export function bindApplicationReview(root, track, signal) {
       const list = applications.read();
       const record = list.find(a => a.id === entry.id && a.payment && a.status === 'pending');
       if (!record || (currentRole() || 'administrator') !== 'administrator') return;
+
+      if (status === 'approved' && entryTrack === 'partner') {
+        const priorRoles = list.filter(
+          a =>
+            a.owner === entry.owner &&
+            ['agen', 'mitra'].includes(a.role) &&
+            a.status === 'approved',
+        );
+        const checkAgen =
+          priorRoles.some(a => a.role === 'agen') || entry.owner === 'ayu@example.com';
+        const checkMitra = priorRoles.some(a => a.role === 'mitra');
+        if (
+          (checkAgen && hasActiveOperatorWork(entry.owner, 'agen')) ||
+          (checkMitra && hasActiveOperatorWork(entry.owner, 'mitra'))
+        ) {
+          feedback.textContent =
+            'Selesaikan seluruh tugas Agen/Mitra, reservasi, dan peninjauan penutupan sebelum mengaktifkan Partner Wilayah.';
+          return;
+        }
+        const proposedArea = record.data?.find(([, , id]) => id === 'work-area')?.[1]?.trim() || '';
+        if (proposedArea) {
+          const regionError = assignInitialPartnerRegion(record.id, proposedArea, 'Administrator');
+          if (regionError) {
+            feedback.textContent =
+              'Usulan wilayah ' +
+              proposedArea +
+              ' tidak dapat ditetapkan (' +
+              regionError +
+              '). Minta perbaikan wilayah.';
+            return;
+          }
+        }
+        for (const prior of priorRoles) prior.status = 'superseded';
+      }
+
       if (status === 'approved' && entryTrack === 'mitra') {
+        if (
+          list.some(
+            a =>
+              a.owner === entry.owner &&
+              a.role === 'partner' &&
+              a.payment &&
+              a.status === 'approved',
+          )
+        ) {
+          feedback.textContent =
+            'Akun sudah menjadi Partner Wilayah. Aktifkan mode Mitra langsung di Profil Partner Wilayah.';
+          return;
+        }
         const previous = list.find(
           a => a.owner === entry.owner && a.role === 'agen' && a.status === 'approved',
         );
         if (previous || entry.owner === 'ayu@example.com') {
-          const code = operatorCode('agen', entry.owner);
-          const reserved = readOrders().some(
-            order =>
-              order.status === 'pending' &&
-              order.items.some(item => item.booking?.agentCode === code),
-          );
-          if (
-            reserved ||
-            activeWorkOrders('agen', entry.owner).length ||
-            latestDeletionRequest(entry.owner, 'agen')?.status === 'pending'
-          ) {
+          if (hasActiveOperatorWork(entry.owner, 'agen')) {
             feedback.textContent =
               'Selesaikan tugas COD, reservasi, dan peninjauan penutupan Agen sebelum mengaktifkan Mitra.';
             return;
@@ -81,15 +136,19 @@ export function bindApplicationReview(root, track, signal) {
           if (previous) previous.status = 'superseded';
         }
       }
+
       if (
         status === 'approved' &&
         entryTrack === 'agen' &&
         list.some(
           a =>
-            a.owner === entry.owner && a.role === 'mitra' && a.payment && a.status === 'approved',
+            a.owner === entry.owner &&
+            ['mitra', 'partner'].includes(a.role) &&
+            a.payment &&
+            a.status === 'approved',
         )
       ) {
-        feedback.textContent = 'Akun sudah memiliki peran Mitra Toko.';
+        feedback.textContent = 'Akun sudah memiliki peran kerja yang lebih tinggi.';
         return;
       }
       Object.assign(record, { status, note });

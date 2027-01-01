@@ -25,13 +25,13 @@
   <link rel="stylesheet" href="../../../assets/tokocece-elements.css?v=20261231c">
   <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=20261231c">
   <link rel="stylesheet" href="../../../assets/tokocece-sections.css?v=20261231c">
-  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=20270101a">
   <script defer src="../../../assets/tokocece-elements.js?v=20261231c"></script>
   <script defer src="../../../assets/tokocece-components.js?v=20261231c"></script>
   <script defer src="../../../assets/tokocece-sections.js?v=20261231c"></script>
-  <script defer src="../../../assets/tokocece-pages.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-pages.js?v=20270101c"></script>
 </head>
-<body class="tc-page-admin tc-admin" data-expanded="false">
+<body class="tc-page-admin tc-admin" data-expanded="false" data-connection-mode="preview" hidden inert>
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" class="tc-floating-action tc-inspection-switch tc-availability-toggle" data-inspection-switch data-mode="paused" aria-pressed="false" aria-label="Penerimaan jasa inspeksi" hidden>
     <svg class="tc-availability-graphic" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
@@ -117,6 +117,11 @@
         <img class="tc-icon" src="../../../assets/images/icons/bell.svg" width="24" height="24" alt="">
         <span>Notifikasi</span>
       </button>
+      <button type="button" class="tc-admin-item" aria-label="Belanja pribadi" aria-pressed="false"
+        data-item="buyer" data-heading="Belanja pribadi">
+        <img class="tc-icon" src="../../../assets/images/icons/cart.svg" width="24" height="24" alt="">
+        <span>Belanja pribadi</span>
+      </button>
     </nav>
     <footer>
       <button type="button" class="tc-admin-item" aria-label="Profil" aria-pressed="false"
@@ -194,11 +199,6 @@
         <img class="tc-icon" src="../../../assets/images/icons/invite.svg" width="24" height="24" alt="">
         <span>Daftarkan anggota</span>
       </button>
-      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Arsip anggota" title="Arsip anggota"
-        data-view="3" data-heading="Arsip anggota">
-        <img class="tc-icon" src="../../../assets/images/icons/disk.svg" width="24" height="24" alt="">
-        <span>Arsip anggota</span>
-      </button>
     </nav>
     <nav class="tc-admin-subnav" data-section="regions" aria-label="Pilihan Wilayah">
       <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
@@ -249,16 +249,43 @@
         <span>Antrean pengiriman</span>
       </button>
     </nav>
+    <nav class="tc-admin-subnav" data-section="buyer" aria-label="Pilihan Belanja pribadi" hidden>
+      <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Pesanan saya" title="Pesanan saya"
+        data-view="0" data-heading="Pesanan saya">
+        <img class="tc-icon" src="../../../assets/images/icons/box.svg" width="24" height="24" alt="">
+        <span>Pesanan saya</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Pembayaran pribadi" title="Pembayaran pribadi"
+        data-view="1" data-heading="Pembayaran pribadi">
+        <img class="tc-icon" src="../../../assets/images/icons/wallet.svg" width="24" height="24" alt="">
+        <span>Pembayaran pribadi</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Favorit" title="Favorit"
+        data-view="2" data-heading="Favorit">
+        <img class="tc-icon" src="../../../assets/images/icons/favorite.svg" width="24" height="24" alt="">
+        <span>Favorit</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Bandingkan" title="Bandingkan"
+        data-view="3" data-heading="Bandingkan">
+        <img class="tc-icon" src="../../../assets/images/icons/compare.svg" width="24" height="24" alt="">
+        <span>Bandingkan</span>
+      </button>
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Alamat pengiriman" title="Alamat pengiriman"
+        data-view="4" data-heading="Alamat pengiriman">
+        <img class="tc-icon" src="../../../assets/images/icons/truck.svg" width="24" height="24" alt="">
+        <span>Alamat pengiriman</span>
+      </button>
+    </nav>
     <nav class="tc-admin-subnav" data-section="profile" aria-label="Pilihan Profil" hidden>
       <button class="tc-admin-subitem" type="button" aria-pressed="true" aria-label="Utama" title="Utama"
         data-view="0" data-heading="Profil" data-overview>
         <img class="tc-icon" src="../../../assets/images/icons/menu.svg" width="24" height="24" alt="">
         <span>Utama</span>
       </button>
-      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Kontak kerja" title="Kontak kerja"
-        data-view="1" data-heading="Kontak kerja">
+      <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Kontak &amp; Mitra saya" title="Kontak &amp; Mitra saya"
+        data-view="1" data-heading="Kontak &amp; Mitra saya">
         <img class="tc-icon" src="../../../assets/images/icons/phone.svg" width="24" height="24" alt="">
-        <span>Kontak kerja</span>
+        <span>Kontak &amp; Mitra saya</span>
       </button>
       <button class="tc-admin-subitem" type="button" aria-pressed="false" aria-label="Keamanan &amp; 2FA" title="Keamanan &amp; 2FA"
         data-view="2" data-heading="Keamanan &amp; 2FA">
@@ -279,7 +306,7 @@
     <dialog id="admin-shortcuts" class="tc-drawer tc-drawer--start tc-admin-drawer" aria-labelledby="admin-drawer-title">
     </dialog>
     <div class="tc-admin-main"><div class="tc-member-overview tc-work-home" data-regional="regions">
- <nav class="tc-crumbs" aria-label="Lokasi"><a href="index.html">Partner Wilayah</a> <span aria-hidden="true">/</span> <span aria-current="page">Wilayah</span></nav>
+ <nav class="tc-crumbs" aria-label="Lokasi"><a href="index.html">Dasbor</a> <span aria-hidden="true">/</span> <span aria-current="page">Wilayah</span></nav>
  <div data-regional-view></div>
  <p role="status" tabindex="-1" class="tc-regional-status"></p>
  </div></div>

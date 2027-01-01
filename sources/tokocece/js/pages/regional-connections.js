@@ -1,4 +1,7 @@
 import { escapeHtml as esc } from '../../ssr/format.mjs';
+import { workLink } from '../../ssr/workspace.mjs';
+import { MAX_OUTBOX_ATTEMPTS } from '../../regional/policy.mjs';
+import { resolveAssetsPrefix } from '../components/asset-icon.js';
 import { formatRupiah } from '../components/amount.js';
 import { providers } from '../components/whatsapp-client.js';
 import { fieldsFor, connectionTypes, connectionLabel } from '../components/regional-connections.js';
@@ -25,8 +28,8 @@ const statusTones = {
   archived: 'neutral',
 };
 
-const button = (action, label) =>
-  `<button class="tc-button tc-button--${['save', 'activate', 'request', 'result', 'linked'].includes(action) ? 'primary' : 'outline'}" name="operation" value="${action}">${label}</button>`;
+const button = (action, label, extraAttrs = '') =>
+  `<button class="tc-button tc-button--${['save', 'activate', 'request', 'result', 'linked'].includes(action) ? 'primary' : 'outline'}" name="operation" value="${action}"${extraAttrs ? ' ' + extraAttrs : ''}>${label}</button>`;
 
 function form(kind, item, body) {
   return `<form class="tc-account-form tc-connection-form" data-action="connection" autocomplete="off"><input type="hidden" name="kind" value="${kind}"><input type="hidden" name="connection" value="${esc(item?.id)}"><input type="hidden" name="status" value="${esc(item?.status)}">${body}</form>`;
@@ -113,13 +116,22 @@ function evidence(item, cluster) {
   );
 }
 
-function providerChoice(edit) {
+function providerChoice(edit, assetsPrefix) {
   return (
     '<div class="tc-work-list">' +
     Object.entries(providers)
-      .map(
-        ([id, name]) =>
-          `<a class="tc-work-link" href="${url('WhatsApp')}&edit=${encodeURIComponent(edit)}&provider=${id}"><img class="tc-icon" alt="" src="../../../assets/images/icons/${id === 'meta' ? 'shield' : 'desktop'}.svg"><span><strong>${name}</strong><small>${id === 'meta' ? 'Resmi · Akun WhatsApp Business, webhook & templat Bahasa Indonesia' : 'Gateway perangkat tertaut · Sesi persisten di pusat data klaster'}</small></span><span aria-hidden="true">›</span></a>`,
+      .map(([id, name]) =>
+        workLink(
+          `${url('WhatsApp')}&edit=${encodeURIComponent(edit)}&provider=${id}`,
+          id === 'meta' ? 'shield' : 'desktop',
+          name,
+          id === 'meta'
+            ? 'Resmi · Akun WhatsApp Business, webhook & templat Bahasa Indonesia'
+            : 'Gateway perangkat tertaut · Sesi persisten di pusat data klaster',
+          '',
+          '',
+          assetsPrefix,
+        ),
       )
       .join('') +
     '</div>'
@@ -171,10 +183,39 @@ function record(item, cluster) {
  <p>${esc(kind === 'payment' ? connectionLabel(item) : item.sender)}</p>
  ${item.evidence ? `<p>${esc(item.evidence.reference)} · ${esc(item.evidence.reason || 'Bukti cocok')}</p>` : ''}
  <details><summary>Detail konfigurasi</summary><dl class="tc-account-summary">${details}</dl></details>
- ${status === 'linking' ? pairing(item, cluster) : status === 'pending' ? evidence(item, cluster) : form(kind, item, '<div class="tc-regional-actions">' + (actions[status] || '') + (item.linked && status !== 'active' ? button('disconnect', 'Putuskan koneksi') : '') + (editable ? '<a href="' + url(kind) + '&edit=' + encodeURIComponent(item.id) + '">Ubah</a>' + button('archive', 'Arsipkan') : '') + '</div>')}</article>`;
+ ${
+   status === 'linking'
+     ? pairing(item, cluster)
+     : status === 'pending'
+       ? evidence(item, cluster)
+       : form(
+           kind,
+           item,
+           '<div class="tc-regional-actions">' +
+             (actions[status] || '') +
+             (item.linked && status !== 'active' ? button('disconnect', 'Putuskan koneksi') : '') +
+             (editable
+               ? '<a href="' +
+                 url(kind) +
+                 '&edit=' +
+                 encodeURIComponent(item.id) +
+                 '">Ubah</a>' +
+                 button(
+                   'archive',
+                   'Arsipkan',
+                   `data-confirm-prompt="${esc('Arsipkan konfigurasi ' + item.name + '?')}"`,
+                 )
+               : '') +
+             '</div>',
+         )
+ }</article>`;
 }
 
-export function connectionPanel({ state, cluster, tab }, kind) {
+export function connectionPanel(
+  { state, cluster, tab },
+  kind,
+  assetsPrefix = resolveAssetsPrefix(),
+) {
   const entries = state.connections.filter(entry => entry.kind === kind);
   const title = connectionTypes[kind].title;
   const edit = new URLSearchParams(location.search).get('edit');
@@ -197,7 +238,7 @@ export function connectionPanel({ state, cluster, tab }, kind) {
   if (kind === 'WhatsApp' && editing && !Object.hasOwn(providers, provider)) {
     return (
       '<section class="tc-work-tile"><div class="tc-member-heading"><h2>Pilih jenis klien WhatsApp</h2></div>' +
-      providerChoice(edit) +
+      providerChoice(edit, assetsPrefix) +
       '</section>'
     );
   }
@@ -239,7 +280,7 @@ export function deliveryPanel(state) {
             ['timeout', 'Gangguan sementara (coba lagi)'],
             ['rejected', 'Ditolak templat / nomor tidak terdaftar'],
           ];
-    const retry = job.status === 'temporary' && job.attempt < 4;
+    const retry = job.status === 'temporary' && job.attempt < MAX_OUTBOX_ATTEMPTS;
     const input =
       job.status === 'queued'
         ? '<label>Hasil dari penyedia<select name="result" class="tc-select" required><option value="">Pilih hasil</option>' +
@@ -271,7 +312,7 @@ export function deliveryPanel(state) {
         2,
       ),
     );
-    return `<article class="tc-regional-record"><div class="tc-member-heading"><strong>${job.channel} · ${esc(job.subject)}</strong><span class="tc-badge tc-badge--${tones[job.status] || 'info'}">${names[job.status]}</span></div><p>${esc(job.recipient)} · Percobaan ${job.attempt} dari 4${job.reference ? ' · ' + esc(job.reference) : ''}</p>
+    return `<article class="tc-regional-record"><div class="tc-member-heading"><strong>${job.channel} · ${esc(job.subject)}</strong><span class="tc-badge tc-badge--${tones[job.status] || 'info'}">${names[job.status]}</span></div><p>${esc(job.recipient)} · Percobaan ${job.attempt} dari ${MAX_OUTBOX_ATTEMPTS}${job.reference ? ' · ' + esc(job.reference) : ''}</p>
  ${
    job.closed
      ? ''
@@ -294,10 +335,6 @@ export function statementFields(statement, expectedDue = 0) {
  <label>Tanggal dana masuk (WIB)<input name="date" type="date" required></label>
  <label>Dana bersih diterima (Rp)<input name="amount" inputmode="numeric" pattern="[0-9]+" required value="${expectedDue > 0 ? expectedDue : ''}"></label>
  <label>Potongan MDR / biaya penyedia (Rp)<input name="fee" inputmode="numeric" pattern="[0-9]+" required value="0"></label>${digits}</div>
- ${expectedDue > 0 ? `<small>Tagihan pelanggan ${formatRupiah(expectedNetHint(expectedDue))}: pastikan Dana bersih + Biaya penyedia = ${formatRupiah(expectedDue)}.</small>` : ''}
+ ${expectedDue > 0 ? `<small>Tagihan pelanggan ${formatRupiah(expectedDue)}: pastikan Dana bersih + Biaya penyedia = ${formatRupiah(expectedDue)}.</small>` : ''}
  ${statement && !statement.matched ? '<p class="tc-field-error" role="alert">' + esc(statement.reference + ' · ' + statement.reason) + '</p>' : ''}`;
-}
-
-function expectedNetHint(due) {
-  return due;
 }

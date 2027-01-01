@@ -366,10 +366,18 @@ export function renderEnrollment(root, role = currentRole() || 'user', signal) {
     action.href = admin ? 'account-roles.html' : '../roles.html';
     action.textContent = 'Ganti peran';
   } else if (entry.status === 'superseded') {
-    text.textContent =
-      'Peran Agen telah digantikan oleh Mitra Toko. Pengaturan akun dan belanja pribadi ikut terbawa.';
-    action.href = admin ? 'mitra-profile.html' : '../mitra/index.html';
-    action.textContent = 'Buka profil Mitra';
+    const replacedByPartner = Boolean(approvedApplication('partner'));
+    text.textContent = replacedByPartner
+      ? `Peran ${workRoles[entry.role] || entry.role} telah digantikan oleh Partner Wilayah. Belanja pribadi tetap tersedia dan mode Mitra tunggal dapat diatur di Profil Partner.`
+      : 'Peran Agen telah digantikan oleh Mitra Toko. Pengaturan akun dan belanja pribadi ikut terbawa.';
+    action.href = replacedByPartner
+      ? admin
+        ? '../partner/index.html'
+        : '../../partner/index.html'
+      : admin
+        ? 'mitra-profile.html'
+        : '../mitra/index.html';
+    action.textContent = replacedByPartner ? 'Buka dasbor Partner Wilayah' : 'Buka profil Mitra';
   } else if (entry.status === 'revise') {
     text.textContent = entry.note;
     action.textContent = 'Perbaiki pengajuan';

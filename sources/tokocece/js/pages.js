@@ -2,6 +2,11 @@ import { mountLayer } from './runtime.js';
 
 // Each HTML page contains its own content. Only load the enhancements it uses.
 const enhancements = [
+  [
+    '[data-member][data-role-preview], [data-client-page][data-connection-mode="preview"]',
+    () => import(/* webpackChunkName: "tc-role-preview" */ './sections/role-preview.js'),
+  ],
+  ['[data-client-page]', () => import(/* webpackChunkName: "tc-client" */ './pages/client.js')],
   ['[data-regional]', () => import(/* webpackChunkName: "tc-regional" */ './pages/regional.js')],
   [
     '.tc-admin:not(:has([data-regional]))',
@@ -52,4 +57,24 @@ function enhance([selector, load]) {
   };
 }
 
-export const cleanup = mountLayer(enhancements.map(enhance));
+function startPages(root) {
+  const mount = () => {
+    const cleanup = enhancements.map(entry => enhance(entry)(root)).filter(Boolean);
+    return () => cleanup.forEach(stop => stop());
+  };
+  const shell = root.querySelector('.tc-admin');
+  if (!shell) return mount();
+  shell.inert = true;
+  let active = true,
+    dispose;
+  import(/* webpackChunkName: "tc-client-gate" */ './components/client-gate.js').then(
+    ({ guardDashboard }) => {
+      if (active) dispose = guardDashboard(shell, mount);
+    },
+  );
+  return () => {
+    active = false;
+    dispose?.();
+  };
+}
+export const cleanup = mountLayer([startPages]);

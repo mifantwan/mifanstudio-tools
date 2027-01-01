@@ -1,7 +1,7 @@
 import { activeRole, dashboardPath, pendingRole, workRoles } from './account-view.js';
 
 // Static preview only. The server must resolve roles from authenticated accounts.
-const previewAccounts = new Map([
+export const previewAccounts = new Map([
   ['admin@contoh.com', 'administrator'],
   ['administrator@contoh.com', 'administrator'],
   ['agen@contoh.com', 'agen'],

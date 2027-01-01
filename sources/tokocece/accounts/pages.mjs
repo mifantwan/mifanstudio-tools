@@ -1,3 +1,4 @@
+import { clientPages } from '../regional/client.mjs';
 import { accountDrawer } from './menu.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { renderHeaderBrand } from '../ssr/brand.mjs';
@@ -46,6 +47,7 @@ function guideHtml(doc, lists) {
       .join('\n');
   const list = `<article data-accounts-guide><h3>Accounts</h3>${[
     ['Sign-in & recovery', accessPages],
+    ['Partner Wilayah · Koneksi server utama', clientPages],
     ['Buyer & service user', { ...userPages, ...lists }],
     ['Order details, payments and tracking', orderPages],
     ['Role applications · Agen, Mitra & Partner', rolePages],
@@ -69,19 +71,26 @@ function guideHtml(doc, lists) {
 export function writeAccounts({ start, end, products, pages, guide, read, lists }) {
   const drawerEnd = key =>
     end.replace(/<dialog id="account-menu"[^]*?<\/dialog>/, accountDrawer(key));
-  const allPages = { ...accessPages, ...userPages, ...lists, ...orderPages, ...rolePages };
+  const allPages = {
+    ...accessPages,
+    ...clientPages,
+    ...userPages,
+    ...lists,
+    ...orderPages,
+    ...rolePages,
+  };
   for (const [key, entry] of Object.entries(allPages)) {
     const file = 'accounts/' + key + '.html';
     const target = new URL(file, pages);
     mkdirSync(new URL('.', target), { recursive: true });
-    const access = Object.hasOwn(accessPages, key);
+    const access = Object.hasOwn(accessPages, key) || Object.hasOwn(clientPages, key);
     const indexableAccess = ['login', 'signup', 'password', 'recovery'].includes(key);
     const shell = applyPageShell(access ? start.slice(0, start.indexOf('<body')) : start, {
       bodyClass: access ? undefined : 'tc-page-member',
       file,
       title: entry[0] + ' · Toko Cece',
       description: entry[1],
-      privatePage: !access,
+      privatePage: !access || Object.hasOwn(clientPages, key),
       robots: access && !indexableAccess ? 'noindex, nofollow' : '',
       breadcrumbs: access ? [['Beranda', 'index.html'], [entry[0]]] : [],
     });

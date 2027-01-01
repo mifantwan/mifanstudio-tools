@@ -11,12 +11,28 @@ export function bindDashboardFocus(shell, signal) {
         const rect = field.getBoundingClientRect();
         const dock = shell.querySelector('.tc-admin-sidebar').getBoundingClientRect();
         const bar = shell.querySelector('.tc-work-toolbar');
-        const top =
-          bar && !bar.contains(field) ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
-        const right = shell.querySelector('.tc-role-switch').getBoundingClientRect();
+        const crumbs = shell.querySelector('.tc-crumbs')?.getBoundingClientRect();
+        const top = Math.max(
+          crumbs?.bottom || 0,
+          bar && !bar.contains(field) ? bar.getBoundingClientRect().bottom : 0,
+        );
+        const floating = [
+          ...shell.querySelectorAll(
+            '.tc-floating-action:not([hidden]),.tc-theme-switch:not([hidden])',
+          ),
+        ]
+          .map(el => el.getBoundingClientRect())
+          .filter(
+            box =>
+              box.width &&
+              rect.right > box.left &&
+              rect.left < box.right &&
+              rect.bottom > box.top &&
+              rect.top < box.bottom,
+          );
         const bottom = Math.min(
           dock.top > 0 ? dock.top : innerHeight,
-          rect.right > right.left ? right.top : innerHeight,
+          ...floating.map(box => box.top),
         );
         if (rect.bottom > bottom || rect.top < top)
           field.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });

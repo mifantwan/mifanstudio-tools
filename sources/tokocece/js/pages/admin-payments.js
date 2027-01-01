@@ -1,3 +1,4 @@
+import { SERVICE_SHARES } from '../../regional/policy.mjs';
 import { directPartner } from '../components/regional-directory.js';
 import { allDestinations, payoutName } from '../components/agent-settings.js';
 import { bindVerification } from './payment-verification.js';
@@ -66,7 +67,9 @@ export function bindPayments(root, role, scope, signal) {
   find('[data-scope-note]').textContent = shopping
     ? 'Pembayaran produk dan layanan yang sudah lunas.'
     : 'Bagian jasa inspeksi ' +
-      (role === 'partner' ? 'wilayah 12%' : 'petugas 70%') +
+      (role === 'partner'
+        ? `wilayah ${SERVICE_SHARES.partner}%`
+        : `petugas ${SERVICE_SHARES.operator}%`) +
       ' dari pembayaran pelanggan.';
   find('[data-income]').hidden = find('[data-estimate]').hidden = shopping;
   find('[data-expense]').hidden = !shopping;

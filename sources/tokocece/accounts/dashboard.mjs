@@ -69,7 +69,7 @@ export function dashboard(key, [title, description, content], products) {
     <div class="tc-account-intro"><h1 id="account-title">${escapeHtml(title)}</h1>${description ? `<p>${escapeHtml(description)}</p>` : ''}</div>
     ${profile ? photoField : ''}${content}
   </section>`;
-  return `<main class="tc-member tc-container" id="main-content" data-member="${selected}">
+  return `<main class="tc-member tc-container" id="main-content" data-member="${selected}" data-role-preview>
     ${renderBreadcrumbs(trail)}
     <div class="tc-member-layout">${menu(key, role)}${main}</div>
   </main>

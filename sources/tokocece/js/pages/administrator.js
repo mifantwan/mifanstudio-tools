@@ -1,3 +1,6 @@
+import { bindClientReview } from '../sections/client-review.js';
+import { clearClientSession } from '../components/client-session.js';
+import { bindReviews } from '../sections/work-review.js';
 import { directPartner } from '../components/regional-directory.js';
 import { bindPartnerMenu, mitraPage } from '../sections/partner-menu.js';
 import { bindWorkSwitcher } from '../sections/work-switcher.js';
@@ -162,6 +165,7 @@ function bindSignOut(shell, signal) {
     link.addEventListener(
       'click',
       () => {
+        clearClientSession();
         activeRole.write('');
         pendingRole.write('');
         identity.write('');
@@ -182,10 +186,28 @@ export default function initAdministrator(root = document) {
   const pageRole = agentPage?.dataset.workProfileRole;
   const accountRole = currentRole() || (pageRole ?? 'administrator');
   const settings = shell.querySelector('[data-work-settings]')?.dataset.workSettings;
+  if (
+    accountRole === 'partner' &&
+    (shell.querySelector('[data-personal-orders]') ||
+      agentPage?.dataset.agentProfile === '2' ||
+      (shell.querySelector('[data-payments]') && location.search === '?view=1'))
+  ) {
+    const file = location.pathname.split('/').pop();
+    const addressRoute = file.match(/^mitra-(addresses|(?:add|edit|remove)-address)\.html$/)?.[1];
+    const target = addressRoute
+      ? addressRoute + '.html'
+      : file === 'payments.html'
+        ? 'expenses.html'
+        : file === 'personal.html'
+          ? 'buyer.html'
+          : file;
+    location.replace('../partner/' + target + location.search);
+    return () => {};
+  }
   const storeMode =
     Boolean(directPartner()) &&
     (!!shell.querySelector('[data-orders],[data-payments],[data-personal-orders]') ||
-      (pageRole === 'mitra' && !['1', '3'].includes(agentPage.dataset.agentProfile)) ||
+      (pageRole === 'mitra' && !['1', '2', '3'].includes(agentPage.dataset.agentProfile)) ||
       ['user/security', 'user/change-password', 'user/logout'].includes(settings));
   const role = storeMode ? 'mitra' : accountRole;
   if (role === 'partner') {
@@ -327,6 +349,8 @@ export default function initAdministrator(root = document) {
     if (!select.closest('[data-account-form]')) bindSearchSelect(select, events.signal);
   }
   bindSignOut(shell, events.signal);
+  bindReviews(shell, accountRole, events.signal);
+  if (accountRole === 'administrator') bindClientReview(shell, events.signal);
   return () => {
     events.abort();
     for (const [node, parent, nextSibling] of removedNodes.reverse()) {

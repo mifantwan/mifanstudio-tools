@@ -47,6 +47,9 @@
     min-height: var(--tc-control);
     gap: var(--tc-sm) var(--tc-md);
   }
+  .tc-admin:has([data-with-mitra]) .tc-orders-hero {
+    margin-block-start: var(--tc-sm);
+  }
   .tc-admin-orders .tc-orders-hero {
     min-height: clamp(var(--tc-size-116), 11vw, var(--tc-size-148));
     align-content: center;
@@ -461,7 +464,6 @@
 
 @layer pages {
   .tc-admin-main:has(.tc-admin-orders:not([hidden])) {
-    padding-top: var(--tc-md);
     max-width: var(--tc-size-1408);
   }
   .tc-work-toolbar {

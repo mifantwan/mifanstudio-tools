@@ -11,7 +11,7 @@ import initThemeSwitchers from './components/theme.js';
 function accountFields(root) {
   if (
     !root.querySelector(
-      '.tc-account-form, [data-resend], [data-delete-guard], [data-security-hub], [data-request-review]',
+      '.tc-account-form, [data-address-book], [data-resend], [data-delete-guard], [data-security-hub], [data-request-review]',
     )
   )
     return;

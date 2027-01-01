@@ -1,4 +1,6 @@
 import { clientFields, validateClient, linkClient } from './whatsapp-client.js';
+import { ID_MOBILE_REGEX } from '../../regional/policy.mjs';
+
 export const connectionTypes = {
   WhatsApp: {
     title: 'Klien WhatsApp',
@@ -67,8 +69,7 @@ function registration(kind, data, previous) {
       const url = new URL(fields.endpoint);
       if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)
         throw Error('Gunakan URL HTTPS tanpa kredensial atau parameter.');
-      if (!/^(?:\+62|62|0)8\d{7,12}$/.test(fields.sender))
-        throw Error('Periksa nomor WhatsApp Indonesia.');
+      if (!ID_MOBILE_REGEX.test(fields.sender)) throw Error('Periksa nomor WhatsApp Indonesia.');
     } else if (!/^[\w.-]+\.[a-z]{2,}$/i.test(fields.host) || !/^\S+@\S+\.\S+$/.test(fields.sender))
       throw Error('Periksa host SMTP dan email pengirim.');
   }

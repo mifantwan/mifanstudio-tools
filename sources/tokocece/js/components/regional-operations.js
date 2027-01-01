@@ -1,5 +1,12 @@
 import { activeConnection } from './regional-connections.js';
-import { channels, notices, regionalShare } from '../../regional/policy.mjs';
+import {
+  MAX_OUTBOX_ATTEMPTS,
+  SERVICE_SHARES,
+  channels,
+  notices,
+  regionalShare,
+  serviceFee,
+} from '../../regional/policy.mjs';
 
 export function queueDelivery(state, topic, message, dedupeKey = '') {
   const delivery = [];
@@ -65,7 +72,12 @@ export function updateDelivery(state, data) {
   if (result === 'cancel' && reference) {
     job.closed = true;
     job.status = 'cancelled';
-  } else if (result === 'retry' && job.status === 'temporary' && allowed && job.attempt < 4) {
+  } else if (
+    result === 'retry' &&
+    job.status === 'temporary' &&
+    allowed &&
+    job.attempt < MAX_OUTBOX_ATTEMPTS
+  ) {
     job.attempt++;
     job.status = 'queued';
     job.reference = '';
@@ -148,7 +160,8 @@ export function summarizeRegionalLedger(orders = [], jobs = {}) {
   for (const order of orders) {
     if (order.status !== 'paid') continue;
     grossPaid += order.due;
-    const split = regionalShare(order.due);
+    const feeBasis = order.serviceDue ?? serviceFee(order);
+    const split = regionalShare(feeBasis);
     partnerCommission += split.partner;
     operatorAllocation += split.operator;
     const job = jobs[order.id];
@@ -180,15 +193,16 @@ export function buildRegionalLedgerCsv(orders = [], jobs = {}) {
     'Metode',
     'Status',
     'Tagihan Kotor (IDR)',
-    'Alokasi Petugas 70% (IDR)',
-    'Bagi Hasil Wilayah 12% (IDR)',
-    'Bagian Platform 18% (IDR)',
+    `Alokasi Petugas ${SERVICE_SHARES.operator}% (IDR)`,
+    `Bagi Hasil Wilayah ${SERVICE_SHARES.partner}% (IDR)`,
+    `Bagian Platform ${SERVICE_SHARES.platform}% (IDR)`,
     'Biaya Penyedia (IDR)',
     'Mutasi Diterima (IDR)',
     'Referensi Rekonsiliasi',
   ];
   const rows = orders.map(order => {
-    const split = regionalShare(order.status === 'paid' ? order.due : 0);
+    const feeBasis = order.status === 'paid' ? (order.serviceDue ?? serviceFee(order)) : 0;
+    const split = regionalShare(feeBasis);
     const job = jobs[order.id] || {};
     return [
       order.id,

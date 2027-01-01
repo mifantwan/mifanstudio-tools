@@ -33,7 +33,7 @@ export function currentRole() {
 }
 
 export function personalPath(role, key, tab) {
-  if (role !== 'partner' && Object.hasOwn(workRoles, role))
-    return 'administrator/' + personalFile(key, tab);
+  if (role === 'partner') return 'partner/' + (key ? personalFile(key, tab) : 'buyer.html');
+  if (Object.hasOwn(workRoles, role)) return 'administrator/' + personalFile(key, tab);
   return 'accounts/user/orders' + (key ? '/' + key + '/' + tab : '') + '.html';
 }

@@ -121,7 +121,11 @@ export default function initAccountFields(root = document) {
   mounted.add(root);
   const controller = new AbortController();
   const { signal } = controller;
-  if (root.querySelector('[data-member], [data-agent-profile], [data-work-settings]'))
+  if (
+    root.querySelector(
+      '[data-buyer-view], [data-member], [data-agent-profile], [data-work-settings]',
+    )
+  )
     profilePage(root, signal);
   if (root.querySelector('.tc-page-account')) prepareAccess(root, signal);
   if (!root.querySelector('.tc-admin')) {

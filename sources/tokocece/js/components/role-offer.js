@@ -27,8 +27,8 @@ const OFFERS = [
     icon: 'pin',
     art: 'header-titip-cari.webp',
     pitch:
-      'Koordinasikan jaringan titik layanan di kota/kabupaten penugasan tanpa melepas akses Agen maupun akun pembeli.',
-    perks: ['Koordinasi jaringan wilayah', 'Bagi hasil jaringan 12%', 'Laporan arus kas wilayah'],
+      'Koordinasikan jaringan titik layanan di 2–5 kota/kabupaten sesuai tingkat wilayah sambil mempertahankan akun pembeli. Setelah disetujui, akses kerja beralih ke dasbor Partner Wilayah (dengan opsi mode Mitra tunggal di satu wilayah aktif).',
+    perks: ['Portofolio 2–5 wilayah', 'Bagi hasil jaringan 12%', 'Opsi mode Mitra tunggal'],
   },
 ];
 
@@ -100,7 +100,7 @@ export function bindRoleUpgradeOffer(host, { compact = false, assetsPrefix, role
       const proof = entry ? null : proofFor(registrationKey(email, offer.key));
       const action = offerAction(offer, entry, proof);
       const pitch = forMitra
-        ? 'Koordinasikan jaringan titik layanan di wilayah penugasan sambil tetap mengelola layanan tokomu.'
+        ? 'Koordinasikan jaringan titik layanan di 2–5 wilayah sesuai tingkat. Setelah disetujui, akses operasional beralih ke dasbor Partner Wilayah dengan opsi mode Mitra tunggal.'
         : offer.pitch;
       const picture = themePicture(
         `${prefix}images/brand/${offer.art}`,

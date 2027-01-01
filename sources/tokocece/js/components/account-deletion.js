@@ -1,5 +1,7 @@
 import { regionalOrder, clusterOrdersFor } from './regional-work.js';
 import { assignments, clusterId, routeFor, regionalStore } from './regional-directory.js';
+import { pendingClusterReviews } from './work-review.js';
+import { regionRequests } from './agent-regions.js';
 import { samples as buyerSamples } from '../../accounts/order-samples.mjs';
 import { personalFile } from '../../accounts/order-path.mjs';
 import { samples as adminSamples } from '../../administrator/order-samples.mjs';
@@ -150,6 +152,9 @@ export function activeWorkOrders(role = 'agen', email = owner(), assignment = nu
     const cluster = clusterId(email);
     if (!cluster) return [];
     const state = regionalStore(cluster).read();
+    const activeAreas = assignments()
+      .filter(row => row.cluster === cluster)
+      .map(row => row.area);
     return [
       ...(state.connections || [])
         .filter(c => c.linked || ['active', 'pending', 'linking'].includes(c.status))
@@ -172,15 +177,31 @@ export function activeWorkOrders(role = 'agen', email = owner(), assignment = nu
           status: 'Pengiriman belum selesai',
           href: '../partner/notifications.html?view=5',
         })),
-      ...assignments()
-        .filter(row => row.cluster === cluster)
-        .map(row => ({
-          id: row.area,
-          name: row.area,
-          scopeLabel: 'Wilayah aktif',
-          status: 'Lepas wilayah sebelum menutup akun',
-          href: '../partner/regions.html',
+      ...pendingClusterReviews(cluster).map(item => ({
+        id: item.id,
+        name: item.summary || 'Usulan klaster',
+        scopeLabel: 'Persetujuan klaster',
+        status: 'Masih ada pengajuan menunggu keputusan',
+        href:
+          item.actor === email ? '../partner/index.html?view=2' : '../partner/index.html?view=1',
+      })),
+      ...regionRequests
+        .read()
+        .filter(req => req.status === 'pending' && activeAreas.includes(req.proposed?.city))
+        .map(req => ({
+          id: req.id,
+          name: req.email + ' → ' + req.proposed.city,
+          scopeLabel: 'Usulan pindah wilayah',
+          status: 'Putuskan usulan anggota terlebih dahulu',
+          href: '../partner/team.html?view=1',
         })),
+      ...activeAreas.map(area => ({
+        id: area,
+        name: area,
+        scopeLabel: 'Wilayah aktif',
+        status: 'Lepas wilayah sebelum menutup akun',
+        href: '../partner/regions.html',
+      })),
       ...clusterOrdersFor(cluster)
         .filter(o => o.blocked)
         .map(o => ({
@@ -384,6 +405,19 @@ export function decideDeletionRequest(id, status, note = '') {
     return { error: 'Keputusan belum tersimpan di sesi peramban.' };
   }
   if (status === 'approved') {
+    if (record.role === 'partner') {
+      const targetCluster =
+        approvedApplication('partner', record.email)?.id ||
+        (record.email === 'partner@contoh.com' ? 'PW-01' : '');
+      if (targetCluster) {
+        const store = regionalStore(targetCluster);
+        const state = store.read();
+        if (state.profile?.direct) {
+          state.profile.direct = false;
+          store.write(state);
+        }
+      }
+    }
     const apps = applications.read();
     const updatedApps = apps.filter(
       app => !(app.owner === record.email && app.role === record.role),

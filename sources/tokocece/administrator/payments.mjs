@@ -57,16 +57,17 @@ export function paymentLedger() {
     }));
   return escapeHtml(JSON.stringify({ work, personal }));
 }
-export function payments() {
+export function payments(personal = false) {
+  const title = personal ? 'Pembayaran pribadi' : 'Laporan pembayaran';
   return `<section class="tc-member-overview tc-payments" data-payments data-ledger="${paymentLedger()}">
  ${renderBreadcrumbs([
    ['Ringkasan', 'index.html'],
-   ['Pembayaran', 'payments.html'],
-   ['Laporan pembayaran', '', 'data-payment-crumb'],
+   personal ? ['Belanja pribadi', 'buyer.html'] : ['Pembayaran', 'payments.html'],
+   [title, '', 'data-payment-crumb'],
  ])}
  <header class="tc-image-heading">
- <span class="tc-work-identity">Pembayaran / <strong data-work-role></strong></span>
- <h1>Laporan pembayaran</h1>
+ <span class="tc-work-identity">Pembayaran / <strong data-work-role>${personal ? 'Partner Wilayah' : ''}</strong></span>
+ <h1>${title}</h1>
  <p data-scope-note></p></header>
  <div class="tc-payment-totals" aria-label="Total sesuai filter">
  <span data-income>Diterima<strong></strong></span>

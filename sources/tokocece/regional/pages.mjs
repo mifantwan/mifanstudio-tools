@@ -1,6 +1,13 @@
 import { renderBreadcrumbs } from '../ssr/format.mjs';
 
 const sections = {
+  buyer: [
+    ['Pesanan saya', 'box'],
+    ['Pembayaran pribadi', 'wallet'],
+    ['Favorit', 'favorite'],
+    ['Bandingkan', 'compare'],
+    ['Alamat pengiriman', 'truck'],
+  ],
   regions: [
     ['Wilayah aktif', 'map'],
     ['Daftarkan wilayah', 'compare'],
@@ -8,7 +15,6 @@ const sections = {
   team: [
     ['Direktori tim', 'identity'],
     ['Daftarkan anggota', 'invite'],
-    ['Arsip anggota', 'disk'],
   ],
   orders: [
     ['Perlu tindakan', 'attention'],
@@ -28,7 +34,7 @@ const sections = {
     ['Antrean pengiriman', 'clock'],
   ],
   profile: [
-    ['Kontak kerja', 'phone'],
+    ['Kontak & Mitra saya', 'phone'],
     ['Keamanan & 2FA', 'shield'],
     ['Penutupan akun', 'power'],
   ],
@@ -41,18 +47,20 @@ export const modules = [
   ['team', 'Tim', 'people'],
   ['regions', 'Wilayah', 'pin'],
   ['notifications', 'Notifikasi', 'bell'],
+  ['buyer', 'Belanja pribadi', 'cart'],
   ['profile', 'Profil', 'user'],
 ].map(([key, label, icon]) => ({
   key,
   label,
   icon,
   title: label,
+  overview: key !== 'buyer',
   sections: sections[key]?.map(([name, image]) => [name, image, name]),
 }));
 
 export function regionalMain(item) {
   return `<div class="tc-member-overview tc-work-home" data-regional="${item.key}">
- ${renderBreadcrumbs([['Partner Wilayah', 'index.html'], [item.label]])}
+ ${renderBreadcrumbs([['Dasbor', 'index.html'], [item.key === 'index' ? 'Ringkasan Partner Wilayah' : item.label]])}
  <div data-regional-view></div>
  <p role="status" tabindex="-1" class="tc-regional-status"></p>
  </div>`;

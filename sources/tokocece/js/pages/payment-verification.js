@@ -1,3 +1,4 @@
+import { itemMedia } from '../components/item-media.js';
 import { owner } from '../components/role-applications.js';
 import { clusterId, routeFor, regionalStore } from '../components/regional-directory.js';
 import { queueDelivery } from '../components/regional-operations.js';
@@ -119,6 +120,14 @@ export function bindVerification(root, signal) {
   history.className = 'tc-proof';
   history.innerHTML = '<h2>Riwayat verifikasi</h2>';
   if (archived.length) root.append(history);
+  function proofMedia(row, item) {
+    if (!root.closest('[data-regional]')) return;
+    const order = findOrder(item.type === 'order' ? item.key : item.id);
+    const line =
+      order?.items.find(line => line.service || line.booking || line.prepaidService) ||
+      order?.items[0];
+    if (line) row.querySelector('summary').prepend(itemMedia(line));
+  }
   for (const item of archived) {
     const row = document.createElement('details');
     row.innerHTML = '<summary></summary>';
@@ -128,6 +137,7 @@ export function bindVerification(root, signal) {
       item.amount +
       ' · ' +
       proofLabels[item.status];
+    proofMedia(row, item);
     row.append(proofHistory(item), proofFile(item));
     history.append(row);
   }
@@ -144,6 +154,7 @@ export function bindVerification(root, signal) {
           ? 'Penerimaan ' + item.role + ' · ' + item.id
           : item.key;
     row.querySelector('summary').textContent = identity + ' · ' + item.amount;
+    proofMedia(row, item);
     const method = row.querySelector('strong');
     method.textContent = 'DOKU (simulasi) · ' + item.method;
     method.after(proofHistory(item), proofFile(item));
@@ -152,6 +163,9 @@ export function bindVerification(root, signal) {
     function commit(status) {
       try {
         decide(item, status, status === 'revise' ? input.value.trim() : '');
+        // When signed in as Partner Wilayah, guardChanges flushes on a microtask and
+        // navigates to Aktivitas saya; deferring reload prevents aborting that flush.
+        if (currentRole() === 'partner') return;
         location.reload();
       } catch (e) {
         row.querySelector('[role=alert]').textContent = e.message;

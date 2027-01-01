@@ -20,9 +20,10 @@ const roles = {
     profile: 'Profil partner',
     title: 'Partner Wilayah',
     icon: 'pin',
-    description: 'Kelola wilayah, tim, pesanan dan pembayaran',
+    description: 'Kelola wilayah (2–5 sesuai tingkat), tim, pesanan dan pembayaran',
     area: 'Malang Raya',
-    details: 'Wilayah penugasan ditetapkan oleh admin. Hubungi tim untuk perubahan wilayah.',
+    details:
+      'Kelola kontak kerja, foto profil, dan portofolio 2–5 wilayah melalui dasbor Partner Wilayah dengan peninjauan Administrator.',
     fields: field('coordination', 'Lokasi koordinasi', { value: 'Kota Malang' }),
     guide: 'company/partnership.html#partner-wilayah',
   },
@@ -40,6 +41,7 @@ function workPages(key, role) {
         `<nav class="tc-account-list" aria-label="Pengaturan peran">
       ${key === 'mitra' ? row(page('administrator/mitra-profile.html'), 'user', role.profile, 'Kontak, wilayah, pencairan, dan keamanan') : ''}
       ${row(key === 'mitra' ? page('administrator/mitra-store.html') : page('partner/profile.html'), key === 'mitra' ? 'box' : 'user', key === 'mitra' ? 'Profil toko' : role.profile, key === 'mitra' ? 'Nama dan gambar merek toko' : 'Kontak dan wilayah penugasan')}
+      ${key === 'partner' ? row(page('partner/regions.html'), 'pin', 'Portofolio wilayah', 'Kelola 2–5 kota atau kabupaten sesuai tingkat') : ''}
       ${row(page(role.guide), 'document', 'Panduan peran', 'Ketentuan dan tanggung jawab')}
       </nav>` +
         customerOverview(),

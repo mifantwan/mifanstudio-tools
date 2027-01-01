@@ -3,11 +3,8 @@ import { searchSelect } from '../ssr/search-select.mjs';
 import { escapeHtml, renderBreadcrumbs } from '../ssr/format.mjs';
 import { orderPages } from './orders.mjs';
 
-export const icon = name =>
-  `<img class="tc-icon" src="../../../assets/images/icons/${name}.svg" alt="">`;
-export function workLink(url, image, title, note, attrs = '') {
-  return `<a class="tc-work-link" href="${url}" ${attrs}>${icon(image)}<span><strong>${escapeHtml(title)}</strong><small>${escapeHtml(note)}</small></span>${icon('right')}</a>`;
-}
+import { icon, workLink, shoppingPanel, counterPanel } from '../ssr/workspace.mjs';
+export { icon, workLink };
 export function overview() {
   return `<div class="tc-member-overview tc-work-home" data-inspection-home>
  ${renderBreadcrumbs([
@@ -45,7 +42,16 @@ function workPanels(prefix = '') {
     file,
     reportFile,
   }));
-  return `<nav class="tc-work-counts" aria-label="Antrean pesanan">${counters.map(([key, title, image]) => `<a href="${prefix}order.html?${key === 'service' ? 'type=service' : 'queue=' + key}"><strong data-count="${key}">–</strong>${icon(image)}<span>${title}</span></a>`).join('')}</nav>
+  return `${counterPanel(
+    'Antrean pesanan',
+    counters.map(([key, title, image]) => [
+      prefix + 'order.html?' + (key === 'service' ? 'type=service' : 'queue=' + key),
+      image,
+      title,
+      '–',
+      ' data-count="' + key + '"',
+    ]),
+  )}
  <section class="tc-work-tile tc-agen-readiness" data-agen-readiness hidden aria-label="Kesiapan operasional Agen"></section>
  <section class="tc-work-tile tc-role-offer-tile" data-role-offer hidden aria-label="Penawaran tingkatkan peran"></section>
  <section class="tc-monthly" data-monthly="${paymentLedger()}" aria-labelledby="monthly-title">
@@ -80,10 +86,5 @@ function workPanels(prefix = '') {
  ${workLink(prefix + 'order.html?type=sourcing', 'search', 'Titip cari', 'Pencarian perangkat', 'data-wide-role')}
  ${workLink(prefix + 'payments.html', 'payment', 'Laporan pembayaran', 'Uang masuk dan keluar')}
  </nav></section>
- <section class="tc-work-tile tc-work-shopping"><div class="tc-member-heading"><h2>Belanja pribadi</h2><a href="../index.html">Lihat toko →</a></div>
- <nav class="tc-work-personal" aria-label="Belanja pribadi">
- ${workLink('../collection/index.html', 'box', 'Beli produk', 'Jelajahi katalog')}
- ${workLink('../services/index.html', 'shield', 'Pesan layanan', 'Inspeksi, titip cari dan rakit PC')}
- ${workLink(prefix + 'personal.html', 'cart', 'Riwayat belanja', 'Pembelian dan layanan pribadi', 'data-cart-graphic')}
- </nav></section>`;
+${prefix ? '' : shoppingPanel()}`;
 }

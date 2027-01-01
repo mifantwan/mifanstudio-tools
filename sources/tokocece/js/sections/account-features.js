@@ -51,7 +51,7 @@ export default function initAccountFeatures(root = document) {
     const signedIn = !!currentRole() || !!root.querySelector('[data-member]');
     for (const link of tracking) {
       link.href = account.href.replace(
-        /(?:accounts|administrator)\/.+$/,
+        /(?:accounts|administrator|partner)\/.+$/,
         signedIn ? personalPath(currentRole()) : 'tracking.html',
       );
       link.textContent = signedIn ? 'Pesanan dan layanan' : 'Lacak pesanan';
@@ -63,12 +63,14 @@ export default function initAccountFeatures(root = document) {
         .pop()
         .replace(/^account-user-/, '');
       link.href = account.href.replace(
-        /(?:accounts|administrator)\/.+$/,
-        (Object.hasOwn(workRoles, currentRole())
-          ? 'administrator/account-user-'
-          : signedIn
-            ? 'accounts/user/'
-            : '') + file,
+        /(?:accounts|administrator|partner)\/.+$/,
+        (currentRole() === 'partner'
+          ? 'partner/'
+          : Object.hasOwn(workRoles, currentRole())
+            ? 'administrator/account-user-'
+            : signedIn
+              ? 'accounts/user/'
+              : '') + file,
       );
     }
     for (const prompt of prompts) prompt.hidden = signedIn;

@@ -24,6 +24,7 @@ import {
 } from '../components/agent-settings.js';
 import { assetIcon, resolveAssetsPrefix } from '../components/asset-icon.js';
 import openDialog from '../components/open-dialog.js';
+import { clearClientSession } from '../components/client-session.js';
 import { storeBrand } from '../components/store-brand.js';
 import { directPartner } from '../components/regional-directory.js';
 import { storeCode, availabilityOwner } from '../components/preview-staff.js';
@@ -31,7 +32,7 @@ import { operatorCode, findOperator } from '../../services/dispatch.mjs';
 import { refreshAvatars, showAvatar } from '../components/avatar.js';
 import { copyText } from '../components/clipboard.js';
 import { mountWorkDeletionPanel } from '../components/deletion-widget.js';
-import { application, owner } from '../components/role-applications.js';
+import { application, demoLogin, identity, owner } from '../components/role-applications.js';
 import { mountRoleUpgradeOffer } from '../components/role-offer.js';
 import {
   addresses,
@@ -353,12 +354,11 @@ function bindPayoutPage(page, role, signal) {
 
   let payoutStatus = '';
   function requestPayout(store, next) {
-    payoutStatus = submitReview(
-      'settings',
-      store,
-      next,
-      next.auditLogs[0].action + ' · ' + next.auditLogs[0].detail.replace(/\d(?=\d{4})/g, '•'),
-    );
+    if (!store.write(next)) return false;
+    payoutStatus =
+      next.auditLogs?.[0]?.action +
+      ' · ' +
+      (next.auditLogs?.[0]?.detail || '').replace(/\d(?=\d{4})/g, '•');
     return true;
   }
   function showIdle() {
@@ -554,7 +554,7 @@ function bindSecurityPage(page, role, signal) {
     const host = root.querySelector('[data-work-deletion-host]');
     if (host)
       host.innerHTML =
-        '<a href="../partner/profile.html?view=2">Penutupan akun Partner Wilayah →</a>';
+        '<div class="tc-regional-actions"><a href="../partner/profile.html?view=3">Keamanan &amp; ringkasan klaster Partner Wilayah →</a><a href="../partner/profile.html?view=2">Penutupan akun Partner Wilayah →</a></div>';
   } else
     mountWorkDeletionPanel(root.querySelector('[data-work-deletion-host]'), {
       role,
@@ -612,13 +612,19 @@ function bindSecurityPage(page, role, signal) {
 
   const lockDialog = root.querySelector('[data-lockdown-dialog]');
   function executeLockdown() {
+    const wasPartner = Boolean(directPartner());
     emergencyLockdown(email);
     if (role === 'mitra' && availabilityOwner(role, email) !== email)
       emergencyLockdown(availabilityOwner(role, email));
     cancelProfileUpdate(email);
+    clearClientSession();
+    identity.write('');
+    demoLogin.write('');
     activeRole.write('');
     pendingRole.write('');
-    location.assign('../accounts/login.html?locked=1');
+    location.assign(
+      wasPartner ? '../accounts/client-connect.html' : '../accounts/login.html?locked=1',
+    );
   }
   if (lockDialog) {
     for (const closeBtn of lockDialog.querySelectorAll('[data-dialog-close]')) {

@@ -1,3 +1,4 @@
+import { buyerPages } from '../regional/buyer.mjs';
 import { modules, regionalMain } from '../regional/pages.mjs';
 import { workAccounts } from './account.mjs';
 import { workLink } from '../accounts/work-path.mjs';
@@ -40,13 +41,13 @@ function renderPage(selected, order, regional = false) {
   <link rel="stylesheet" href="../../../assets/tokocece-elements.css?v=20261231c">
   <link rel="stylesheet" href="../../../assets/tokocece-components.css?v=20261231c">
   <link rel="stylesheet" href="../../../assets/tokocece-sections.css?v=20261231c">
-  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=20261231c">
+  <link rel="stylesheet" href="../../../assets/tokocece-pages.css?v=20270101a">
   <script defer src="../../../assets/tokocece-elements.js?v=20261231c"></script>
   <script defer src="../../../assets/tokocece-components.js?v=20261231c"></script>
   <script defer src="../../../assets/tokocece-sections.js?v=20261231c"></script>
-  <script defer src="../../../assets/tokocece-pages.js?v=20261231c"></script>
+  <script defer src="../../../assets/tokocece-pages.js?v=20270101c"></script>
 </head>
-<body class="tc-page-admin tc-admin" data-expanded="false">
+<body class="tc-page-admin tc-admin" data-expanded="false" data-connection-mode="preview"${regional ? ' hidden inert' : ''}>
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" class="tc-floating-action tc-inspection-switch tc-availability-toggle" data-inspection-switch data-mode="paused" aria-pressed="false" aria-label="Penerimaan jasa inspeksi" hidden>
     ${floatingAvailabilityMark}
@@ -89,7 +90,9 @@ ${(regional ? modules : adminWorkspaces).map(item => renderShortcuts(item, selec
     </dialog>
     <div class="tc-admin-main">${
       regional
-        ? regionalMain(selected) + (selected.key === 'index' ? partnerPanels() : '')
+        ? order?.content
+          ? `<div data-regional="buyer" data-buyer-view="${order.tab}">${order.content}</div>`
+          : regionalMain(selected) + (selected.key === 'index' ? partnerPanels() : '')
         : selected.key === 'order'
           ? (order?.personal ?? renderOrders(order))
           : selected.key === 'index'
@@ -109,7 +112,10 @@ ${(regional ? modules : adminWorkspaces).map(item => renderShortcuts(item, selec
 export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
   const partner = new URL('partner/', pages);
   mkdirSync(partner, { recursive: true });
-  for (const item of modules)
+  const buyer = modules.find(item => item.key === 'buyer');
+  for (const page of buyerPages(lists))
+    writeFileSync(new URL(page.file, partner), renderPage(buyer, page, true));
+  for (const item of modules.filter(item => item !== buyer))
     writeFileSync(new URL(item.key + '.html', partner), renderPage(item, null, true));
   const directory = new URL('administrator/', pages);
   mkdirSync(directory, { recursive: true });
@@ -134,6 +140,8 @@ export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
     const adminLinks = [
       ['index.html', 'Ringkasan dasbor'],
       ['../partner/index.html', 'Partner Wilayah · Dasbor regional'],
+      ['../partner/buyer.html', 'Partner Wilayah · Belanja pribadi'],
+      ['../accounts/client-connect.html', 'Partner Wilayah · Koneksi server utama'],
       ['order.html', 'Pesanan kerja & jadwal layanan'],
       ['personal.html', 'Belanja pribadi'],
       ['order-tc-1041.html', 'Rincian pesanan & penjual luar'],
