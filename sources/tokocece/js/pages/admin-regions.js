@@ -1,5 +1,6 @@
 import { currentRole, workRoles } from '../components/account-view.js';
 import { regionRequests, locationText } from '../components/agent-regions.js';
+import { hasRegionalPartner } from '../components/regional-directory.js';
 
 export function bindRegionReview(root, role, signal) {
   if ((currentRole() || 'administrator') !== 'administrator') return;
@@ -7,7 +8,10 @@ export function bindRegionReview(root, role, signal) {
   const pending = regionRequests
     .read()
     .filter(
-      r => (!normalizedRole || (r.role || 'agen') === normalizedRole) && r.status === 'pending',
+      r =>
+        (!normalizedRole || (r.role || 'agen') === normalizedRole) &&
+        r.status === 'pending' &&
+        !hasRegionalPartner(r.proposed?.city),
     );
   if (!pending.length) return;
   const queue = document.createElement('section');

@@ -25,8 +25,9 @@ import {
 import { assetIcon, resolveAssetsPrefix } from '../components/asset-icon.js';
 import openDialog from '../components/open-dialog.js';
 import { storeBrand } from '../components/store-brand.js';
+import { directPartner } from '../components/regional-directory.js';
 import { storeCode, availabilityOwner } from '../components/preview-staff.js';
-import { operatorCode, stores } from '../../services/dispatch.mjs';
+import { operatorCode, findOperator } from '../../services/dispatch.mjs';
 import { refreshAvatars, showAvatar } from '../components/avatar.js';
 import { copyText } from '../components/clipboard.js';
 import { mountWorkDeletionPanel } from '../components/deletion-widget.js';
@@ -237,7 +238,8 @@ function summary(page, role) {
   };
   for (const el of page.querySelectorAll('[data-summary]'))
     el.textContent = status[el.dataset.summary] || '';
-  mountRoleUpgradeOffer(page.querySelector('[data-role-offer]'), { compact: true, role });
+  if (!directPartner())
+    mountRoleUpgradeOffer(page.querySelector('[data-role-offer]'), { compact: true, role });
 }
 
 function bindPayoutPage(page, role, signal) {
@@ -318,7 +320,9 @@ function bindPayoutPage(page, role, signal) {
         () => {
           openVerification(
             () =>
-              setPrimaryDestination(index, email) ? {} : { error: 'Gagal memperbarui tujuan.' },
+              setPrimaryDestination(index, email, requestPayout)
+                ? {}
+                : { error: 'Gagal memperbarui tujuan.' },
             `Jadikan ${item.bank} · ${item.number} (${holderName}) sebagai tujuan pencairan utama.`,
             'Tujuan pencairan utama diperbarui.',
             'idle',
@@ -331,7 +335,10 @@ function bindPayoutPage(page, role, signal) {
         'click',
         () => {
           openVerification(
-            () => (removeDestination(index, email) ? {} : { error: 'Gagal menghapus tujuan.' }),
+            () =>
+              removeDestination(index, email, requestPayout)
+                ? {}
+                : { error: 'Gagal menghapus tujuan.' },
             `Hapus ${item.bank} · ${item.number} dari daftar tujuan pembayaran ${roleLabel}.`,
             `${item.bank} dihapus dari daftar tujuan pembayaran.`,
             'idle',
@@ -344,6 +351,16 @@ function bindPayoutPage(page, role, signal) {
     });
   }
 
+  let payoutStatus = '';
+  function requestPayout(store, next) {
+    payoutStatus = submitReview(
+      'settings',
+      store,
+      next,
+      next.auditLogs[0].action + ' · ' + next.auditLogs[0].detail.replace(/\d(?=\d{4})/g, '•'),
+    );
+    return true;
+  }
   function showIdle() {
     addForm.hidden = true;
     confirmForm.hidden = true;
@@ -421,7 +438,7 @@ function bindPayoutPage(page, role, signal) {
         ? ` (Perhatian: nama pemilik berbeda dari nama profil ${roleLabel})`
         : '';
     openVerification(
-      () => addDestination({ bank, number: digits, holder, makePrimary }, email),
+      () => addDestination({ bank, number: digits, holder, makePrimary }, email, requestPayout),
       `Tambahkan ${bank} · ${formatted} atas nama ${holder}${mismatchNote}${makePrimary ? ' sebagai tujuan utama' : ''}.`,
       `${bank} · ${formatted} ditambahkan ke daftar tujuan pembayaran.`,
       'add',
@@ -463,7 +480,7 @@ function bindPayoutPage(page, role, signal) {
       alertNode.textContent = result.error;
       return;
     }
-    const msg = pendingMessage || 'Tujuan pembayaran diperbarui.';
+    const msg = payoutStatus || pendingMessage || 'Tujuan pembayaran diperbarui.';
     showIdle();
     syncHeader();
     renderList();
@@ -533,14 +550,20 @@ function bindSecurityPage(page, role, signal) {
     signal,
     onChange: renderPostureAndAudit,
   });
-  mountWorkDeletionPanel(root.querySelector('[data-work-deletion-host]'), {
-    role,
-    signal,
-    onChange() {
-      renderPostureAndAudit();
-      root.closest('.tc-admin')?.dispatchEvent(new Event('tc-inspection-availability'));
-    },
-  });
+  if (directPartner()) {
+    const host = root.querySelector('[data-work-deletion-host]');
+    if (host)
+      host.innerHTML =
+        '<a href="../partner/profile.html?view=2">Penutupan akun Partner Wilayah →</a>';
+  } else
+    mountWorkDeletionPanel(root.querySelector('[data-work-deletion-host]'), {
+      role,
+      signal,
+      onChange() {
+        renderPostureAndAudit();
+        root.closest('.tc-admin')?.dispatchEvent(new Event('tc-inspection-availability'));
+      },
+    });
 
   const sessionCard = root.querySelector('[data-session-controls]');
   if (!sessionCard) return;
@@ -692,6 +715,12 @@ export function agentMenu(shell, role, signal) {
   );
   const page = shell.querySelector('[data-agent-profile]');
   if (!page) return;
+  if (directPartner()) {
+    const workField = page.querySelector('#work-phone')?.closest('.tc-field-stack');
+    if (workField)
+      workField.outerHTML =
+        '<a href="../partner/profile.html?view=1">Kelola kontak kerja Partner Wilayah →</a>';
+  }
   bindProfileVerification(page, signal);
   if (!page.querySelector('[data-profile-form]')) profilePage(shell, signal);
   if (page.querySelector('[data-profile-name]')) summary(page, role);
@@ -708,17 +737,21 @@ function bindStoreProfile(page, signal) {
   const store = storeBrand(code);
   const entry = application('mitra');
   const details = Object.fromEntries((entry?.data || []).map(([, value, key]) => [key, value]));
-  const fixture = stores.find(item => item.code === code);
+  const fixture = findOperator(code);
   const form = root.querySelector('[data-store-form]');
   const field = form.querySelector('input');
   const notice = form.querySelector('[data-store-feedback]');
   field.value = store.read().name || details['store-name'] || fixture?.name || '';
   root.querySelector('[data-store-code]').textContent = code;
   root.querySelector('[data-store-location]').textContent = [
-    latestRegion(owner(), true, 'mitra')?.proposed.street ||
+    (directPartner() && fixture?.address) ||
+      latestRegion(owner(), true, 'mitra')?.proposed.street ||
       details['store-location'] ||
       fixture?.address,
-    latestRegion(owner(), true, 'mitra')?.proposed.city || details['work-area'] || fixture?.area,
+    (directPartner() && fixture?.area) ||
+      latestRegion(owner(), true, 'mitra')?.proposed.city ||
+      details['work-area'] ||
+      fixture?.area,
   ]
     .filter(Boolean)
     .join(' · ');

@@ -1,3 +1,4 @@
+import { assignments, directPartner, partnerStoreCode } from './regional-directory.js';
 import { acceptsOrder } from '../../administrator/order-work.mjs';
 import { operatorCode } from '../../services/dispatch.mjs';
 import { orderStore } from './order-store.js';
@@ -10,14 +11,18 @@ export const previewStore = createTextStorage('tc.preview.operator.mitra', '', '
 
 export const storeCode = (email = owner()) =>
   operatorCode('mitra', email) ||
-  (email === 'ayu@example.com' ? previewStore.read() || 'MT-201' : '');
+  (email === owner() && directPartner()
+    ? partnerStoreCode(directPartner(), email)
+    : email === 'ayu@example.com'
+      ? previewStore.read() || 'MT-201'
+      : '');
 export const availabilityOwner = (role, email = owner()) =>
   role === 'mitra' && !approvedApplication('mitra', email)
     ? 'preview-' + (storeCode(email) || 'MT-201')
     : email;
 
-export function visibleOrder(role, order, email = owner()) {
-  if(role==="administrator" && order.regional)return false;
+export function visibleOrder(role, order, email = owner(), assignment = null) {
+  if ((role === 'administrator' && order.regional) || role === 'partner') return false;
   if (!acceptsOrder(role, order)) return false;
   if (role === 'agen') {
     const assigned = order.sessionOrder
@@ -26,7 +31,16 @@ export function visibleOrder(role, order, email = owner()) {
     return Boolean(assigned) && assigned === operatorCode('agen', email);
   }
   if (role !== 'mitra') return !order.assignedRole || role === 'administrator';
-  const code = storeCode(email);
+  const cluster = assignment?.cluster || directPartner();
+  if (
+    cluster &&
+    (order.sessionOrder
+      ? order.regional !== cluster
+      : !assignments().some(r => r.cluster === cluster && r.area === 'Kota Malang'))
+  ) {
+    return false;
+  }
+  const code = assignment?.code || storeCode(email);
   return Boolean(code) && (order.agentCode || 'MT-201') === code;
 }
 

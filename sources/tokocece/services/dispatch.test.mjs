@@ -72,7 +72,8 @@ test('Agen account stays fixed when dispatch assigns another agent', () => {
   assert(canReport('agen', mine));
   assert(!visibleOrder('agen', other));
   assert(!canReport('agen', other));
-  assert(visibleOrder('administrator', other));
+  assert(!visibleOrder('administrator', other));
+  assert(visibleOrder('administrator', { ...other, regional: undefined }));
   assert(!visibleOrder('agen', { ...other, sessionOrder: false, assignedRole: undefined }));
 });
 

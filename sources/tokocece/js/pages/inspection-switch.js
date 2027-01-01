@@ -1,3 +1,4 @@
+import { directPartner } from '../components/regional-directory.js';
 import { latestDeletionRequest } from '../components/account-deletion.js';
 import { agenAvailability, setAgenAvailability } from '../components/agent-settings.js';
 import { availabilityOwner } from '../components/preview-staff.js';
@@ -48,10 +49,12 @@ export function bindInspectionSwitch(shell, role, signal) {
 
   function readState() {
     const account = availabilityOwner(role);
+    const cluster = directPartner();
     return {
       account,
       mode: agenAvailability(account),
-      locked: latestDeletionRequest(undefined, role)?.status === 'pending',
+      locked: latestDeletionRequest(undefined, cluster ? 'partner' : role)?.status === 'pending',
+      explanation: lockedMessage,
     };
   }
 
@@ -93,7 +96,7 @@ export function bindInspectionSwitch(shell, role, signal) {
     const available = !state.locked && state.mode === 'available';
     const visualMode = state.locked ? 'locked' : available ? 'available' : 'paused';
     const hint = state.locked
-      ? lockedMessage
+      ? state.explanation
       : available
         ? 'Inspeksi aktif · Klik untuk menjeda tugas baru'
         : 'Inspeksi dijeda · Klik untuk menerima tugas baru';
@@ -109,12 +112,12 @@ export function bindInspectionSwitch(shell, role, signal) {
       }
     }
     if (badge) {
-      badge.textContent = state.locked ? 'Penutupan ditinjau' : status[state.mode];
+      badge.textContent = state.locked ? 'Sedang ditinjau' : status[state.mode];
       badge.className = 'tc-badge tc-badge--' + (available ? 'success' : 'neutral');
     }
     if (note)
       note.textContent = state.locked
-        ? lockedMessage
+        ? state.explanation
         : available
           ? activeNote
           : 'Jadwal yang sudah dipesan tetap berjalan.';
@@ -131,8 +134,8 @@ export function bindInspectionSwitch(shell, role, signal) {
           if (card) card.append(notice);
           else feedback?.after(notice);
         }
-        const { account, mode, locked } = readState();
-        if (locked) return announce(message.locked);
+        const { account, mode, locked, explanation } = readState();
+        if (locked) return announce({ ...message.locked, body: explanation });
         const next = mode === 'available' ? 'paused' : 'available';
         if (!setAgenAvailability(next, account)) {
           return announce(saveError('Coba lagi.'), change);

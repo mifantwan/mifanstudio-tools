@@ -64,7 +64,11 @@ function application(key, r) {
       label: key === 'partner' ? 'Usulan wilayah' : 'Wilayah kerja',
       placeholder: 'Cari kota atau kabupaten',
     }) +
-    r.fields.map(([id, label]) => field(id, label, { attrs: 'maxlength="180"' })).join('') +
+    r.fields
+      .map(([id, label]) =>
+        field(id, label, { rows: id === 'store-location' ? 3 : 0, attrs: 'maxlength="180"' }),
+      )
+      .join('') +
     field('experience', 'Pengalaman yang relevan', {
       placeholder:
         key === 'agen' ? 'Contoh, teknisi laptop selama 3 tahun' : 'Ceritakan pengalamanmu',

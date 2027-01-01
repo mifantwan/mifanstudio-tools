@@ -206,12 +206,15 @@ export function renderEnrollment(root, role = currentRole() || 'user', signal) {
       ).href;
   }
   const hasMitra = role === 'mitra' || Boolean(approvedApplication('mitra'));
+  const isPartner = role === 'partner' || Boolean(approvedApplication('partner'));
   for (const link of root.querySelectorAll('[data-apply-option]')) {
     const target = link.dataset.applyOption;
     const state = link.querySelector('[data-state-label]');
-    const current = target === role;
+    const current = target === role || (isPartner && target === 'partner');
     const downgrade =
-      (hasMitra && target === 'agen') || (target === 'user' && (role === 'agen' || hasMitra));
+      (hasMitra && target === 'agen') ||
+      (isPartner && (target === 'agen' || target === 'mitra')) ||
+      (target === 'user' && (role === 'agen' || hasMitra || isPartner));
     const base = (link.dataset.applyHref ||= link.href);
     if (current || downgrade) {
       link.removeAttribute('href');
@@ -219,10 +222,12 @@ export function renderEnrollment(root, role = currentRole() || 'user', signal) {
       link.setAttribute('aria-disabled', 'true');
       if (current) link.setAttribute('aria-current', 'true');
       state.textContent = current
-        ? 'Peran aktif saat ini'
-        : target === 'agen'
-          ? 'Downgrade ke Agen tidak tersedia'
-          : 'Belanja pribadi tetap tersedia';
+        ? 'Peran aktif saat ini · Non-Administrator'
+        : isPartner && (target === 'agen' || target === 'mitra')
+          ? 'Kelola mode Mitra langsung di Profil Partner Wilayah'
+          : target === 'agen'
+            ? 'Downgrade ke Agen tidak tersedia'
+            : 'Belanja pribadi tetap tersedia';
       continue;
     }
     link.href = base;
@@ -244,7 +249,11 @@ export function renderEnrollment(root, role = currentRole() || 'user', signal) {
   }
   const panel = root.querySelector('[data-apply]');
   if (panel) {
-    if ((hasMitra && panel.dataset.apply === 'agen') || panel.dataset.apply === role) {
+    if (
+      (hasMitra && panel.dataset.apply === 'agen') ||
+      (isPartner && ['agen', 'mitra', 'partner'].includes(panel.dataset.apply)) ||
+      panel.dataset.apply === role
+    ) {
       location.replace(admin ? 'account-user-upgrade.html' : '../user/upgrade.html');
       return;
     }

@@ -3,7 +3,7 @@ import { bookingState, appointmentLabel, jakartaNow } from '../../administrator/
 import { workflows } from '../../administrator/order-actions.mjs';
 import { orderStore } from './admin-order-state.js';
 import { workState } from '../../administrator/order-work.mjs';
-import { currentRole } from '../components/account-view.js';
+import { operatorRole as currentRole } from '../components/regional-directory.js';
 import { bindReportPage } from './report-page.js';
 import { bindPrint, bindBatch } from './admin-order-print.js';
 import { bindOrderFilters } from './admin-order-filters.js';

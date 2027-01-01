@@ -1,4 +1,4 @@
-import {onDuty} from '../js/components/regional-directory.js';
+import { assignments, regionalStore, onDuty } from '../js/components/regional-directory.js';
 import { storeBrand } from '../js/components/store-brand.js';
 import {
   approvedCity,
@@ -107,7 +107,40 @@ export function approvedOperators(role, assigned = false) {
     });
 }
 
+function managedStores() {
+  return assignments().flatMap(({ cluster, area }) => {
+    const p = regionalStore(cluster).read().profile;
+    if (!p.direct || p.storeArea !== area || !p.storeCode) return [];
+    const fixture = stores.find(store => store.code === p.storeCode);
+    return [
+      {
+        area,
+        code: p.storeCode,
+        operator: 'mitra',
+        role: 'Mitra toko',
+        name: fixture?.name || p.name,
+        address: p.storeAddress,
+        email: fixture ? undefined : p.operator,
+        availability: approvedApplication('mitra', p.operator)
+          ? p.operator
+          : 'preview-' + p.storeCode,
+        ...storeBrand(p.storeCode).read(),
+      },
+    ];
+  });
+}
+function storeDirectory(assigned = false) {
+  const managed = managedStores();
+  return [
+    ...managed,
+    ...[...stores, ...approvedOperators('mitra', assigned)].filter(
+      store => !managed.some(p => p.code === store.code),
+    ),
+  ];
+}
 export function findOperator(code) {
+  const managed = managedStores().find(p => p.code === code);
+  if (managed) return managed;
   if (!code) return null;
   const fromRoster = roster.find(item => item.code === code);
   if (fromRoster) {
@@ -123,18 +156,20 @@ export function findOperator(code) {
 }
 
 export function availableStores(area, requester = '') {
-  return [...stores, ...approvedOperators('mitra')]
+  return storeDirectory()
     .filter(
       p =>
-        p.area === area && onDuty(area,p.code) &&
+        p.area === area &&
+        onDuty(area, p.code) &&
         (!p.email || (!isAccountClosed(p.email, 'mitra') && p.email !== requester)) &&
-        agenAvailability(p.email || 'preview-' + p.code) === 'available',
+        agenAvailability(p.availability || p.email || 'preview-' + p.code) === 'available',
     )
     .map(p => ({ ...p, ...storeBrand(p.code).read() }));
 }
 
 export function operatorLocation(role, email, code) {
   return (
+    (role === 'mitra' && managedStores().find(p => p.code === code)?.area) ||
     approvedOperators(role).find(person => person.code === code)?.area ||
     approvedCity(email, role) ||
     (role === 'mitra' ? stores.find(store => store.code === code)?.area : '')
@@ -168,7 +203,7 @@ export function candidates(
       return availableStores(area, requester).filter(
         p => p.code === store && (!p.email || !buyer || p.email !== buyer.toLowerCase()),
       );
-    return [...stores, ...approvedOperators('mitra', true)]
+    return storeDirectory(true)
       .filter(
         p =>
           p.code === store &&
@@ -188,7 +223,8 @@ export function candidates(
     );
   return [...agents, ...approvedOperators('agen', assigned)].filter(
     p =>
-      (assigned || onDuty(area,p.code)) && (!assigned || !agentCode || p.code === agentCode) &&
+      (assigned || onDuty(area, p.code)) &&
+      (!assigned || !agentCode || p.code === agentCode) &&
       (assigned ||
         !p.email ||
         (!isAccountClosed(p.email, 'agen') &&

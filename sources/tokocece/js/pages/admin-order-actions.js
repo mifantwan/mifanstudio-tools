@@ -9,7 +9,7 @@ import { formatRupiah } from '../../ssr/format.mjs';
 import openDialog from '../components/open-dialog.js';
 import { workflows } from '../../administrator/order-actions.mjs';
 import { orderBadgeTone, workState } from '../../administrator/order-work.mjs';
-import { currentRole } from '../components/account-view.js';
+import { operatorRole as currentRole } from '../components/regional-directory.js';
 import { findOrder } from '../components/order-store.js';
 import { renderSellerLinkCard, resolveVisitForAdminRecord } from '../components/seller-link.js';
 import {

@@ -1,4 +1,6 @@
-import {clusterId,routeFor} from '../components/regional-directory.js';
+import { owner } from '../components/role-applications.js';
+import { clusterId, routeFor, regionalStore } from '../components/regional-directory.js';
+import { queueDelivery } from '../components/regional-operations.js';
 import { currentRole } from '../components/account-view.js';
 import {
   proofs,
@@ -29,23 +31,43 @@ function verify(item) {
     saveOrder({ ...order, status: 'paid' });
   }
 }
-export function canVerify(item){
- const role=currentRole()||'administrator';
- const route=routeFor(findOrder(item.type==='order'?item.key:item.id));
- return route?role==='partner' && route.cluster===clusterId():role==='administrator';
+
+export function canVerify(item) {
+  const role = currentRole() || 'administrator';
+  const order = findOrder(item.type === 'order' ? item.key : item.id);
+  const route = routeFor(order);
+  if (
+    route &&
+    (route.cluster === 'unassigned' ||
+      order.status === 'cancelled' ||
+      order.owner === owner() ||
+      order.items.some(
+        line =>
+          line.booking?.agentCode &&
+          line.booking.agentCode === regionalStore(route.cluster).read().profile.storeCode &&
+          regionalStore(route.cluster).read().profile.direct,
+      ) ||
+      regionalStore(route.cluster).read().jobs[order.id]?.worker === route.cluster)
+  ) {
+    return false;
+  }
+  return route ? role === 'partner' && route.cluster === clusterId() : role === 'administrator';
 }
+
 function decide(item, status, note) {
   if (
     !canVerify(item) ||
-    proofFor(item.key)?.status !== 'waiting'
-  )
+    item.status !== 'waiting' ||
+    JSON.stringify(proofFor(item.key)) !== JSON.stringify(item)
+  ) {
     throw Error('Muat ulang halaman untuk melihat status terbaru.');
+  }
   if (status === 'revise' && !note) throw Error('Isi alasan penggantian bukti.');
   const list = proofs.read();
+  const at = Date.now();
+  const actor = owner();
   const next = list.map(p =>
-    p.key !== item.key
-      ? p
-      : { ...p, status, history: [...p.history, { status, note, at: Date.now() }] },
+    p.key !== item.key ? p : { ...p, status, history: [...p.history, { status, note, actor, at }] },
   );
   proofs.write(next, { throwOnError: true });
   try {
@@ -54,7 +76,27 @@ function decide(item, status, note) {
     proofs.write(list);
     throw e;
   }
+  const cluster = currentRole() === 'partner' ? clusterId() : '';
+  if (cluster) {
+    const state = regionalStore(cluster).read();
+    const message =
+      (item.id || item.key) +
+      ' · ' +
+      (status === 'verified' ? 'Bukti pembayaran disetujui.' : 'Diminta bukti pengganti.');
+    const delivery = queueDelivery(state, 'payments', message, 'proof:' + item.key + ':' + at);
+    state.history ??= [];
+    state.history.unshift({
+      message,
+      target: item.id || item.key,
+      actor,
+      action: 'proof-' + status,
+      at,
+      delivery,
+    });
+    regionalStore(cluster).write(state);
+  }
 }
+
 export function bindVerification(root, signal) {
   const header = root.querySelector('header');
   root.replaceChildren(header);
@@ -62,7 +104,8 @@ export function bindVerification(root, signal) {
     'Periksa nominal, metode dan bukti sebelum menyetujui pembayaran simulasi.';
   const all = proofs
     .read()
-    .filter(canVerify).filter(p => p.type !== 'order' || findOrder(p.key)?.status !== 'cancelled');
+    .filter(canVerify)
+    .filter(p => p.type !== 'order' || findOrder(p.key)?.status !== 'cancelled');
   const items = all.filter(p => p.status === 'waiting');
   const panel = document.createElement('section');
   panel.className = 'tc-proof';

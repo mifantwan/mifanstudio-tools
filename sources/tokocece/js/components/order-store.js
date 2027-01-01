@@ -1,4 +1,5 @@
 // Orders in this HTML preview exist only in the current browser session.
+import { routeFor } from './regional-directory.js';
 import { pendingSample } from '../../accounts/pending-sample.mjs';
 import { workflows } from '../../administrator/order-actions.mjs';
 import { createJsonStorage } from './storage.js';
@@ -146,9 +147,10 @@ export function saveOrder(order) {
     previous?.history || (previous ? [{ status: previous.status, at: previous.created }] : []);
   const next = {
     ...order,
+    regionalRoute: routeFor(previous || order),
     id,
     created: previous?.created ?? (previous?.date ? undefined : at),
-    history: history.concat({ status: order.status, at }),
+    history: history.concat({ status: order.status, actor: currentRole() ? owner() : 'Tamu', at }),
   };
   if (order.status === 'cancelled') next.cancelledAt = at;
   const index = orders.findIndex(o => o.id === id);

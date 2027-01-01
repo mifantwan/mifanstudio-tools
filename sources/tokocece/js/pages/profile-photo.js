@@ -1,4 +1,4 @@
-import { currentRole } from '../components/account-view.js';
+import { operatorRole as currentRole } from '../components/regional-directory.js';
 import { profilePhoto, refreshAvatars, showAvatar } from '../components/avatar.js';
 import { storeCode } from '../components/preview-staff.js';
 import { approvedApplication } from '../components/role-applications.js';
@@ -117,10 +117,10 @@ export default function initProfilePhoto(root = document) {
   on(save, 'click', () => {
     if (store) {
       if (!store.write({ ...store.read(), photo: draft })) {
-        error.textContent = 'Gambar belum tersimpan. Coba lagi.';
+        error.textContent = 'Foto belum tersimpan. Periksa izin penyimpanan browser.';
         return;
       }
-      dialog.closest('[data-store-profile]').dispatchEvent(new Event('tc-store-photo'));
+      dialog.closest('[data-store-profile]')?.dispatchEvent(new Event('tc-store-photo'));
       dialog.close();
       return;
     }

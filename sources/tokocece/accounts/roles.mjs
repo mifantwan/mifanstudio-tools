@@ -20,7 +20,7 @@ const roles = {
     profile: 'Profil partner',
     title: 'Partner Wilayah',
     icon: 'pin',
-    description: 'Infrastruktur dan titik layanan',
+    description: 'Kelola wilayah, tim, pesanan dan pembayaran',
     area: 'Malang Raya',
     details: 'Wilayah penugasan ditetapkan oleh admin. Hubungi tim untuk perubahan wilayah.',
     fields: field('coordination', 'Lokasi koordinasi', { value: 'Kota Malang' }),
@@ -36,10 +36,10 @@ function workPages(key, role) {
       role.label,
       role.description,
       workDetails +
-        `<a class="tc-button tc-button--primary" href="${page('administrator/index.html')}">Dasbor kerja</a>` +
+        `<a class="tc-button tc-button--primary" href="${page(key === 'partner' ? 'partner/index.html' : 'administrator/index.html')}">Dasbor kerja</a>` +
         `<nav class="tc-account-list" aria-label="Pengaturan peran">
       ${key === 'mitra' ? row(page('administrator/mitra-profile.html'), 'user', role.profile, 'Kontak, wilayah, pencairan, dan keamanan') : ''}
-      ${row(key === 'mitra' ? page('administrator/mitra-store.html') : account(key + '/profile-address'), key === 'mitra' ? 'box' : 'user', key === 'mitra' ? 'Profil toko' : role.profile, key === 'mitra' ? 'Nama dan gambar merek toko' : 'Kontak dan wilayah penugasan')}
+      ${row(key === 'mitra' ? page('administrator/mitra-store.html') : page('partner/profile.html'), key === 'mitra' ? 'box' : 'user', key === 'mitra' ? 'Profil toko' : role.profile, key === 'mitra' ? 'Nama dan gambar merek toko' : 'Kontak dan wilayah penugasan')}
       ${row(page(role.guide), 'document', 'Panduan peran', 'Ketentuan dan tanggung jawab')}
       </nav>` +
         customerOverview(),
@@ -82,9 +82,15 @@ export const rolePages = {
     ${row(page('administrator/index.html'), 'shield', 'Agen', 'Inspeksi COD khusus laptop di lokasi penjual', { role: 'agen' })}
     ${Object.entries(roles)
       .map(([key, role]) =>
-        row(page('administrator/index.html'), role.icon, role.label, role.description, {
-          role: key,
-        }),
+        row(
+          page(key === 'partner' ? 'partner/index.html' : 'administrator/index.html'),
+          role.icon,
+          role.label,
+          role.description,
+          {
+            role: key,
+          },
+        ),
       )
       .join('')}
     ${row(page('administrator/index.html'), 'desktop', 'Administrator', 'Kelola pesanan dan pantau laporan inspeksi', { role: 'administrator' })}

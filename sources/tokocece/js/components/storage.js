@@ -67,6 +67,7 @@ export function createJsonStorage(
   validate = null,
 ) {
   return {
+    key,
     read() {
       try {
         const raw = resolveArea(area)?.getItem(key);

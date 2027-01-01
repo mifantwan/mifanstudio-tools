@@ -1,13 +1,13 @@
-import {modules,regionalMain} from '../regional/pages.mjs';
+import { modules, regionalMain } from '../regional/pages.mjs';
 import { workAccounts } from './account.mjs';
 import { workLink } from '../accounts/work-path.mjs';
 import { agentProfiles } from '../accounts/profile.mjs';
 import { personalPages } from './personal.mjs';
 import { payments } from './payments.mjs';
 import { directory } from './directory.mjs';
-import { overview } from './overview.mjs';
+import { overview, partnerPanels } from './overview.mjs';
 import { renderOrders, orderPages, sessionOrderPage } from './orders.mjs';
-import { renderShortcuts } from './shortcuts.mjs';
+import { renderShortcuts, renderSidebarButton } from './shortcuts.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { renderHeaderBrand } from '../ssr/brand.mjs';
 import { escapeHtml } from '../ssr/format.mjs';
@@ -16,17 +16,8 @@ import { floatingAvailabilityMark } from '../ssr/availability-mark.mjs';
 import { themeSwitch } from '../ssr/theme.mjs';
 import { adminMenu, adminProfile, adminWorkspaces } from './content.mjs';
 
-function renderSidebarButton(item, selected) {
-  const { key, label, title, icon } = item;
-  return `      <button type="button" class="tc-admin-item" aria-label="${escapeHtml(label)}" aria-pressed="${item === selected}"
-        data-item="${key}" data-heading="${escapeHtml(title)}">
-        <img class="tc-icon" src="../../../assets/images/icons/${icon}.svg" width="24" height="24" alt="">
-        <span>${escapeHtml(label)}${item === adminProfile ? '<small>Administrator</small>' : ''}</span>
-      </button>`;
-}
-
-function renderPage(selected, order, regional=false) {
- const label=regional?'Partner Wilayah':'Administrator';
+function renderPage(selected, order, regional = false) {
+  const label = regional ? 'Partner Wilayah' : 'Administrator';
   const brand = renderHeaderBrand({
     assetsPrefix: '../../../assets/',
     tag: label,
@@ -74,38 +65,40 @@ function renderPage(selected, order, regional=false) {
       ${brand}
       <button type="button" class="tc-admin-toggle tc-disclosure-icon" aria-expanded="false" aria-controls="admin-menu" aria-label="Perluas menu"></button>
     </header>
-    <nav id="admin-menu" aria-label="Menu ${label}">
-${(regional?modules.slice(0,-1):adminMenu).map(item => renderSidebarButton(item, selected)).join('\n')}
+    <nav id="admin-menu" aria-label="Menu ${regional ? label : 'administrator'}">
+${(regional ? modules.slice(0, -1) : adminMenu).map(item => renderSidebarButton(item, selected)).join('\n')}
     </nav>
     <footer>
-${regional?renderSidebarButton(modules.at(-1),selected).replace('</span>','<small>Partner Wilayah</small></span>'):renderSidebarButton(adminProfile, selected)}
+${regional ? renderSidebarButton(modules.at(-1), selected).replace('</span>', '<small>Partner Wilayah</small></span>') : renderSidebarButton(adminProfile, selected, 'Administrator')}
     </footer>
   </aside>
   <main id="main-content" class="tc-admin-workspace">
-    ${regional?'':`<div class="tc-admin-rail" ${selected.key === 'index' ? ' hidden' : ''}>
+    <div class="tc-admin-rail"${selected.key === 'index' ? ' hidden' : ''}>
       <div class="tc-admin-shortcuts">
         <div class="tc-admin-subhead">
           <h2 id="admin-drawer-title">${escapeHtml(selected.label)}</h2>
           <button type="button" class="tc-close" aria-label="Tutup menu">×</button>
         </div>
-${adminWorkspaces.map(item => renderShortcuts(item, selected)).join('\n')}
+${(regional ? modules : adminWorkspaces).map(item => renderShortcuts(item, selected)).join('\n')}
         <div class="tc-admin-signout">
           <a class="tc-account-logout" href="../accounts/login.html" data-admin-signout><img class="tc-icon" src="../../../assets/images/icons/logout.svg" alt="">Keluar</a>
         </div>
       </div>
     </div>
     <dialog id="admin-shortcuts" class="tc-drawer tc-drawer--start tc-admin-drawer" aria-labelledby="admin-drawer-title">
-    </dialog>`}
+    </dialog>
     <div class="tc-admin-main">${
-      regional?regionalMain(selected):selected.key === 'order'
-        ? (order?.personal ?? renderOrders(order))
-        : selected.key === 'index'
-          ? overview()
-          : selected.key === 'payments'
-            ? payments()
-            : order?.profile
-              ? workLink(order.profile)
-              : directory(selected)
+      regional
+        ? regionalMain(selected) + (selected.key === 'index' ? partnerPanels() : '')
+        : selected.key === 'order'
+          ? (order?.personal ?? renderOrders(order))
+          : selected.key === 'index'
+            ? overview()
+            : selected.key === 'payments'
+              ? payments()
+              : order?.profile
+                ? workLink(order.profile)
+                : directory(selected)
     }</div>
   </main>
 </body>
@@ -114,9 +107,10 @@ ${adminWorkspaces.map(item => renderShortcuts(item, selected)).join('\n')}
 }
 
 export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
-  const partner=new URL('partner/',pages);
- mkdirSync(partner,{recursive:true});
- for(const item of modules)writeFileSync(new URL(item.key+'.html',partner),renderPage(item,null,true));
+  const partner = new URL('partner/', pages);
+  mkdirSync(partner, { recursive: true });
+  for (const item of modules)
+    writeFileSync(new URL(item.key + '.html', partner), renderPage(item, null, true));
   const directory = new URL('administrator/', pages);
   mkdirSync(directory, { recursive: true });
   for (const profile of [...agentProfiles, ...workAccounts(lists)])
@@ -139,7 +133,7 @@ export function writeAdministrator(pages, { guide, read, lists = {} } = {}) {
   if (guide && read) {
     const adminLinks = [
       ['index.html', 'Ringkasan dasbor'],
-      ['../partner/index.html','Partner Wilayah · Dasbor regional'],
+      ['../partner/index.html', 'Partner Wilayah · Dasbor regional'],
       ['order.html', 'Pesanan kerja & jadwal layanan'],
       ['personal.html', 'Belanja pribadi'],
       ['order-tc-1041.html', 'Rincian pesanan & penjual luar'],

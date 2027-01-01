@@ -1,3 +1,4 @@
+import { directPartner, regionalStore } from './regional-directory.js';
 import { destinations } from '../../accounts/agent-sections.mjs';
 import { owner } from './role-applications.js';
 import { createJsonStorage } from './storage.js';
@@ -14,7 +15,7 @@ const DEMO_TOTP_SECRET = 'JBSWY3DPEHPK3PXP';
 const DEMO_TOTP_FORMATTED = 'JBSW Y3DP EHPK 3PXP';
 export const DEMO_TOTP_CODES = ['246810', '123456'];
 
-const settingsStore = (email = owner()) =>
+export const settingsStore = (email = owner()) =>
   createJsonStorage('tc.agent-settings.' + (email || 'ayu@example.com'), () => ({}));
 
 export function stampWib(date = new Date()) {
@@ -218,6 +219,17 @@ function defaultDestinations() {
 }
 
 export function allDestinations(email = owner()) {
+  const cluster = directPartner();
+  if (cluster && email === owner()) {
+    return (regionalStore(cluster).read().connections || [])
+      .filter(entry => entry.kind === 'payment' && entry.status === 'active')
+      .map(entry => ({
+        id: entry.id,
+        bank: entry.provider,
+        number: '•••• ' + entry.lastFour,
+        holder: entry.holder,
+      }));
+  }
   const data = settingsStore(email).read();
   if (Array.isArray(data.payoutDestinations)) {
     return data.payoutDestinations.filter(
@@ -262,7 +274,11 @@ export function formatDemoAccountNumber(raw = '') {
   return 'DEMO-' + groups.join('-');
 }
 
-export function addDestination({ bank, number, holder, makePrimary = true }, email = owner()) {
+export function addDestination(
+  { bank, number, holder, makePrimary = true },
+  email = owner(),
+  save = (store, next) => store.write(next),
+) {
   if (!payoutProviders.includes(bank)) return { error: 'Pilih penyedia tujuan pembayaran.' };
   const formatted = formatDemoAccountNumber(number);
   if (!formatted) return { error: 'Masukkan minimal 4 digit nomor rekening atau dompet simulasi.' };
@@ -290,7 +306,7 @@ export function addDestination({ bank, number, holder, makePrimary = true }, ema
   }
   const nextActive = makePrimary || list.length === 1 ? 0 : Math.max(0, payoutIndex(email));
   const prev = Array.isArray(current.auditLogs) ? current.auditLogs : [];
-  const ok = store.write({
+  const ok = save(store, {
     ...current,
     payoutDestinations: list,
     payout: nextActive,
@@ -312,7 +328,11 @@ export function addDestination({ bank, number, holder, makePrimary = true }, ema
 
 export const addCustomDestination = addDestination;
 
-export function setPrimaryDestination(index, email = owner()) {
+export function setPrimaryDestination(
+  index,
+  email = owner(),
+  save = (store, next) => store.write(next),
+) {
   const list = [...allDestinations(email)];
   if (index < 0 || index >= list.length) return false;
   const [chosen] = list.splice(index, 1);
@@ -321,7 +341,7 @@ export function setPrimaryDestination(index, email = owner()) {
   const current = store.read();
   const at = stampWib();
   const prev = Array.isArray(current.auditLogs) ? current.auditLogs : [];
-  return store.write({
+  return save(store, {
     ...current,
     payoutDestinations: list,
     payout: 0,
@@ -338,7 +358,11 @@ export function setPrimaryDestination(index, email = owner()) {
   });
 }
 
-export function removeDestination(index, email = owner()) {
+export function removeDestination(
+  index,
+  email = owner(),
+  save = (store, next) => store.write(next),
+) {
   const list = [...allDestinations(email)];
   if (index < 0 || index >= list.length) return false;
   const active = payoutIndex(email);
@@ -348,7 +372,7 @@ export function removeDestination(index, email = owner()) {
   const current = store.read();
   const at = stampWib();
   const prev = Array.isArray(current.auditLogs) ? current.auditLogs : [];
-  return store.write({
+  return save(store, {
     ...current,
     payoutDestinations: list,
     payout: nextActive,

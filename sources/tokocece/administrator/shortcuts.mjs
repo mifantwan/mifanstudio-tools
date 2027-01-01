@@ -1,5 +1,14 @@
 import { escapeHtml } from '../ssr/format.mjs';
 
+export function renderSidebarButton(item, selected, roleLabel = '') {
+  const { key, label, title, icon } = item;
+  return `      <button type="button" class="tc-admin-item" aria-label="${escapeHtml(label)}" aria-pressed="${item === selected}"
+        data-item="${key}" data-heading="${escapeHtml(title)}">
+        <img class="tc-icon" src="../../../assets/images/icons/${icon}.svg" width="24" height="24" alt="">
+        <span>${escapeHtml(label)}${roleLabel ? '<small>' + escapeHtml(roleLabel) + '</small>' : ''}</span>
+      </button>`;
+}
+
 const shortcuts = {
   order: [
     ['Pesanan kerja', 'cart', 'Pesanan kerja'],
@@ -46,16 +55,15 @@ const shortcuts = {
 };
 
 export function renderShortcuts(item, selected) {
-  if (!shortcuts[item.key]) return '';
+  const entries = item.sections || shortcuts[item.key];
+  if (!entries) return '';
   const hasOverview = item.overview !== false;
-  const options = hasOverview
-    ? [['Utama', 'menu', item.title], ...shortcuts[item.key]]
-    : shortcuts[item.key];
+  const options = hasOverview ? [['Utama', 'menu', item.title], ...entries] : entries;
   const buttons = options
     .map(
       ([label, icon, title], index) => `
       <button class="tc-admin-subitem" type="button" aria-pressed="${index === 0}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"
-        data-view="${index}"${item.key === 'payments' ? ` data-scope="${index === 0 ? 'work' : 'personal'}"` : ''} data-heading="${escapeHtml(title)}"${item.key === 'order' && index === 0 ? ' data-order-list-link' : ''}${hasOverview && index === 0 ? ' data-overview' : ''}>
+        data-view="${index}"${!item.sections && item.key === 'payments' ? ` data-scope="${index === 0 ? 'work' : 'personal'}"` : ''} data-heading="${escapeHtml(title)}"${item.key === 'order' && index === 0 ? ' data-order-list-link' : ''}${hasOverview && index === 0 ? ' data-overview' : ''}>
         <img class="tc-icon" src="../../../assets/images/icons/${icon}.svg" width="24" height="24" alt="">
         <span>${escapeHtml(label)}</span>
       </button>`,

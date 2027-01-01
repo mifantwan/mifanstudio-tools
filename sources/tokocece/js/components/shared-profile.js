@@ -1,6 +1,6 @@
 import { cancelRegionRequest, latestRegion, locationText, requestRegion } from './agent-regions.js';
 import { appendSecurityLog, stampWib } from './agent-settings.js';
-import { currentRole } from './account-view.js';
+import { operatorRole as currentRole, directPartner, regionalStore } from './regional-directory.js';
 import { assetIcon } from './asset-icon.js';
 import { profilePhoto } from './avatar.js';
 import {
@@ -37,6 +37,7 @@ export function contact() {
 }
 
 export function workPhone() {
+  if (directPartner()) return regionalStore(directPartner()).read().profile.phone;
   return (
     storage().read().workPhone ||
     application('agen')?.data.find(a => a[2] === 'work-phone')?.[1] ||
@@ -183,6 +184,10 @@ export function confirmProfileUpdateToken(token, via = 'email', email = owner())
 }
 
 export function region() {
+  if (directPartner()) {
+    const profile = regionalStore(directPartner()).read().profile;
+    return { city: profile.storeArea, street: profile.storeAddress };
+  }
   const role = currentRole() === 'mitra' ? 'mitra' : 'agen';
   const entry = application(role);
   const data = Object.fromEntries((entry?.data || []).map(([, value, id]) => [id, value]));
@@ -313,7 +318,7 @@ export function profilePage(root, signal) {
     const status = host.querySelector('span');
     if (!change)
       status.textContent =
-        'Perubahan harus disetujui administrator. Alamat pengiriman tetap terpisah.';
+        'Perubahan harus disetujui Partner Wilayah. Alamat pengiriman tetap terpisah.';
     if (change?.status === 'pending') {
       const proposed = document.createElement('div');
       proposed.className = 'tc-proposed-area';
@@ -324,7 +329,7 @@ export function profilePage(root, signal) {
       proposed.append(label, address);
       status.before(proposed);
       status.textContent =
-        'Menunggu persetujuan administrator. Penugasan masih mengikuti wilayah aktif.';
+        'Menunggu persetujuan Partner Wilayah. Penugasan masih mengikuti wilayah aktif.';
       const cancelBtn = document.createElement('button');
       cancelBtn.type = 'button';
       cancelBtn.className = 'tc-button tc-button--outline';
@@ -436,7 +441,7 @@ export function saveProfile(form) {
   } else if (key === 'region') {
     const preview = form.nextElementSibling;
     if (locationText(region()) !== locationText(values) && preview.hidden) {
-      preview.innerHTML = `<h2>Periksa usulan wilayah</h2><small>Wilayah baru</small><p></p><small>Perubahan menunggu persetujuan administrator. Alamat pengiriman tetap sama.</small><div class="tc-account-actions"><button type="button" class="tc-button tc-button--outline">Ubah</button><button type="button" class="tc-button tc-button--primary">${assetIcon('pin', form)}<span>Kirim permintaan</span></button></div>`;
+      preview.innerHTML = `<h2>Periksa usulan wilayah</h2><small>Wilayah baru</small><p></p><small>Perubahan menunggu persetujuan Partner Wilayah. Alamat pengiriman tetap sama.</small><div class="tc-account-actions"><button type="button" class="tc-button tc-button--outline">Ubah</button><button type="button" class="tc-button tc-button--primary">${assetIcon('pin', form)}<span>Kirim permintaan</span></button></div>`;
       preview.querySelector('p').textContent = locationText(values);
       const [back, send] = preview.querySelectorAll('button');
       form.hidden = true;

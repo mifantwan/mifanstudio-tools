@@ -2,7 +2,8 @@ import { canReport } from '../components/preview-staff.js';
 import { inspectionReport } from '../../administrator/inspection-report.mjs';
 import { orderStore, now } from './admin-order-state.js';
 import { bindReport } from './inspection-report.js';
-import { currentRole, workRoles } from '../components/account-view.js';
+import { operatorRole as currentRole } from '../components/regional-directory.js';
+import { workRoles } from '../components/account-view.js';
 import { workflows } from '../../administrator/order-actions.mjs';
 import { workState } from '../../administrator/order-work.mjs';
 import openDialog from '../components/open-dialog.js';
@@ -94,7 +95,8 @@ export function bindReportPage(page, signal) {
         state.events.push(time);
       }
       log.push(['Pengiriman laporan dikonfirmasi', time, actor]);
-      if (!store.write({ ...state, log, report: { text: pending, time, actor } })) {
+      const next = { ...state, log, report: { text: pending, time, actor } };
+      if (!store.write(next)) {
         status.textContent = 'Gagal menyimpan. Periksa izin penyimpanan browser.';
         status.scrollIntoView();
         return;

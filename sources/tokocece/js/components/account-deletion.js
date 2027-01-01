@@ -1,3 +1,5 @@
+import { regionalOrder, clusterOrdersFor } from './regional-work.js';
+import { assignments, clusterId, routeFor, regionalStore } from './regional-directory.js';
 import { samples as buyerSamples } from '../../accounts/order-samples.mjs';
 import { personalFile } from '../../accounts/order-path.mjs';
 import { samples as adminSamples } from '../../administrator/order-samples.mjs';
@@ -143,7 +145,53 @@ export function activePersonalOrders(
   return [...active.values()];
 }
 
-export function activeWorkOrders(role = 'agen', email = owner()) {
+export function activeWorkOrders(role = 'agen', email = owner(), assignment = null) {
+  if (role === 'partner') {
+    const cluster = clusterId(email);
+    if (!cluster) return [];
+    const state = regionalStore(cluster).read();
+    return [
+      ...(state.connections || [])
+        .filter(c => c.linked || ['active', 'pending', 'linking'].includes(c.status))
+        .map(c => ({
+          id: c.id,
+          name: c.name,
+          scopeLabel: 'Konfigurasi klaster',
+          status: 'Konfigurasi aktif atau menunggu hasil',
+          href:
+            c.kind === 'payment'
+              ? '../partner/payments.html?view=3'
+              : '../partner/notifications.html',
+        })),
+      ...(state.outbox || [])
+        .filter(job => !job.closed)
+        .map(job => ({
+          id: job.id,
+          name: job.subject,
+          scopeLabel: 'Antrean pengiriman',
+          status: 'Pengiriman belum selesai',
+          href: '../partner/notifications.html?view=5',
+        })),
+      ...assignments()
+        .filter(row => row.cluster === cluster)
+        .map(row => ({
+          id: row.area,
+          name: row.area,
+          scopeLabel: 'Wilayah aktif',
+          status: 'Lepas wilayah sebelum menutup akun',
+          href: '../partner/regions.html',
+        })),
+      ...clusterOrdersFor(cluster)
+        .filter(o => o.blocked)
+        .map(o => ({
+          id: o.id,
+          name: o.serviceName || o.id,
+          scopeLabel: 'Pesanan klaster ' + cluster,
+          status: 'Belum tuntas / belum terekonsiliasi',
+          href: '../partner/orders.html',
+        })),
+    ];
+  }
   const staticRows = staticAdminRecords();
   const staticIds = new Set(staticRows.map(r => r.id));
   const sessionRows = readOrders()
@@ -151,16 +199,32 @@ export function activeWorkOrders(role = 'agen', email = owner()) {
     .map(sessionOrderToAdminRecord)
     .filter(Boolean);
   const records = [...sessionRows, ...staticRows].filter(record =>
-    visibleOrder(role, record, email),
+    visibleOrder(role, record, email, assignment),
   );
-  const active = [];
+  const code =
+    assignment?.code || (role === 'mitra' ? storeCode(email) : operatorCode(role, email));
+  const active = code
+    ? readOrders()
+        .filter(o => (assignment ? routeFor(o)?.cluster === assignment.cluster : routeFor(o)))
+        .map(regionalOrder)
+        .filter(
+          o => (o.worker === code || (assignment && o.worker === assignment.cluster)) && o.blocked,
+        )
+        .map(o => ({
+          id: o.id,
+          name: o.serviceName,
+          status: 'Tugas atau pembayaran belum selesai',
+          scope: 'work',
+          href: 'order.html',
+        }))
+    : [];
 
   for (const record of records) {
     const steps = record.sessionOrder
       ? sessionOrderWorkflowSteps(record.type, Boolean(record.paid), record.venue)
       : workflows[record.id] || [];
     const computed = workState(record, orderStore(record, steps.length).read(), steps);
-    if (!computed.active) continue;
+    if ((!computed.active && !computed.held) || active.some(o => o.id === record.id)) continue;
     active.push({
       id: record.id,
       name: record.name,

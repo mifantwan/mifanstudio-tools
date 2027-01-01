@@ -56,8 +56,14 @@ export function bindAdminSidebar(shell, signal) {
   function syncLayout() {
     const docked = !toggle.getClientRects().length;
     expand(docked || expanded);
+    const current = menu.querySelector('[aria-pressed="true"]');
+    if (!docked && current && menu.scrollHeight > menu.clientHeight) {
+      const distance = current.getBoundingClientRect().top - menu.getBoundingClientRect().top;
+      if (distance < 0 || distance + current.offsetHeight > menu.clientHeight)
+        menu.scrollTop += distance - (menu.clientHeight - current.offsetHeight) / 2;
+    }
     if (docked) {
-      reveal(menu.querySelector('[aria-pressed="true"]'));
+      reveal(current);
       updateEdges();
     }
   }

@@ -1,3 +1,6 @@
+import { directPartner } from '../components/regional-directory.js';
+import { bindPartnerMenu, mitraPage } from '../sections/partner-menu.js';
+import { bindWorkSwitcher } from '../sections/work-switcher.js';
 import { bindInspectionSwitch } from './inspection-switch.js';
 import { initWorkSettings, settingsTab } from './admin-account.js';
 import { agentMenu, agentRoute } from './agent-profile.js';
@@ -47,6 +50,35 @@ function renderIdentity(shell, label) {
   shell.querySelector('aside nav')?.setAttribute('aria-label', 'Menu ' + label);
 }
 
+function mountViews(shell, role, choice, signal) {
+  for (const [selector, mountView] of viewBinders) {
+    const target = shell.querySelector(selector);
+    if (target) mountView(target, { role, choice, signal });
+  }
+}
+function bindStoreViews(shell, signal) {
+  const key = mitraPage(shell);
+  const payment = shell.querySelector(
+    '[data-section="payments"] [data-scope="' + (key === 'expenses' ? 'personal' : 'work') + '"]',
+  );
+  const { label } = bindPartnerMenu(shell, signal, key);
+  renderIdentity(shell, workRoles.partner);
+  shell.ownerDocument.title =
+    (shell.querySelector('h1')?.textContent || label) + ' · Partner Wilayah · Toko Cece';
+  const roleText = shell.querySelector('[data-work-role]');
+  if (roleText) roleText.textContent = 'Partner Wilayah · Mitra';
+  if (payment && key === 'expenses') payment.dataset.heading = label;
+  shell.querySelectorAll('.tc-agen-quicktabs, .tc-profile-links').forEach(nav => nav.remove());
+  mountViews(shell, 'mitra', payment, signal);
+  for (const link of shell.querySelectorAll('.tc-admin-main a[href]')) {
+    const path = link.getAttribute('href');
+    if (path === 'mitra-payout.html' || path === './mitra-payout.html')
+      link.href = '../partner/payments.html?view=3';
+    if (path === 'mitra-region.html') link.href = '../partner/profile.html?view=1';
+    if (path === 'account-user-upgrade.html' || path.endsWith('/roles.html')) link.remove();
+    if (path === 'index.html') link.href = '../partner/index.html';
+  }
+}
 function bindViews(shell, role, signal) {
   const label = workRoles[role];
   const orders = shell.querySelector('[data-orders]');
@@ -111,11 +143,7 @@ function bindViews(shell, role, signal) {
       ' · Toko Cece';
   else updateTitle(selected, choice?.hasAttribute('data-overview') || orders ? null : choice);
 
-  const ctx = { role, choice, signal };
-  for (const [selector, mountView] of viewBinders) {
-    const target = shell.querySelector(selector);
-    if (target) mountView(target, ctx);
-  }
+  mountViews(shell, role, choice, signal);
 
   for (const item of items) {
     item.addEventListener(
@@ -145,21 +173,37 @@ function bindSignOut(shell, signal) {
 }
 
 export default function initAdministrator(root = document) {
-  if(root.querySelector('[data-regional]'))return ()=>{};
+  if (root.querySelector('[data-regional]')) return () => {};
   const shell = root.querySelector('.tc-admin');
   if (!shell || mounted.has(shell)) return () => {};
   const agentPage = shell.querySelector('[data-agent-profile]');
   if ((!currentRole() || currentRole() === 'user') && preferredWork())
     activeRole.write(preferredWork());
   const pageRole = agentPage?.dataset.workProfileRole;
-  const role = currentRole() || (pageRole ?? 'administrator');
-  if(role==='partner'){
-   rememberWork(role);
-   shell.querySelector('.tc-admin-main').replaceChildren();
-   const key=shell.querySelector('.tc-admin-item[aria-pressed=true]')?.dataset.item;
-   const dest={order:'orders',payments:'payments',profile:'profile',network:'team'}[key]||'index';
-   location.replace('../partner/'+dest+'.html');
-   return ()=>{};
+  const accountRole = currentRole() || (pageRole ?? 'administrator');
+  const settings = shell.querySelector('[data-work-settings]')?.dataset.workSettings;
+  const storeMode =
+    Boolean(directPartner()) &&
+    (!!shell.querySelector('[data-orders],[data-payments],[data-personal-orders]') ||
+      (pageRole === 'mitra' && !['1', '3'].includes(agentPage.dataset.agentProfile)) ||
+      ['user/security', 'user/change-password', 'user/logout'].includes(settings));
+  const role = storeMode ? 'mitra' : accountRole;
+  if (role === 'partner') {
+    rememberWork(role);
+    shell.querySelector('.tc-admin-main').replaceChildren();
+    const key = shell.querySelector('.tc-admin-item[aria-pressed=true]')?.dataset.item;
+    const dest =
+      pageRole === 'mitra' && agentPage.dataset.agentProfile === '3'
+        ? 'payments'
+        : { order: 'orders', payments: 'payments', profile: 'profile', network: 'team' }[key] ||
+          'index';
+    location.replace(
+      '../partner/' +
+        dest +
+        '.html' +
+        (pageRole === 'mitra' && dest === 'payments' ? '?view=3' : ''),
+    );
+    return () => {};
   }
   const limited = role === 'agen' || role === 'mitra';
   if (agentPage && role !== pageRole) {
@@ -204,43 +248,32 @@ export default function initAdministrator(root = document) {
     );
     return () => {};
   }
-  const switcher = shell.querySelector('.tc-role-switch');
   const allowedRoles = permittedRoles();
-  const cycle = ['agen', 'mitra', 'partner', 'administrator'].filter(
-    key => !allowedRoles || allowedRoles.has(key),
-  );
   if (allowedRoles) {
-    if (!allowedRoles.has(role)) {
+    if (!allowedRoles.has(accountRole)) {
       location.replace('../accounts/user/upgrade.html');
       return () => {};
     }
-    rememberWork(role);
+    rememberWork(accountRole);
   }
   mounted.add(shell);
   const events = new AbortController();
-  const next = cycle[(cycle.indexOf(role) + 1) % cycle.length];
-  switcher.textContent = { agen: 'AG', mitra: 'MT', partner: 'PW', administrator: 'AD' }[role];
-  switcher.title = label + ' · Ganti ke ' + (workRoles[next] || 'Pelanggan');
-  switcher.setAttribute('aria-label', switcher.title);
-  switcher.hidden = cycle.length < 2;
-  switcher.addEventListener(
-    'click',
-    () => {
-      if (!activeRole.write(next)) {
-        switcher.title = 'Tidak dapat menyimpan peran di browser.';
-        return;
-      }
-      rememberWork(next);
-      if (agentPage) return location.assign('./profile.html');
-      if (detail && !sessionDetail && !visibleOrder(next, JSON.parse(detail.dataset.record)))
-        location.assign('./order.html');
-      else if (['agen', 'mitra'].includes(next) && !allowed.includes(selected))
-        location.assign('./index.html');
-      else if (shell.querySelector('[data-order-list]')) location.assign('./order.html');
-      else location.reload();
-    },
-    { signal: events.signal },
-  );
+  bindWorkSwitcher(shell, accountRole, events.signal, next => {
+    if (storeMode) return location.assign('./index.html');
+    if (next === 'partner') {
+      const target =
+        { order: 'orders', profile: 'profile', payments: 'payments', network: 'team' }[selected] ||
+        'index';
+      return location.assign('../partner/' + target + '.html');
+    }
+    if (agentPage) return location.assign('./profile.html');
+    if (detail && !sessionDetail && !visibleOrder(next, JSON.parse(detail.dataset.record)))
+      location.assign('./order.html');
+    else if (['agen', 'mitra'].includes(next) && !allowed.includes(selected))
+      location.assign('./index.html');
+    else if (shell.querySelector('[data-order-list]')) location.assign('./order.html');
+    else location.reload();
+  });
   const removedNodes = [];
   const detachNode = node => {
     removedNodes.push([node, node.parentNode, node.nextSibling]);
@@ -270,7 +303,8 @@ export default function initAdministrator(root = document) {
         (agentPage ||
           selected === 'profile' ||
           selected === 'network' ||
-          (currentRole() || 'administrator') !== role)
+          (currentRole() || 'administrator') !== accountRole ||
+          storeMode)
       )
         location.reload();
     },
@@ -282,9 +316,12 @@ export default function initAdministrator(root = document) {
   }
   initWorkSettings(shell, role, events.signal);
   bindDashboardFocus(shell, events.signal);
-  renderIdentity(shell, label);
-  bindAdminSidebar(shell, events.signal);
-  bindViews(shell, role, events.signal);
+  if (storeMode) bindStoreViews(shell, events.signal);
+  else {
+    renderIdentity(shell, label);
+    bindAdminSidebar(shell, events.signal);
+    bindViews(shell, role, events.signal);
+  }
   // Bind after each view has restored its filter values or report draft.
   for (const select of shell.querySelectorAll('.tc-search-select > select')) {
     if (!select.closest('[data-account-form]')) bindSearchSelect(select, events.signal);

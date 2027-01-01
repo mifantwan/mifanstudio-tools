@@ -1,3 +1,5 @@
+import { currentRole } from './account-view.js';
+import { owner } from './role-applications.js';
 import { createJsonStorage } from './storage.js';
 
 export const proofs = createJsonStorage(
@@ -149,7 +151,10 @@ export function mountProof(
       ...tx,
       ...draft,
       status: 'waiting',
-      history: [...(item?.history || []), { status: 'waiting', at: Date.now() }],
+      history: [
+        ...(item?.history || []),
+        { status: 'waiting', actor: currentRole() ? owner() : 'Tamu', at: Date.now() },
+      ],
     };
     if (!proofs.write([next, ...proofs.read().filter(p => p.key !== next.key)])) {
       error.textContent = 'Penyimpanan tab penuh. Coba berkas yang lebih kecil.';

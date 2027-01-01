@@ -1,3 +1,4 @@
+import { routeFor, regionalStore } from './regional-directory.js';
 import { samples } from '../../accounts/order-samples.mjs';
 import { workflows } from '../../administrator/order-actions.mjs';
 import { workState } from '../../administrator/order-work.mjs';
@@ -8,6 +9,14 @@ import { orderStore } from './order-store.js';
 // A payment alone never establishes that a buyer experienced the service.
 export function fulfillment(order) {
   if (!order || order.demo || ['cancelled', 'failed'].includes(order.status)) return null;
+  const route = routeFor(order);
+  const job = route && regionalStore(route.cluster).read().jobs[order.id];
+  if (job?.done && order.status === 'paid')
+    return {
+      label: 'Layanan selesai',
+      name: order.items.map(item => item.name).join(', '),
+      operatorCode: job.worker,
+    };
   const sample = sampleOrder(order.id);
   const items = order.items || [];
   const service = items.find(item => ['inspeksi', 'titip-cari'].includes(item.service));

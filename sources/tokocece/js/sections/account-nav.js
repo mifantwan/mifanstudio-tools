@@ -32,7 +32,7 @@ function updateMenu(menu, drawer, role, account, base) {
     work.href = new URL(
       role === 'agen' || role === 'mitra'
         ? `../administrator/${role}-profile.html`
-        : '../administrator/' + workFile(role + '/profile-address'),
+        : '../partner/profile.html',
       base,
     ).href;
   for (const link of menu.querySelectorAll('[data-login-next]')) {
@@ -41,7 +41,7 @@ function updateMenu(menu, drawer, role, account, base) {
       ? link.hasAttribute('data-account-home')
         ? account.href
         : new URL(
-            Object.hasOwn(workRoles, role)
+            role !== 'partner' && Object.hasOwn(workRoles, role)
               ? '../administrator/' + workFile('user/' + next)
               : 'user/' + next + '.html',
             base,
@@ -77,7 +77,7 @@ export default function initAccountNav(root = document) {
   if (preferred && !currentRole()) activeRole.write(preferred);
   const role = currentRole();
   const key = location.pathname.split('/accounts/')[1]?.replace(/\.html$/, '');
-  if (member && Object.hasOwn(workRoles, role)) {
+  if (member && role !== 'partner' && Object.hasOwn(workRoles, role)) {
     const file = workFile(key);
     if (file) {
       mounted.delete(root);
@@ -96,7 +96,7 @@ export default function initAccountNav(root = document) {
   const roleOnPage = member ? profileRole || role || 'user' : '';
   const accountHome = dashboardPath;
   if (roleOnPage) activeRole.write(roleOnPage);
-  if (member && Object.hasOwn(workRoles, roleOnPage)) {
+  if (member && roleOnPage !== 'partner' && Object.hasOwn(workRoles, roleOnPage)) {
     mounted.delete(root);
     location.replace(
       new URL('../administrator/' + workFile(key) + location.search + location.hash, base),
@@ -146,7 +146,7 @@ export default function initAccountNav(root = document) {
     if (!role && drawer?.open) drawer.close();
     if (menu) {
       updateMenu(menu, drawer, role, account, base);
-      if (Object.hasOwn(workRoles, role)) {
+      if (role !== 'partner' && Object.hasOwn(workRoles, role)) {
         for (const a of menu.querySelectorAll('a[href]')) {
           const path = new URL(a.href).pathname.split('/accounts/')[1];
           if (!path) continue;

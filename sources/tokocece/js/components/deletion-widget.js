@@ -44,7 +44,12 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
   if (!host) return;
   const email = owner();
   const roleLabel = workRoles[role] || 'Agen';
-  const workTaskLabel = role === 'mitra' ? 'pesanan layanan toko' : 'tugas COD';
+  const workTaskLabel =
+    role === 'partner'
+      ? 'wilayah atau transaksi aktif'
+      : role === 'mitra'
+        ? 'pesanan layanan toko'
+        : 'tugas COD';
   let step = 'idle'; // 'idle' | 'choose' | 'verify'
   let chosenScope = 'agen_only'; // 'agen_only' | 'with_buyer'
   let chosenReason = REASONS[0];
@@ -464,10 +469,14 @@ export function mountBuyerDeletionGuard(root, { signal } = {}) {
       const workHref = inAdmin
         ? ['agen', 'mitra'].includes(primaryRole)
           ? `./${primaryRole}-security.html#penutupan-akun`
-          : './account-user-security.html'
+          : primaryRole === 'partner'
+            ? '../partner/profile.html?view=2#penutupan-akun'
+            : './account-user-security.html'
         : ['agen', 'mitra'].includes(primaryRole)
           ? `../../administrator/${primaryRole}-security.html#penutupan-akun`
-          : '../roles.html';
+          : primaryRole === 'partner'
+            ? '../../partner/profile.html?view=2#penutupan-akun'
+            : '../roles.html';
       const labels = activeWorkRoles.map(r => workRoles[r] || r).join(', ');
       box.innerHTML = `<div class="tc-account-between">
           <strong>Akun memiliki peran kerja aktif (${escapeHtml(labels)})</strong>

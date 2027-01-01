@@ -1,8 +1,11 @@
+import { routeFor } from '../../components/regional-directory.js';
 import { allocate, candidates } from '../../../services/dispatch.mjs';
 import { jakartaNow } from '../../../administrator/booking.mjs';
 import { readOrders } from '../../components/order-store.js';
 import { requestFee } from '../../../services/fees.mjs';
 export function paymentError(order) {
+  if (!order.id && routeFor(order)?.cluster === 'unassigned')
+    return 'Wilayah layanan belum tersedia. Pilih satu wilayah aktif untuk setiap pesanan.';
   const inspection = order.items.find(line => line.service === 'inspeksi');
   if (inspection) {
     const b = inspection.booking;

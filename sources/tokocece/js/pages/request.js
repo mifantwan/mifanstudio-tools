@@ -1,9 +1,10 @@
 import { bindCalendar } from '../components/calendar.js';
 import { bindTime } from '../components/time-field.js';
 import { bindSearchSelect } from '../components/search-select.js';
-import { directStore } from '../components/cart-state.js';
+import { cartStore, directStore } from '../components/cart-state.js';
 import { readOrders } from '../components/order-store.js';
 import { identity } from '../components/role-applications.js';
+import { hasRegionalPartner, routeFor } from '../components/regional-directory.js';
 import { guestContact } from '../components/guest.js';
 import { appointmentLabel, jakartaNow } from '../../administrator/booking.mjs';
 import { allocate, availableStores, categories, candidates } from '../../services/dispatch.mjs';
@@ -83,19 +84,26 @@ function bindInspection(form, signal) {
         label.append(choice, caption);
         choices.append(label);
       }
-    const available = store
-      ? matches.length
-      : candidates({ area, venue: 'seller', category: 'laptop', requester: identity.read() })
-          .length;
+    const clusterReady = !area || hasRegionalPartner(area);
+    const available = !clusterReady
+      ? 0
+      : store
+        ? matches.length
+        : candidates({ area, venue: 'seller', category: 'laptop', requester: identity.read() })
+            .length;
     coverage.textContent = !area
       ? 'Coba cari Kota Malang untuk melihat pilihan contoh.'
-      : !available
-        ? 'Belum ada ' +
-          (store ? 'Mitra' : 'Agen') +
-          ' di wilayah ini. Pilih wilayah atau layanan lain.'
-        : store
-          ? matches.length + ' toko di ' + area + '. Pilih toko dan jadwal kunjungan.'
-          : 'Agen tersedia di ' + area + ' untuk pemeriksaan laptop.';
+      : !clusterReady
+        ? 'Belum ada klaster Partner Wilayah aktif di ' +
+          area +
+          '. Pilih wilayah berlayanan aktif seperti Kota Malang atau Kota Batu.'
+        : !available
+          ? 'Belum ada ' +
+            (store ? 'Mitra' : 'Agen') +
+            ' di wilayah ini. Pilih wilayah atau layanan lain.'
+          : store
+            ? matches.length + ' toko di ' + area + '. Pilih toko dan jadwal kunjungan.'
+            : 'Agen tersedia di ' + area + ' untuk pemeriksaan laptop.';
     form.querySelector('[data-request-error]').textContent = '';
     form.querySelector('button[type=submit]').disabled = !!area && !available;
   }
@@ -134,6 +142,11 @@ function bindInspection(form, signal) {
       return fail(
         'Pilih jam pertemuan yang belum lewat.',
         form.querySelector('[data-time-trigger]'),
+      );
+    if (!hasRegionalPartner(data.area))
+      return fail(
+        'Wilayah ini belum terhubung ke klaster Partner Wilayah aktif.',
+        form.querySelector('#request-area-query'),
       );
     const contact = guestContact(data.phone);
     if (!contact) return fail('Isi email atau WhatsApp pembeli yang valid.', form.elements.phone);
@@ -205,22 +218,54 @@ function bindSourcing(form, signal) {
       { signal },
     );
   }
-  return data => ({
-    rows: [
-      ['Perangkat', data.product],
-      ['Nama', data.customer],
-      ['Target pencarian', data.timing],
-      ['Anggaran maksimal', 'Rp ' + data.budget],
-      ['Spesifikasi', data.specs],
-      ['Penjual', data.seller],
-      ['Telepon penjual', data.sellerPhone],
-      ['Lokasi penjual', data.address],
-      ['Catatan', data.notes],
-    ],
-    price: requestFee('titip-cari'),
-    amount: ['Biaya Titip Cari', formatRupiah(requestFee('titip-cari'))],
-    next: 'Pencarian dimulai setelah pembayaran jasa terverifikasi. Tautan info agen dan jadwal siap dikirim ke penjual kandidat di luar platform.',
-  });
+  return data => {
+    const errorEl = form.querySelector('[data-request-error]');
+    if (!hasRegionalPartner(data.area)) {
+      if (errorEl) {
+        errorEl.textContent =
+          'Belum ada klaster Partner Wilayah aktif di ' +
+          (data.area || 'wilayah ini') +
+          '. Pilih wilayah aktif seperti Kota Malang atau Kota Batu.';
+      }
+      form.querySelector('#request-area-query')?.focus();
+      return null;
+    }
+    const existingService = cartStore
+      .read()
+      .find(item => item.service || item.booking || item.prepaidService);
+    if (existingService) {
+      const existingRoute = routeFor({ items: [existingService] });
+      const nextRoute = routeFor({ items: [{ service: 'titip-cari', area: data.area }] });
+      if (existingRoute?.area && existingRoute.area !== nextRoute?.area) {
+        if (errorEl) {
+          errorEl.textContent =
+            'Keranjang sudah berisi layanan untuk ' +
+            existingRoute.area +
+            '. Selesaikan per wilayah terlebih dahulu.';
+        }
+        return null;
+      }
+    }
+    if (errorEl) errorEl.textContent = '';
+    return {
+      area: data.area,
+      rows: [
+        ['Wilayah', data.area],
+        ['Perangkat', data.product],
+        ['Nama', data.customer],
+        ['Target pencarian', data.timing],
+        ['Anggaran maksimal', 'Rp ' + data.budget],
+        ['Spesifikasi', data.specs],
+        ['Penjual', data.seller],
+        ['Telepon penjual', data.sellerPhone],
+        ['Lokasi penjual', data.address],
+        ['Catatan', data.notes],
+      ],
+      price: requestFee('titip-cari'),
+      amount: ['Biaya Titip Cari', formatRupiah(requestFee('titip-cari'))],
+      next: 'Pencarian dimulai setelah pembayaran jasa terverifikasi. Tautan info agen dan jadwal siap dikirim ke penjual kandidat di luar platform.',
+    };
+  };
 }
 
 // Each request handler returns all cart lines for a single submission.

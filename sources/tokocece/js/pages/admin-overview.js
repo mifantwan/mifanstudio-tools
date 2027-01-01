@@ -1,3 +1,4 @@
+import { directPartner } from '../components/regional-directory.js';
 import { workThumbnail } from '../../ssr/order-thumbnail.mjs';
 import { escapeHtml } from '../../ssr/format.mjs';
 import { latestDeletionRequest } from '../components/account-deletion.js';
@@ -37,14 +38,20 @@ function priority(order) {
   return 7;
 }
 
-export function bindOverview(home, role, signal) {
+export function bindOverview(home, role, signal, regional = null) {
   const find = s => home.querySelector(s);
+  const workUrl = file => (regional ? '../administrator/' + file : file);
+  function settingUrl(file) {
+    if (regional && file === 'mitra-region.html') return 'profile.html?view=1';
+    if (regional && file === 'mitra-payout.html') return 'payments.html?view=3';
+    return workUrl(file);
+  }
   const list = find('[data-priorities]');
   const staticRecords = JSON.parse(list.dataset.records);
   const constrained = ['agen', 'mitra'].includes(role);
   if (constrained) {
     if (role === 'agen') find('[data-preview-staff]').remove();
-    if (role === 'mitra' && !operatorCode('mitra') && previewStore.read()) {
+    if (!directPartner() && role === 'mitra' && !operatorCode('mitra') && previewStore.read()) {
       const select = find('#preview-operator');
       find('[data-preview-staff]').hidden = false;
       for (const person of roster.filter(p => p.operator === role)) {
@@ -60,7 +67,8 @@ export function bindOverview(home, role, signal) {
       );
     }
 
-    find('h1').textContent = role === 'agen' ? 'Inspeksi COD laptop' : 'Layanan toko';
+    if (!regional)
+      find('h1').textContent = role === 'agen' ? 'Inspeksi COD laptop' : 'Layanan toko';
     find('[data-inspections] small').textContent =
       role === 'agen' ? 'Laptop di lokasi penjual' : 'Laptop, komponen PC dan aksesori';
     find('[data-wide-role]').hidden = true;
@@ -72,7 +80,7 @@ export function bindOverview(home, role, signal) {
 
   const offerHost = find('[data-role-offer]');
   if (offerHost) {
-    if (constrained) mountRoleUpgradeOffer(offerHost, { role });
+    if (constrained && !directPartner()) mountRoleUpgradeOffer(offerHost, { role });
     else offerHost.hidden = true;
   }
 
@@ -85,10 +93,12 @@ export function bindOverview(home, role, signal) {
     }
     const email = owner();
     const label = role === 'agen' ? 'Agen' : 'Mitra';
-    const deletion = latestDeletionRequest(email, role);
+    const deletion = latestDeletionRequest(email, regional ? 'partner' : role);
     const regChange = latestRegion(email, false, role);
     const avail =
-      deletion?.status === 'pending' ? 'paused' : agenAvailability(availabilityOwner(role));
+      regional?.pending || deletion?.status === 'pending'
+        ? 'paused'
+        : agenAvailability(availabilityOwner(role));
     const twoFactor = twoStep(email);
     const items = [
       [
@@ -104,11 +114,18 @@ export function bindOverview(home, role, signal) {
       [
         role + '-region.html',
         'Wilayah layanan',
-        (operatorLocation(role, email, role === 'mitra' ? storeCode() : operatorCode(role)) ||
-          region().city) + (regChange?.status === 'pending' ? ' · Usulan ditinjau' : ''),
-        regChange?.status === 'pending' ? 'warning' : 'info',
+        regional
+          ? regional.area
+          : (operatorLocation(role, email, role === 'mitra' ? storeCode() : operatorCode(role)) ||
+              region().city) + (regChange?.status === 'pending' ? ' · Usulan ditinjau' : ''),
+        !regional && regChange?.status === 'pending' ? 'warning' : 'info',
       ],
-      [role + '-payout.html', 'Tujuan pencairan', payoutName(undefined, email), 'info'],
+      [
+        role + '-payout.html',
+        'Tujuan pencairan',
+        regional ? regional.payment || 'Belum aktif' : payoutName(undefined, email),
+        regional && !regional.payment ? 'warning' : 'info',
+      ],
       [
         role + '-security.html',
         'Keamanan akun',
@@ -123,7 +140,7 @@ export function bindOverview(home, role, signal) {
     readiness.hidden = false;
     const cards = items
       .map(
-        ([href, label, val, tone]) => `<a class="tc-readiness-item" href="${href}">
+        ([href, label, val, tone]) => `<a class="tc-readiness-item" href="${settingUrl(href)}">
             <small>${escapeHtml(label)}</small>
             <strong>${escapeHtml(val)}</strong>
             <span class="tc-badge tc-badge--${tone}">${tone === 'success' ? 'Aktif' : tone === 'warning' ? 'Periksa' : 'Tersimpan'}</span>
@@ -140,7 +157,7 @@ export function bindOverview(home, role, signal) {
       return;
     }
     readiness.setAttribute('aria-label', 'Kesiapan operasional ' + label);
-    readiness.innerHTML = `<div class="tc-member-heading"><h2>Kesiapan operasional ${label}</h2><a href="${role}-profile.html">Pengaturan ${label} →</a></div>
+    readiness.innerHTML = `<div class="tc-member-heading"><h2>Kesiapan operasional ${label}</h2><a href="${workUrl(role + '-profile.html')}">Pengaturan ${label} →</a></div>
       <div class="tc-readiness-grid" role="group" aria-label="Status kesiapan">${cards}</div>`;
   }
 
@@ -182,7 +199,7 @@ export function bindOverview(home, role, signal) {
           : `${tasks.length} dari ${orders.length} pesanan kerja masih perlu tindakan.`;
     if (role === 'mitra' && count('sellerAlert')) {
       const link = document.createElement('a');
-      link.href = 'order.html?queue=sellerAlert';
+      link.href = workUrl('order.html?queue=sellerAlert');
       link.textContent = count('sellerAlert') + ' balasan penjual →';
       find('[data-summary]').append(' ', link);
     }
@@ -193,7 +210,7 @@ export function bindOverview(home, role, signal) {
     if (!tasks.length) list.textContent = 'Semua pesanan sudah ditangani.';
     for (const order of tasks.slice(0, 5)) {
       const row = find('[data-task-template]').content.firstElementChild.cloneNode(true);
-      row.href = order.report ? order.reportFile : order.file;
+      row.href = workUrl(order.report ? order.reportFile : order.file);
       row.querySelector('[data-order-media]').outerHTML = workThumbnail(order);
       row.querySelector('strong').textContent = order.name;
       row.querySelector('small').textContent = order.id + ' · ' + order.customer;

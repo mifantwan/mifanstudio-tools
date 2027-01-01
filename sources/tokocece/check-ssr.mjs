@@ -77,15 +77,27 @@ for (const [name, file] of Object.entries(manifest)) {
 // A stale release can still have a valid manifest but lack the submenu controller.
 const adminChunk = manifest['assets/tc-administrator.js'];
 assert.ok(adminChunk, 'Missing administrator entry in the release manifest');
+const regionalChunk = manifest['assets/tc-regional.js'];
+assert.ok(regionalChunk, 'Missing regional entry in the release manifest');
 assert.match(
   read(new URL(adminChunk, assets)),
   /#admin-shortcuts/,
   'Rebuild the administrator script',
 );
 assert.match(
+  read(new URL(regionalChunk, assets)),
+  /Partner Wilayah/,
+  'Rebuild the regional partner script',
+);
+assert.match(
   read(new URL('tokocece-pages.css', assets)),
   /\.tc-admin-shortcuts/,
   'Rebuild the administrator styles',
+);
+assert.match(
+  read(new URL('tokocece-pages.css', assets)),
+  /\.tc-regional-kpis/,
+  'Rebuild the regional partner styles',
 );
 
 const pages = new URL('docs/pages/', preview);
@@ -226,6 +238,18 @@ for (const file of paths) {
       assert.equal(file, 'administrator/' + activeKey + '.html');
       assert.match(html, new RegExp(`data-directory-admin="${activeKey}"`), file);
     }
+  } else if (file.startsWith('partner/')) {
+    const key = file.slice('partner/'.length, -'.html'.length);
+    assert.ok(
+      ['index', 'orders', 'payments', 'team', 'regions', 'notifications', 'profile'].includes(key),
+      'Unexpected partner module ' + file,
+    );
+    assert.match(html, new RegExp('data-regional="' + key + '"'), file);
+    assert.match(html, /class="tc-admin-sidebar"/, file);
+    assert.match(html, /<dialog id="admin-shortcuts"/, file);
+    assert.match(html, /name="robots" content="noindex, nofollow"/, file);
+    assert.doesNotMatch(html, /data-directory-admin|data-work-settings|data-inspection-home/, file);
+    if (key === 'index') assert.match(html, /<template data-partner-panels>/, file);
   } else {
     assert.doesNotMatch(html, /class="tc-admin-sidebar"/, file);
   }
@@ -339,6 +363,7 @@ for (const file of paths) {
   const isPrivate =
     sellerVisit ||
     html.includes('<body class="tc-page-member"') ||
+    file.startsWith('partner/') ||
     file.startsWith('administrator/');
   if (isPrivate) {
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/, file);

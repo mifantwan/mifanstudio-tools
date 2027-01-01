@@ -1,4 +1,5 @@
-import { payoutName } from '../components/agent-settings.js';
+import { directPartner } from '../components/regional-directory.js';
+import { allDestinations, payoutName } from '../components/agent-settings.js';
 import { bindVerification } from './payment-verification.js';
 import { jakartaDay as day } from '../../administrator/booking.mjs';
 import { paymentResults } from './payment-results.js';
@@ -86,6 +87,10 @@ export function bindPayments(root, role, scope, signal) {
   on(list, 'click', event => {
     const button = event.target.closest('[data-receive]');
     if (!button) return;
+    if (directPartner() && !allDestinations().length) {
+      location.assign('../partner/payments.html?view=3');
+      return;
+    }
     selected = results.rows().find(row => row.id === button.dataset.receive && row.canRecord);
     if (!selected) return;
     form.reset();
