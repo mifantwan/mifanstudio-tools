@@ -1,3 +1,4 @@
+import { dialogHeading } from './dialog.mjs';
 export function timeField() {
   return `<div class="tc-date-field"><label for="booking-time">Jam (WIB)</label>
  <input id="booking-time" type="time" data-booking-time name="timing">
@@ -6,9 +7,9 @@ export function timeField() {
 }
 export function timeDialog() {
   return `<dialog class="tc-dialog tc-time" id="meeting-time" aria-labelledby="time-title">
- <div class="tc-dialog-top"><h2 id="time-title">Jam pertemuan</h2><button type="button" class="tc-close" data-time-close aria-label="Tutup">×</button></div>
+ ${dialogHeading('time-title', 'Jam pertemuan', 'Tutup')}
  <div class="tc-clock-body"><strong aria-live="polite" data-clock></strong>
  <div class="tc-clock-columns">${['Jam', 'Menit'].map(label => `<div><b>${label}</b><div role="listbox" tabindex="0" aria-label="${label}"></div></div>`).join('')}</div>
  <small>Format 24 jam · Waktu Indonesia Barat</small></div>
- <footer><button type="button" class="tc-button tc-button--ghost" data-time-close>Batal</button><button type="button" class="tc-button tc-button--primary" data-time-apply>Terapkan</button></footer></dialog>`;
+ <footer><button type="button" class="tc-button tc-button--ghost" data-dialog-close>Batal</button><button type="button" class="tc-button tc-button--primary" data-time-apply>Terapkan</button></footer></dialog>`;
 }

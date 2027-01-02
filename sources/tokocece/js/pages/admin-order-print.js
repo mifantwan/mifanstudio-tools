@@ -45,8 +45,6 @@ export function bindPrint(root, signal) {
     print.textContent = `Cetak ${ready.length} dokumen`;
   }
   dialog.addEventListener('change', render, { signal });
-  for (const button of dialog.querySelectorAll('[data-close]'))
-    button.addEventListener('click', () => dialog.close(), { signal });
   print.addEventListener(
     'click',
     () => {

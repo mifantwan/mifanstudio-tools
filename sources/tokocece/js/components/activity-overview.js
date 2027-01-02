@@ -5,14 +5,17 @@ import { activityIcon, activityKind } from './activity-icons.js';
 const previewLimit = 2;
 const buckets = { action: 'Tindakan', sent: 'Pengajuan', history: 'Riwayat' };
 
-// Opening an item acknowledges the notification, never the pending decision.
+// History retains completed work. Security alerts still need acknowledgement.
+export function isNotification(row, isRead) {
+  return (row.bucket !== 'history' || row.id.startsWith('log/')) && !isRead(row);
+}
+
 export function overviewRows(rows, isRead) {
-  const pending = rows.filter(r => r.bucket === 'action');
-  const other = rows.filter(r => r.bucket !== 'action');
-  return [...pending, ...other.filter(r => !isRead(r)), ...other.filter(isRead)].slice(
-    0,
-    previewLimit,
-  );
+  const fresh = rows.filter(row => isNotification(row, isRead));
+  return [
+    ...fresh.filter(row => row.bucket === 'action'),
+    ...fresh.filter(row => row.bucket !== 'action'),
+  ].slice(0, previewLimit);
 }
 const actions = {
   '2fa': 'Aktifkan',
@@ -33,8 +36,8 @@ export function destinationLabel(row) {
 export function overviewMarkup(rows, isRead, base) {
   const links = Object.entries(buckets)
     .map(([key, label]) => {
-      const total = rows.filter(r => r.bucket === key).length;
-      return `<button type="button" aria-haspopup="dialog" data-group="${key}">${label} <b>${total}</b></button>`;
+      const total = rows.filter(r => r.bucket === key && isNotification(r, isRead)).length;
+      return `<button type="button" aria-haspopup="dialog" data-group="${key}">${label}${total ? ` <b>${total}</b>` : ''}</button>`;
     })
     .join('');
   const preview = overviewRows(rows, isRead)

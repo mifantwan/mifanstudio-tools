@@ -45,17 +45,6 @@ export function bindAdminShortcuts(shell, signal, onSelect) {
       { signal },
     );
   }
-  drawer.addEventListener(
-    'click',
-    event => {
-      if (
-        event.target.closest('.tc-close') ||
-        (event.target === drawer && event.clientX > drawer.getBoundingClientRect().right)
-      )
-        drawer.close();
-    },
-    { signal },
-  );
   window.addEventListener('resize', syncLayout, { signal });
   syncLayout();
   signal.addEventListener(
@@ -80,6 +69,6 @@ export function bindAdminShortcuts(shell, signal, onSelect) {
     for (const button of current.children)
       button.setAttribute('aria-pressed', String(button === selected));
     current.scrollTop = 0;
-    if (mobile && open) openDialog(drawer);
+    if (mobile && open) openDialog(drawer, item);
   };
 }

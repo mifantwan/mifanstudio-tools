@@ -53,6 +53,19 @@ Encore.setOutputPath(path.join(output, 'assets'))
     .enablePostCssLoader()
     .configureBabel(config => { config.plugins.push('@babel/plugin-transform-runtime'); });
 
+const protectedRelease = theme === 'tokocece-dists' && production;
+if (protectedRelease) {
+    const { signRelease } = await import('./sources/tokocece/access/sign.mjs');
+    const release = signRelease();
+    Encore.configureCssLoader(options => {
+        options.modules = { auto: true, namedExport: true, localIdentName: 'tc-[hash:base64:12]' };
+    });
+    Encore.configureDefinePlugin(definitions => {
+        definitions.__TC_RELEASE__ = JSON.stringify(release);
+    });
+    console.log('Off-domain access expires', new Date(JSON.parse(atob(release.payload)).expires).toISOString());
+}
+
 const layers = ['tokens', 'elements', 'components', 'sections', 'pages'];
 const resolveLayerStyle = layer => [
     path.join(input, 'css', `${layer}.css`),
@@ -65,7 +78,11 @@ if (layered) {
         const style = resolveLayerStyle(layer);
         const script = path.join(input, 'js', layer + '.js');
         if (fs.existsSync(script)) {
-            Encore.addEntry(name, [style, script]);
+            const entries = [style, script];
+            if (protectedRelease && layer === 'elements') {
+                entries.push(path.join(input, 'access/release.js'));
+            }
+            Encore.addEntry(name, entries);
         } else {
             Encore.addStyleEntry(name, style);
         }
@@ -166,7 +183,10 @@ if (Encore.isDevServer()) {
                 }
             })
         },
-        headers: { 'Cache-Control': 'no-store' },
+        headers: {
+            'Cache-Control': 'no-store',
+            ...(theme === 'tokocece' && { 'X-Robots-Tag': 'noindex, nofollow' })
+        },
         static: { directory: output, watch: false },
         // Webpack already watches bundled sources. Watch preview pages separately.
         watchFiles: {

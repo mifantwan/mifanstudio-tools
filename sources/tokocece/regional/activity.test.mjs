@@ -23,14 +23,20 @@ import { regionalStore, routeFor } from '../js/components/regional-directory.js'
 import { automaticWorker, eligible } from '../js/components/regional-work.js';
 import { orderStatus } from '../js/pages/shopping/progress.js';
 
-test('Dashboard keeps pending tasks ahead of unread updates and limits the preview', () => {
-  const task = { id: 'job/1', bucket: 'action' };
+test('Read and finished tasks leave notifications while new updates and security alerts remain', () => {
+  const task = { id: 'job/1', bucket: 'action', status: 'Assigned' };
+  const update = { ...task, status: 'Review' };
   const sent = { id: 'request/2', bucket: 'sent' };
-  const recent = { id: 'order/3', bucket: 'history' };
-  const next = { id: 'job/4', bucket: 'action' };
-  const read = row => row !== recent;
-  assert.deepEqual(overviewRows([sent, recent, task], read), [task, recent]);
-  assert.deepEqual(overviewRows([sent, recent, task, next], read), [task, next]);
+  const done = { id: 'order/3', bucket: 'history' };
+  const security = { id: 'log/1', bucket: 'history' };
+  const read = row => version(row) === version(task);
+  assert.deepEqual(overviewRows([task, done], read), []);
+  assert.deepEqual(overviewRows([sent, security, done, task, update], read), [update, sent]);
+  assert.deepEqual(overviewRows([task, security], read), [security]);
+  const html = overviewMarkup([task, done, update], read, 'https://example.org/');
+  assert.match(html, /data-open-row="2"/);
+  assert.match(html, /Tindakan <b>1<\/b>/);
+  assert.doesNotMatch(html, /Riwayat <b>/);
   assert.equal(destinationLabel({ ...task, actions: ['shipped'] }), 'Catat resi');
 });
 

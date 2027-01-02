@@ -73,7 +73,6 @@
 
   .tc-ledger .tc-work-queues {
     margin: 0;
-    flex-wrap: wrap;
   }
 
   .tc-ledger .tc-work-queues button {

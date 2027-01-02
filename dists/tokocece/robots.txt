@@ -1,0 +1,11 @@
+User-agent: HTTrack
+User-agent: WebCopier
+User-agent: WebZIP
+User-agent: SiteSucker
+User-agent: Teleport
+User-agent: OfflineExplorer
+User-agent: CyotekWebCopy
+Disallow: /
+
+User-agent: *
+Allow: /

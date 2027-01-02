@@ -186,7 +186,6 @@ export function bindOrders(root, signal) {
       () => {
         queue = button.dataset.queue;
         change();
-        button.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'instant' });
       },
       { signal },
     );

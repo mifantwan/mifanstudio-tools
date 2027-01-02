@@ -23,21 +23,3 @@ export const availabilityMark = `<svg class="tc-availability-graphic" viewBox="0
     <circle cx="16" cy="16.8" r="1.3" fill="var(--tc-mark-shadow)"/>
   </g>
 </svg>`;
-
-export const floatingAvailabilityMark = `<svg class="tc-availability-graphic" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
-      <path d="M12 11V8q0-3 3-3h6q3 0 3 3v3"/>
-      <rect x="3" y="11" width="30" height="21" rx="5"/>
-      <path d="M3 18q15 7 30 0M18 20v5" stroke-linecap="round"/>
-    </g>
-    <circle cx="29" cy="29" r="11" fill="var(--tc-service-ink)"/>
-    <circle cx="29" cy="29" r="9" fill="currentColor"/>
-    <g fill="none" stroke="var(--tc-service-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path class="tc-availability-on" d="m24.5 29 3 3 6-6"/>
-      <path class="tc-availability-off" d="M26.5 25.5v7m5-7v7"/>
-      <g class="tc-availability-locked">
-        <path stroke-width="2" d="M26 29v-2a3 3 0 0 1 6 0v2"/>
-        <rect x="24.5" y="28" width="9" height="6" rx="1.5" fill="var(--tc-service-ink)" stroke="none"/>
-      </g>
-    </g>
-  </svg>`;

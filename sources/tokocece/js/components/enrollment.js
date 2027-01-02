@@ -1,3 +1,4 @@
+import { showPopup } from './dashboard-popup.js';
 import { twoStep, verifySecondFactor } from './agent-settings.js';
 import { isAccountClosed } from './account-deletion.js';
 import { contact } from './shared-profile.js';
@@ -173,6 +174,7 @@ export function renderEnrollment(root, role = currentRole() || 'user', signal) {
     message.setAttribute('role', 'status');
     message.textContent = 'Profil tersimpan.';
     root.querySelector('.tc-member-overview')?.prepend(message);
+    if (message.isConnected) showPopup(message, { signal });
   }
   if (
     /\/(agen|mitra)-security\.html$/.test(location.pathname) &&
@@ -185,6 +187,7 @@ export function renderEnrollment(root, role = currentRole() || 'user', signal) {
     message.setAttribute('role', 'status');
     message.textContent = 'Kata sandi berhasil diperbarui dan sesi perangkat lain diakhiri.';
     root.querySelector('.tc-profile-card')?.prepend(message);
+    if (message.isConnected) showPopup(message, { signal });
   }
   if (identity.read() && location.pathname.endsWith('/user/security.html')) {
     root.querySelector('.tc-account-intro p').textContent =
@@ -222,11 +225,11 @@ export function renderEnrollment(root, role = currentRole() || 'user', signal) {
       link.setAttribute('aria-disabled', 'true');
       if (current) link.setAttribute('aria-current', 'true');
       state.textContent = current
-        ? 'Peran aktif saat ini · Non-Administrator'
+        ? 'Peran aktif saat ini'
         : isPartner && (target === 'agen' || target === 'mitra')
           ? 'Kelola mode Mitra langsung di Profil Partner Wilayah'
           : target === 'agen'
-            ? 'Downgrade ke Agen tidak tersedia'
+            ? 'Tidak dapat kembali ke Agen'
             : 'Belanja pribadi tetap tersedia';
       continue;
     }

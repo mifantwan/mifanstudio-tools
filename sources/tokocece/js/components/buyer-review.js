@@ -1,3 +1,4 @@
+import { closeButton } from '../../ssr/dialog.mjs';
 import openDialog from './open-dialog.js';
 import { bindReviewPhotos } from './review-photos.js';
 import { createJsonStorage } from './storage.js';
@@ -12,7 +13,7 @@ function compose(order, target, store, saved, onSave) {
   dialog.className = 'tc-dialog tc-review-editor';
   dialog.setAttribute('aria-labelledby', 'review-heading');
   dialog.innerHTML = `<form>
-    <header><h2 id="review-heading"></h2><button type="button" class="tc-close" aria-label="Tutup"></button></header>
+    <header><h2 id="review-heading"></h2>${closeButton('Tutup')}</header>
     <div class="tc-review-subject"><strong></strong><small></small></div>
     <fieldset><legend>Bagaimana pengalamanmu?</legend>
       <div class="tc-review-rating">${ratings
@@ -66,7 +67,6 @@ function compose(order, target, store, saved, onSave) {
   }
   paint();
   form.addEventListener('change', paint);
-  form.querySelector('.tc-close').onclick = () => dialog.close();
   dialog.addEventListener('close', () => dialog.remove(), { once: true });
   form.onsubmit = event => {
     event.preventDefault();

@@ -1,3 +1,4 @@
+import { dialogHeading } from '../ssr/dialog.mjs';
 export const avatar = '<span class="tc-avatar" data-avatar aria-hidden="true">AP</span>';
 
 export const photoField = `<section class="tc-profile-photo" aria-labelledby="photo-heading">
@@ -7,8 +8,7 @@ export const photoField = `<section class="tc-profile-photo" aria-labelledby="ph
 </section>`;
 
 export const photoEditor = `<dialog class="tc-dialog tc-photo-editor" id="photo-editor" aria-labelledby="photo-title">
- <div class="tc-dialog-top"><h2 id="photo-title">Ganti foto profil</h2>
- <button type="button" class="tc-close" data-dialog-close aria-label="Tutup pengaturan foto">×</button></div>
+ ${dialogHeading('photo-title', 'Ganti foto profil', 'Tutup pengaturan foto')}
  <div class="tc-photo-body">
    <span class="tc-avatar" data-photo-preview aria-label="Pratinjau foto profil" role="img">AP</span>
    <div class="tc-photo-picker">

@@ -1,3 +1,4 @@
+import { dialogHeading } from '../ssr/dialog.mjs';
 import { timeField, timeDialog } from '../ssr/time-field.mjs';
 import { escapeHtml as esc } from '../ssr/format.mjs';
 import { fromAppointment } from './booking.mjs';
@@ -81,13 +82,13 @@ export const batchBar = `<div class="tc-work-batch">
 ${printButton}</div>`;
 
 export const printDialog = `<dialog class="tc-dialog tc-work-dialog" aria-labelledby="print-heading" data-print-dialog>
-<div class="tc-dialog-top"><h2 id="print-heading">Cetak dokumen</h2><button type="button" class="tc-close" aria-label="Tutup" data-close>×</button></div>
+${dialogHeading('print-heading', 'Cetak dokumen', 'Tutup')}
 <div class="tc-work-body"><fieldset><legend>Pilih dokumen</legend>
 <label><input type="radio" name="doc" value="invoice" checked>Faktur</label>
 <label><input type="radio" name="doc" value="tracking">Resi</label>
 <label><input type="radio" name="doc" value="pack">Slip kemas</label></fieldset>
 <p role="status" data-print-summary></p><div data-doc-preview></div></div>
-<footer><button type="button" class="tc-button tc-button--ghost" data-close>Batal</button><button type="button" class="tc-button tc-button--primary" data-print-now>Cetak</button></footer></dialog>`;
+<footer><button type="button" class="tc-button tc-button--ghost" data-dialog-close>Batal</button><button type="button" class="tc-button tc-button--primary" data-print-now>Cetak</button></footer></dialog>`;
 
 function agentSelect(selectedCode = '') {
   const options = AGEN_ROSTER.map(
@@ -149,7 +150,7 @@ export function operatorPanel(record) {
 
 export function confirmationDialog(record) {
   return `<dialog class="tc-dialog tc-work-dialog" data-check aria-labelledby="check-title">
- <div class="tc-dialog-top"><h2 id="check-title">Periksa tindakan</h2><button class="tc-close" type="button" data-close aria-label="Tutup">×</button></div>
+ ${dialogHeading('check-title', 'Periksa tindakan', 'Tutup')}
  <div class="tc-work-body"><strong data-check-order>${esc(record.id)} · ${esc(record.customer)}</strong><p data-check-text></p><p data-check-impact></p></div>
- <footer><button type="button" data-close class="tc-button tc-button--ghost">Batal</button><button class="tc-button tc-button--primary" type="button" data-confirm></button></footer></dialog>`;
+ <footer><button type="button" data-dialog-close class="tc-button tc-button--ghost">Batal</button><button class="tc-button tc-button--primary" type="button" data-confirm></button></footer></dialog>`;
 }

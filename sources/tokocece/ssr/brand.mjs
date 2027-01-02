@@ -1,3 +1,5 @@
+import { escapeHtml } from './format.mjs';
+
 // Geometry is shared by every surface. Keep the inline mark on one line for static shells.
 export function renderBrandWordmark() {
   const e = 'M-11 0H10C10 -6 6 -11 0 -11C-6.5 -11 -11 -6 -11 0C-11 10 -1 14 8 9';
@@ -19,11 +21,12 @@ export function renderHeaderBrand({
   logoSrc = '',
   tag = 'Komputer &amp; Layanan',
   size = 44,
+  label,
 } = {}) {
   const src = logoSrc || `${assetsPrefix}images/brand/tokocece.jpg`;
   const inner = `<img class="tc-brand-mark" src="${src}" width="${size}" height="${size}" alt=""><span class="tc-brand-copy">${renderBrandWordmark()}<small class="tc-brand-tag">${tag}</small></span>`;
   return href
-    ? `<a class="brand tc-brand" href="${href}">${inner}</a>`
+    ? `<a class="brand tc-brand" href="${href}"${label ? ' aria-label="' + escapeHtml(label) + '"' : ''}>${inner}</a>`
     : `<div class="brand tc-brand">${inner}</div>`;
 }
 

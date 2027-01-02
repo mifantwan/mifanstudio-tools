@@ -76,8 +76,6 @@ export function bindReportPage(page, signal) {
       ? 'Laporan belum tersedia. Periksa status pesanan terlebih dahulu.'
       : '';
   }
-  for (const button of dialog.querySelectorAll('[data-close]'))
-    button.addEventListener('click', () => dialog.close(), { signal });
   find('[data-confirm]').addEventListener(
     'click',
     () => {

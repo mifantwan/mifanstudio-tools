@@ -1,3 +1,4 @@
+import { showPopup } from './dashboard-popup.js';
 import {
   recordPasswordChange,
   securityMeta,
@@ -91,6 +92,7 @@ function initBuyerSecurityHub(root, signal) {
     saved.setAttribute('role', 'status');
     saved.textContent = 'Kata sandi berhasil diperbarui.';
     hub.before(saved);
+    showPopup(saved, { signal });
   }
   const meta = securityMeta(email);
   if (meta.passwordChangedAt) {

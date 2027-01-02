@@ -320,21 +320,29 @@
   }
 
   @container (width > 54rem) {
-    .tc-work-grid:not(:has([data-priorities] > a:nth-child(3), [data-region-priorities]))
+    .tc-work-grid:not(.tc-dashboard):not(
+        :has([data-priorities] > a:nth-child(3), [data-region-priorities])
+      )
       .tc-monthly {
       grid-row: span 2;
     }
-    .tc-work-grid:not(:has([data-priorities] > a:nth-child(3), [data-region-priorities]))
+    .tc-work-grid:not(.tc-dashboard):not(
+        :has([data-priorities] > a:nth-child(3), [data-region-priorities])
+      )
       .tc-work-shortcuts {
       grid-column: 1/-1;
       order: 1;
     }
-    .tc-work-grid:not(:has([data-priorities] > a:nth-child(3), [data-region-priorities]))
+    .tc-work-grid:not(.tc-dashboard):not(
+        :has([data-priorities] > a:nth-child(3), [data-region-priorities])
+      )
       .tc-work-shortcuts
       .tc-work-list {
       grid-template-columns: repeat(auto-fit, minmax(var(--tc-size-160), 1fr));
     }
-    .tc-work-grid:not(:has([data-priorities] > a:nth-child(3), [data-region-priorities]))
+    .tc-work-grid:not(.tc-dashboard):not(
+        :has([data-priorities] > a:nth-child(3), [data-region-priorities])
+      )
       [data-bookings] {
       grid-column: auto;
     }

@@ -1,4 +1,4 @@
-import { counterPanel, readinessCard, shoppingPanel } from '../../../ssr/workspace.mjs';
+import { counterPanel, quickLinks, readinessCard, shoppingPanel } from '../../../ssr/workspace.mjs';
 import { capacity } from '../../../regional/policy.mjs';
 import { activeConnection, connectionLabel } from '../../components/regional-connections.js';
 import { twoStep } from '../../components/agent-settings.js';
@@ -54,11 +54,14 @@ export function overviewView(work, assetsPrefix) {
       '<a href="orders.html">Semua pesanan →</a>',
       'tc-work-priorities',
     ) +
-    tile(
-      'Akses cepat',
-      `<nav class="tc-work-list" aria-label="Akses cepat">${link('index.html?view=1', 'shield', 'Persetujuan', 'Tinjau usulan tim', '', assetsPrefix)}${link('index.html?view=2', 'bell', 'Pengajuan saya', 'Pantau keputusan', '', assetsPrefix)}${link('payments.html', 'payment', 'Pembayaran', 'Rekonsiliasi wilayah', '', assetsPrefix)}${link('team.html', 'people', 'Tim', 'Agen dan Mitra', '', assetsPrefix)}</nav>`,
-      '',
-      'tc-work-shortcuts',
+    quickLinks(
+      [
+        ['index.html?view=1', 'shield', 'Persetujuan', 'Tinjau usulan tim'],
+        ['index.html?view=2', 'bell', 'Pengajuan saya', 'Pantau keputusan'],
+        ['payments.html', 'payment', 'Pembayaran', 'Rekonsiliasi wilayah'],
+        ['team.html', 'people', 'Tim', 'Agen dan Mitra'],
+      ],
+      assetsPrefix,
     ) +
     tile(
       'Pengaturan wilayah',

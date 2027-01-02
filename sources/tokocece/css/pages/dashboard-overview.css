@@ -49,7 +49,7 @@
     color: var(--tc-action);
     background: var(--tc-surface);
     border: var(--tc-divider);
-    border-radius: var(--tc-radius-pill);
+    border-radius: var(--tc-radius);
     margin-top: var(--tc-sm);
     font-size: var(--tc-small);
     min-height: var(--tc-touch-target);
@@ -138,7 +138,36 @@
     line-height: var(--tc-leading-small);
     color: var(--tc-muted);
   }
-  .tc-dashboard .tc-work-shortcuts .tc-activity-icon {
+  .tc-work-grid .tc-work-shortcuts {
+    align-self: start;
+  }
+  .tc-work-grid .tc-work-shortcuts .tc-work-list {
+    gap: var(--tc-space-6);
+  }
+  .tc-work-grid .tc-work-shortcuts .tc-work-link:not([hidden]) {
+    display: flex;
+    align-items: center;
+    padding: var(--tc-xs) var(--tc-sm);
+    gap: var(--tc-space-6);
+    font-size: var(--tc-small);
+  }
+  .tc-work-grid .tc-work-shortcuts .tc-work-link strong {
+    white-space: normal;
+  }
+  .tc-work-grid .tc-work-shortcuts .tc-work-link:not([data-bookings]) small,
+  .tc-work-grid .tc-work-shortcuts .tc-work-link > img:last-child {
+    display: none;
+  }
+  .tc-work-grid .tc-work-shortcuts .tc-work-link[data-bookings] small {
+    white-space: normal;
+    font-size: var(--tc-text-xs);
+  }
+  .tc-work-grid .tc-work-shortcuts .tc-work-link > img:first-child {
+    width: var(--tc-space-21);
+    height: var(--tc-space-21);
+    flex: none;
+  }
+  .tc-work-grid .tc-work-shortcuts .tc-activity-icon {
     color: var(--tc-info);
   }
   .tc-dashboard.tc-work-grid > .tc-work-shortcuts {
@@ -169,8 +198,6 @@
     padding-block: var(--tc-sm);
   }
   .tc-dashboard .tc-work-priorities .tc-work-link .tc-badge {
-    white-space: normal;
-    overflow-wrap: anywhere;
     text-align: center;
   }
   @container (max-width: 24rem) {
@@ -190,28 +217,6 @@
     outline: var(--tc-focus-outline);
     outline-offset: var(--tc-space-3);
     scroll-margin: var(--tc-bar-height);
-  }
-  @media (max-width: 46.25rem),
-    (max-width: 58.75rem) and (max-height: 30rem) and (pointer: coarse) {
-    .tc-admin:has(.tc-dashboard) .tc-admin-sidebar {
-      --tc-admin-gap: var(--tc-space-3);
-      grid-template-columns: var(--tc-touch-target) minmax(0, 1fr) var(--tc-touch-target);
-    }
-    .tc-admin:has(.tc-dashboard) .tc-admin-sidebar > :is(header, footer),
-    .tc-admin:has(.tc-dashboard) .tc-admin-sidebar footer .tc-admin-item {
-      width: var(--tc-touch-target);
-    }
-    .tc-admin:has(.tc-dashboard) .tc-admin-sidebar nav .tc-admin-item {
-      flex-basis: auto;
-      min-width: var(--tc-touch-target);
-      width: min-content;
-      padding: var(--tc-space-2) var(--tc-xs);
-      gap: var(--tc-space-2);
-    }
-    .tc-admin:has(.tc-dashboard) .tc-admin-sidebar nav .tc-admin-item span {
-      white-space: normal;
-      overflow-wrap: normal;
-    }
   }
   @container dashboard (max-width: 54rem) {
     .tc-dashboard-lead {
@@ -278,18 +283,11 @@
   }
   /* Keep order statuses and their links out of the path of floating controls. */
   @media (max-width: 58.75rem) {
-    .tc-dashboard > :is(.tc-work-priorities, .tc-work-shortcuts, .tc-member-activity) {
+    .tc-dashboard > .tc-member-activity {
       padding-inline-end: var(--tc-switch-step);
-    }
-    .tc-dashboard .tc-work-priorities .tc-member-heading {
-      flex-wrap: wrap;
-      row-gap: var(--tc-space-2);
     }
     .tc-dashboard .tc-work-priorities .tc-work-link {
       padding-inline: 0;
-    }
-    .tc-dashboard .tc-work-shortcuts .tc-work-link strong {
-      white-space: normal;
     }
   }
   @container (max-width: 24rem) {

@@ -75,7 +75,7 @@
     font-weight: var(--tc-weight-semibold);
     color: var(--tc-action);
     min-height: var(--tc-control);
-    padding: var(--tc-space-10) var(--tc-space-12);
+    padding: var(--tc-xs) var(--tc-sm);
     border-radius: var(--tc-radius-lg);
     border: var(--tc-divider);
     background: var(--tc-surface);

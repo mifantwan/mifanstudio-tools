@@ -1,3 +1,4 @@
+import { showPopup } from '../components/dashboard-popup.js';
 import { workProfileFile, workSections } from '../../accounts/agent-sections.mjs';
 import { escapeHtml } from '../../ssr/format.mjs';
 import { latestDeletionRequest } from '../components/account-deletion.js';
@@ -75,6 +76,7 @@ function bindProfileVerification(page, signal) {
       ? `Perubahan profil berhasil diverifikasi melalui tautan ${result.channelLabel} dan telah disimpan.`
       : result.error;
     page.querySelector('.tc-profile-card')?.prepend(banner);
+    if (result.ok && banner.isConnected) showPopup(banner, { signal });
   }
 
   function render() {
@@ -150,7 +152,7 @@ function bindProfileVerification(page, signal) {
         const ok = await copyText(activeLink, host.querySelector('#profile-verify-url'));
         btn.textContent = ok ? '✓ Tautan disalin' : 'Pilih & salin';
         if (feedback) {
-          feedback.hidden = false;
+          showPopup(feedback, { signal });
           feedback.textContent = ok
             ? 'Tautan verifikasi disalin ke papan klip.'
             : 'Salin tautan yang dipilih secara manual.';
@@ -168,7 +170,7 @@ function bindProfileVerification(page, signal) {
             render();
             const msg = host.querySelector('[data-verify-feedback]');
             if (msg) {
-              msg.hidden = false;
+              showPopup(msg, { signal });
               msg.textContent =
                 'Tautan verifikasi dikirim melalui ' +
                 (nextChan === 'whatsapp' ? 'WhatsApp.' : 'Email.');
@@ -190,7 +192,7 @@ function bindProfileVerification(page, signal) {
 
     if (params.get('verify-sent') && feedback) {
       history.replaceState(history.state, '', location.pathname);
-      feedback.hidden = false;
+      showPopup(feedback, { signal });
       feedback.textContent = `Tautan verifikasi perubahan profil telah dikirim ke ${channelLabel} terdaftar (${targetText}).`;
     }
   }
@@ -238,8 +240,7 @@ function summary(page, role) {
   };
   for (const el of page.querySelectorAll('[data-summary]'))
     el.textContent = status[el.dataset.summary] || '';
-  if (!directPartner())
-    mountRoleUpgradeOffer(page.querySelector('[data-role-offer]'), { compact: true, role });
+  if (!directPartner()) mountRoleUpgradeOffer(page.querySelector('[data-role-offer]'), { role });
 }
 
 function bindPayoutPage(page, role, signal) {
@@ -502,6 +503,7 @@ function bindSecurityPage(page, role, signal) {
     pwdBanner.setAttribute('role', 'status');
     pwdBanner.textContent = 'Kata sandi berhasil diperbarui dan sesi perangkat lain diakhiri.';
     page.querySelector('.tc-profile-card')?.prepend(pwdBanner);
+    if (pwdBanner.isConnected) showPopup(pwdBanner, { signal });
   }
   const signinEl = root.querySelector('[data-signin-email]');
   if (signinEl) signinEl.textContent = email;
@@ -578,7 +580,7 @@ function bindSecurityPage(page, role, signal) {
 
   function showFeedback(text) {
     if (!feedback) return;
-    feedback.hidden = false;
+    showPopup(feedback, { signal });
     feedback.textContent = text;
   }
 
@@ -630,19 +632,6 @@ function bindSecurityPage(page, role, signal) {
     );
   }
   if (lockDialog) {
-    for (const closeBtn of lockDialog.querySelectorAll('[data-dialog-close]')) {
-      closeBtn.addEventListener('click', () => lockDialog.close(), { signal });
-    }
-    lockDialog.addEventListener(
-      'click',
-      e => {
-        if (e.target !== lockDialog || e.detail === 0) return;
-        const r = lockDialog.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-          lockDialog.close();
-      },
-      { signal },
-    );
     lockDialog
       .querySelector('[data-confirm-lockdown]')
       ?.addEventListener('click', executeLockdown, { signal });
@@ -651,7 +640,7 @@ function bindSecurityPage(page, role, signal) {
   lockBtn?.addEventListener(
     'click',
     () => {
-      if (lockDialog?.showModal) openDialog(lockDialog);
+      if (lockDialog?.showModal) openDialog(lockDialog, lockBtn);
       else executeLockdown();
     },
     { signal },

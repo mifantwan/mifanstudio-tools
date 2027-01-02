@@ -1,3 +1,4 @@
+import { showPopup } from '../components/dashboard-popup.js';
 import {
   syncClient,
   clearClientSession,
@@ -38,7 +39,6 @@ export function bindInspectionSwitch(shell, role, signal) {
   const noticeIcon = notice?.querySelector('[data-inspection-mark]');
   const noticeMessage = notice?.querySelector('[data-inspection-message]');
   const undo = notice?.querySelector('[data-inspection-undo]');
-  const dismiss = notice?.querySelector('[data-inspection-dismiss]');
   const badge = shell.querySelector('[data-availability-badge]');
   const note = shell.querySelector('[data-availability-note]');
   const options = signal ? { signal } : undefined;
@@ -49,8 +49,7 @@ export function bindInspectionSwitch(shell, role, signal) {
 
   let change;
   let trigger;
-  let hideTimer;
-  let hovered = false;
+  let closeFeedback;
 
   function readState() {
     const account = availabilityOwner(role);
@@ -90,22 +89,8 @@ export function bindInspectionSwitch(shell, role, signal) {
     return !locked && change?.account === account && change?.next === mode;
   }
 
-  function closeFeedback() {
-    clearTimeout(hideTimer);
-    hovered = false;
-    if (notice?.contains(shell.ownerDocument.activeElement))
-      trigger?.focus({ preventScroll: true });
-    if (notice) notice.hidden = true;
-    change = undefined;
-  }
-
-  function scheduleDismissal() {
-    clearTimeout(hideTimer);
-    if (!notice || notice.hidden || hovered || notice.matches(':focus-within')) return;
-    hideTimer = setTimeout(closeFeedback, 2000);
-  }
-
   function announce({ title, body, tone, icon }, previousChange) {
+    closeFeedback?.();
     change = previousChange;
     if (undo) undo.hidden = !change;
     if (noticeTitle) noticeTitle.textContent = title;
@@ -113,10 +98,15 @@ export function bindInspectionSwitch(shell, role, signal) {
     if (noticeMessage) noticeMessage.textContent = body;
     if (notice) {
       notice.dataset.tone = tone;
-      notice.hidden = false;
+      closeFeedback = showPopup(notice, {
+        trigger,
+        signal,
+        onDismiss: () => {
+          change = undefined;
+        },
+      });
     }
     if (feedback) feedback.textContent = title + '. ' + body;
-    scheduleDismissal();
   }
 
   function render() {
@@ -153,7 +143,7 @@ export function bindInspectionSwitch(shell, role, signal) {
         : available
           ? activeNote
           : 'Jadwal yang sudah dipesan tetap berjalan.';
-    if (change && !canUndo(state)) closeFeedback();
+    if (change && !canUndo(state)) closeFeedback?.();
   }
 
   for (const control of controls) {
@@ -162,11 +152,6 @@ export function bindInspectionSwitch(shell, role, signal) {
       async () => {
         if (syncing) return;
         trigger = control;
-        if (notice) {
-          const card = control.closest('.tc-agent-availability');
-          if (card) card.append(notice);
-          else feedback?.after(notice);
-        }
         const { account, mode, locked, explanation } = readState();
         if (locked) return announce({ ...message.locked, body: explanation });
         const next = mode === 'available' ? 'paused' : 'available';
@@ -208,27 +193,6 @@ export function bindInspectionSwitch(shell, role, signal) {
     },
     options,
   );
-  dismiss?.addEventListener('click', closeFeedback, options);
-  notice?.addEventListener(
-    'pointerenter',
-    event => {
-      if (event.pointerType === 'touch') return;
-      hovered = true;
-      clearTimeout(hideTimer);
-    },
-    options,
-  );
-  notice?.addEventListener(
-    'pointerleave',
-    () => {
-      hovered = false;
-      scheduleDismissal();
-    },
-    options,
-  );
-  notice?.addEventListener('focusin', () => clearTimeout(hideTimer), options);
-  notice?.addEventListener('focusout', () => queueMicrotask(scheduleDismissal), options);
-  signal?.addEventListener('abort', closeFeedback, { once: true });
   shell.addEventListener('tc-inspection-availability', render, options);
   shell.ownerDocument.defaultView.addEventListener('pageshow', render, options);
   render();

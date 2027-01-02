@@ -75,7 +75,7 @@
     justify-content: center;
     width: var(--tc-xl);
     height: var(--tc-xl);
-    border-radius: var(--tc-radius-round);
+    border-radius: var(--tc-radius);
     border: var(--tc-divider);
     background: var(--tc-surface);
     box-shadow: var(--tc-shadow-xs);
@@ -553,6 +553,7 @@
       justify-content: center;
       gap: var(--tc-xs);
       width: var(--tc-admin-tile);
+      aspect-ratio: 1;
       height: var(--tc-admin-tile);
       min-height: 0;
       padding: var(--tc-xs);
@@ -567,7 +568,8 @@
     }
 
     .tc-admin-sidebar .tc-admin-item span {
-      max-width: 100%;
+      width: 100%;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       opacity: 1;

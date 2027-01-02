@@ -24,15 +24,6 @@
       border-top: 0;
       border-left: var(--tc-divider);
     }
-    .tc-admin-sidebar nav[data-with-mitra] .tc-admin-item {
-      flex-basis: auto;
-      width: auto;
-      min-width: var(--tc-admin-tile);
-      padding-inline: var(--tc-sm);
-    }
-    .tc-admin-sidebar nav[data-with-mitra] .tc-admin-item span {
-      white-space: nowrap;
-    }
   }
   [data-regional]:not([data-regional="index"]) .tc-image-heading {
     grid-column: 1/-1;

@@ -279,7 +279,7 @@
   <p data-request-error class="tc-field-error" role="alert"></p>
 </form>
 <dialog class="tc-dialog tc-calendar" id="payment-calendar" aria-labelledby="calendar-heading">
- <header class="tc-dialog-top"><h2 id="calendar-heading">Pilih tanggal</h2><button class="tc-close" type="button" aria-label="Tutup kalender" data-dismiss>×</button></header>
+ <div class="tc-dialog-top"><h2 id="calendar-heading" tabindex="-1">Pilih tanggal</h2><button type="button" class="tc-close" data-dialog-close aria-label="Tutup kalender">×</button></div>
  <div class="tc-calendar-content">
  <div class="tc-date-range" data-range><button type="button" data-bound="0">Dari<strong></strong></button><button type="button" data-bound="1">Sampai<strong></strong></button></div>
  <div class="tc-calendar-month">
@@ -296,11 +296,11 @@
  </div>
  <footer><button type="button" class="tc-button tc-button--ghost" data-reset-date>Kosongkan</button><button type="button" class="tc-button tc-button--primary" data-apply-date>Terapkan</button></footer>
  </dialog><dialog class="tc-dialog tc-time" id="meeting-time" aria-labelledby="time-title">
- <div class="tc-dialog-top"><h2 id="time-title">Jam pertemuan</h2><button type="button" class="tc-close" data-time-close aria-label="Tutup">×</button></div>
+ <div class="tc-dialog-top"><h2 id="time-title" tabindex="-1">Jam pertemuan</h2><button type="button" class="tc-close" data-dialog-close aria-label="Tutup">×</button></div>
  <div class="tc-clock-body"><strong aria-live="polite" data-clock></strong>
  <div class="tc-clock-columns"><div><b>Jam</b><div role="listbox" tabindex="0" aria-label="Jam"></div></div><div><b>Menit</b><div role="listbox" tabindex="0" aria-label="Menit"></div></div></div>
  <small>Format 24 jam · Waktu Indonesia Barat</small></div>
- <footer><button type="button" class="tc-button tc-button--ghost" data-time-close>Batal</button><button type="button" class="tc-button tc-button--primary" data-time-apply>Terapkan</button></footer></dialog>
+ <footer><button type="button" class="tc-button tc-button--ghost" data-dialog-close>Batal</button><button type="button" class="tc-button tc-button--primary" data-time-apply>Terapkan</button></footer></dialog>
 <section class="tc-request-steps" id="pemeriksaan" aria-labelledby="checks-title">
   <h2 id="checks-title">Contoh pemeriksaan laptop</h2>
   <ul class="tc-service-slides" tabindex="0" aria-labelledby="checks-title">

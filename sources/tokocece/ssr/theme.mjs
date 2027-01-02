@@ -1,5 +1,5 @@
-export const themeSwitch = `<button class="tc-theme-switch" type="button" aria-label="Tema tampilan" hidden>
-  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+import { dashboardThemeGraphic } from './dashboard-icons.mjs';
+const storefrontGraphic = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <g class="tc-theme-system">
       <rect x="1" y="4" width="30" height="20" rx="4" fill="currentColor"/>
       <rect x="4" y="7" width="24" height="14" rx="2" fill="var(--tc-primary)"/>
@@ -17,12 +17,18 @@ export const themeSwitch = `<button class="tc-theme-switch" type="button" aria-l
       <circle cx="15.5" cy="15" r="7.4" fill="var(--tc-theme-sun-glow)"/>
       <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 15q1-4 5-4"/>
     </g>
-  </svg>
+  </svg>`;
+const switchButton =
+  graphic => `<button class="tc-theme-switch" type="button" aria-label="Tema tampilan" hidden>
+  ${graphic}
 </button>`;
 
-export function syncThemeSwitch(html) {
+export const themeSwitch = switchButton(storefrontGraphic);
+export const dashboardThemeSwitch = switchButton(dashboardThemeGraphic);
+
+export function syncThemeSwitch(html, button = themeSwitch) {
   return html.replace(
     /(<a class="tc-skip-link"[^>]*>[^<]*<\/a>)(?:\s*<button class="tc-theme-switch"[\s\S]*?<\/button>(?:\s*<div id="tc-theme-options"[\s\S]*?<\/div>)?)?/,
-    '$1\n  ' + themeSwitch,
+    '$1\n  ' + button,
   );
 }

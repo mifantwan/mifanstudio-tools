@@ -1,3 +1,4 @@
+import { dialogHeading } from '../ssr/dialog.mjs';
 import { inspectionReport } from './inspection-report.mjs';
 import {
   orderRecord,
@@ -266,7 +267,7 @@ export function renderOrders(page) {
  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path stroke-width="3" d="M2 7h20M2 17h20"/><g fill="var(--tc-theme-sun-glow)" stroke="none"><circle cx="8" cy="7" r="4"/><circle cx="16" cy="17" r="4"/></g></svg>
  Filter<span hidden></span></button>
  <dialog class="tc-drawer tc-order-filter-drawer" id="order-options" aria-labelledby="order-options-title">
- <div class="tc-dialog-top"><h2 id="order-options-title">Filter dan urutkan</h2><button class="tc-close" aria-label="Tutup" data-dialog-close type="button">×</button></div>
+ ${dialogHeading('order-options-title', 'Filter dan urutkan', 'Tutup')}
  <div class="tc-order-options"></div>
  <footer><button type="button" class="tc-button tc-button--ghost" data-clear-options>Atur ulang</button>
  <button type="button" class="tc-button tc-button--primary" data-dialog-close data-show-results>Lihat hasil</button></footer>

@@ -1,7 +1,10 @@
+import { notifyDashboard } from '../components/dashboard-popup.js';
+import { closeButton } from '../../ssr/dialog.mjs';
 import { activityIcon, activityKind } from '../components/activity-icons.js';
 import {
   mountOverview,
   overviewMarkup,
+  isNotification,
   destinationLabel,
 } from '../components/activity-overview.js';
 import { activityFeed, labels, readStore, version } from '../components/activity-feed.js';
@@ -20,7 +23,7 @@ import { escapeHtml as esc } from '../../ssr/format.mjs';
 import { formatWib, tiers } from '../../regional/policy.mjs';
 import openDialog from '../components/open-dialog.js';
 
-const tabs = { all: 'Semua', action: 'Tindakan', sent: 'Pengajuan', history: 'Riwayat' };
+const tabs = { fresh: 'Baru', action: 'Tindakan', sent: 'Pengajuan', history: 'Riwayat' };
 const verbs = {
   approved: 'Setujui',
   shipped: 'Catat resi',
@@ -94,9 +97,9 @@ export function bindActivity(shell, role, signal, initial = 0) {
   else if (anchor) anchor.after(bar);
   else (shell.querySelector('.tc-admin-main') || shell).prepend(bar);
   const panel = document.createElement('dialog');
-  panel.className = 'tc-activity-panel';
+  panel.className = 'tc-drawer tc-activity-panel';
   panel.setAttribute('aria-labelledby', 'tc-activity-title');
-  panel.innerHTML = `<header><div><small>${labels[role]}</small><h2 id="tc-activity-title">Pusat aktivitas</h2></div>${add}<button type="button" aria-label="Tutup" data-close>${activityIcon('close')}</button></header>
+  panel.innerHTML = `<header><div><small>${labels[role]}</small><h2 id="tc-activity-title">Pusat aktivitas</h2></div>${add}${closeButton('Tutup')}</header>
  <div class="tc-activity-body">
  <p data-message role="status" tabindex="-1"></p>
  <section data-compose hidden><h3>Permintaan baru</h3>
@@ -105,7 +108,7 @@ export function bindActivity(shell, role, signal, initial = 0) {
  <div class="tc-activity-tools"><button class="tc-button tc-button--primary">Kirim permintaan</button><button type="button" data-cancel>Batal</button></div></form></section>
  <div data-browser><div class="tc-activity-tabs" role="group" aria-label="Filter aktivitas"></div>
  <input type="search" placeholder="Cari aktivitas atau nomor pesanan" aria-label="Cari aktivitas">
- <div class="tc-activity-tools"><label class="tc-activity-unread"><input type="checkbox" data-unread-only>Belum dibaca</label><button type="button" data-read>Tandai semua dibaca</button></div><div data-cards></div></div>
+ <div class="tc-activity-tools"><button type="button" data-read>Tandai semua dibaca</button></div><div data-cards></div></div>
  <details class="tc-activity-help"><summary>Notifikasi dan ketentuan</summary><p>${help[role]}</p><p>Peringatan keamanan selalu aktif. Menandai dibaca tidak mengubah status pengajuan.</p>
  ${role === 'partner' ? `<a href="${new URL('partner/notifications.html', base).href}">Kelola kanal wilayah →</a>` : ''}</details></div>`;
   shell.append(panel);
@@ -130,15 +133,15 @@ export function bindActivity(shell, role, signal, initial = 0) {
   bell.addEventListener(
     'click',
     () => {
-      filter = 'all';
-      show();
+      filter = 'fresh';
+      show(false, '', null, bell);
     },
     { signal },
   );
   let previewContent;
   let rows = [],
     options = [],
-    filter = initial === 1 ? 'action' : initial === 2 ? 'sent' : 'all';
+    filter = initial === 1 ? 'action' : initial === 2 ? 'sent' : 'fresh';
   function valid() {
     if (owner() === email && activityRole() === role) return true;
     panel.close();
@@ -148,7 +151,8 @@ export function bindActivity(shell, role, signal, initial = 0) {
   }
   function refreshCount() {
     const read = new Set(seen.read());
-    const unread = rows.filter(r => !read.has(version(r))).length;
+    const notifications = rows.filter(row => isNotification(row, r => read.has(version(r))));
+    const unread = notifications.length;
     for (const badge of badges) {
       badge.hidden = !unread;
       badge.textContent = unread;
@@ -157,13 +161,15 @@ export function bindActivity(shell, role, signal, initial = 0) {
     bell.title = label;
     bell.setAttribute('aria-label', label);
     inbox.setAttribute('aria-label', 'Aktivitas, ' + label);
-    const actions = rows.filter(r => r.bucket === 'action').length;
+    const actions = notifications.filter(r => r.bucket === 'action').length;
     inbox.querySelector('small').textContent = home
       ? 'Notifikasi →'
       : actions
         ? actions + ' perlu tindakan'
         : 'Lihat semua';
-    get('[data-read]').disabled = !unread;
+    get('[data-read]').hidden = !unread;
+    const count = get('[data-filter="fresh"] b');
+    if (count) count.textContent = notifications.filter(matchesSearch).length;
     if (home && !panel.open) {
       const preview = bar.querySelector('[data-overview-items]');
       const markup = overviewMarkup(rows, r => read.has(version(r)), base);
@@ -180,13 +186,20 @@ export function bindActivity(shell, role, signal, initial = 0) {
     rows = activityFeed();
     refreshCount();
   }
+  function matchesSearch(row) {
+    return [row.title, row.meta, row.status, row.detail]
+      .join(' ')
+      .toLowerCase()
+      .includes(search.value.trim().toLowerCase());
+  }
   function render() {
     const read = new Set(seen.read());
-    const q = search.value.trim().toLowerCase();
-    const matches = rows
-      .filter(r => !get('[data-unread-only]').checked || !read.has(version(r)))
-      .filter(r => [r.title, r.meta, r.status, r.detail].join(' ').toLowerCase().includes(q));
-    const subset = k => matches.filter(r => k === 'all' || r.bucket === k);
+    const matches = rows.filter(matchesSearch);
+    const subset = key =>
+      matches.filter(row =>
+        key === 'fresh' ? isNotification(row, r => read.has(version(r))) : row.bucket === key,
+      );
+    get('[data-read]').parentElement.hidden = filter !== 'fresh';
     get('.tc-activity-tabs').innerHTML = Object.entries(tabs)
       .map(
         ([key, title]) =>
@@ -195,18 +208,19 @@ export function bindActivity(shell, role, signal, initial = 0) {
       .join('');
     cards.innerHTML =
       subset(filter)
-        .map(r => card(r, rows.indexOf(r), read.has(version(r)), base))
+        .map(r =>
+          card(r, rows.indexOf(r), !isNotification(r, item => read.has(version(item))), base),
+        )
         .join('') ||
-      `<p class="tc-activity-empty">${activityIcon('done')}${q || get('[data-unread-only]').checked ? 'Tidak ditemukan aktivitas yang cocok.' : filter === 'action' ? 'Semua tindakan sudah ditangani.' : 'Belum ada aktivitas di sini.'}</p>`;
+      `<p class="tc-activity-empty">${activityIcon('done')}${search.value.trim() ? 'Tidak ditemukan aktivitas yang cocok.' : filter === 'fresh' ? 'Tidak ada notifikasi baru.' : filter === 'action' ? 'Semua tindakan sudah ditangani.' : 'Belum ada aktivitas di sini.'}</p>`;
   }
   function fields() {
     get('[data-inputs]').innerHTML = requestFields(options[choice.value].type);
   }
-  function show(create = false, notice = '', ownId) {
+  function show(create = false, notice = '', ownId, opener) {
     if (!valid()) return;
     refresh();
     if (ownId) {
-      get('[data-unread-only]').checked = false;
       cards.replaceChildren();
       mark(rows.filter(row => row.id === ownId));
     }
@@ -224,11 +238,11 @@ export function bindActivity(shell, role, signal, initial = 0) {
         .join('');
       fields();
     } else render();
-    openDialog(panel);
+    const alreadyOpen = panel.open;
+    openDialog(panel, opener);
     panel.scrollTop = 0;
-    if (create) choice.focus();
-    else if (notice) message.focus();
-    else get('h2').focus();
+    if (notice) message.focus();
+    else if (alreadyOpen) (create ? choice : get('h2')).focus({ preventScroll: true });
   }
   function mark(items) {
     if (!valid()) return;
@@ -249,7 +263,6 @@ export function bindActivity(shell, role, signal, initial = 0) {
     message.focus();
   }
   search.addEventListener('input', render);
-  get('[data-unread-only]').addEventListener('change', render);
   choice.addEventListener('change', fields);
   bar.addEventListener('click', e => {
     if (!valid()) {
@@ -263,8 +276,8 @@ export function bindActivity(shell, role, signal, initial = 0) {
       mark([target]);
       return;
     }
-    filter = control.dataset.group || target?.bucket || 'all';
-    show(control.hasAttribute('data-new'));
+    filter = control.dataset.group || target?.bucket || 'fresh';
+    show(control.hasAttribute('data-new'), '', null, control);
     if (target) {
       const index = rows.findIndex(row => row.id === target.id);
       const entry = cards.querySelector('[data-index="' + index + '"]');
@@ -279,7 +292,13 @@ export function bindActivity(shell, role, signal, initial = 0) {
     e => {
       if (e.target.isConnected && e.target.dataset.index) {
         if (e.target.open) mark([rows[e.target.dataset.index]]);
-        else if (get('[data-unread-only]').checked) render();
+        else if (filter === 'fresh' && e.target.dataset.unread === 'false') {
+          // Keep other open decisions and their draft inputs intact.
+          const focused = e.target.contains(document.activeElement);
+          e.target.remove();
+          if (!cards.children.length) render();
+          if (focused) get('[aria-pressed=true]').focus({ preventScroll: true });
+        }
       }
     },
     true,
@@ -292,12 +311,13 @@ export function bindActivity(shell, role, signal, initial = 0) {
     }
     const btn = e.target.closest('button');
     if (!btn || !valid()) return;
-    if (btn.hasAttribute('data-close')) panel.close();
     if (btn.hasAttribute('data-new')) show(true);
     if (btn.hasAttribute('data-cancel')) show();
     if (btn.hasAttribute('data-read')) {
-      mark(rows);
+      const read = new Set(seen.read());
+      mark(rows.filter(row => isNotification(row, r => read.has(version(r)))));
       render();
+      get('[aria-pressed=true]').focus({ preventScroll: true });
     }
     if (btn.dataset.filter) {
       filter = btn.dataset.filter;
@@ -312,6 +332,7 @@ export function bindActivity(shell, role, signal, initial = 0) {
       confirm.querySelector('button').focus();
     }
     if (btn.hasAttribute('data-back')) {
+      btn.form.querySelector('[data-decision]')?.focus({ preventScroll: true });
       const confirm = btn.closest('[data-confirm]');
       confirm.hidden = true;
       confirm.replaceChildren();
@@ -348,6 +369,26 @@ export function bindActivity(shell, role, signal, initial = 0) {
       feedback(error);
     }
   });
+  // Announce only newly arrived items. Existing unread items stay in the inbox.
+  function checkIncoming() {
+    if (document.hidden || document.querySelector('dialog[open]') || !valid()) return;
+    const previous = new Set(rows.map(version));
+    refresh();
+    const read = new Set(seen.read());
+    const incoming = rows.filter(
+      row => !previous.has(version(row)) && isNotification(row, item => read.has(version(item))),
+    );
+    if (!incoming.length) return;
+    const [first] = incoming;
+    notifyDashboard(
+      incoming.length === 1
+        ? [first.title, first.status].filter(Boolean).join(' · ')
+        : incoming.length + ' notifikasi baru di Pusat aktivitas.',
+      signal,
+    );
+  }
+  window.addEventListener('storage', checkIncoming, { signal });
+  document.addEventListener('visibilitychange', checkIncoming, { signal });
   window.addEventListener(
     'pageshow',
     () => {
@@ -356,10 +397,9 @@ export function bindActivity(shell, role, signal, initial = 0) {
     { signal },
   );
   panel.addEventListener('close', () => {
-    if (!signal.aborted && valid()) refreshCount();
+    if (!signal.aborted) refresh();
     search.value = '';
-    get('[data-unread-only]').checked = false;
-    filter = 'all';
+    filter = 'fresh';
   });
   window.addEventListener('pagehide', () => panel.close(), { signal });
   signal.addEventListener(

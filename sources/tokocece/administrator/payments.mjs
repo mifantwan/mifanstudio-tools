@@ -1,3 +1,4 @@
+import { dialogHeading } from '../ssr/dialog.mjs';
 import { floatingPagination } from '../ssr/pagination.mjs';
 import { searchSelect } from '../ssr/search-select.mjs';
 import { calendarField, calendarDialog } from '../ssr/calendar.mjs';
@@ -92,7 +93,7 @@ export function payments(personal = false) {
  </section>
  <small>Pratinjau · Catatan penerimaan disimpan di tab ini dan tidak memindahkan dana. Pembayaran tertunda, gagal atau dibatalkan tidak dihitung.</small>
  <dialog class="tc-dialog tc-work-dialog" aria-labelledby="receive-title">
- <div class="tc-dialog-top"><h2 id="receive-title">Catat penerimaan</h2><button class="tc-close" type="button" data-dialog-close aria-label="Tutup">×</button></div>
+ ${dialogHeading('receive-title', 'Catat penerimaan', 'Tutup')}
  <form><div class="tc-work-body"><p data-confirm-income></p>
  ${calendarField('payment-received', 'Tanggal diterima', 'name="received" required')}
  <label>Referensi pembayaran<input name="reference" maxlength="60" required pattern=".*\\S.*" autocomplete="off"></label>

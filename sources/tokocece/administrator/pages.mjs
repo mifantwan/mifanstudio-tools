@@ -1,3 +1,4 @@
+import { closeButton } from '../ssr/dialog.mjs';
 import { buyerPages } from '../regional/buyer.mjs';
 import { modules, regionalMain } from '../regional/pages.mjs';
 import { workAccounts } from './account.mjs';
@@ -13,8 +14,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { renderHeaderBrand } from '../ssr/brand.mjs';
 import { escapeHtml } from '../ssr/format.mjs';
 import { renderHeadMeta } from '../ssr/metadata.mjs';
-import { floatingAvailabilityMark } from '../ssr/availability-mark.mjs';
-import { themeSwitch } from '../ssr/theme.mjs';
+import { floatingAvailabilityMark } from '../ssr/dashboard-icons.mjs';
+import { dashboardThemeSwitch } from '../ssr/theme.mjs';
 import { adminMenu, adminProfile, adminWorkspaces } from './content.mjs';
 
 function renderPage(selected, order, regional = false) {
@@ -24,6 +25,7 @@ function renderPage(selected, order, regional = false) {
     tag: label,
     href: '../index.html',
     size: 48,
+    label: 'Beranda Toko Cece',
   });
   const headMeta = renderHeadMeta({
     title: `${order?.reportView ? 'Laporan · ' : ''}${order?.title ?? order?.id ?? selected.title} · ${label} · Toko Cece`,
@@ -59,7 +61,7 @@ function renderPage(selected, order, regional = false) {
     <button class="tc-button tc-button--outline" type="button" data-inspection-undo hidden>Urungkan</button>
     <button class="tc-close" type="button" data-inspection-dismiss aria-label="Tutup pemberitahuan">×</button>
   </div>
-  ${themeSwitch}
+  ${dashboardThemeSwitch}
   <button type="button" class="tc-floating-action tc-role-switch" hidden></button>
   <aside class="tc-admin-sidebar" aria-label="${label} Toko Cece">
     <header>
@@ -78,7 +80,7 @@ ${regional ? renderSidebarButton(modules.at(-1), selected).replace('</span>', '<
       <div class="tc-admin-shortcuts">
         <div class="tc-admin-subhead">
           <h2 id="admin-drawer-title">${escapeHtml(selected.label)}</h2>
-          <button type="button" class="tc-close" aria-label="Tutup menu">×</button>
+          ${closeButton('Tutup menu')}
         </div>
 ${(regional ? modules : adminWorkspaces).map(item => renderShortcuts(item, selected)).join('\n')}
         <div class="tc-admin-signout">

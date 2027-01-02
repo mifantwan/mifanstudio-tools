@@ -67,26 +67,11 @@ export function bindTime(root, signal) {
   trigger.setAttribute('aria-controls', dialog.id);
   on(trigger, 'click', e => {
     values = (field.value || '10:00').split(':').map(Number);
-    trigger.setAttribute('aria-expanded', 'true');
-    openDialog(dialog);
+    openDialog(dialog, trigger);
     values.forEach((n, i) => select(i, n));
     if (!e.detail) lists[0].focus();
   });
-  on(dialog, 'close', () => trigger.setAttribute('aria-expanded', 'false'));
   on(dialog, 'click', e => {
-    if (e.target === dialog && e.detail !== 0) {
-      const rect = dialog.getBoundingClientRect();
-      if (
-        e.clientX < rect.left ||
-        e.clientX > rect.right ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom
-      ) {
-        dialog.close();
-        return;
-      }
-    }
-    if (e.target.closest('[data-time-close]')) dialog.close();
     if (e.target.closest('[data-time-apply]')) {
       field.value = values.map(two).join(':');
       sync();

@@ -1,3 +1,4 @@
+import { bindStatusCarousel } from './status-carousel.js';
 import { itemMedia } from '../components/item-media.js';
 import { mountProof, payoutKey } from '../components/payment-proof.js';
 import { pageWindow } from '../components/page-window.js';
@@ -233,6 +234,7 @@ export function paymentResults(root, shopping, load, signal, key) {
     requestAnimationFrame(() => restore(anchor));
   });
   reload();
+  bindStatusCarousel(kinds, signal);
   if (document.readyState === 'complete') requestAnimationFrame(() => restore(state.anchor));
   return {
     reload,

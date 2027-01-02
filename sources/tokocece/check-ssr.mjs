@@ -139,6 +139,20 @@ let rendered = 0;
 for (const file of paths) {
   const url = new URL(file, pages);
   const html = read(url);
+  if (/<body[^>]*\btc-page-(admin|member)\b/.test(html)) {
+    for (const [dialog, heading] of html.matchAll(
+      /<dialog\b[^>]*aria-labelledby="([^"]+)"[^>]*>.*?<\/dialog>/gs,
+    )) {
+      // The mobile shortcuts dialog borrows its header from the desktop rail.
+      const content = heading === 'admin-drawer-title' ? html : dialog;
+      assert.ok(content.includes('id="' + heading + '"'), file + ' · ' + heading);
+      assert.ok(
+        /<button[^>]*class="tc-close"[^>]*data-dialog-close[^>]*aria-label="[^"]+"/.test(content),
+        file + ' · ' + heading,
+      );
+      assert.ok(!dialog.includes('autofocus'), file + ' · focus only on open');
+    }
+  }
   if (file === 'blogs/jurnal.html') {
     const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1];
     assert.ok(main, file);

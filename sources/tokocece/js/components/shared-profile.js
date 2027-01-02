@@ -1,3 +1,4 @@
+import { showPopup } from './dashboard-popup.js';
 import { cancelRegionRequest, latestRegion, locationText, requestRegion } from './agent-regions.js';
 import { appendSecurityLog, stampWib } from './agent-settings.js';
 import { operatorRole as currentRole, directPartner, regionalStore } from './regional-directory.js';
@@ -284,6 +285,7 @@ export function profilePage(root, signal) {
     status.setAttribute('role', 'status');
     status.textContent = 'Perubahan tersimpan.';
     root.querySelector('.tc-profile-card, .tc-member-overview, .tc-account-panel')?.prepend(status);
+    if (status.isConnected) showPopup(status, { signal });
   }
   const form = root.querySelector('[data-account-form]');
   if (!form) return;

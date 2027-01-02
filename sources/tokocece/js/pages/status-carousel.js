@@ -24,6 +24,22 @@ export function bindStatusCarousel(track, signal) {
   frame.append(track, controls);
   track.classList.add('tc-status-track');
 
+  // Only move the strip, including when restoring a saved filter.
+  function revealSelection() {
+    const active = track.querySelector('[aria-pressed="true"]');
+    if (!active || !track.clientWidth) return;
+    const item = active.getBoundingClientRect();
+    const bounds = track.getBoundingClientRect();
+    if (item.left < bounds.left || item.right > bounds.right) {
+      track.scrollBy({
+        left: item.left - bounds.left,
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      });
+    }
+  }
+  const selection = new MutationObserver(revealSelection);
+  selection.observe(track, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+
   let playing = false;
   let timer;
   function move(direction) {
@@ -89,13 +105,17 @@ export function bindStatusCarousel(track, signal) {
     { signal },
   );
   document.addEventListener('visibilitychange', sync, { signal });
-  const observer = new ResizeObserver(sync);
+  const observer = new ResizeObserver(() => {
+    sync();
+    revealSelection();
+  });
   observer.observe(track);
   signal?.addEventListener(
     'abort',
     () => {
       clearInterval(timer);
       observer.disconnect();
+      selection.disconnect();
       track.classList.remove('tc-status-track');
       if (frame.parentNode) frame.replaceWith(track);
       mounted.delete(track);

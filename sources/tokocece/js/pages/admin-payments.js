@@ -102,10 +102,8 @@ export function bindPayments(root, role, scope, signal) {
     find('[data-confirm-income]').textContent =
       selected.id + ' · ' + money(selected.amount) + ' — Catat hanya jika dana sudah diterima.';
     form.querySelector('output').textContent = '';
-    openDialog(dialog);
+    openDialog(dialog, button);
   });
-  for (const close of dialog.querySelectorAll('[data-dialog-close]'))
-    on(close, 'click', () => dialog.close());
   on(form, 'submit', event => {
     event.preventDefault();
     if (!selected) return;

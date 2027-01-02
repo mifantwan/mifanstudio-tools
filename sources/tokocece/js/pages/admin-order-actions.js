@@ -1,3 +1,4 @@
+import { notifyDashboard } from '../components/dashboard-popup.js';
 import { proofFor, proofLabels } from '../components/payment-proof.js';
 import { workThumbnail } from '../../ssr/order-thumbnail.mjs';
 import { visibleOrder } from '../components/preview-staff.js';
@@ -440,7 +441,8 @@ export function bindOrderActions(detail, signal, openPrint) {
     }
     state = next;
     render();
-    feedback.textContent = message;
+    feedback.textContent = '';
+    notifyDashboard(message, signal);
   }
   function check(title, impact, action) {
     find('[data-check-text]').textContent =
@@ -450,8 +452,6 @@ export function bindOrderActions(detail, signal, openPrint) {
     commit = action;
     openDialog(dialog);
   }
-  for (const button of dialog.querySelectorAll('[data-close]'))
-    on(button, 'click', () => dialog.close());
   on(confirm, 'click', () => {
     const action = commit;
     commit = null;

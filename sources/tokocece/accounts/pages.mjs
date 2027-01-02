@@ -2,7 +2,7 @@ import { clientPages } from '../regional/client.mjs';
 import { accountDrawer } from './menu.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { renderHeaderBrand } from '../ssr/brand.mjs';
-import { themeSwitch } from '../ssr/theme.mjs';
+import { themeSwitch, dashboardThemeSwitch, syncThemeSwitch } from '../ssr/theme.mjs';
 import { applyPageShell, escapeHtml, resolveRelativePaths } from '../ssr/format.mjs';
 import { accessPages } from './access.mjs';
 import { userPages } from './members.mjs';
@@ -96,7 +96,7 @@ export function writeAccounts({ start, end, products, pages, guide, read, lists 
     });
     const html = access
       ? shell + layout(entry)
-      : shell.replace(
+      : syncThemeSwitch(shell, dashboardThemeSwitch).replace(
           'href="../pages/accounts/login.html" aria-label="Masuk ke akun"',
           `href="../pages/accounts/${dashboardRole(key) || 'user'}/index.html" aria-label="Akun saya"`,
         ) +

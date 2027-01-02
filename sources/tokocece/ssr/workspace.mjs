@@ -23,7 +23,7 @@ export function shoppingPanel(history = 'personal.html', assetsPrefix = DEFAULT_
  <nav class="tc-work-personal" aria-label="Belanja pribadi">
  ${workLink('../collection/index.html', 'box', 'Beli produk', 'Jelajahi katalog', '', '', assetsPrefix)}
  ${workLink('../services/index.html', 'shield', 'Pesan layanan', 'Inspeksi, titip cari dan rakit PC', '', '', assetsPrefix)}
- ${workLink(history, 'cart', 'Riwayat belanja', 'Pembelian dan layanan pribadi', 'data-cart-graphic', '', assetsPrefix)}
+ ${workLink(history, 'cart', 'Riwayat belanja', 'Pembelian dan layanan pribadi', '', '', assetsPrefix)}
  </nav></section>`;
 }
 
@@ -39,4 +39,21 @@ export function readinessCard(
 
 export function counterPanel(label, items, assetsPrefix = DEFAULT_ASSETS_PREFIX) {
   return `<nav class="tc-work-counts" aria-label="${escapeHtml(label)}">${items.map(([url, image, title, count, attrs = '']) => `<a href="${url}"><strong${attrs}>${count}</strong>${icon(image, assetsPrefix)}<span>${escapeHtml(title)}</span></a>`).join('')}</nav>`;
+}
+
+export const tile = (title, body, action = '', style = '') =>
+  `<section class="tc-work-tile${style ? ' ' + style : ''}"><div class="tc-member-heading"><h2>${title}</h2>${action}</div>${body}</section>`;
+
+export function quickLinks(items, assetsPrefix) {
+  const links = items
+    .map(([url, image, title, note, attrs]) =>
+      workLink(url, image, title, note, attrs, '', assetsPrefix),
+    )
+    .join('');
+  return tile(
+    'Akses cepat',
+    `<nav class="tc-work-list" aria-label="Akses cepat">${links}</nav>`,
+    '',
+    'tc-work-shortcuts',
+  );
 }

@@ -28,7 +28,7 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
   const inputs = [...range, single];
   const triggers = inputs.map(input => input.parentElement.querySelector('button'));
   const bounds = [...dialog.querySelectorAll('[data-bound]')];
-  let fields, active, values, cursor, months, opener;
+  let fields, active, values, cursor, months;
   function sync() {
     inputs.forEach((input, i) => {
       const button = triggers[i];
@@ -147,7 +147,6 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
     trigger.setAttribute('aria-controls', dialog.id);
     on(input, 'input', sync);
     on(trigger, 'click', event => {
-      opener = trigger;
       fields = input === single ? [single] : range;
       active = fields.indexOf(input);
       values = fields.map(field => field.value);
@@ -155,9 +154,7 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
       cursor = values[active] || values[1 - active] || today();
       find('h2').textContent = input === single ? label.textContent : 'Periode pembayaran';
       draw();
-      opener.setAttribute('aria-expanded', 'true');
-      openDialog(dialog);
-      dialog.scrollTop = 0;
+      openDialog(dialog, trigger);
       if (!event.detail) grid.querySelector('[tabindex="0"]')?.focus();
     });
     signal.addEventListener(
@@ -171,24 +168,10 @@ export function bindCalendar(root, { range = [], single, today }, signal) {
       { once: true },
     );
   });
-  on(dialog, 'close', () => opener?.setAttribute('aria-expanded', 'false'));
   on(dialog, 'click', event => {
     const button = event.target.closest('button');
-    if (!button) {
-      if (event.detail === 0) return;
-      const rect = dialog.getBoundingClientRect();
-      if (
-        event.target === dialog &&
-        (event.clientX < rect.left ||
-          event.clientX > rect.right ||
-          event.clientY < rect.top ||
-          event.clientY > rect.bottom)
-      )
-        dialog.close();
-      return;
-    }
+    if (!button || button.hasAttribute('data-dialog-close')) return;
     const data = button.dataset;
-    if ('dismiss' in data) return dialog.close();
     if (data.day) return choose(data.day);
     if (data.bound) {
       active = Number(data.bound);

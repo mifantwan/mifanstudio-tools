@@ -3,7 +3,7 @@ import { searchSelect } from '../ssr/search-select.mjs';
 import { escapeHtml, renderBreadcrumbs } from '../ssr/format.mjs';
 import { orderPages } from './orders.mjs';
 
-import { icon, workLink, shoppingPanel, counterPanel } from '../ssr/workspace.mjs';
+import { icon, workLink, quickLinks, shoppingPanel, counterPanel } from '../ssr/workspace.mjs';
 export { icon, workLink };
 export function overview() {
   return `<div class="tc-member-overview tc-work-home" data-inspection-home>
@@ -78,13 +78,36 @@ function workPanels(prefix = '') {
  <template data-task-template><a class="tc-work-link">
  <span data-order-media></span><span><strong></strong><small></small></span><span class="tc-badge"></span>${icon('right')}</a></template>
  </section>
- <section class="tc-work-tile tc-work-shortcuts"><div class="tc-member-heading"><h2>Akses cepat</h2></div>
- <nav class="tc-work-list" aria-label="Akses cepat">
- ${workLink(prefix + 'order.html?queue=unscheduled', 'clock', 'Jadwal layanan', 'Atur jadwal dan kunjungan hari ini', 'data-bookings')}
- ${workLink(prefix + 'order.html?type=inspection', 'shield', 'Inspeksi', 'Pemeriksaan dan laporan', 'data-inspections')}
- ${workLink(prefix + 'order.html?type=purchase', 'cart', 'Titip beli', 'Pembelian dan serah terima', 'data-purchase-link')}
- ${workLink(prefix + 'order.html?type=sourcing', 'search', 'Titip cari', 'Pencarian perangkat', 'data-wide-role')}
- ${workLink(prefix + 'payments.html', 'payment', 'Laporan pembayaran', 'Uang masuk dan keluar')}
- </nav></section>
+ ${quickLinks([
+   [
+     prefix + 'order.html?queue=unscheduled',
+     'clock',
+     'Jadwal layanan',
+     'Atur jadwal dan kunjungan hari ini',
+     'data-bookings',
+   ],
+   [
+     prefix + 'order.html?type=inspection',
+     'shield',
+     'Inspeksi',
+     'Pemeriksaan dan laporan',
+     'data-inspections',
+   ],
+   [
+     prefix + 'order.html?type=purchase',
+     'cart',
+     'Titip beli',
+     'Pembelian dan serah terima',
+     'data-purchase-link',
+   ],
+   [
+     prefix + 'order.html?type=sourcing',
+     'search',
+     'Titip cari',
+     'Pencarian perangkat',
+     'data-wide-role',
+   ],
+   [prefix + 'payments.html', 'payment', 'Laporan pembayaran', 'Uang masuk dan keluar'],
+ ])}
 ${prefix ? '' : shoppingPanel()}`;
 }

@@ -1,0 +1,194 @@
+@layer pages {
+  :is(.tc-admin, .tc-page-member) .tc-close:is([data-dialog-close], [data-inspection-dismiss]) {
+    color: var(--tc-danger);
+  }
+  :is(.tc-admin, .tc-page-member)
+    .tc-close:is([data-dialog-close], [data-inspection-dismiss])::after {
+    width: var(--tc-space-34);
+    height: var(--tc-space-34);
+    background: var(--tc-danger-bg);
+    border-color: transparent;
+  }
+  :is(.tc-admin, .tc-page-member)
+    .tc-close:is([data-dialog-close], [data-inspection-dismiss])::before {
+    width: var(--tc-space-20);
+    height: var(--tc-space-20);
+  }
+  :is(.tc-admin, .tc-page-member)
+    .tc-close:is([data-dialog-close], [data-inspection-dismiss]):is(:hover, :focus-visible)::after {
+    border-color: var(--tc-danger-border);
+  }
+  :is(.tc-admin, .tc-page-member)
+    :is(.tc-notification-switch, .tc-theme-switch, .tc-inspection-switch) {
+    background: var(--tc-surface);
+    border: var(--tc-divider);
+  }
+  :is(.tc-admin, .tc-page-member) .tc-theme-switch svg {
+    width: 58%;
+    height: 58%;
+  }
+  .tc-status-carousel {
+    display: grid;
+    align-content: start;
+    gap: var(--tc-xs);
+    min-inline-size: 0;
+    position: relative;
+  }
+
+  .tc-status-carousel .tc-status-track {
+    flex-wrap: nowrap;
+    overflow: auto hidden;
+    scroll-snap-type: x proximity;
+  }
+
+  .tc-status-track > button {
+    scroll-snap-align: start;
+  }
+
+  .tc-status-controls {
+    display: flex;
+    justify-content: end;
+    gap: var(--tc-xs);
+  }
+
+  .tc-status-controls .tc-button {
+    min-inline-size: var(--tc-control);
+    padding-inline: var(--tc-sm);
+  }
+
+  .tc-work-queues {
+    display: flex;
+    gap: var(--tc-xs);
+    overflow: auto;
+    scrollbar-width: thin;
+    margin-block-start: var(--tc-md);
+  }
+  .tc-work-queues button {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--tc-sm);
+    padding: var(--tc-xs) var(--tc-sm);
+    font-weight: var(--tc-weight-bold);
+    color: var(--tc-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    min-height: var(--tc-control);
+    border-radius: var(--tc-radius);
+    outline-offset: calc(-1 * var(--tc-space-3));
+  }
+  .tc-work-queues button span {
+    font-size: var(--tc-text-xs);
+    padding: var(--tc-xs) var(--tc-sm);
+    border-radius: var(--tc-radius);
+    background: var(--tc-neutral-bg);
+    font-variant-numeric: tabular-nums;
+  }
+  .tc-work-queues button[aria-pressed="true"] span {
+    background: var(--tc-surface);
+  }
+  .tc-work-queues button:not([aria-pressed="true"]):hover {
+    background: var(--tc-surface);
+    color: var(--tc-action);
+  }
+  @media (max-width: 46.25rem),
+    (max-width: 58.75rem) and (max-height: 30rem) and (pointer: coarse) {
+    :is(.tc-admin, .tc-page-member) {
+      --tc-section-gap: var(--tc-space-13);
+    }
+    /* Use one gap in both block-based buyer sections and the work grids. */
+    :is(.tc-admin, .tc-page-member)
+      :is(.tc-address-book, .tc-work-directory, .tc-profile-card):has(
+        > .tc-account-between > h2,
+        > .tc-member-heading
+      ),
+    .tc-admin .tc-agent-availability > div:has(> h2),
+    :is(.tc-admin, .tc-page-member)
+      :is(section, .tc-role-offer-section, .tc-ledger, .tc-work-tile):has(> .tc-member-heading) {
+      row-gap: var(--tc-section-gap);
+    }
+    :is(.tc-admin, .tc-page-member) .tc-work-tile:has(> .tc-member-heading) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+    :is(.tc-admin, .tc-page-member)
+      :is(.tc-work-tile, .tc-monthly, .tc-role-offer-section, .tc-ledger)
+      > .tc-member-heading {
+      margin-block: 0;
+    }
+    .tc-page-member
+      section:not(.tc-work-tile, .tc-role-offer-section, .tc-monthly, .tc-ledger)
+      > .tc-member-heading {
+      margin-block-end: var(--tc-section-gap);
+    }
+    :is(.tc-admin, .tc-page-member)
+      :is(
+        section,
+        article,
+        .tc-member-heading,
+        .tc-work-title,
+        .tc-account-between,
+        .tc-agent-availability > div
+      )
+      > :is(h2, h3),
+    :is(.tc-admin, .tc-page-member) .tc-offer-scene > div > strong {
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    :is(.tc-admin, .tc-page-member)
+      :is(.tc-member-heading, .tc-account-between, .tc-work-title):has(> :is(h2, h3)):has(
+        > :is(a, button)
+      ),
+    :is(.tc-admin, .tc-page-member) .tc-offer-footer {
+      display: flex;
+      min-width: 0;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: var(--tc-sm);
+    }
+    :is(.tc-admin, .tc-page-member)
+      :is(.tc-member-heading, .tc-account-between, .tc-work-title):has(> :is(h2, h3))
+      > :is(a, button),
+    :is(.tc-admin, .tc-page-member) .tc-offer-footer > a {
+      margin-inline-start: auto;
+      flex: none;
+      width: auto;
+      max-width: 62%;
+    }
+    .tc-offer-footer > div {
+      min-width: 0;
+    }
+    :is(.tc-admin, .tc-page-member)
+      :is(
+        .tc-admin-orders-row,
+        .tc-order-link,
+        .tc-work-link,
+        [data-regional-order-card] .tc-member-heading,
+        .tc-order-product
+      )
+      .tc-badge,
+    :is(.tc-admin, .tc-page-member) .tc-product-card > .status {
+      display: block;
+      width: fit-content;
+      min-width: 0;
+      max-width: min(100%, var(--tc-size-128));
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    :is(.tc-admin, .tc-page-member) .tc-product-card > .status {
+      max-width: calc(100% - 2 * (var(--tc-card-frame) + var(--tc-card-inset)));
+    }
+    :is(.tc-admin, .tc-page-member) .tc-product-card > .status[data-status]::before {
+      display: inline-block;
+      margin-inline-end: var(--tc-xs);
+      vertical-align: middle;
+    }
+  }
+}

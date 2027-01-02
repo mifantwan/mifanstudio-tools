@@ -472,42 +472,7 @@
     z-index: var(--tc-z-float);
     background: var(--tc-soft);
   }
-  .tc-work-queues {
-    display: flex;
-    gap: var(--tc-xs);
-    overflow: auto;
-    scrollbar-width: thin;
-    margin-block-start: var(--tc-md);
-  }
-  .tc-work-queues button {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: var(--tc-sm);
-    padding: var(--tc-xs) var(--tc-sm);
-    font-weight: var(--tc-weight-bold);
-    color: var(--tc-muted);
-    background: none;
-    border: none;
-    cursor: pointer;
-    min-height: var(--tc-control);
-    border-radius: var(--tc-radius);
-    outline-offset: calc(-1 * var(--tc-space-3));
-  }
-  .tc-work-queues button span {
-    font-size: var(--tc-text-xs);
-    padding: var(--tc-xs) var(--tc-sm);
-    border-radius: var(--tc-radius);
-    background: var(--tc-neutral-bg);
-    font-variant-numeric: tabular-nums;
-  }
-  .tc-work-queues button[aria-pressed="true"] span {
-    background: var(--tc-surface);
-  }
-  .tc-work-queues button:not([aria-pressed="true"]):hover {
-    background: var(--tc-surface);
-    color: var(--tc-action);
-  }
+
   .tc-work-batch,
   .tc-work-title {
     display: flex;

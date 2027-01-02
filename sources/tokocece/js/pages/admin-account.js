@@ -1,3 +1,4 @@
+import { showPopup } from '../components/dashboard-popup.js';
 import { workFile } from '../../accounts/work-path.mjs';
 import { activeRole, workRoles } from '../components/account-view.js';
 import { securityMeta } from '../components/agent-settings.js';
@@ -59,6 +60,7 @@ export function initWorkSettings(shell, role, signal) {
       banner.setAttribute('role', 'status');
       banner.textContent = 'Kata sandi berhasil diperbarui.';
       page.querySelector('.tc-profile-card')?.prepend(banner);
+      if (banner.isConnected) showPopup(banner, { signal });
     }
     const meta = securityMeta(email);
     if (meta.passwordChangedAt) {

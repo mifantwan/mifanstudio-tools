@@ -738,84 +738,192 @@
   .tc-role-offer-tile {
     grid-column: 1/-1;
   }
+  @container dashboard (width > 54rem) {
+    .tc-agen-readiness:has(+ .tc-role-offer-tile .tc-role-offer-card:only-child),
+    .tc-role-offer-tile:has(.tc-role-offer-card:only-child) {
+      grid-column: auto;
+      align-self: start;
+    }
+  }
   .tc-role-offer-section {
     display: grid;
     gap: var(--tc-sm);
     padding-top: var(--tc-xs);
     border-top: var(--tc-divider);
   }
+  [data-role-offer]:has(.tc-role-offer-card:only-child) {
+    inline-size: min(100%, var(--tc-size-448));
+    justify-self: start;
+  }
+  [data-role-offer] .tc-member-heading {
+    flex-wrap: wrap;
+    gap: var(--tc-xs);
+  }
   .tc-role-offer-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tc-size-256)), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tc-size-352)), 1fr));
     gap: var(--tc-space-12);
-  }
-  .tc-role-offer-grid:has(> :only-child) {
-    grid-template-columns: minmax(0, 1fr);
   }
   .tc-role-offer-card {
     display: grid;
-    grid-template-rows: auto 1fr;
-    border-radius: var(--tc-radius-xl);
-    background: var(--tc-soft);
+    grid-template-rows: 1fr auto;
     border: var(--tc-divider);
+    border-radius: var(--tc-radius-xl);
     overflow: hidden;
+    background: var(--tc-surface);
+    container-type: inline-size;
   }
-  .tc-role-offer-media {
-    position: relative;
-    height: var(--tc-size-100);
-    overflow: hidden;
-    background: var(--tc-scene-fill);
+  .tc-offer-scene {
+    display: grid;
+    grid-template-columns: 56% 44%;
+    align-items: center;
+    background: linear-gradient(115deg, var(--tc-soft), var(--tc-info-bg));
   }
-  .tc-role-offer-grid.is-compact .tc-role-offer-media {
-    height: var(--tc-space-76);
+  [data-offer-role="mitra"] .tc-offer-scene {
+    background: linear-gradient(115deg, var(--tc-soft), var(--tc-warning-bg));
   }
-  .tc-role-offer-media picture,
-  .tc-role-offer-media img {
+  .tc-offer-scene > div {
+    padding: var(--tc-space-14) 0 var(--tc-space-14) var(--tc-md);
+  }
+  .tc-offer-scene strong {
+    color: var(--tc-action);
+    font: var(--tc-weight-heavy) var(--tc-title)/var(--tc-leading-title) var(--tc-font-title);
+  }
+  .tc-offer-scene p {
+    margin: var(--tc-xs) 0 var(--tc-sm);
+    font-size: var(--tc-small);
+    line-height: var(--tc-leading-small);
+    color: var(--tc-ink);
+  }
+  .tc-offer-scene span {
+    color: var(--tc-info);
+    font-size: var(--tc-text-xs);
+    font-weight: var(--tc-weight-bold);
+  }
+  .tc-offer-scene picture {
+    align-self: end;
+    padding: var(--tc-sm) var(--tc-xs);
+  }
+  .tc-offer-scene img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 40%;
+    max-height: var(--tc-size-128);
+    object-fit: contain;
   }
-  .tc-role-offer-media .tc-badge {
-    position: absolute;
-    inset: auto auto var(--tc-xs) var(--tc-xs);
-    box-shadow: var(--tc-shadow-xs);
+  [data-theme="dark"] .tc-offer-scene img {
+    border-radius: var(--tc-radius-lg);
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
   }
-  .tc-role-offer-body {
-    display: grid;
-    align-content: space-between;
-    gap: var(--tc-xs);
-    padding: var(--tc-space-12);
-  }
-  .tc-role-offer-body strong {
-    display: inline-flex;
+  .tc-offer-footer {
+    display: flex;
     align-items: center;
-    gap: var(--tc-xs);
-    color: var(--tc-action);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--tc-sm);
+    padding: var(--tc-space-10) var(--tc-md);
   }
-  .tc-role-offer-body p {
-    margin: 0;
+  .tc-offer-footer small {
+    display: block;
     color: var(--tc-muted);
     font-size: var(--tc-text-xs);
-    line-height: var(--tc-leading-default);
   }
-  .tc-role-offer-perks {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--tc-space-6);
-  }
-  .tc-role-offer-perks li {
-    padding: var(--tc-space-2) var(--tc-sm);
-    border-radius: var(--tc-radius-pill);
-    background: var(--tc-surface);
-    border: var(--tc-divider);
-    font-size: var(--tc-text-2xs);
-    font-weight: var(--tc-weight-semibold);
+  .tc-offer-footer strong {
     color: var(--tc-action);
+    font-size: var(--tc-body);
+  }
+  .tc-offer-footer .tc-button {
+    margin-inline-start: auto;
+    font-size: var(--tc-small);
+    min-height: var(--tc-touch-target);
+    padding-inline: var(--tc-space-12);
+  }
+  @container (max-width: 21rem) {
+    .tc-offer-scene > div {
+      padding-inline-start: var(--tc-space-10);
+    }
+    .tc-offer-scene strong {
+      font-size: var(--tc-body);
+    }
+    .tc-offer-footer {
+      padding-inline: var(--tc-space-10);
+    }
+  }
+
+  /* Keep the same artwork on the comparison page and buyer dashboard. */
+  .tc-apply-options {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tc-size-288)), 1fr));
+  }
+  .tc-apply-options [data-apply-option="user"] {
+    --tc-role-art: url("../../images/brand/store-day.webp");
+  }
+  [data-theme="dark"] .tc-apply-options [data-apply-option="user"] {
+    --tc-role-art: url("../../images/brand/store-night.webp");
+  }
+  .tc-apply-options .tc-account-row[data-apply-option="user"]::after {
+    background-position: 86% center;
+    background-size: cover;
+    border-radius: var(--tc-radius-lg);
+  }
+  .tc-apply-options [data-apply-option="agen"] {
+    --tc-role-art: url("../../images/brand/service-inspeksi.webp");
+  }
+  .tc-apply-options [data-apply-option="mitra"] {
+    --tc-role-art: url("../../images/brand/service-rakit-pc.webp");
+  }
+  .tc-apply-options [data-apply-option="partner"],
+  .tc-enroll-link {
+    --tc-role-art: url("../../images/brand/service-titip-cari.webp");
+  }
+  [data-theme="dark"] .tc-apply-options [data-apply-option="agen"] {
+    --tc-role-art: url("../../images/brand/service-inspeksi-night.webp");
+  }
+  [data-theme="dark"] .tc-apply-options [data-apply-option="mitra"] {
+    --tc-role-art: url("../../images/brand/service-rakit-pc-night.webp");
+  }
+  [data-theme="dark"] :is(.tc-apply-options [data-apply-option="partner"], .tc-enroll-link) {
+    --tc-role-art: url("../../images/brand/service-titip-cari-night.webp");
+  }
+  :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    gap: var(--tc-xs);
+    position: relative;
+    background: var(--tc-soft);
+  }
+  :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link) > img {
+    display: none;
+  }
+  :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link)::after {
+    content: "";
+    aspect-ratio: 1.3;
+    width: 100%;
+    max-width: var(--tc-size-128);
+    justify-self: center;
+    background: var(--tc-role-art) center / contain no-repeat;
+  }
+  [data-theme="dark"]
+    :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link)::after {
+    aspect-ratio: 1;
+    border-radius: var(--tc-radius-lg);
+  }
+  :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link) > [aria-hidden] {
+    position: absolute;
+    top: var(--tc-xs);
+    right: var(--tc-sm);
+  }
+  .tc-apply-options .tc-account-row strong,
+  .tc-enroll-link strong {
+    font-size: var(--tc-body);
+    font-weight: var(--tc-weight-heavy);
+  }
+  .tc-apply-options [data-state-label] {
+    font-weight: var(--tc-weight-bold);
+  }
+  .tc-apply-options .tc-account-row[href]:is(:hover, :focus-visible),
+  .tc-account-row.tc-enroll-link:is(:hover, :focus-visible) {
+    box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-info-border);
   }
 
   /* Quick horizontal mobile tab bar (hidden on desktop where left rail is visible) */
@@ -842,7 +950,7 @@
       min-height: calc(var(--tc-control) - var(--tc-space-10));
       gap: var(--tc-space-6);
       padding: var(--tc-xs) var(--tc-space-12);
-      border-radius: var(--tc-radius-pill);
+      border-radius: var(--tc-radius);
       background: var(--tc-surface);
       border: var(--tc-divider);
       color: var(--tc-action);

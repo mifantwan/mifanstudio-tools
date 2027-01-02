@@ -1,3 +1,4 @@
+import { dialogHeading } from '../ssr/dialog.mjs';
 import { payoutProviders } from '../js/components/agent-settings.js';
 import { escapeHtml, renderBreadcrumbs, resolveRelativePaths } from '../ssr/format.mjs';
 import { availabilityMark } from '../ssr/availability-mark.mjs';
@@ -155,10 +156,7 @@ const security = `<section class="tc-setting" data-security>
   </details>
   <p class="tc-saved-banner" data-security-feedback role="status" hidden></p>
   <dialog class="tc-dialog" data-lockdown-dialog aria-labelledby="lockdown-dialog-title">
-   <div class="tc-dialog-head">
-    <h2 id="lockdown-dialog-title">Aktifkan kunci darurat akun?</h2>
-    <button type="button" class="tc-close" data-dialog-close aria-label="Tutup dialog">×</button>
-   </div>
+   ${dialogHeading('lockdown-dialog-title', 'Aktifkan kunci darurat akun?', 'Tutup dialog')}
    <p>Semua sesi perangkat lain akan dicabut, penerimaan tugas baru dijeda otomatis, dan sesi saat ini akan keluar.</p>
    <div class="tc-account-actions">
     <button type="button" class="tc-button tc-button--outline" data-dialog-close>Batal</button>

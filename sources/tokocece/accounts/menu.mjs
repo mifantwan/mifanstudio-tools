@@ -1,3 +1,4 @@
+import { closeButton } from '../ssr/dialog.mjs';
 import { avatar } from './photo.mjs';
 import { account, page } from './components.mjs';
 const icon = name => `<img class="tc-icon" src="../../assets/images/icons/${name}.svg" alt="">`;
@@ -79,7 +80,7 @@ export function accountDrawer(currentKey = '') {
   return `<dialog id="account-menu" class="tc-mobile-drawer tc-account-drawer" aria-labelledby="account-menu-title" lang="id">
    <div class="tc-mobile-top">
     <h2 class="tc-account-drawer-title" id="account-menu-title">${icon('user')}Menu akun</h2>
-    <button type="button" class="tc-close" data-dialog-close aria-label="Tutup menu akun">×</button>
+    ${closeButton('Tutup menu akun')}
    </div>
    <div class="tc-mobile-body">${onDashboard ? '' : menu('', 'user')}</div>
    <div class="tc-mobile-foot tc-account-drawer-foot" data-signed-in>

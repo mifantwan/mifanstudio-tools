@@ -1,3 +1,5 @@
+import { notifyDashboard } from '../components/dashboard-popup.js';
+import { createTextStorage } from '../components/storage.js';
 import { guardChanges, decideReview, reviews } from '../components/work-review.js';
 import { assignedServices, reportService } from '../components/regional-work.js';
 import { owner } from '../components/role-applications.js';
@@ -143,12 +145,24 @@ export function renderReviewsSection(shell, role, signal, tab = 0) {
 
 export function bindReviews(shell, role, signal, tab = 0) {
   const main = shell.querySelector('.tc-admin-main');
+  // A submitted review redirects before the current view can show its result.
+  const submitted = createTextStorage('tc.review.confirmation', '', 'sessionStorage');
+  const destination = new URL(
+    role === 'partner' ? '../partner/index.html?view=2' : './index.html',
+    location.href,
+  );
+  if (submitted.read() === role && location.pathname === destination.pathname) {
+    submitted.write('');
+    notifyDashboard('Pengajuan terkirim. Menunggu persetujuan.', signal);
+  }
   guardChanges(role, signal, error => {
     if (error) {
       showReviewError(main, error);
+      notifyDashboard(error, signal);
       return;
     }
-    location.replace(role === 'partner' ? '../partner/index.html?view=2' : './index.html');
+    submitted.write(role);
+    location.replace(destination.href);
   });
   renderReviewsSection(shell, role, signal, tab);
   if (['agen', 'mitra', 'partner'].includes(role)) {

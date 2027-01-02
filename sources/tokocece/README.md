@@ -4,11 +4,21 @@ Pure static HTML, native CSS (`@layer`, `light-dark()`, custom properties), and 
 
 During development, Webpack Encore compiles `sources/tokocece` into `preview/tokocece/assets/` (`THEME=tokocece npm run dev` or `THEME=tokocece npm run watch`). For release assets, run `THEME=tokocece-dists npm run build` to emit `dists/tokocece/assets/`.
 
+## Release access
+
+The [release access guide](access/README.md) covers the production host list, seven-day expiry for copies, Nginx configuration, and tests. Use HTTPS for the distribution. Keep the unrestricted preview private.
+
 ## Open the wireframes
 
 Open `preview/tokocece/docs/index.html#pages` in a browser. Under Storefront, expand Product categories or Product samples to open individual HTML files. Keep the preview folder together so relative links and assets work from disk.
 
 Each page under `preview/tokocece/docs/pages/` has its own HTML. Shared generators in `sources/tokocece/` write these files from the homepage shell and fixtures. Edit the generator for durable template changes. Running `render-catalog.mjs` overwrites generated pages.
+
+## Dashboard components for the Rust CMS
+
+Use the HTML emitted by `ssr/workspace.mjs` for tiles, links and Akses cepat, and `ssr/dialog.mjs` for dialog headings and close buttons. Keep IDs unique in the Rust templates. Connect each dialog to its heading with `aria-labelledby` and each trigger to its dialog with `aria-controls`. The shared `openDialog` helper moves focus on open and restores it on dismissal. Date and time pickers can focus their selected value for keyboard users.
+
+Orders and Riwayat transaksi use the same `.tc-work-queues` button group and `bindStatusCarousel`. Keep the full status in the HTML. Mobile truncation, close buttons and carousel styles live in `css/pages/dashboard-controls.css`. Run `node sources/tokocece/check-ssr.mjs` after regenerating previews to check the rendered markup.
 
 ## Loading order
 

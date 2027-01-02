@@ -1,9 +1,11 @@
-import { workLink } from '../../../ssr/workspace.mjs';
+import { tile, workLink } from '../../../ssr/workspace.mjs';
 import { escapeHtml as esc } from '../../../ssr/format.mjs';
 import { capacity, tiers } from '../../../regional/policy.mjs';
 import { serviceIcon } from '../../components/item-media.js';
 import { proofs } from '../../components/payment-proof.js';
 import { canVerify } from '../payment-verification.js';
+
+export { tile };
 
 export const ORDER_STATUS_LABELS = Object.freeze({
   pending: 'Menunggu pembayaran',
@@ -17,9 +19,6 @@ export const placeholder =
 
 export const button = (label, style = 'outline', extraAttrs = '') =>
   `<button class="tc-button tc-button--${style}"${extraAttrs ? ' ' + extraAttrs : ''}>${label}</button>`;
-
-export const tile = (title, body, action = '', style = '') =>
-  `<section class="tc-work-tile${style ? ' ' + style : ''}"><div class="tc-member-heading"><h2>${title}</h2>${action}</div>${body}</section>`;
 
 export const link = (href, image, title, note, badge = '', assetsPrefix) =>
   workLink(href, image, title, note, '', badge, assetsPrefix);
