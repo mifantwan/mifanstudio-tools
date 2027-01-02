@@ -1,0 +1,19 @@
+[Unit]
+Description=Toko Cece UI review static origin
+After=network.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/home/projects/tokocece.com/staging/current
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/tokocece/serve-review.py
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

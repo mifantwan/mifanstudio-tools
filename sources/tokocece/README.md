@@ -14,6 +14,30 @@ Open `preview/tokocece/docs/index.html#pages` in a browser. Under Storefront, ex
 
 Each page under `preview/tokocece/docs/pages/` has its own HTML. Shared generators in `sources/tokocece/` write these files from the homepage shell and fixtures. Edit the generator for durable template changes. Running `render-catalog.mjs` overwrites generated pages.
 
+## Public UI review
+
+Share the [page library](https://ui-preview.tokocece.com/docs/#pages) or the [storefront](https://ui-preview.tokocece.com/). Anyone with the link can open the review. Use sample data only. The site serves a snapshot of the rendered pages with a fresh release asset build. Changes to the development preview stay separate.
+
+Cloudflare Tunnel forwards `ui-preview.tokocece.com` to `http://127.0.0.1:8082`. The systemd unit in `access/tokocece-ui-preview.service` runs `access/serve-review.py` from its installed copy in `/usr/local/lib/tokocece/`. The unit serves the directory selected by `/home/projects/tokocece.com/staging/current`. Keep the hostname intact at the tunnel origin.
+
+To prepare a new snapshot on this server, run from the repository root after regenerating and checking the preview pages.
+
+```sh
+stage=/home/projects/tokocece.com/staging
+release="$stage/releases/$(date -u +%Y%m%dT%H%M%SZ)"
+node sources/tokocece/build-review.mjs "$release"
+```
+
+After reviewing the build, publish it by switching the symlink and restarting only the static service. Keep the previous target for rollback.
+
+```sh
+readlink "$stage/current"
+ln -s "$release/tokocece" "$stage/current.next" &&
+  mv -Tf "$stage/current.next" "$stage/current" &&
+  systemctl restart tokocece-ui-preview.service
+curl -fsSI https://ui-preview.tokocece.com/docs/
+```
+
 ## Dashboard components for the Rust CMS
 
 Use the HTML emitted by `ssr/workspace.mjs` for tiles, links and Akses cepat, and `ssr/dialog.mjs` for dialog headings and close buttons. Keep IDs unique in the Rust templates. Connect each dialog to its heading with `aria-labelledby` and each trigger to its dialog with `aria-controls`. The shared `openDialog` helper moves focus on open and restores it on dismissal. Date and time pickers can focus their selected value for keyboard users.
