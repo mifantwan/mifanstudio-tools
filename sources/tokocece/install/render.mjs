@@ -19,7 +19,7 @@ export function syncInstallGuide(doc) {
 <li><a href="../install/administrator.html" target="_blank" rel="noopener">Instalasi selesai &amp; pemulihan 2FA <span>↗</span></a></li></ul></article>`;
   return doc
     .replace(/<article data-install-guide>[\s\S]*?<\/article>\s*/g, '')
-    .replace(/<article>\s*<h3>Administrator<\/h3>/, block + '\n      $&');
+    .replace(/<article(?: data-admin-guide)?>\s*<h3>Administrator<\/h3>/, block + '\n      $&');
 }
 
 export async function writeInstall({ guide, read = file => readFileSync(file, 'utf8') } = {}) {
