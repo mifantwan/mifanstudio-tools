@@ -62,6 +62,6 @@ export function regionalMain(item) {
   return `<div class="tc-member-overview tc-work-home" data-regional="${item.key}">
  ${renderBreadcrumbs([['Dasbor', 'index.html'], [item.key === 'index' ? 'Ringkasan Partner Wilayah' : item.label]])}
  <div data-regional-view></div>
- <p role="status" tabindex="-1" class="tc-regional-status"></p>
+ <p role="status" tabindex="-1" class="tc-regional-status" hidden></p>
  </div>`;
 }

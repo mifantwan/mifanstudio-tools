@@ -85,7 +85,7 @@
   .tc-member-activity .tc-badge {
     justify-self: end;
     text-align: center;
-    font-size: var(--tc-text-caption);
+    font-size: var(--tc-text-xs);
     white-space: normal;
   }
   .tc-order-tools:where(:not([hidden])),
@@ -210,14 +210,29 @@
       grid-column: 3;
       max-width: var(--tc-size-128);
       align-self: start;
-      font-size: var(--tc-text-xs);
+      font-size: var(--tc-text-2xs);
       line-height: var(--tc-leading-display);
     }
     .tc-order-cost small {
       display: none;
     }
-    .tc-member-order[data-kind~="payment"] .tc-order-cost small {
-      display: block;
+    .tc-order-link:has(.tc-badge) .tc-order-cost {
+      color: var(--tc-positive);
+    }
+    .tc-order-link:has(.tc-badge--info) .tc-order-cost {
+      color: var(--tc-info);
+    }
+    .tc-order-link:has(.tc-badge--success) .tc-order-cost {
+      color: var(--tc-success);
+    }
+    .tc-order-link:has(.tc-badge--warning) .tc-order-cost {
+      color: var(--tc-warning);
+    }
+    .tc-order-link:has(.tc-badge--danger) .tc-order-cost {
+      color: var(--tc-danger);
+    }
+    .tc-order-link:has(.tc-badge--neutral) .tc-order-cost {
+      color: var(--tc-neutral);
     }
     .tc-order-tools .tc-search-field {
       flex-basis: 100%;

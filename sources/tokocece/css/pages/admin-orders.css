@@ -753,9 +753,9 @@
       display: none;
     }
     .tc-admin-orders-row .tc-badge {
-      font-size: var(--tc-text-caption);
+      font-size: var(--tc-text-2xs);
       line-height: var(--tc-leading-title);
-      padding: var(--tc-space-3) var(--tc-space-6);
+      padding: var(--tc-space-2) var(--tc-space-6);
       overflow-wrap: anywhere;
     }
     .tc-admin-orders-row > [data-task] {

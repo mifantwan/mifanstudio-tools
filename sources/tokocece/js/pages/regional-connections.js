@@ -1,4 +1,5 @@
 import { escapeHtml as esc } from '../../ssr/format.mjs';
+import { searchSelect } from '../../ssr/search-select.mjs';
 import { workLink } from '../../ssr/workspace.mjs';
 import { MAX_OUTBOX_ATTEMPTS } from '../../regional/policy.mjs';
 import { resolveAssetsPrefix } from '../components/asset-icon.js';
@@ -61,8 +62,16 @@ function editor(kind, item, provider) {
             provider && item?.providerType !== provider && !['name', 'sender'].includes(key)
               ? ''
               : item?.[key] || '';
-          if (Array.isArray(type))
-            return `<label>${label}<select class="tc-select" name="${key}">${type.map(option => `<option ${value === option ? 'selected' : ''}>${option}</option>`).join('')}</select></label>`;
+          if (Array.isArray(type)) {
+            const fieldId = 'connection-field-' + key;
+            return searchSelect({
+              id: fieldId,
+              label,
+              placeholder: value || type[0],
+              choiceOnly: true,
+              select: `<select class="tc-select" id="${fieldId}" name="${key}">${type.map(option => `<option ${value === option ? 'selected' : ''}>${option}</option>`).join('')}</select>`,
+            });
+          }
           const keepNumber = key === 'number' && item;
           return `<label>${label}<input type="${type}" name="${key}" ${keepNumber ? '' : 'required'} maxlength="120" value="${esc(value)}" placeholder="${keepNumber ? 'Pertahankan •••• ' + esc(item.lastFour) : hint}"></label>`;
         })
@@ -108,7 +117,22 @@ function evidence(item, cluster) {
       `
  <input name="request" type="hidden" value="${esc(item.request.id)}">
  <div class="tc-regional-fields">
- <label>Hasil pemeriksaan<select class="tc-select" name="result" required><option value="">Pilih hasil</option><option value="success">${payment ? 'Disetujui penyedia' : 'Diterima penerima'}</option><option value="failure">Gagal atau ditolak</option></select></label>
+ ${searchSelect({
+   id:
+     'verify-result-' +
+     String(item.id)
+       .toLowerCase()
+       .replace(/[^a-z0-9-]/g, '-'),
+   label: 'Hasil pemeriksaan',
+   placeholder: 'Pilih hasil',
+   choiceOnly: true,
+   select: `<select class="tc-select" id="verify-result-${String(item.id)
+     .toLowerCase()
+     .replace(
+       /[^a-z0-9-]/g,
+       '-',
+     )}" name="result" required><option value="">Pilih hasil</option><option value="success">${payment ? 'Disetujui penyedia' : 'Diterima penerima'}</option><option value="failure">Gagal atau ditolak</option></select>`,
+ })}
  <label>${payment ? 'Referensi verifikasi' : 'ID pesan atau log'}<input name="reference" maxlength="90" required></label>
  <label>${payment ? 'Nama pemilik di laporan' : 'Kontak penerima'} atau alasan gagal<input name="detail" maxlength="120" required></label>${payment ? digits : ''}
  </div><div class="tc-regional-actions">${button('result', 'Cocokkan hasil')}<button class="tc-button tc-button--outline" name="operation" value="cancel" formnovalidate>Batalkan permintaan</button></div>`,
@@ -281,13 +305,25 @@ export function deliveryPanel(state) {
             ['rejected', 'Ditolak templat / nomor tidak terdaftar'],
           ];
     const retry = job.status === 'temporary' && job.attempt < MAX_OUTBOX_ATTEMPTS;
+    const resultId =
+      'outbox-result-' +
+      String(job.id)
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, '-');
     const input =
       job.status === 'queued'
-        ? '<label>Hasil dari penyedia<select name="result" class="tc-select" required><option value="">Pilih hasil</option>' +
-          options
-            .map(([key, title]) => '<option value="' + key + '">' + title + '</option>')
-            .join('') +
-          '</select></label>'
+        ? searchSelect({
+            id: resultId,
+            label: 'Hasil dari penyedia',
+            placeholder: 'Pilih hasil',
+            choiceOnly: true,
+            select:
+              `<select id="${resultId}" name="result" class="tc-select" required><option value="">Pilih hasil</option>` +
+              options
+                .map(([key, title]) => '<option value="' + key + '">' + title + '</option>')
+                .join('') +
+              '</select>',
+          })
         : '';
     const id = `<input type="hidden" name="delivery" value="${esc(job.id)}"><input type="hidden" name="status" value="${job.status}"><input type="hidden" name="attempt" value="${job.attempt}">`;
     const allowed =

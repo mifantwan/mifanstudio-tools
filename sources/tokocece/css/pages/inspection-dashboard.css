@@ -30,6 +30,14 @@
     --tc-store-scene: var(--tc-work-workshop-scene);
   }
 
+  .tc-admin [data-regional]:not([data-regional="buyer"]) .tc-image-heading {
+    --tc-store-scene: var(--tc-work-network-scene);
+  }
+
+  .tc-admin [data-regional="buyer"] .tc-image-heading {
+    --tc-store-scene: var(--tc-work-shopping-scene);
+  }
+
   .tc-admin:is([data-inspection-role="agen"], [data-inspection-role="mitra"]) {
     [data-work-scene="inspection"] .tc-image-heading {
       --tc-store-scene: var(--tc-work-inspection-scene);
@@ -59,68 +67,44 @@
 
   .tc-inspection-switch {
     --tc-floating-lift: calc(var(--tc-switch-size) + var(--tc-sm));
-    --tc-service-ink: var(--tc-availability-paused);
-    --tc-service-light: var(--tc-availability-paused-light);
     color: var(--tc-on-cta);
     border-color: var(--tc-surface);
     background: linear-gradient(145deg, var(--tc-service-light), var(--tc-service-ink));
   }
 
-  .tc-inspection-switch[data-mode="available"] {
-    --tc-service-ink: var(--tc-availability-available);
-    --tc-service-light: var(--tc-availability-available-light);
-  }
-
-  .tc-inspection-switch[data-mode="locked"] {
-    --tc-service-ink: var(--tc-availability-locked);
-    --tc-service-light: var(--tc-availability-locked-light);
-  }
-
-  .tc-inspection-switch .tc-availability-graphic {
+  .tc-inspection-switch .tc-availability-graphic,
+  .tc-availability-action .tc-availability-graphic {
     width: 74%;
     height: 74%;
   }
 
   @media (forced-colors: active) {
-    .tc-inspection-switch[data-mode] {
+    .tc-availability-toggle[data-mode] {
       --tc-service-ink: ButtonFace;
       color: ButtonText;
       background: ButtonFace;
     }
 
-    .tc-inspection-switch svg {
+    .tc-availability-toggle svg {
       forced-color-adjust: none;
     }
   }
 
   .tc-availability-toggle {
-    --tc-availability-fill: var(--tc-warning-bg);
-    --tc-availability-stroke: var(--tc-warning-border);
-    --tc-mark-shadow: color-mix(in srgb, var(--tc-neutral-border) 56%, black);
-    --tc-mark-base: color-mix(in srgb, var(--tc-neutral-border) 78%, black);
-    --tc-mark-facet: var(--tc-neutral-border);
-    --tc-mark-disc: color-mix(in srgb, var(--tc-warning-border) 72%, var(--tc-brand-shadow));
-    --tc-mark-glyph: var(--tc-on-cta);
+    --tc-service-ink: var(--tc-availability-paused);
+    --tc-service-light: var(--tc-availability-paused-light);
     cursor: pointer;
     touch-action: manipulation;
   }
 
   .tc-availability-toggle[data-mode="available"] {
-    --tc-availability-fill: var(--tc-success-bg);
-    --tc-availability-stroke: var(--tc-success-border);
-    --tc-mark-shadow: color-mix(in srgb, var(--tc-success-border) 52%, black);
-    --tc-mark-base: color-mix(in srgb, var(--tc-success-border) 84%, black);
-    --tc-mark-facet: color-mix(in srgb, var(--tc-success-border) 76%, white);
-    --tc-mark-disc: color-mix(in srgb, var(--tc-success-border) 48%, black);
+    --tc-service-ink: var(--tc-availability-available);
+    --tc-service-light: var(--tc-availability-available-light);
   }
 
   .tc-availability-toggle[data-mode="locked"] {
-    --tc-availability-fill: var(--tc-neutral-bg);
-    --tc-availability-stroke: var(--tc-neutral-border);
-    --tc-mark-shadow: color-mix(in srgb, var(--tc-neutral-border) 50%, black);
-    --tc-mark-base: color-mix(in srgb, var(--tc-neutral-border) 74%, black);
-    --tc-mark-facet: var(--tc-neutral-border);
-    --tc-mark-disc: var(--tc-theme-sun-glow);
+    --tc-service-ink: var(--tc-availability-locked);
+    --tc-service-light: var(--tc-availability-locked-light);
     cursor: not-allowed;
   }
 
@@ -131,20 +115,15 @@
     inline-size: var(--tc-switch-size);
     block-size: var(--tc-switch-size);
     padding: 0;
-    border: var(--tc-space-2) solid var(--tc-availability-stroke);
-    border-radius: var(--tc-radius);
-    background: var(--tc-availability-fill);
+    border: var(--tc-divider);
+    border-radius: var(--tc-radius-round);
+    background: var(--tc-surface);
     box-shadow: var(--tc-shadow-sm);
   }
 
   .tc-availability-action:focus-visible {
     outline: var(--tc-space-3) solid var(--tc-action);
     outline-offset: var(--tc-space-2);
-  }
-
-  .tc-availability-action .tc-availability-graphic {
-    width: var(--tc-switch-half);
-    height: var(--tc-switch-half);
   }
 
   .tc-availability-toggle[hidden],
@@ -224,9 +203,15 @@
     overflow-wrap: anywhere;
     box-shadow: var(--tc-shadow-lg);
   }
-  :is(.tc-admin, .tc-page-member) .tc-dashboard-popup[role="status"] {
+  .tc-dashboard-popup[hidden] {
+    display: none;
+  }
+  .tc-dashboard-popup:not(.tc-availability-notice) {
+    inline-size: fit-content;
+    max-inline-size: min(var(--tc-panel-max), 100% - 2 * var(--tc-popup-edge));
     margin-inline: auto;
-    border-inline-start: var(--tc-space-3) solid var(--tc-info);
+    padding: var(--tc-space-12) var(--tc-lg);
+    text-align: center;
   }
   body:has(.tc-pagination--floating:not([hidden]):not([hidden] *)) .tc-dashboard-popup {
     margin-block-end: calc(var(--tc-control) + var(--tc-md));
@@ -333,7 +318,6 @@
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas: "copy close";
       row-gap: 0;
-      border-inline-start: var(--tc-space-3) solid var(--tc-notice-fg);
     }
     .tc-availability-notice [data-inspection-undo] {
       grid-area: auto;

@@ -1,5 +1,8 @@
 import { escapeHtml as esc } from '../../../ssr/format.mjs';
+import { availabilityCard } from '../../../ssr/availability-mark.mjs';
+import { searchSelect } from '../../../ssr/search-select.mjs';
 import { ID_MOBILE_PATTERN } from '../../../regional/policy.mjs';
+import { showPopup } from '../../components/dashboard-popup.js';
 import { owner } from '../../components/role-applications.js';
 import { mountTotpManager } from '../../components/totp-widget.js';
 import {
@@ -15,34 +18,52 @@ import { button, form, tile, totals } from './dom.js';
 function partnerSecurityTile(work) {
   const email = owner();
   const posture = securityPosture(email);
+  const postureChecks = posture.checks
+    .map(
+      ([label, ok]) =>
+        `<li data-ok="${ok}"><span>${ok ? '✓' : '•'}</span><strong>${esc(label)}</strong></li>`,
+    )
+    .join('');
   return tile(
     'Keamanan akun & autentikasi 2FA',
-    `<div class="tc-account-between">
-      <div>
-        <strong>Postur keamanan klaster · ${esc(email)}</strong>
-        <p>Lindungi verifikasi pembayaran dan pengaturan klaster ${esc(work.cluster)} dengan autentikator TOTP 6 digit. Pengaturan keamanan pribadi berlaku seketika tanpa antrean persetujuan.</p>
+    `<section class="tc-security-card tc-security-posture">
+      <div class="tc-account-between">
+        <div>
+          <h2>Postur keamanan klaster</h2>
+          <small>${esc(email)} · Lindungi verifikasi pembayaran dan pengaturan klaster ${esc(work.cluster)} dengan autentikator TOTP 6 digit. Pengaturan keamanan pribadi berlaku seketika tanpa antrean persetujuan.</small>
+        </div>
+        <span class="tc-badge tc-badge--${posture.tone}" data-partner-posture-badge>${posture.score}/${posture.total} · ${esc(posture.label)}</span>
       </div>
-      <span class="tc-badge tc-badge--${posture.tone}" data-partner-posture-badge>${posture.score}/${posture.total} · ${esc(posture.label)}</span>
-    </div>
+      <ul class="tc-posture-checks" data-partner-posture-list>${postureChecks}</ul>
+    </section>
     <div data-partner-totp></div>
-    <div class="tc-regional-record" data-partner-sessions>
-      <div class="tc-member-heading">
-        <strong>Kontrol sesi & peringatan wajib</strong>
+    <section class="tc-security-card" data-partner-sessions>
+      <div class="tc-account-between">
+        <div>
+          <h2>Kontrol sesi &amp; peringatan wajib</h2>
+          <small>Cabut perangkat tidak dikenal atau unduh ringkasan konfigurasi klaster</small>
+        </div>
         <span class="tc-badge tc-badge--info" data-partner-session-badge>Aktif</span>
       </div>
-      <label><input type="checkbox" data-partner-alert-login> Beri tahu saat ada masuk dari perangkat baru</label>
-      <label><input type="checkbox" data-partner-alert-payout> Beri tahu saat tujuan pembayaran berubah</label>
+      <ul class="tc-session-list">
+        <li><strong>Peramban ini · Klaster ${esc(work.cluster)}</strong><small>Aktif sekarang · Tab pratinjau Partner Wilayah</small></li>
+        <li data-partner-other-session><strong>Peramban Seluler · ${esc(work.areas[0] || 'Wilayah klaster')}</strong><small>Simulasi perangkat kedua · Masuk kemarin</small></li>
+      </ul>
+      <div class="tc-security-alerts">
+        <label class="tc-account-check"><input type="checkbox" data-partner-alert-login><span>Beri tahu saat ada masuk dari perangkat baru</span></label>
+        <label class="tc-account-check"><input type="checkbox" data-partner-alert-payout><span>Beri tahu saat tujuan pembayaran berubah</span></label>
+      </div>
       <div class="tc-regional-actions">
         <button type="button" class="tc-button tc-button--outline" data-partner-revoke>Akhiri sesi perangkat lain</button>
         <button type="button" class="tc-button tc-button--outline" data-partner-export>Unduh ringkasan klaster (.json)</button>
         ${work.state.profile.direct ? '<a class="tc-button tc-button--outline" href="../administrator/mitra-security.html">Keamanan toko &amp; kunci darurat</a>' : ''}
       </div>
-      <p class="tc-regional-status" data-partner-security-status role="status"></p>
-    </div>
-    <details>
-      <summary>Log audit keamanan sesi</summary>
-      <ul class="tc-regional-audit" data-partner-audit></ul>
-    </details>`,
+      <p class="tc-regional-status" data-partner-security-status role="status" hidden></p>
+      <details class="tc-security-audit">
+        <summary>Log audit keamanan sesi</summary>
+        <ul class="tc-session-list" data-partner-audit></ul>
+      </details>
+    </section>`,
   );
 }
 
@@ -85,9 +106,15 @@ export function profileView(work) {
   );
   const storeTile = tile(
     'Layanan Mitra saya',
-    form(
-      'own-mitra',
-      `<p>Aktifkan langsung tanpa persetujuan Administrator. Anda hanya dapat menerima tugas di satu wilayah aktif yang dipilih. Gunakan tombol mengambang untuk menjeda atau menerima tugas baru.</p>
+    (p.direct
+      ? availabilityCard({
+          idPrefix: 'partner-availability',
+          gradientId: 'tc-case-partner-profile',
+        })
+      : '') +
+      form(
+        'own-mitra',
+        `<p>Aktifkan langsung tanpa persetujuan Administrator. Anda hanya dapat menerima tugas di satu wilayah aktif yang dipilih. Gunakan ikon ketersediaan untuk menjeda atau menerima tugas baru.</p>
       <label><input type="checkbox" name="direct" aria-describedby="mitra-mode-note" ${p.direct ? 'checked' : ''}> Beroperasi juga sebagai Mitra tunggal (terima inspeksi toko & titip beli sendiri)</label>
       <small id="mitra-mode-note">${
         p.direct
@@ -98,7 +125,13 @@ export function profileView(work) {
       }</small>
       <div data-store-fields class="tc-regional-fields" ${p.direct ? '' : 'hidden'}>
         <label>Nama titik toko Mitra<input name="storeName" maxlength="80" placeholder="Mitra Lowokwaru" value="${esc(resolvedStoreName)}"></label>
-        <label>Wilayah toko<select name="storeArea" class="tc-select">${areas.map(area => `<option value="${esc(area)}" ${area === (p.storeArea || store?.area) ? 'selected' : ''}>${esc(area)}</option>`).join('')}</select></label>
+        ${searchSelect({
+          id: 'partner-store-area',
+          label: 'Wilayah toko',
+          placeholder: areas[0] || 'Pilih wilayah toko',
+          choiceOnly: true,
+          select: `<select id="partner-store-area" name="storeArea" class="tc-select">${areas.map(area => `<option value="${esc(area)}" ${area === (p.storeArea || store?.area) ? 'selected' : ''}>${esc(area)}</option>`).join('')}</select>`,
+        })}
         <label>Alamat lengkap toko<textarea name="storeAddress" rows="3" maxlength="160" placeholder="Jalan, nomor, kecamatan, dan patokan lokasi">${esc(p.storeAddress || store?.address || '')}</textarea></label>
         ${!areas.length ? '<a href="regions.html?view=2">Daftarkan wilayah aktif terlebih dahulu →</a>' : ''}
       </div>
@@ -106,7 +139,7 @@ export function profileView(work) {
         ${button('Simpan layanan Mitra', 'primary')}
         ${p.direct ? '<a class="tc-button tc-button--outline" href="index.html#layanan-toko">Buka panel toko →</a>' : ''}
       </div>`,
-    ),
+      ),
   );
   return storeTile + contactTile + governanceTile(work);
 }
@@ -119,7 +152,9 @@ export function bindPartnerSecurity(view, work, signal) {
   const statusEl = view.querySelector('[data-partner-security-status]');
   const auditEl = view.querySelector('[data-partner-audit]');
   const postureBadge = view.querySelector('[data-partner-posture-badge]');
+  const postureList = view.querySelector('[data-partner-posture-list]');
   const sessionBadge = sessionBox?.querySelector('[data-partner-session-badge]');
+  const otherSession = sessionBox?.querySelector('[data-partner-other-session]');
   const revokeBtn = sessionBox?.querySelector('[data-partner-revoke]');
   const exportBtn = sessionBox?.querySelector('[data-partner-export]');
   const loginCheck = sessionBox?.querySelector('[data-partner-alert-login]');
@@ -132,7 +167,16 @@ export function bindPartnerSecurity(view, work, signal) {
       postureBadge.className = `tc-badge tc-badge--${posture.tone}`;
       postureBadge.textContent = `${posture.score}/${posture.total} · ${posture.label}`;
     }
+    if (postureList) {
+      postureList.innerHTML = posture.checks
+        .map(
+          ([label, ok]) =>
+            `<li data-ok="${ok}"><span>${ok ? '✓' : '•'}</span><strong>${esc(label)}</strong></li>`,
+        )
+        .join('');
+    }
     const revoked = Boolean(meta.otherSessionsRevokedAt);
+    if (otherSession) otherSession.hidden = revoked;
     if (sessionBadge) {
       sessionBadge.className = 'tc-badge tc-badge--' + (revoked ? 'success' : 'info');
       sessionBadge.textContent = revoked ? '1 sesi aktif (tab ini)' : '2 sesi tercatat';
@@ -149,10 +193,10 @@ export function bindPartnerSecurity(view, work, signal) {
         ? logs
             .map(
               entry =>
-                `<li><strong>${esc(entry.action)}</strong> · <small>${esc(entry.at)}${entry.detail ? ' · ' + esc(entry.detail) : ''}</small></li>`,
+                `<li><strong>${esc(entry.action)}</strong><small>${esc(entry.at)}${entry.detail ? ' · ' + esc(entry.detail) : ''}</small></li>`,
             )
             .join('')
-        : '<li><small>Belum ada perubahan keamanan sensitif pada sesi ini.</small></li>';
+        : '<li><strong>Sesi aktif</strong><small>Belum ada perubahan keamanan sensitif pada sesi ini</small></li>';
     }
   }
 
@@ -164,7 +208,10 @@ export function bindPartnerSecurity(view, work, signal) {
     () => {
       if (revokeOtherSessions(email)) {
         syncSecurity();
-        if (statusEl) statusEl.textContent = 'Sesi pada perangkat lain telah diakhiri.';
+        if (statusEl) {
+          statusEl.textContent = 'Sesi pada perangkat lain telah diakhiri.';
+          showPopup(statusEl, { signal });
+        }
       }
     },
     { signal },
@@ -192,7 +239,10 @@ export function bindPartnerSecurity(view, work, signal) {
       a.download = `klaster-${work.cluster.toLowerCase()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(href), 1000);
-      if (statusEl) statusEl.textContent = 'Ringkasan data klaster (.json) siap diunduh.';
+      if (statusEl) {
+        statusEl.textContent = 'Ringkasan data klaster (.json) siap diunduh.';
+        showPopup(statusEl, { signal });
+      }
     },
     { signal },
   );

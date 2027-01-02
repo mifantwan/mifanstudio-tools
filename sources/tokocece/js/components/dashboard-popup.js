@@ -31,10 +31,11 @@ export function showPopup(node, { signal, trigger, onDismiss } = {}) {
 
 export function notifyDashboard(text, signal) {
   if (!text || signal?.aborted) return;
+  const host = document.querySelector('dialog[open]') || document.body;
   const node = document.createElement('div');
   node.setAttribute('role', 'status');
   node.setAttribute('aria-atomic', 'true');
-  document.body.append(node);
+  host.append(node);
   showPopup(node, { signal, onDismiss: () => node.remove() });
   node.textContent = text;
 }

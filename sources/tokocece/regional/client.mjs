@@ -85,7 +85,7 @@ export const clientPages = Object.fromEntries(
       description,
       `<div class="tc-account-form" data-client-page="${key}" data-connection-mode="preview">
     <p class="tc-account-note" data-preview-help>Simulasi · Gunakan kunci contoh saja.</p>
-    ${body}<p role="status" tabindex="-1"></p></div>`,
+    ${body}<p role="status" tabindex="-1" hidden></p></div>`,
     ],
   ]),
 );

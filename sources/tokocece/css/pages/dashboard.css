@@ -149,7 +149,7 @@
   }
   .tc-member-activity .tc-badge {
     margin-left: auto;
-    font-size: var(--tc-text-caption);
+    font-size: var(--tc-text-xs);
   }
   .tc-member-activity details p {
     padding: 0 var(--tc-md) var(--tc-md) var(--tc-space-48);

@@ -1,8 +1,9 @@
 import { dialogHeading } from '../ssr/dialog.mjs';
 import { payoutProviders } from '../js/components/agent-settings.js';
 import { escapeHtml, renderBreadcrumbs, resolveRelativePaths } from '../ssr/format.mjs';
-import { availabilityMark } from '../ssr/availability-mark.mjs';
+import { availabilityCard } from '../ssr/availability-mark.mjs';
 import { regionField } from '../ssr/region-field.mjs';
+import { searchSelect } from '../ssr/search-select.mjs';
 import { destinations, workProfileFile, workSections } from './agent-sections.mjs';
 import { email, field } from './components.mjs';
 import { photoEditor, photoField } from './photo.mjs';
@@ -37,7 +38,7 @@ export const addressBook = (
  <div class="tc-account-between"><h2>${prefix ? 'Alamat tersimpan' : 'Alamat pengiriman'}</h2><a class="tc-button tc-button--outline" href="${prefix}add-address.html">+ Tambah alamat</a></div>
  <p class="tc-account-note">Alamat utama dipilih otomatis saat checkout.</p>
  <label class="tc-book-search" hidden>Cari alamat<input type="search" placeholder="Nama penerima, jalan, atau kota"></label>
- <div data-address-list></div><p role="status"></p></section>`;
+ <div data-address-list></div><p role="status" hidden></p></section>`;
 const region = locationFields(true);
 const icon = name =>
   `<img class="tc-icon" width="18" height="18" alt="" src="../../assets/images/icons/${name}.svg">`;
@@ -48,16 +49,7 @@ function edit(key, fields, save, back, submitIcon = 'arrow') {
  <button type="submit" class="tc-button tc-button--primary">${icon(submitIcon)}<span>${save}</span></button></div></form>`;
 }
 const book = 'agen-addresses';
-const availabilityCard = `<section class="tc-agent-availability" aria-labelledby="inspection-availability-heading">
- <div>
-  <h2 id="inspection-availability-heading">Penerimaan jasa inspeksi</h2>
-  <p id="inspection-availability-note" data-availability-note>Atur penerimaan tugas inspeksi baru.</p>
-  <span class="tc-badge" data-availability-badge></span>
- </div>
- <button type="button" class="tc-availability-toggle tc-availability-action" data-toggle-availability data-mode="paused" aria-pressed="false" aria-labelledby="inspection-availability-heading" aria-describedby="inspection-availability-note" hidden>
-  ${availabilityMark}
- </button>
-</section>`;
+const workAvailabilityCard = availabilityCard();
 const overview = role =>
   `<nav class="tc-profile-links" aria-label="Pengaturan ${role === 'mitra' ? 'Mitra' : 'Agen'}">${workSections(
     role,
@@ -98,16 +90,19 @@ const payout = `<section class="tc-setting" data-payout>
   <div class="tc-payout-choices" data-payout-list>
    ${destinations.map(([bank, id], i) => `<article class="tc-payout-item"><div class="tc-account-between"><strong>${bank}</strong>${i === 0 ? '<small class="tc-badge tc-badge--info">Utama</small>' : ''}</div><span>${id}</span></article>`).join('')}
   </div>
-  <p data-payout-status role="status"></p>
+  <p data-payout-status role="status" hidden></p>
  </section>
  <form class="tc-account-form tc-agent-confirm" data-add-payout-form hidden>
   <h2>Tambah rekening atau dompet simulasi</h2>
-  <div class="tc-field-stack">
-   <label for="payout-provider">Penyedia simulasi</label>
-   <select class="tc-select" id="payout-provider">
+  ${searchSelect({
+    id: 'payout-provider',
+    label: 'Penyedia simulasi',
+    placeholder: payoutProviders[0],
+    choiceOnly: true,
+    select: `<select class="tc-select" id="payout-provider">
     ${payoutProviders.map(provider => `<option value="${escapeHtml(provider)}">${escapeHtml(provider)}</option>`).join('')}
-   </select>
-  </div>
+   </select>`,
+  })}
   ${field('payout-holder', 'Nama pemilik rekening / dompet', { fill: 'name', attrs: 'maxlength="80"' })}
   <p class="tc-antitheft-mismatch" data-holder-warning hidden>Perhatian: Nama pemilik berbeda dari nama profil Agen terdaftar. Pastikan bukan rekening pihak ketiga.</p>
   ${field('payout-digits', 'Nomor simulasi (otomatis diawali DEMO-)', { attrs: 'inputmode="numeric" maxlength="16" placeholder="Mis. 88991122"' })}
@@ -179,7 +174,7 @@ const agentPages = [
       .replace('Foto profil', '<span data-profile-name>Profil Agen</span>')
       .replace('Untuk semua peran', '<span data-profile-email></span>') +
       '<section class="tc-verify-link-panel" data-profile-verification hidden></section>' +
-      availabilityCard +
+      workAvailabilityCard +
       '<!-- work sections -->' +
       '<details class="tc-edit-agent"><summary>Ubah profil dan kontak</summary>' +
       edit(
@@ -260,7 +255,7 @@ const storePage = [
     .replace('Ganti foto', 'Ganti gambar')}
   <form class="tc-account-form" data-store-form>
     ${field('store-brand-name', 'Nama toko', { attrs: 'maxlength="80"' })}
-    <p role="status" data-store-feedback></p>
+    <p role="status" data-store-feedback hidden></p>
     <button type="submit" class="tc-button tc-button--primary">Simpan nama toko</button>
   </form>
   <p data-store-location></p>

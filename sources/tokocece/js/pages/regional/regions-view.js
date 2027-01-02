@@ -1,4 +1,5 @@
 import { escapeHtml as esc } from '../../../ssr/format.mjs';
+import { searchSelect } from '../../../ssr/search-select.mjs';
 import {
   capacity,
   previewRegistration,
@@ -28,25 +29,16 @@ function placementOptions(areas) {
 }
 
 function searchableRegionSelect({ id, label, placeholder, baseAreas }, assetsPrefix) {
-  return `<div class="tc-search-select">
-    <label id="${id}-label" for="${id}">${esc(label)}</label>
-    <select id="${id}" name="area" class="tc-select" data-region-select data-base-areas="${esc(JSON.stringify(baseAreas))}" required>
+  return searchSelect({
+    id,
+    label,
+    placeholder,
+    assetsPrefix,
+    select: `<select id="${id}" name="area" class="tc-select" data-region-select data-base-areas="${esc(JSON.stringify(baseAreas))}" required>
       <option value="">${esc(placeholder)}</option>
       ${placementOptions(baseAreas)}
-    </select>
-    <div class="tc-search-select-control" hidden>
-      <div class="tc-search-field">
-        <img class="tc-icon" src="${assetsPrefix}images/icons/search.svg" alt="">
-        <input id="${id}-query" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="${esc(placeholder)}">
-        <button type="button" aria-label="Hapus pilihan wilayah" hidden>×</button>
-      </div>
-      <div class="tc-search-select-popup" hidden>
-        <div id="${id}-options" role="listbox" aria-labelledby="${id}-label"></div>
-        <small role="status"></small>
-      </div>
-    </div>
-    <span id="${id}-error" class="tc-field-error" aria-live="polite"></span>
-  </div>`;
+    </select>`,
+  });
 }
 
 function tierLegend() {

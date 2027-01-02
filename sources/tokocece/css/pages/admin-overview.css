@@ -269,7 +269,7 @@
   }
 
   .tc-work-link .tc-badge {
-    font-size: var(--tc-text-caption);
+    font-size: var(--tc-text-xs);
     white-space: normal;
   }
 

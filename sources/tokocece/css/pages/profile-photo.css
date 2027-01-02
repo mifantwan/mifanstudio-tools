@@ -40,7 +40,7 @@
   .tc-profile-photo .tc-button {
     margin-inline-start: auto;
     white-space: nowrap;
-    padding-inline: var(--tc-space-12);
+    padding-inline: var(--tc-lg);
   }
   .tc-photo-editor {
     width: min(calc(100% - 2 * var(--tc-gutter)), var(--tc-size-416));

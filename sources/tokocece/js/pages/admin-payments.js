@@ -1,4 +1,5 @@
 import { SERVICE_SHARES } from '../../regional/policy.mjs';
+import { notifyDashboard } from '../components/dashboard-popup.js';
 import { directPartner } from '../components/regional-directory.js';
 import { allDestinations, payoutName } from '../components/agent-settings.js';
 import { bindVerification } from './payment-verification.js';
@@ -127,8 +128,6 @@ export function bindPayments(root, role, scope, signal) {
     const id = selected.id;
     selected = null;
     results.reload();
-    const status = find('[data-money-count]');
-    status.textContent = id + ' · Penerimaan tercatat. ' + status.textContent;
-    status.focus({ preventScroll: true });
+    notifyDashboard(id + ' · Penerimaan tercatat.', signal);
   });
 }

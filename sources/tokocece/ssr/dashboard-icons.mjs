@@ -28,11 +28,12 @@ export const dashboardThemeGraphic = `<svg viewBox="0 0 32 32" aria-hidden="true
   </g>
 </svg>`;
 
-export const floatingAvailabilityMark = `<svg class="tc-availability-graphic" viewBox="0 0 36 36" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
-  <defs><linearGradient id="tc-case" x2=".35" y2="1"><stop stop-color="#9eeaff"/><stop offset=".5" stop-color="#368aff"/><stop offset="1" stop-color="#2045c7"/></linearGradient></defs>
+export function renderAvailabilityMark(gradientId = 'tc-case') {
+  return `<svg class="tc-availability-graphic" viewBox="0 0 36 36" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="${gradientId}" x2=".35" y2="1"><stop stop-color="#9eeaff"/><stop offset=".5" stop-color="#368aff"/><stop offset="1" stop-color="#2045c7"/></linearGradient></defs>
   <path d="M10 10V7q0-4 4-4h5q4 0 4 4v3" stroke="#2045a7" stroke-width="3.5" fill="none"/>
   <rect x="1" y="10" width="31" height="21" rx="5" fill="#163681"/>
-  <rect x="1" y="8" width="31" height="21" rx="5" fill="url(#tc-case)"/>
+  <rect x="1" y="8" width="31" height="21" rx="5" fill="url(#${gradientId})"/>
   <path d="M2 15q13 7 29 0" stroke="#1945af" stroke-width="2" fill="none"/>
   <rect x="13" y="16" width="5" height="6" rx="1.5" fill="#ffe177"/>
   <path d="M4 13q0-2 3-2h8" stroke="white" opacity=".7" stroke-width="2" fill="none"/>
@@ -43,3 +44,6 @@ export const floatingAvailabilityMark = `<svg class="tc-availability-graphic" vi
     <g class="tc-availability-locked"><path stroke-width="2" d="M23.5 26v-2.5a2.5 2.5 0 0 1 5 0V26"/><rect x="22" y="25" width="8" height="6" rx="1.5" fill="white" stroke="none"/></g>
   </g>
 </svg>`;
+}
+
+export const floatingAvailabilityMark = renderAvailabilityMark('tc-case');

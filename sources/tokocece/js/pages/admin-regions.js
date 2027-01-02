@@ -1,4 +1,5 @@
 import { currentRole, workRoles } from '../components/account-view.js';
+import { notifyDashboard } from '../components/dashboard-popup.js';
 import { regionRequests, locationText } from '../components/agent-regions.js';
 import { hasRegionalPartner } from '../components/regional-directory.js';
 
@@ -54,11 +55,10 @@ export function bindRegionReview(root, role, signal) {
         feedback.textContent = 'Perubahan belum tersimpan.';
         return;
       }
-      const done = document.createElement('p');
-      done.setAttribute('role', 'status');
-      done.textContent =
+      const msg =
         item.email + ' · ' + (status === 'approved' ? 'Wilayah disetujui' : 'Permintaan ditolak');
-      row.replaceWith(done);
+      row.remove();
+      notifyDashboard(msg, signal);
     }
     reject.addEventListener('click', () => decide('rejected'), { signal });
     approve.addEventListener('click', () => decide('approved'), { signal });

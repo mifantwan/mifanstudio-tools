@@ -27,6 +27,30 @@
     width: 58%;
     height: 58%;
   }
+  :is(.tc-admin, .tc-page-member) .tc-badge {
+    font-size: var(--tc-text-xs);
+    line-height: var(--tc-leading-title);
+    padding: var(--tc-space-3) var(--tc-sm);
+  }
+  :is(.tc-admin, .tc-page-member, [data-client-page])
+    .tc-button:not(
+      .tc-floating-action,
+      .tc-month-nav button,
+      .tc-pagination button,
+      .tc-status-controls .tc-button,
+      .tc-work-batch .tc-button,
+      .tc-date-field button,
+      .tc-photo-actions button,
+      .tc-order-filter-trigger,
+      [data-clear]
+    ) {
+    max-inline-size: 100%;
+    padding-inline: var(--tc-lg);
+  }
+  :is(.tc-admin, .tc-page-member, [data-client-page])
+    :is(.tc-button--primary, .tc-account-danger):not(.tc-photo-actions button) {
+    padding-inline: var(--tc-space-28);
+  }
   .tc-status-carousel {
     display: grid;
     align-content: start;
@@ -96,6 +120,10 @@
     (max-width: 58.75rem) and (max-height: 30rem) and (pointer: coarse) {
     :is(.tc-admin, .tc-page-member) {
       --tc-section-gap: var(--tc-space-13);
+    }
+    :is(.tc-admin, .tc-page-member) .tc-badge {
+      font-size: var(--tc-text-2xs);
+      padding: var(--tc-space-2) var(--tc-space-6);
     }
     /* Use one gap in both block-based buyer sections and the work grids. */
     :is(.tc-admin, .tc-page-member)
