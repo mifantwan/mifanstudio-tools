@@ -282,6 +282,17 @@ export default function initRegional(root = document) {
       quickTabs +
       renderView(work, orderQuery, assetsPrefix);
 
+    const currentTab = view.querySelector('.tc-agen-quicktabs [aria-current="page"]');
+    if (currentTab) {
+      const tabs = currentTab.parentElement;
+      if (tabs.scrollWidth > tabs.clientWidth) {
+        tabs.scrollLeft =
+          currentTab.getBoundingClientRect().left -
+          tabs.getBoundingClientRect().left -
+          (tabs.clientWidth - currentTab.offsetWidth) / 2;
+      }
+    }
+
     if (key === 'index' && !tab && work.state.profile.direct) {
       const panels = shell.querySelector('[data-partner-panels]');
       if (panels) {
@@ -379,6 +390,14 @@ export default function initRegional(root = document) {
   view.addEventListener(
     'click',
     event => {
+      const sample = event.target.closest('[data-connection-sample]');
+      if (sample) {
+        for (const field of sample.form.querySelectorAll('.tc-setup-fields input[name]')) {
+          if (!field.value) field.value = field.placeholder;
+        }
+        sample.form.querySelector('input[name="name"]').focus();
+        return;
+      }
       if (event.target.closest('[data-regional-order-reset]')) {
         orderQuery = '';
         const searchInput = view.querySelector('[data-regional-order-search]');
@@ -415,8 +434,14 @@ export default function initRegional(root = document) {
       const status = page.querySelector('.tc-regional-status');
       try {
         if (!action) return;
-        if (action === 'connection' && (key !== 'payments' || data.get('kind') !== 'payment'))
-          throw Error('Konfigurasi server dikelola Administrator.');
+        if (action === 'connection') {
+          const kind = data.get('kind');
+          const allowed =
+            (key === 'payments' && tab === 3 && kind === 'payment') ||
+            (key === 'notifications' && tab === 3 && kind === 'WhatsApp') ||
+            (key === 'notifications' && tab === 4 && kind === 'Email');
+          if (!allowed) throw Error('Buka halaman konfigurasi yang sesuai.');
+        }
         if (latestDeletionRequest(owner(), 'partner')?.status === 'pending') {
           throw Error('Penutupan akun sedang ditinjau oleh Administrator.');
         }

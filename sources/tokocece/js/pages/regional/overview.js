@@ -57,7 +57,7 @@ export function overviewView(work, assetsPrefix) {
     quickLinks(
       [
         ['index.html?view=1', 'shield', 'Persetujuan', 'Tinjau usulan tim'],
-        ['index.html?view=2', 'bell', 'Pengajuan saya', 'Pantau keputusan'],
+        ['index.html?view=2', 'sent', 'Pengajuan saya', 'Pantau keputusan'],
         ['payments.html', 'payment', 'Pembayaran', 'Rekonsiliasi wilayah'],
         ['team.html', 'people', 'Tim', 'Agen dan Mitra'],
       ],
@@ -68,23 +68,31 @@ export function overviewView(work, assetsPrefix) {
       `<div class="tc-readiness-grid" role="group" aria-label="Status kesiapan klaster">` +
         readinessCard(
           'payments.html?view=3',
-          'Alamat pembayaran klaster',
+          'Alamat pembayaran',
           paymentConn ? connectionLabel(paymentConn) : 'Belum ada tujuan aktif',
           paymentConn ? 'success' : 'warning',
           paymentConn ? 'Aktif' : 'Atur',
         ) +
         readinessCard(
+          'notifications.html?view=3',
+          'Klien WhatsApp',
+          waConn ? connectionLabel(waConn) : 'Meta Cloud API, WhatsApp Rust atau Baileys',
+          waConn ? 'success' : 'warning',
+          waConn ? 'Aktif' : 'Atur',
+        ) +
+        readinessCard(
+          'notifications.html?view=4',
+          'Server email',
+          emailConn ? connectionLabel(emailConn) : 'Hubungkan server SMTP',
+          emailConn ? 'success' : 'warning',
+          emailConn ? 'Aktif' : 'Atur',
+        ) +
+        readinessCard(
           'notifications.html?view=1',
-          'Kanal Email & WhatsApp',
-          [
-            waConn ? 'WA aktif' : 'WA belum aktif',
-            emailConn ? 'SMTP aktif' : 'SMTP belum aktif',
-          ].join(' · ') +
-            ' (' +
-            state.alerts.length +
-            ' topik)',
-          waConn || emailConn ? 'info' : 'warning',
-          waConn && emailConn ? 'Lengkap' : 'Periksa',
+          'Langganan notifikasi',
+          state.alerts.length + ' langganan aktif',
+          'info',
+          'Kelola',
         ) +
         readinessCard(
           'profile.html?view=1',

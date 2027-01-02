@@ -3,7 +3,7 @@ import { channels, formatWib, notices } from '../../../regional/policy.mjs';
 import { activeConnection } from '../../components/regional-connections.js';
 import { regionHistory } from '../../components/regional-directory.js';
 import { proofLabels, proofs } from '../../components/payment-proof.js';
-import { deliveryPanel } from '../regional-connections.js';
+import { connectionPanel, deliveryPanel } from '../regional-connections.js';
 import {
   ORDER_STATUS_LABELS,
   button,
@@ -25,10 +25,12 @@ function subscriptionsTile(work) {
     <div class="tc-regional-tier">
       <div class="tc-account-between"><strong>WhatsApp</strong><span class="tc-badge tc-badge--${waActive && profile.phone ? 'success' : 'warning'}">${waActive ? (profile.phone ? 'Siap kirim' : 'Isi nomor di Profil') : 'Belum terhubung'}</span></div>
       <small>${esc(profile.phone || 'Nomor WhatsApp koordinator belum diisi')}</small>
+      <a href="notifications.html?view=3">Kelola klien WhatsApp →</a>
     </div>
     <div class="tc-regional-tier">
       <div class="tc-account-between"><strong>Email SMTP</strong><span class="tc-badge tc-badge--${emailActive && profile.email ? 'success' : 'warning'}">${emailActive ? (profile.email ? 'Siap kirim' : 'Isi email di Profil') : 'Belum terhubung'}</span></div>
       <small>${esc(profile.email || 'Email koordinator belum diisi')}</small>
+      <a href="notifications.html?view=4">Kelola server SMTP →</a>
     </div>
   </div>`;
 
@@ -56,10 +58,10 @@ function subscriptionsTile(work) {
 
   return tile(
     'Langganan notifikasi wilayah',
-    `<p>Pilih topik untuk kanal resmi yang telah diaktifkan Administrator. Perubahan kontak memerlukan persetujuan ulang. Notifikasi keamanan tetap aktif di dasbor.</p>` +
+    `<p>Aktifkan kanal setelah uji pengiriman, lalu pilih topik. Jika kontak di <a href="profile.html?view=1">Profil</a> berubah, pilih ulang topik untuk kanal tersebut.</p>` +
       channelStatus +
-      form('notifications', fields + button('Ajukan pilihan notifikasi', 'primary')) +
-      '<small>Setiap peristiwa disimpan bersama antrean pengiriman (transactional outbox) untuk ketahanan saat koneksi terputus.</small>',
+      form('notifications', fields + button('Simpan pilihan notifikasi', 'primary')) +
+      '<small>Simulasi pengiriman dapat diperiksa di <a href="notifications.html?view=5">Antrean pengiriman</a>.</small>',
   );
 }
 
@@ -142,7 +144,8 @@ function activityTile(work, assetsPrefix) {
 export function notificationsView(work, assetsPrefix) {
   if (work.tab === 1) return subscriptionsTile(work);
   if (work.tab === 2) return activityTile(work, assetsPrefix);
-  if ([3, 4].includes(work.tab)) return subscriptionsTile(work);
+  if (work.tab === 3) return connectionPanel(work, 'WhatsApp', assetsPrefix);
+  if (work.tab === 4) return connectionPanel(work, 'Email', assetsPrefix);
   if (work.tab === 5) return deliveryPanel(work.state);
   return (
     subscriptionsTile(work) +

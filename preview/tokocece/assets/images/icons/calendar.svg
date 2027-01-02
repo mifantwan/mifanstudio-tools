@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
-    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#709ee0"/><stop offset="1" stop-color="#4b78c1"/></linearGradient>
+    <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#f5b568"/><stop offset="1" stop-color="#e89549"/></linearGradient>
   </defs>
-  <rect x="2" y="6.5" width="28" height="24" rx="6" fill="#173e98"/>
+  <rect x="2" y="6.5" width="28" height="24" rx="6" fill="#385b91"/>
   <rect x="2" y="5" width="28" height="24" rx="6" fill="url(#blue)"/>
-  <path fill="#dc6025" d="M2 13v-2q0-6 6-6h16q6 0 6 6v2z"/>
+  <path fill="#d88a45" d="M2 13v-2q0-6 6-6h16q6 0 6 6v2z"/>
   <path fill="url(#amber)" d="M2 11.5V10q0-6 6-6h16q6 0 6 6v1.5z"/>
-  <path stroke="#173e98" stroke-width="4" stroke-linecap="round" d="M10 3v4m12-4v4"/>
-  <path stroke="white" stroke-width="1.2" opacity=".65" stroke-linecap="round" d="M9.5 2.5V6m12-3.5V6"/>
+  <path stroke="#385b91" stroke-width="4" stroke-linecap="round" d="M10 3v4m12-4v4"/>
   <path stroke="white" stroke-width="3.5" stroke-linecap="round" d="M9 17h.2m6.8 0h.2m6.8 0h.2M9 23h.2m6.8 0h.2"/>
   <circle cx="23" cy="23" r="3.3" fill="url(#amber)"/>
 </svg>

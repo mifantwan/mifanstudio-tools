@@ -38,7 +38,12 @@ function form(kind, item, body) {
 
 function editor(kind, item, provider) {
   const fields = [
-    ['name', 'Nama konfigurasi', 'text', 'Malang Raya'],
+    [
+      'name',
+      'Nama konfigurasi',
+      'text',
+      (providers[provider] || connectionTypes[kind].title) + ' Malang',
+    ],
     ...fieldsFor(kind, provider),
   ];
   return form(
@@ -55,6 +60,9 @@ function editor(kind, item, provider) {
         encodeURIComponent(item?.id || 'new') +
         '&provider=choose">Ganti jenis</a></div>'
       : '') +
+      (item
+        ? ''
+        : '<button type="button" class="tc-button tc-button--outline" data-connection-sample>Isi data contoh</button>') +
       '<div class="tc-regional-fields tc-setup-fields">' +
       fields
         .map(([key, label, type, hint]) => {
@@ -109,7 +117,7 @@ function evidence(item, cluster) {
     'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(request, null, 2));
   return (
     `<div class="tc-regional-instructions"><strong>${payment ? 'Pemeriksaan rekening / dompet tujuan' : 'Uji pengiriman pesan'} · ${esc(item.request.recipient)}</strong>
- <p>${payment ? 'Cocokkan nama pemilik dan empat angka terakhir dengan laporan penyedia pembayaran.' : 'Jalankan permintaan uji di pusat data klaster, lalu catat penerimaan pesan sebelum mengaktifkan kanal.'}</p>
+ <p>${payment ? 'Cocokkan nama pemilik dan empat angka terakhir dengan laporan contoh.' : 'Pilih hasil simulasi dan masukkan kontak penerima uji di atas.'} Gunakan referensi unik, misalnya UJI-001.</p>
  <a download="request-${esc(item.request.id)}.json" href="${file}">Unduh permintaan JSON ↓</a></div>` +
     form(
       item.kind,
@@ -151,7 +159,7 @@ function providerChoice(edit, assetsPrefix) {
           name,
           id === 'meta'
             ? 'Resmi · Akun WhatsApp Business, webhook & templat Bahasa Indonesia'
-            : 'Gateway perangkat tertaut · Sesi persisten di pusat data klaster',
+            : 'Tidak resmi · Tautkan perangkat dengan QR atau kode perangkat',
           '',
           '',
           assetsPrefix,
@@ -174,7 +182,7 @@ function pairing(item, cluster) {
   const file = encodeURIComponent(JSON.stringify(request, null, 2));
   return (
     `<div class="tc-regional-instructions"><strong>${cloud ? 'Hubungkan Meta Cloud API' : 'Tautkan perangkat WhatsApp'}</strong>
- <p>${cloud ? 'Daftarkan nomor, verifikasi URL webhook callback, lalu langgankan aplikasi ke akun WhatsApp Business.' : item.pairing === 'QR' ? 'Buka WhatsApp → Perangkat tertaut → Tautkan perangkat. Pindai QR dari konsol pusat data.' : 'Pilih Tautkan dengan nomor telepon di WhatsApp, lalu masukkan kode dari konsol pusat data.'}</p>
+ <p>${cloud ? 'Simulasikan verifikasi webhook dan templat dengan memasukkan Phone number ID dari detail konfigurasi.' : 'Simulasikan penautan lewat ' + esc(item.pairing) + ' dengan memasukkan nomor pengirim di atas.'} Gunakan ID log contoh yang unik, misalnya WA-001.</p>
  <a href="data:application/json,${file}" download="wa-${esc(item.linkRequest)}.json">Unduh konfigurasi pusat data ↓</a></div>` +
     form(
       item.kind,
@@ -195,8 +203,8 @@ function record(item, cluster) {
     setup: button('connect', item.providerType === 'meta' ? 'Hubungkan Meta' : 'Mulai penautan'),
     draft: button('request', kind === 'payment' ? 'Ajukan verifikasi' : 'Buat permintaan uji'),
     failed: button('request', 'Ulangi pemeriksaan'),
-    checked: button('activate', 'Jadikan aktif'),
-    active: button('disable', 'Nonaktifkan'),
+    checked: button('activate', 'Ajukan aktivasi'),
+    active: button('disable', 'Ajukan penonaktifan'),
     archived: button('restore', 'Pulihkan'),
   };
   const details = fieldsFor(kind, item.providerType)
@@ -205,6 +213,7 @@ function record(item, cluster) {
     .join('');
   return `<article class="tc-regional-record"><div class="tc-member-heading"><strong>${esc(item.name)}${item.providerType ? ' · ' + providers[item.providerType] : ''}</strong><span class="tc-badge tc-badge--${statusTones[status] || 'info'}">${labels[status]}</span></div>
  <p>${esc(kind === 'payment' ? connectionLabel(item) : item.sender)}</p>
+ ${status === 'checked' || status === 'active' ? '<small>Aktivasi dan penonaktifan memerlukan persetujuan Administrator. <a href="index.html?view=2">Lihat pengajuan</a></small>' : ''}
  ${item.evidence ? `<p>${esc(item.evidence.reference)} · ${esc(item.evidence.reason || 'Bukti cocok')}</p>` : ''}
  <details><summary>Detail konfigurasi</summary><dl class="tc-account-summary">${details}</dl></details>
  ${
@@ -266,11 +275,25 @@ export function connectionPanel(
       '</section>'
     );
   }
+  const contact = kind === 'Email' ? state.profile.email : state.profile.phone;
+  const notice =
+    kind === 'payment'
+      ? 'Simulasi · Gunakan data contoh. Tidak ada transaksi nyata.'
+      : 'Simulasi · Gunakan data contoh. Tidak ada koneksi atau pengiriman pesan nyata. ' +
+        (contact
+          ? 'Penerima uji di <a href="profile.html?view=1">Profil</a> · ' + esc(contact)
+          : '<a href="profile.html?view=1">Isi ' +
+            (kind === 'Email' ? 'email' : 'nomor WhatsApp') +
+            ' koordinator di Profil</a> sebelum uji pengiriman.');
   const help =
     kind === 'payment'
       ? 'Nama pemilik harus sesuai dengan laporan bank/dompet penyedia. Hanya empat angka terakhir nomor tujuan yang disimpan di peramban.'
       : 'Gunakan referensi brankas pusat data seperti vault/layanan. Jangan pernah menyimpan kata sandi atau token mentah di peramban.';
-  return `<section class="tc-work-tile"><div class="tc-member-heading"><h2>${editing ? (selected ? 'Ubah konfigurasi' : 'Daftarkan ' + title.toLowerCase()) : title}</h2>${editing ? '' : '<a class="tc-button tc-button--outline" href="' + url(kind) + '&edit=new">Tambah</a>'}</div>
+  const heading = selected
+    ? 'Ubah konfigurasi'
+    : 'Daftarkan ' + title[0].toLowerCase() + title.slice(1);
+  return `<section class="tc-work-tile"><div class="tc-member-heading"><h2>${editing ? heading : title}</h2>${editing ? '' : '<a class="tc-button tc-button--outline" href="' + url(kind) + '&edit=new">Tambah</a>'}</div>
+ <div class="tc-regional-instructions"><p>${notice}</p></div>
  ${editing ? '<p>' + help + '</p>' + editor(kind, selected, provider) : entries.map(item => record(item, cluster)).join('') || '<p>Belum ada konfigurasi untuk klaster ' + esc(cluster) + '.</p>'}</section>`;
 }
 
@@ -359,7 +382,7 @@ export function deliveryPanel(state) {
   });
   return (
     '<section class="tc-work-tile"><div class="tc-member-heading"><h2>Antrean pengiriman (Transactional Outbox)</h2></div>' +
-    '<p>Setiap perubahan status tercatat atomis ke antrean lokal klaster sebelum dikirim ke gateway WhatsApp atau server SMTP.</p>' +
+    '<p>Simulasikan hasil pengiriman WhatsApp atau email untuk setiap pesan dalam antrean wilayah. Tidak ada pesan yang dikirim.</p>' +
     (rows.join('') || '<p>Belum ada pesan dalam antrean pengiriman.</p>') +
     '</section>'
   );

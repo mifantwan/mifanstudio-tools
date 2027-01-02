@@ -45,6 +45,24 @@
   .tc-regional-detail > .tc-work-tile {
     grid-column: 1/-1;
   }
+  [data-regional="notifications"] .tc-work-link small {
+    white-space: normal;
+  }
+  [data-regional="index"] .tc-readiness-grid {
+    grid-auto-rows: 1fr;
+  }
+  @media (min-width: 58.8125rem) {
+    [data-regional="index"] .tc-readiness-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  [data-regional="index"] .tc-readiness-item {
+    grid-template-rows: auto 1fr auto;
+    overflow-wrap: anywhere;
+  }
+  [data-regional="index"] .tc-readiness-item .tc-badge {
+    place-self: end start;
+  }
   [data-regional] .tc-account-form .tc-search-select {
     gap: var(--tc-field-spacing);
   }

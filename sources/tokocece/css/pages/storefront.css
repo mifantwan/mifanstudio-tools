@@ -230,8 +230,13 @@
     max-width: var(--tc-size-240);
     flex: 1;
   }
+  .tc-profile-card.tc-store:has([data-favorites]) {
+    min-height: 0;
+    align-self: start;
+    align-content: start;
+  }
   .tc-store [data-favorites] {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tc-size-192)), 1fr));
+    grid-auto-rows: 1fr;
   }
   @media (max-width: 58.75rem) {
     .tc-comparison table {
@@ -259,9 +264,6 @@
     }
     .tc-store h1 {
       font-size: var(--tc-heading);
-    }
-    .tc-store [data-favorites] {
-      grid-template-columns: repeat(auto-fill, minmax(min(42%, var(--tc-size-168)), 1fr));
     }
     .tc-store .tc-compare-tools label {
       width: 100%;

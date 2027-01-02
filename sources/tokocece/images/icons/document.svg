@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
-    <linearGradient id="ice" x2=".45" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#a6e6ff"/><stop offset="1" stop-color="#5bafff"/></linearGradient>
-    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#709ee0"/><stop offset="1" stop-color="#4b78c1"/></linearGradient>
+    <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#f5b568"/><stop offset="1" stop-color="#e89549"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#d6eafa"/><stop offset="1" stop-color="#a9cfef"/></linearGradient>
   </defs>
-  <g transform="translate(0 1.25)">
-  <path fill="#173e98" d="M9 2h10l9 9v14q0 4-4 4H9q-4 0-4-4V6q0-4 4-4"/></g>
   <path fill="url(#blue)" d="M9 2h10l9 9v14q0 4-4 4H9q-4 0-4-4V6q0-4 4-4"/>
   <path fill="url(#ice)" d="M18 2v6q0 4 4 4h6Z"/>
   <rect x="9" y="9" width="6" height="3" rx="1.5" fill="url(#amber)"/>

@@ -3,7 +3,7 @@ export const providers = {
   baileys: 'Baileys · Node.js',
   rust: 'WhatsApp Rust',
 };
-const phone = ['sender', 'Nomor WhatsApp', 'tel', '+6281234567890'];
+const phone = ['sender', 'Nomor WhatsApp', 'tel', '+6281234567891'];
 const meta = [
   ['waba', 'WhatsApp Business Account ID', 'text', '123456789012345'],
   ['phoneId', 'Phone number ID', 'text', '109876543210987'],
@@ -14,17 +14,17 @@ const meta = [
   ['webhook', 'Referensi token verifikasi', 'text', 'vault/meta/verify'],
   ['secret', 'Referensi rahasia aplikasi', 'text', 'vault/meta/app-secret'],
 ];
-const device = [
-  ['client', 'ID instans', 'text', 'malang-01'],
+const device = provider => [
+  ['client', 'ID instans', 'text', provider + '-malang-01'],
   phone,
   ['endpoint', 'URL layanan HTTPS', 'url', 'https://wa.example.com'],
   ['pairing', 'Metode penautan', ['QR', 'Kode perangkat']],
-  ['session', 'Referensi penyimpanan sesi', 'text', 'vault/malang/session'],
-  ['credential', 'Referensi akses layanan', 'text', 'vault/malang/gateway'],
+  ['session', 'Referensi penyimpanan sesi', 'text', 'vault/malang/' + provider + '/session'],
+  ['credential', 'Referensi akses layanan', 'text', 'vault/malang/' + provider + '/gateway'],
 ];
 export function clientFields(provider) {
   if (!Object.hasOwn(providers, provider)) throw Error('Pilih jenis klien WhatsApp.');
-  return provider === 'meta' ? meta : device;
+  return provider === 'meta' ? meta : device(provider);
 }
 export function validateClient(fields) {
   const cloud = fields.providerType === 'meta';

@@ -147,6 +147,37 @@
     inset-inline-end: calc(-1 * var(--tc-space-3));
     line-height: var(--tc-leading-body);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.tc-notification-switch, .tc-activity-alert):has(> b:not([hidden])) > img {
+      transform-origin: 50% 15%;
+      animation: tc-bell-ring 6s ease-in-out infinite;
+    }
+    @keyframes tc-bell-ring {
+      0%,
+      14%,
+      100% {
+        rotate: 0deg;
+      }
+      2% {
+        rotate: -23deg;
+      }
+      4% {
+        rotate: 16deg;
+      }
+      6% {
+        rotate: -15deg;
+      }
+      8% {
+        rotate: 9deg;
+      }
+      10% {
+        rotate: -7deg;
+      }
+      12% {
+        rotate: 3deg;
+      }
+    }
+  }
   :is(.tc-activity-panel, .tc-activity-bar) .tc-button {
     min-height: var(--tc-touch-target);
     font-size: var(--tc-small);

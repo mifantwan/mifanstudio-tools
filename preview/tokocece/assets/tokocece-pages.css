@@ -4235,8 +4235,13 @@
     max-width: var(--tc-size-240);
     flex: 1;
   }
+  .tc-profile-card.tc-store:has([data-favorites]) {
+    min-height: 0;
+    align-self: start;
+    align-content: start;
+  }
   .tc-store [data-favorites] {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tc-size-192)), 1fr));
+    grid-auto-rows: 1fr;
   }
   @media (max-width: 58.75rem) {
     .tc-comparison table {
@@ -4264,9 +4269,6 @@
     }
     .tc-store h1 {
       font-size: var(--tc-heading);
-    }
-    .tc-store [data-favorites] {
-      grid-template-columns: repeat(auto-fill, minmax(min(42%, var(--tc-size-168)), 1fr));
     }
     .tc-store .tc-compare-tools label {
       width: 100%;
@@ -6616,7 +6618,9 @@
   .tc-member-activity details p {
     padding: 0 var(--tc-md) var(--tc-md) var(--tc-space-48);
   }
-  .tc-member-overview .tc-product-grid,
+  /* Only the recommendations carousel scrolls horizontally. Saved products
+     share the storefront grid, including when only one product is visible. */
+  .tc-member-overview .tc-product-grid[role="region"],
   .tc-member-services {
     display: grid;
     grid-auto-flow: column;
@@ -6626,7 +6630,7 @@
     padding: var(--tc-xs) var(--tc-xs) var(--tc-space-12);
     scroll-snap-type: x proximity;
   }
-  .tc-member-overview .tc-product-grid {
+  .tc-member-overview .tc-product-grid[role="region"] {
     grid-auto-columns: minmax(var(--tc-size-192), 1fr);
   }
   .tc-member-services {
@@ -6639,7 +6643,7 @@
   .tc-member-services > :first-child {
     border: 0;
   }
-  .tc-member-overview .tc-product-card,
+  .tc-member-overview .tc-product-grid[role="region"] .tc-product-card,
   .tc-member-services a {
     scroll-snap-align: start;
   }
@@ -6693,8 +6697,6 @@
     }
     body:has([data-account-toggle][data-ready]) .tc-member-menu-button {
       display: grid;
-      background: var(--tc-surface);
-      border-color: var(--tc-line);
     }
     body:has(> .tc-theme-switch:not([hidden])) .tc-member-menu-button {
       --tc-floating-lift: calc(var(--tc-switch-size) + var(--tc-sm));
@@ -9503,6 +9505,24 @@
   .tc-regional-detail > .tc-work-tile {
     grid-column: 1/-1;
   }
+  [data-regional="notifications"] .tc-work-link small {
+    white-space: normal;
+  }
+  [data-regional="index"] .tc-readiness-grid {
+    grid-auto-rows: 1fr;
+  }
+  @media (min-width: 58.8125rem) {
+    [data-regional="index"] .tc-readiness-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  [data-regional="index"] .tc-readiness-item {
+    grid-template-rows: auto 1fr auto;
+    overflow-wrap: anywhere;
+  }
+  [data-regional="index"] .tc-readiness-item .tc-badge {
+    place-self: end start;
+  }
   [data-regional] .tc-account-form .tc-search-select {
     gap: var(--tc-field-spacing);
   }
@@ -11091,22 +11111,14 @@
     font-size: var(--tc-text-xs);
     font-weight: var(--tc-weight-bold);
   }
-  .tc-offer-scene picture {
+  .tc-offer-scene img {
     align-self: end;
     padding: var(--tc-sm) var(--tc-xs);
-  }
-  .tc-offer-scene img {
     display: block;
     width: 100%;
     max-height: var(--tc-size-128);
     -o-object-fit: contain;
        object-fit: contain;
-  }
-  [data-theme="dark"] .tc-offer-scene img {
-    border-radius: var(--tc-radius-lg);
-    width: auto;
-    max-width: 100%;
-    margin-inline: auto;
   }
   .tc-offer-footer {
     display: flex;
@@ -11157,9 +11169,6 @@
   .tc-apply-options [data-apply-option="user"] {
     --tc-role-art: url(images/store-day.d66dc5d7.webp);
   }
-  [data-theme="dark"] .tc-apply-options [data-apply-option="user"] {
-    --tc-role-art: url(images/store-night.2961d775.webp);
-  }
   .tc-apply-options .tc-account-row[data-apply-option="user"]::after {
     background-position: 86% center;
     background-size: cover;
@@ -11174,15 +11183,6 @@
   .tc-apply-options [data-apply-option="partner"],
   .tc-enroll-link {
     --tc-role-art: url(images/service-titip-cari.a523e422.webp);
-  }
-  [data-theme="dark"] .tc-apply-options [data-apply-option="agen"] {
-    --tc-role-art: url(images/service-inspeksi-night.5baf6231.webp);
-  }
-  [data-theme="dark"] .tc-apply-options [data-apply-option="mitra"] {
-    --tc-role-art: url(images/service-rakit-pc-night.3ff9c4ef.webp);
-  }
-  [data-theme="dark"] :is(.tc-apply-options [data-apply-option="partner"], .tc-enroll-link) {
-    --tc-role-art: url(images/service-titip-cari-night.f453d76d.webp);
   }
   :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link) {
     display: grid;
@@ -11206,10 +11206,17 @@
     justify-self: center;
     background: var(--tc-role-art) center / contain no-repeat;
   }
+  [data-theme="dark"] .tc-offer-art,
   [data-theme="dark"]
     :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link)::after {
-    aspect-ratio: 1;
-    border-radius: var(--tc-radius-lg);
+    filter: brightness(84%) saturate(86%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tc-offer-art,
+    :root:not([data-theme="light"])
+      :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link)::after {
+      filter: brightness(84%) saturate(86%);
+    }
   }
   :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link) > [aria-hidden] {
     position: absolute;
@@ -11440,25 +11447,26 @@
 }
 
 @layer pages {
-  .tc-admin {
+  /* The photo and its crop stay fixed when the dashboard changes theme.
+     Multiply the scene by the lighting layer, leaving the text scrim intact. */
+  :is(.tc-admin, .tc-page-member) {
+    --tc-store-scene: url(images/store-day.d66dc5d7.webp);
     --tc-work-inspection-scene: url(images/header-inspeksi.47912c5f.webp);
     --tc-work-workshop-scene: url(images/pc-workshop.d8245ad4.webp);
     --tc-work-network-scene: url(images/header-titip-cari.8a1b8c1e.webp);
     --tc-work-shopping-scene: var(--tc-store-scene);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .tc-admin {
-      --tc-work-inspection-scene: url(images/header-inspeksi-night.8c74131d.webp);
-      --tc-work-workshop-scene: url(images/pc-workshop-night.2a67d377.webp);
-      --tc-work-network-scene: url(images/header-titip-cari-night.e84e1f43.webp);
-    }
-  }
-
-  [data-theme="dark"] .tc-admin {
-    --tc-work-inspection-scene: url(images/header-inspeksi-night.8c74131d.webp);
-    --tc-work-workshop-scene: url(images/pc-workshop-night.2a67d377.webp);
-    --tc-work-network-scene: url(images/header-titip-cari-night.e84e1f43.webp);
+  :is(.tc-admin, .tc-page-member) .tc-image-heading {
+    background-image:
+      var(--tc-heading-overlay), var(--tc-store-scene),
+      radial-gradient(
+        ellipse 39% 100% at 85% 51%,
+        var(--tc-dashboard-lamp),
+        var(--tc-dashboard-dusk) 55%,
+        var(--tc-dashboard-shadow)
+      );
+    background-blend-mode: normal, multiply, normal;
   }
 
   .tc-admin[data-inspection-role="agen"] .tc-image-heading,
@@ -11508,9 +11516,6 @@
 
   .tc-inspection-switch {
     --tc-floating-lift: calc(var(--tc-switch-size) + var(--tc-sm));
-    color: var(--tc-on-cta);
-    border-color: var(--tc-surface);
-    background: linear-gradient(145deg, var(--tc-service-light), var(--tc-service-ink));
   }
 
   .tc-inspection-switch .tc-availability-graphic,
@@ -12197,6 +12202,37 @@
     inset-inline-end: calc(-1 * var(--tc-space-3));
     line-height: var(--tc-leading-body);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.tc-notification-switch, .tc-activity-alert):has(> b:not([hidden])) > img {
+      transform-origin: 50% 15%;
+      animation: tc-bell-ring 6s ease-in-out infinite;
+    }
+    @keyframes tc-bell-ring {
+      0%,
+      14%,
+      100% {
+        rotate: 0deg;
+      }
+      2% {
+        rotate: -23deg;
+      }
+      4% {
+        rotate: 16deg;
+      }
+      6% {
+        rotate: -15deg;
+      }
+      8% {
+        rotate: 9deg;
+      }
+      10% {
+        rotate: -7deg;
+      }
+      12% {
+        rotate: 3deg;
+      }
+    }
+  }
   :is(.tc-activity-panel, .tc-activity-bar) .tc-button {
     min-height: var(--tc-touch-target);
     font-size: var(--tc-small);
@@ -12800,34 +12836,6 @@
 }
 
 @layer pages {
-  :is(.tc-admin, .tc-page-member) .tc-close:is([data-dialog-close], [data-inspection-dismiss]) {
-    color: var(--tc-danger);
-  }
-  :is(.tc-admin, .tc-page-member)
-    .tc-close:is([data-dialog-close], [data-inspection-dismiss])::after {
-    width: var(--tc-space-34);
-    height: var(--tc-space-34);
-    background: var(--tc-danger-bg);
-    border-color: transparent;
-  }
-  :is(.tc-admin, .tc-page-member)
-    .tc-close:is([data-dialog-close], [data-inspection-dismiss])::before {
-    width: var(--tc-space-20);
-    height: var(--tc-space-20);
-  }
-  :is(.tc-admin, .tc-page-member)
-    .tc-close:is([data-dialog-close], [data-inspection-dismiss]):is(:hover, :focus-visible)::after {
-    border-color: var(--tc-danger-border);
-  }
-  :is(.tc-admin, .tc-page-member)
-    :is(.tc-notification-switch, .tc-theme-switch, .tc-inspection-switch) {
-    background: var(--tc-surface);
-    border: var(--tc-divider);
-  }
-  :is(.tc-admin, .tc-page-member) .tc-theme-switch svg {
-    width: 58%;
-    height: 58%;
-  }
   :is(.tc-admin, .tc-page-member) .tc-badge {
     font-size: var(--tc-text-xs);
     line-height: var(--tc-leading-title);

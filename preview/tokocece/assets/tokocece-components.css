@@ -1436,10 +1436,10 @@
 
 @layer components {
   :is([data-list-action="favorite"], [data-list-link="favorite"]) {
-    --tc-list-image: url(images/favorite.e0e30e39.svg);
+    --tc-list-image: url(images/favorite.74b4bb3f.svg);
   }
   :is([data-list-action="compare"], [data-list-link="compare"]) {
-    --tc-list-image: url(images/compare.d9116d8b.svg);
+    --tc-list-image: url(images/compare.7ae31fb8.svg);
   }
   .tc-list-link,
   .tc-card-tools button {
@@ -1557,7 +1557,7 @@
     width: 100%;
     min-width: 0;
     padding-inline-end: var(--tc-space-36);
-    background-image: url(images/down.e67e3c2b.svg);
+    background-image: url(images/down.04c80066.svg);
     background-position: right var(--tc-space-12) center;
     background-size: var(--tc-space-14);
     background-repeat: no-repeat;
@@ -1782,7 +1782,7 @@
   }
   .tc-search-select .tc-search-field:has(button[hidden]) {
     padding-inline-end: var(--tc-xl);
-    background: var(--tc-surface) url(images/down.e67e3c2b.svg) right var(--tc-sm) center /
+    background: var(--tc-surface) url(images/down.04c80066.svg) right var(--tc-sm) center /
       var(--tc-space-14) no-repeat;
   }
   .tc-search-select .tc-search-field button {
@@ -2175,8 +2175,8 @@
     padding: 0;
     border-radius: var(--tc-radius-round);
     border: var(--tc-space-2) solid var(--tc-surface);
-    background: var(--tc-action);
-    color: var(--tc-on-action);
+    background: light-dark(var(--tc-brand-navy), var(--tc-on-cta));
+    color: light-dark(var(--tc-on-cta), var(--tc-brand-navy));
     box-shadow: var(--tc-shadow-md);
     cursor: pointer;
     touch-action: manipulation;
@@ -2189,7 +2189,11 @@
     display: none;
   }
 
-  .tc-theme-switch svg,
+  .tc-theme-switch svg {
+    width: 58%;
+    height: 58%;
+  }
+
   .tc-floating-action .tc-icon {
     width: var(--tc-switch-half);
     height: var(--tc-switch-half);

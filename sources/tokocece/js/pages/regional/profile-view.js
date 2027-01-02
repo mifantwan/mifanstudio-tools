@@ -73,7 +73,8 @@ function governanceTile(work) {
     'Batas wewenang & isolasi klaster',
     `<dl class="tc-account-summary">
       <dt>Peran aktif</dt><dd>Partner Wilayah (${esc(cluster)})</dd>
-      <dt>Pengelolaan server</dt><dd>Administrator · Akses Partner terbatas pada dasbor wilayah.</dd>
+      <dt>Server utama</dt><dd>Administrator menyetujui koneksi server wilayah.</dd>
+      <dt>Pengaturan wilayah</dt><dd><a href="payments.html?view=3">Alamat pembayaran</a> · <a href="notifications.html?view=3">Klien WhatsApp</a> · <a href="notifications.html?view=4">Server email</a></dd>
       <dt>Cakupan wilayah</dt><dd>${esc(areas.join(', ') || 'Belum ada wilayah aktif')} (${totals(areas)})</dd>
       <dt>Mode operasional</dt><dd>${state.profile.direct ? 'Koordinator wilayah + Mitra tunggal (' + esc(storeCode) + ')' : 'Terbatas pada manajemen operasional wilayah penugasan'}</dd>
       <dt>Batas eskalasi peran</dt><dd>Partner Wilayah tidak dapat ditingkatkan menjadi peran Administrator pusat.</dd>

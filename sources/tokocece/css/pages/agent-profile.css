@@ -836,21 +836,13 @@
     font-size: var(--tc-text-xs);
     font-weight: var(--tc-weight-bold);
   }
-  .tc-offer-scene picture {
+  .tc-offer-scene img {
     align-self: end;
     padding: var(--tc-sm) var(--tc-xs);
-  }
-  .tc-offer-scene img {
     display: block;
     width: 100%;
     max-height: var(--tc-size-128);
     object-fit: contain;
-  }
-  [data-theme="dark"] .tc-offer-scene img {
-    border-radius: var(--tc-radius-lg);
-    width: auto;
-    max-width: 100%;
-    margin-inline: auto;
   }
   .tc-offer-footer {
     display: flex;
@@ -901,9 +893,6 @@
   .tc-apply-options [data-apply-option="user"] {
     --tc-role-art: url("../../images/brand/store-day.webp");
   }
-  [data-theme="dark"] .tc-apply-options [data-apply-option="user"] {
-    --tc-role-art: url("../../images/brand/store-night.webp");
-  }
   .tc-apply-options .tc-account-row[data-apply-option="user"]::after {
     background-position: 86% center;
     background-size: cover;
@@ -918,15 +907,6 @@
   .tc-apply-options [data-apply-option="partner"],
   .tc-enroll-link {
     --tc-role-art: url("../../images/brand/service-titip-cari.webp");
-  }
-  [data-theme="dark"] .tc-apply-options [data-apply-option="agen"] {
-    --tc-role-art: url("../../images/brand/service-inspeksi-night.webp");
-  }
-  [data-theme="dark"] .tc-apply-options [data-apply-option="mitra"] {
-    --tc-role-art: url("../../images/brand/service-rakit-pc-night.webp");
-  }
-  [data-theme="dark"] :is(.tc-apply-options [data-apply-option="partner"], .tc-enroll-link) {
-    --tc-role-art: url("../../images/brand/service-titip-cari-night.webp");
   }
   :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link) {
     display: grid;
@@ -950,10 +930,17 @@
     justify-self: center;
     background: var(--tc-role-art) center / contain no-repeat;
   }
+  [data-theme="dark"] .tc-offer-art,
   [data-theme="dark"]
     :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link)::after {
-    aspect-ratio: 1;
-    border-radius: var(--tc-radius-lg);
+    filter: brightness(84%) saturate(86%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tc-offer-art,
+    :root:not([data-theme="light"])
+      :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link)::after {
+      filter: brightness(84%) saturate(86%);
+    }
   }
   :is(.tc-apply-options [data-apply-option], .tc-account-row.tc-enroll-link) > [aria-hidden] {
     position: absolute;

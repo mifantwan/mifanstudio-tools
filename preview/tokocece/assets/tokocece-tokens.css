@@ -10,8 +10,6 @@
     /* Theme graphic mark accents */
     --tc-theme-sun-core: #ef7121;
     --tc-theme-sun-glow: #ffae32;
-    --tc-theme-moon-glow: #ffc572;
-    --tc-theme-moon-shade: #ff9138;
 
     /* Availability control */
     --tc-availability-paused: #914308;
@@ -28,6 +26,9 @@
     --tc-on-cta: #fff;
     --tc-teal: #317873;
     --tc-scene-fill: light-dark(#e2f6e6, #142238);
+    --tc-dashboard-lamp: light-dark(#fff, #f3cea6);
+    --tc-dashboard-dusk: light-dark(#fff, #686e99);
+    --tc-dashboard-shadow: light-dark(#fff, #313d62);
 
     /* WhatsApp official brand system (Meta Click-to-Chat palette) */
     --tc-whatsapp: #25d366;

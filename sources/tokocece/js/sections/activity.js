@@ -167,8 +167,8 @@ export function bindActivity(shell, role, signal, initial = 0) {
       badge.textContent = unread;
     }
     const label = unread ? 'Notifikasi, ' + unread + ' belum dibaca' : 'Notifikasi';
-    bell.title = label;
-    bell.setAttribute('aria-label', label);
+    bell.title = 'Pusat aktivitas · ' + label;
+    bell.setAttribute('aria-label', bell.title);
     inbox.setAttribute('aria-label', 'Aktivitas, ' + label);
     const actions = notifications.filter(r => r.bucket === 'action').length;
     inbox.querySelector('small').textContent = home

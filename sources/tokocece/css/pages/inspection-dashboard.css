@@ -1,23 +1,24 @@
 @layer pages {
-  .tc-admin {
+  /* The photo and its crop stay fixed when the dashboard changes theme.
+     Multiply the scene by the lighting layer, leaving the text scrim intact. */
+  :is(.tc-admin, .tc-page-member) {
+    --tc-store-scene: url("../../images/brand/store-day.webp");
     --tc-work-inspection-scene: url("../../images/brand/header-inspeksi.webp");
     --tc-work-workshop-scene: url("../../images/brand/pc-workshop.webp");
     --tc-work-network-scene: url("../../images/brand/header-titip-cari.webp");
     --tc-work-shopping-scene: var(--tc-store-scene);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .tc-admin {
-      --tc-work-inspection-scene: url("../../images/brand/header-inspeksi-night.webp");
-      --tc-work-workshop-scene: url("../../images/brand/pc-workshop-night.webp");
-      --tc-work-network-scene: url("../../images/brand/header-titip-cari-night.webp");
-    }
-  }
-
-  [data-theme="dark"] .tc-admin {
-    --tc-work-inspection-scene: url("../../images/brand/header-inspeksi-night.webp");
-    --tc-work-workshop-scene: url("../../images/brand/pc-workshop-night.webp");
-    --tc-work-network-scene: url("../../images/brand/header-titip-cari-night.webp");
+  :is(.tc-admin, .tc-page-member) .tc-image-heading {
+    background-image:
+      var(--tc-heading-overlay), var(--tc-store-scene),
+      radial-gradient(
+        ellipse 39% 100% at 85% 51%,
+        var(--tc-dashboard-lamp),
+        var(--tc-dashboard-dusk) 55%,
+        var(--tc-dashboard-shadow)
+      );
+    background-blend-mode: normal, multiply, normal;
   }
 
   .tc-admin[data-inspection-role="agen"] .tc-image-heading,
@@ -67,9 +68,6 @@
 
   .tc-inspection-switch {
     --tc-floating-lift: calc(var(--tc-switch-size) + var(--tc-sm));
-    color: var(--tc-on-cta);
-    border-color: var(--tc-surface);
-    background: linear-gradient(145deg, var(--tc-service-light), var(--tc-service-ink));
   }
 
   .tc-inspection-switch .tc-availability-graphic,

@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
-    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#709ee0"/><stop offset="1" stop-color="#4b78c1"/></linearGradient>
+    <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#f5b568"/><stop offset="1" stop-color="#e89549"/></linearGradient>
   </defs>
   <rect x="2" y="5" width="28" height="3.8" rx="1.9" fill="url(#blue)"/>
-  <g transform="translate(0 1.25)">
-  <circle cx="10" cy="6.5" r="4.4" fill="#bc5122"/></g>
   <circle cx="10" cy="6.5" r="4.4" fill="url(#amber)"/>
   <rect x="2" y="14" width="28" height="3.8" rx="1.9" fill="url(#blue)"/>
-  <g transform="translate(0 1.25)">
-  <circle cx="22" cy="15.5" r="4.4" fill="#bc5122"/></g>
   <circle cx="22" cy="15.5" r="4.4" fill="url(#amber)"/>
   <rect x="2" y="23" width="28" height="3.8" rx="1.9" fill="url(#blue)"/>
-  <g transform="translate(0 1.25)">
-  <circle cx="10" cy="24.5" r="4.4" fill="#bc5122"/></g>
   <circle cx="10" cy="24.5" r="4.4" fill="url(#amber)"/>
 </svg>

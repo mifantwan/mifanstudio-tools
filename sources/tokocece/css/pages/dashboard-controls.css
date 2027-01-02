@@ -1,32 +1,4 @@
 @layer pages {
-  :is(.tc-admin, .tc-page-member) .tc-close:is([data-dialog-close], [data-inspection-dismiss]) {
-    color: var(--tc-danger);
-  }
-  :is(.tc-admin, .tc-page-member)
-    .tc-close:is([data-dialog-close], [data-inspection-dismiss])::after {
-    width: var(--tc-space-34);
-    height: var(--tc-space-34);
-    background: var(--tc-danger-bg);
-    border-color: transparent;
-  }
-  :is(.tc-admin, .tc-page-member)
-    .tc-close:is([data-dialog-close], [data-inspection-dismiss])::before {
-    width: var(--tc-space-20);
-    height: var(--tc-space-20);
-  }
-  :is(.tc-admin, .tc-page-member)
-    .tc-close:is([data-dialog-close], [data-inspection-dismiss]):is(:hover, :focus-visible)::after {
-    border-color: var(--tc-danger-border);
-  }
-  :is(.tc-admin, .tc-page-member)
-    :is(.tc-notification-switch, .tc-theme-switch, .tc-inspection-switch) {
-    background: var(--tc-surface);
-    border: var(--tc-divider);
-  }
-  :is(.tc-admin, .tc-page-member) .tc-theme-switch svg {
-    width: 58%;
-    height: 58%;
-  }
   :is(.tc-admin, .tc-page-member) .tc-badge {
     font-size: var(--tc-text-xs);
     line-height: var(--tc-leading-title);

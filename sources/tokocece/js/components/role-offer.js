@@ -1,6 +1,5 @@
 import { opportunities } from '../../company/content.mjs';
 import { escapeHtml } from '../../ssr/format.mjs';
-import { themePicture } from '../../theme-picture.mjs';
 import { resolveAssetsPrefix } from './asset-icon.js';
 import { proofFor, proofLabels, registrationKey } from './payment-proof.js';
 import { application, owner, states } from './role-applications.js';
@@ -86,10 +85,6 @@ export function bindRoleUpgradeOffer(host, { assetsPrefix, role = 'agen' } = {})
       const entry = application(offer.key);
       const proof = entry ? null : proofFor(registrationKey(email, offer.key));
       const action = offerAction(offer, entry, proof);
-      const picture = themePicture(
-        `${prefix}images/brand/${offer.art}`,
-        'class="tc-offer-art" loading="lazy"',
-      );
       return `<article class="tc-role-offer-card" data-offer-role="${offer.key}">
       <div class="tc-offer-scene">
         <div>
@@ -97,7 +92,7 @@ export function bindRoleUpgradeOffer(host, { assetsPrefix, role = 'agen' } = {})
           <p>${escapeHtml(offer.pitch)}</p>
           <span>Bagi hasil ${offer.key === 'mitra' ? 'jasa 70%' : 'jaringan 12%'}</span>
         </div>
-        ${picture}
+        <img class="tc-offer-art" src="${escapeHtml(prefix)}images/brand/${offer.art}" alt="" loading="lazy">
       </div>
       <div class="tc-offer-footer">
         <div><small>${action.initial ? 'Biaya awal' : 'Status'}</small>

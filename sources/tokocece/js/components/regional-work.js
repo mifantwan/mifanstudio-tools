@@ -258,6 +258,10 @@ export function workspace() {
 // Only validated store commands can mark a write as immediate.
 const ownService = Symbol('own-mitra');
 export const isOwnService = intent => intent === ownService;
+// Partners can prepare and test connections locally. Switching active destinations
+// still goes through the regional review queue.
+const connectionSetup = Symbol('connection-setup');
+export const isConnectionSetup = intent => intent === connectionSetup;
 
 export function servesOrder(work, order) {
   return (
@@ -605,11 +609,14 @@ export function updateWorkspace(cluster, action, data) {
   let message = '';
   let topic = 'team';
   let immediate = false;
+  let setup = false;
 
   if (action === 'delivery') {
     message = updateDelivery(state, data);
+    setup = true;
   } else if (action === 'connection') {
     message = manageConnection(work, data);
+    setup = !['activate', 'disable'].includes(data.get('operation'));
     topic = data.get('kind') === 'payment' ? 'payments' : 'team';
   } else if (action === 'create') {
     message = manageMember(work, action, data);
@@ -631,6 +638,7 @@ export function updateWorkspace(cluster, action, data) {
         .map(c => t + c),
     );
     state.alerts = allowed.filter(value => data.getAll('alerts').includes(value));
+    setup = true;
     message = 'Preferensi notifikasi disimpan.';
   } else {
     const outcome = handleOrderMutation(work, action, data);
@@ -664,7 +672,7 @@ export function updateWorkspace(cluster, action, data) {
   });
   regionalStore(cluster).write(state, {
     throwOnError: true,
-    intent: immediate ? ownService : undefined,
+    intent: setup ? connectionSetup : immediate ? ownService : undefined,
   });
   return message;
 }

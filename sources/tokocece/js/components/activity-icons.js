@@ -3,7 +3,7 @@ import { escapeHtml as esc } from '../../ssr/format.mjs';
 
 // Use the same dimensional SVG family as the storefront and navigation.
 const assets = {
-  bell: 'bell',
+  bell: 'bell-ring',
   review: 'clipboard',
   report: 'document',
   secure: 'shield',

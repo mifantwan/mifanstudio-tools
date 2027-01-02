@@ -10,7 +10,7 @@ import {
   regionalStore,
   routeFor,
 } from './regional-directory.js';
-import { isOwnService } from './regional-work.js';
+import { isConnectionSetup, isOwnService } from './regional-work.js';
 import { settingsStore } from './agent-settings.js';
 import { availabilityOwner, storeCode } from './preview-staff.js';
 import { storeBrand } from './store-brand.js';
@@ -327,6 +327,13 @@ export function guardChanges(role, signal, onSubmit) {
           throw Error('Akses ditolak.');
         if (actor !== owner() || role !== currentRole()) throw Error('Sesi berubah.');
         if (area === 'sessionStorage' && personalExemption(key, before, after)) {
+          return false;
+        }
+        if (role === 'partner' && area === 'sessionStorage' && isConnectionSetup(intent)) {
+          // A pending review holds a snapshot of this same regional store.
+          const pending = pendingClusterReviews(clusterId());
+          if (buffer.size || pending.some(item => item.changes.some(change => change.key === key)))
+            throw Error('Tunggu keputusan Administrator untuk pengajuan wilayah sebelumnya.');
           return false;
         }
         if (

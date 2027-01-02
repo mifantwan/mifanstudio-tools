@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
-    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#709ee0"/><stop offset="1" stop-color="#4b78c1"/></linearGradient>
+    <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#f5b568"/><stop offset="1" stop-color="#e89549"/></linearGradient>
   </defs>
-  <g transform="translate(0 1.25)"><path fill="#173e98" d="M13 4q3-5 6 0l12 21q1 3-3 3H4q-4 0-3-3z"/><path fill="#dc6025" d="M16 8l9 17H7z"/></g>
-  <path fill="url(#blue)" d="M13 4q3-5 6 0l12 21q1 3-3 3H4q-4 0-3-3z"/><path fill="url(#amber)" d="M16 8l9 17H7z"/>
+  <path fill="url(#blue)" d="M13 4q3-5 6 0l12 21q1 3-3 3H4q-4 0-3-3z"/>
+  <path fill="url(#amber)" d="M16 8l9 17H7z"/>
   <path fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 13v5m0 4v.3"/>
 </svg>

@@ -154,7 +154,9 @@
   .tc-member-activity details p {
     padding: 0 var(--tc-md) var(--tc-md) var(--tc-space-48);
   }
-  .tc-member-overview .tc-product-grid,
+  /* Only the recommendations carousel scrolls horizontally. Saved products
+     share the storefront grid, including when only one product is visible. */
+  .tc-member-overview .tc-product-grid[role="region"],
   .tc-member-services {
     display: grid;
     grid-auto-flow: column;
@@ -164,7 +166,7 @@
     padding: var(--tc-xs) var(--tc-xs) var(--tc-space-12);
     scroll-snap-type: x proximity;
   }
-  .tc-member-overview .tc-product-grid {
+  .tc-member-overview .tc-product-grid[role="region"] {
     grid-auto-columns: minmax(var(--tc-size-192), 1fr);
   }
   .tc-member-services {
@@ -177,7 +179,7 @@
   .tc-member-services > :first-child {
     border: 0;
   }
-  .tc-member-overview .tc-product-card,
+  .tc-member-overview .tc-product-grid[role="region"] .tc-product-card,
   .tc-member-services a {
     scroll-snap-align: start;
   }
@@ -231,8 +233,6 @@
     }
     body:has([data-account-toggle][data-ready]) .tc-member-menu-button {
       display: grid;
-      background: var(--tc-surface);
-      border-color: var(--tc-line);
     }
     body:has(> .tc-theme-switch:not([hidden])) .tc-member-menu-button {
       --tc-floating-lift: calc(var(--tc-switch-size) + var(--tc-sm));

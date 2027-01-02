@@ -1,13 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
-    <linearGradient id="ice" x2=".45" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#a6e6ff"/><stop offset="1" stop-color="#5bafff"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#709ee0"/><stop offset="1" stop-color="#4b78c1"/></linearGradient>
   </defs>
-  <path fill="none" stroke="#1d3f98" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M20 20l8 8"/>
-  <path fill="none" stroke="#ff9331" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M22 22l6 6"/>
-  <g transform="translate(0 1.25)">
-  <circle cx="13.5" cy="13.5" r="11.8" fill="#173e98"/></g>
+  <path stroke="#e6974f" stroke-width="5.5" stroke-linecap="round" d="m20 20 8 8"/>
   <circle cx="13.5" cy="13.5" r="11.8" fill="url(#blue)"/>
-  <circle cx="13.5" cy="13.5" r="8.1" fill="url(#ice)"/>
-  <path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 13q1-5 6-5"/>
+  <circle cx="13.5" cy="13.5" r="7.8" fill="#cae3fb"/>
 </svg>

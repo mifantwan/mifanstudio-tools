@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
-    <linearGradient id="ice" x2=".45" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#a6e6ff"/><stop offset="1" stop-color="#5bafff"/></linearGradient>
-    <linearGradient id="ink" x2=".45" y2="1"><stop stop-color="#456eb7"/><stop offset=".48" stop-color="#1b3778"/><stop offset="1" stop-color="#101e49"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#709ee0"/><stop offset="1" stop-color="#4b78c1"/></linearGradient>
+    <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#476994"/><stop offset="1" stop-color="#304d78"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#d6eafa"/><stop offset="1" stop-color="#a9cfef"/></linearGradient>
   </defs>
-  <g transform="translate(0 1.25)">
-  <rect x="4" y="4" width="24" height="18" rx="3.5" fill="#0f2053"/></g>
   <rect x="4" y="4" width="24" height="18" rx="3.5" fill="url(#ink)"/>
   <rect x="6" y="6" width="20" height="14" rx="2" fill="url(#blue)"/>
   <path fill="url(#ice)" d="M6 18q6 -11.16 20 -12v12q0 2-2 2h-16q-2 0-2-2"/>
-  <g transform="translate(0 1.25)">
-  <path fill="#173e98" d="M4 23h24l3 3q0 2-4 2H5q-4 0-4-2Z"/></g>
   <path fill="url(#blue)" d="M4 23h24l3 3q0 2-4 2H5q-4 0-4-2Z"/>
   <rect x="12" y="23" width="8" height="2" rx="1" fill="url(#ice)"/>
 </svg>

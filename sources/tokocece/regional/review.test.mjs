@@ -5,6 +5,10 @@ import { activeRole } from '../js/components/account-view.js';
 import { identity, demoLogin, applications } from '../js/components/role-applications.js';
 import { settingsStore, setAgenAvailability } from '../js/components/agent-settings.js';
 import { guardChanges, decideReview, reviews } from '../js/components/work-review.js';
+import { notificationsView } from '../js/pages/regional/notifications-view.js';
+import { paymentsView } from '../js/pages/regional/payments-view.js';
+import { activityIcon } from '../js/components/activity-icons.js';
+import { modules } from './pages.mjs';
 import {
   updateWorkspace,
   workspace,
@@ -72,6 +76,91 @@ test('Stale Mitra changes fail closed and rejection leaves existing data intact'
   assert.equal(reviews('mitra')[0].reason, 'Jadwal berubah');
   assert.equal(settingsStore().read().availability, 'available');
 });
+test('Partner setup links open separate editors and the inbox has its own bell', t => {
+  const nav = modules.find(item => item.key === 'notifications');
+  assert.equal(nav.icon, 'bell');
+  assert.match(activityIcon('bell'), /bell-ring\.svg/);
+  const work = { tab: 3, state: { profile: {}, connections: [] } };
+  const location = globalThis.location;
+  t.after(() => {
+    if (location === undefined) delete globalThis.location;
+    else globalThis.location = location;
+  });
+  globalThis.location = { search: '?view=3&edit=new' };
+  assert.match(paymentsView(work, ''), /name="number"/);
+  const choice = notificationsView(work, '');
+  for (const provider of ['rust', 'meta', 'baileys']) {
+    assert.ok(choice.includes('notifications.html?view=3&edit=new&provider=' + provider));
+    globalThis.location.search = '?view=3&edit=new&provider=' + provider;
+    const form = notificationsView(work, '');
+    assert.ok(form.includes('name="providerType" value="' + provider + '"'));
+    assert.match(form, provider === 'meta' ? /name="waba"/ : /name="pairing"/);
+  }
+  globalThis.location.search = '?view=4&edit=new';
+  assert.match(notificationsView({ ...work, tab: 4 }, ''), /name="host"/);
+});
+
+test('Partner can pair and test WhatsApp Rust before Administrator activation', async t => {
+  values.clear();
+  login('partner');
+  await connectFixture();
+  const controller = new AbortController();
+  t.after(() => controller.abort());
+  const callbacks = [];
+  guardChanges('partner', controller.signal, error => callbacks.push(error));
+  const current = () => workspace().state.connections[0];
+  const command = (operation, fields = {}) => {
+    const data = new FormData();
+    const item = current();
+    for (const [key, value] of Object.entries(fields)) data.set(key, value);
+    data.set('kind', 'WhatsApp');
+    data.set('operation', operation);
+    if (item) {
+      data.set('connection', item.id);
+      data.set('status', item.status);
+    }
+    updateWorkspace('PW-01', 'connection', data);
+  };
+  command('save', {
+    name: 'Malang',
+    providerType: 'rust',
+    sender: '+6281234567891',
+    endpoint: 'https://wa.example.com',
+    client: 'malang-01',
+    pairing: 'QR',
+    session: 'vault/wa/session',
+    credential: 'vault/wa/gateway',
+  });
+  command('connect');
+  command('linked', {
+    request: current().linkRequest,
+    verifiedSender: current().sender,
+    reference: 'LINK-01',
+    confirmed: 'on',
+  });
+  command('request');
+  command('result', {
+    request: current().request.id,
+    result: 'success',
+    reference: 'TEST-01',
+    detail: current().request.recipient,
+  });
+  await Promise.resolve();
+  assert.deepEqual(callbacks, []);
+  assert.equal(current().status, 'checked');
+  command('activate');
+  await Promise.resolve();
+  assert.deepEqual(callbacks, [undefined]);
+  assert.equal(current().status, 'checked');
+  assert.throws(() => command('disconnect'), /Tunggu keputusan/);
+  const id = reviews('partner')[0].id;
+  controller.abort();
+  login('administrator');
+  decideReview(id, true);
+  login('partner');
+  assert.equal(current().status, 'active');
+});
+
 test('Partner assignments need Administrator approval and workers submit their own report', async () => {
   login('partner');
   await connectFixture();

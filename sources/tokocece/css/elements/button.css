@@ -133,7 +133,7 @@
     border: 0;
     border-radius: var(--tc-radius-round);
     background: transparent;
-    color: var(--tc-action);
+    color: var(--tc-danger);
     font-size: 0;
     line-height: 0;
     cursor: pointer;
@@ -150,24 +150,23 @@
 
   .tc-close::before {
     z-index: var(--tc-z-raised);
-    inline-size: var(--tc-space-12);
-    block-size: var(--tc-space-12);
+    inline-size: var(--tc-space-20);
+    block-size: var(--tc-space-20);
     background-color: currentcolor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 
   .tc-close::after {
-    inline-size: var(--tc-switch-half);
-    block-size: var(--tc-switch-half);
-    border: var(--tc-divider);
+    inline-size: min(100%, var(--tc-space-34));
+    block-size: min(100%, var(--tc-space-34));
+    border: var(--tc-hairline) solid transparent;
     border-radius: var(--tc-radius-round);
-    background: var(--tc-soft);
+    background: var(--tc-danger-bg);
   }
 
   .tc-close:is(:hover, :focus-visible)::after {
-    border-color: var(--tc-info-border);
-    background: var(--tc-info-bg);
+    border-color: var(--tc-danger-border);
   }
 
   @media (forced-colors: active) {

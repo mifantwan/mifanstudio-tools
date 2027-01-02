@@ -7,6 +7,7 @@ import { readFileSync, statSync, readdirSync } from 'node:fs';
 
 import { categories, catalogRecords } from './ssr/catalog-data.mjs';
 import { escapeHtml } from './ssr/format.mjs';
+import { themeSwitch } from './ssr/theme.mjs';
 
 const preview = new URL('../../preview/tokocece/', import.meta.url);
 const release = new URL('../../dists/tokocece/', import.meta.url);
@@ -383,7 +384,10 @@ for (const file of paths) {
     assert.match(html, /data-seller-visit/, file);
     assert.match(html, /<meta name="referrer" content="no-referrer">/, file);
     assert.doesNotMatch(html, /data-account-menu|class="tc-theme-switch"/, file);
-  } else assert.equal(html.match(/class="tc-theme-switch"/g)?.length, 1, file);
+  } else {
+    assert.equal(html.match(/class="tc-theme-switch"/g)?.length, 1, file);
+    assert.ok(html.includes(themeSwitch), `Unexpected theme switch in ${file}`);
+  }
   assert.equal((html.match(/<meta name="description" /g) || []).length, 1, file);
   assert.equal((html.match(/<meta name="robots" /g) || []).length, 1, file);
   assert.match(html, /<meta name="color-scheme" content="light dark">/, file);

@@ -78,9 +78,6 @@ export function bindPartnerMenu(shell, signal, key) {
       'beforebegin',
       [...list, profile].map(item => renderShortcuts(item, selected)).join(''),
     );
-  // Keep older outbox bookmarks (view=5) while removing server configuration from Partner.
-  for (const view of ['3', '4'])
-    host.querySelector('[data-section="notifications"] [data-view="' + view + '"]')?.remove();
   bindAdminSidebar(shell, signal);
   const current = shell.querySelector('.tc-admin-item[aria-pressed="true"]');
   const accountMenu = host.querySelector('[data-section="profile"]');

@@ -14,8 +14,8 @@
     padding: 0;
     border-radius: var(--tc-radius-round);
     border: var(--tc-space-2) solid var(--tc-surface);
-    background: var(--tc-action);
-    color: var(--tc-on-action);
+    background: light-dark(var(--tc-brand-navy), var(--tc-on-cta));
+    color: light-dark(var(--tc-on-cta), var(--tc-brand-navy));
     box-shadow: var(--tc-shadow-md);
     cursor: pointer;
     touch-action: manipulation;
@@ -28,7 +28,11 @@
     display: none;
   }
 
-  .tc-theme-switch svg,
+  .tc-theme-switch svg {
+    width: 58%;
+    height: 58%;
+  }
+
   .tc-floating-action .tc-icon {
     width: var(--tc-switch-half);
     height: var(--tc-switch-half);

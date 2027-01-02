@@ -15,7 +15,7 @@ import { renderHeaderBrand } from '../ssr/brand.mjs';
 import { escapeHtml } from '../ssr/format.mjs';
 import { renderHeadMeta } from '../ssr/metadata.mjs';
 import { floatingAvailabilityMark } from '../ssr/dashboard-icons.mjs';
-import { dashboardThemeSwitch } from '../ssr/theme.mjs';
+import { themeSwitch } from '../ssr/theme.mjs';
 import { adminMenu, adminProfile, adminWorkspaces } from './content.mjs';
 
 function renderPage(selected, order, regional = false) {
@@ -61,7 +61,7 @@ function renderPage(selected, order, regional = false) {
     <button class="tc-button tc-button--outline" type="button" data-inspection-undo hidden>Urungkan</button>
     <button class="tc-close" type="button" data-inspection-dismiss aria-label="Tutup pemberitahuan">×</button>
   </div>
-  ${dashboardThemeSwitch}
+  ${themeSwitch}
   <button type="button" class="tc-floating-action tc-role-switch" hidden></button>
   <aside class="tc-admin-sidebar" aria-label="${label} Toko Cece">
     <header>

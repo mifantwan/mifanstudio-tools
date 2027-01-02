@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <defs>
-    <linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#93e6ff"/><stop offset=".48" stop-color="#398dff"/><stop offset="1" stop-color="#2045c7"/></linearGradient>
-    <linearGradient id="amber" x2=".45" y2="1"><stop stop-color="#ffe494"/><stop offset=".48" stop-color="#ff9d36"/><stop offset="1" stop-color="#ed501b"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#709ee0"/><stop offset="1" stop-color="#4b78c1"/></linearGradient>
+    <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#f5b568"/><stop offset="1" stop-color="#e89549"/></linearGradient>
   </defs>
-  <g transform="translate(0 1.25)"><path fill="#173e98" d="M5 10h22v18H5z"/><path fill="#dc6025" d="M6 3h20l4 9q-2 7-7 2-3 5-7 0-3 5-7 0-6 5-7-2z"/></g>
-  <path fill="url(#blue)" d="M5 10h22v18H5z"/><path fill="url(#amber)" d="M6 3h20l4 9q-2 7-7 2-3 5-7 0-3 5-7 0-6 5-7-2z"/>
+  <path fill="url(#blue)" d="M5 10h22v18H5z"/>
+  <path fill="url(#amber)" d="M6 3h20l4 9q-2 7-7 2-3 5-7 0-3 5-7 0-6 5-7-2z"/>
   <path fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 6l-1 5m7-5v5m6-5 1 5M10 26v-6h6v6m4-6h3"/>
 </svg>
