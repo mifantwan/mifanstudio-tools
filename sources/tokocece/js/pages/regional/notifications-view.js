@@ -3,7 +3,7 @@ import { channels, formatWib, notices } from '../../../regional/policy.mjs';
 import { activeConnection } from '../../components/regional-connections.js';
 import { regionHistory } from '../../components/regional-directory.js';
 import { proofLabels, proofs } from '../../components/payment-proof.js';
-import { connectionPanel, deliveryPanel } from '../regional-connections.js';
+import { deliveryPanel } from '../regional-connections.js';
 import {
   ORDER_STATUS_LABELS,
   button,
@@ -24,11 +24,11 @@ function subscriptionsTile(work) {
   const channelStatus = `<div class="tc-regional-tiers">
     <div class="tc-regional-tier">
       <div class="tc-account-between"><strong>WhatsApp</strong><span class="tc-badge tc-badge--${waActive && profile.phone ? 'success' : 'warning'}">${waActive ? (profile.phone ? 'Siap kirim' : 'Isi nomor di Profil') : 'Belum terhubung'}</span></div>
-      <small>${esc(profile.phone || 'Nomor WhatsApp koordinator belum diisi')} · <a href="notifications.html?view=3">Atur klien WA →</a></small>
+      <small>${esc(profile.phone || 'Nomor WhatsApp koordinator belum diisi')}</small>
     </div>
     <div class="tc-regional-tier">
       <div class="tc-account-between"><strong>Email SMTP</strong><span class="tc-badge tc-badge--${emailActive && profile.email ? 'success' : 'warning'}">${emailActive ? (profile.email ? 'Siap kirim' : 'Isi email di Profil') : 'Belum terhubung'}</span></div>
-      <small>${esc(profile.email || 'Email koordinator belum diisi')} · <a href="notifications.html?view=4">Atur server email →</a></small>
+      <small>${esc(profile.email || 'Email koordinator belum diisi')}</small>
     </div>
   </div>`;
 
@@ -55,8 +55,8 @@ function subscriptionsTile(work) {
     .join('');
 
   return tile(
-    'Langganan notifikasi (Opt-in per kanal)',
-    `<p>Sesuai kebijakan WhatsApp Business & privasi email, aktifkan hanya topik yang Anda setujui. Menghapus centang langsung menghentikan pengiriman; mengganti kontak di <a href="profile.html?view=1">Profil kerja</a> mewajibkan konfirmasi ulang.</p>` +
+    'Langganan notifikasi wilayah',
+    `<p>Pilih topik untuk kanal resmi yang telah diaktifkan Administrator. Perubahan kontak memerlukan persetujuan ulang. Notifikasi keamanan tetap aktif di dasbor.</p>` +
       channelStatus +
       form('notifications', fields + button('Ajukan pilihan notifikasi', 'primary')) +
       '<small>Setiap peristiwa disimpan bersama antrean pengiriman (transactional outbox) untuk ketahanan saat koneksi terputus.</small>',
@@ -142,14 +142,11 @@ function activityTile(work, assetsPrefix) {
 export function notificationsView(work, assetsPrefix) {
   if (work.tab === 1) return subscriptionsTile(work);
   if (work.tab === 2) return activityTile(work, assetsPrefix);
-  if (work.tab === 3) return connectionPanel({ ...work, tab: 3 }, 'WhatsApp', assetsPrefix);
-  if (work.tab === 4) return connectionPanel({ ...work, tab: 4 }, 'Email', assetsPrefix);
+  if ([3, 4].includes(work.tab)) return subscriptionsTile(work);
   if (work.tab === 5) return deliveryPanel(work.state);
   return (
     subscriptionsTile(work) +
     activityTile(work, assetsPrefix) +
-    connectionPanel({ ...work, tab: 0 }, 'WhatsApp', assetsPrefix) +
-    connectionPanel({ ...work, tab: 0 }, 'Email', assetsPrefix) +
     tile(
       'Antrean pengiriman',
       '<a href="notifications.html?view=5">' +

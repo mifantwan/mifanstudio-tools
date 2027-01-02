@@ -19,11 +19,11 @@
 - Ringkasan: Belum tahu model yang cocok? Ceritakan kebutuhanmu dan bandingkan pilihan perangkat yang kami carikan.
 - Tahapan:
   1. Tentukan kebutuhan: Tentukan kebutuhan dan anggaran perangkat. Bayar jasa di checkout agar tim mulai mencari.
-  2. Bandingkan pilihan: Tinjau kondisi dan harga perangkat yang ditemukan. Kamu yang memilih unitnya.
+  2. Periksa hasil pencarian: Tim mengajukan minimal satu barang terverifikasi. Periksa kondisi, harga aktual dan bukti sebelum memutuskan.
   3. Cek sebelum dikirim: Tim memeriksa perangkat pilihanmu sebelum mengatur pengiriman atau serah terima.
 - Tanya Jawab:
   - **Bagaimana kalau belum tahu modelnya?** Sebutkan aplikasi atau pekerjaan yang paling sering kamu lakukan. Misalnya, laptop untuk kelas daring dan mengolah laporan.
-  - **Apakah anggaran langsung ditagihkan?** Tidak. Kamu hanya membayar jasa pencarian di awal. Harga perangkat dibayar terpisah jika kamu memilih untuk membeli.
+  - **Apakah anggaran langsung ditagihkan?** Tidak. Kamu hanya membayar jasa pencarian di awal. Jika kamu setuju membeli dari penjual luar, bayar harga perangkat langsung kepada penjual. Transaksi barang itu di luar perlindungan Toko Cece.
   - **Apa yang dicek pada laptop bekas?** Tim mengecek kondisi fisik, performa, baterai, dan fungsi port sebelum serah terima.
 
 ### Inspeksi
@@ -33,7 +33,7 @@
 - Tahapan:
   1. Sepakati jadwal: Sepakati pertemuan dengan penjual atau pilih toko Mitra.
   2. Bayar jasa inspeksi: Agen menghubungi penjual untuk COD. Di toko, kamu bisa membawa perangkat sendiri atau meminta Mitra mengundang penjual.
-  3. Putuskan setelah melihat hasil: Baca laporan lewat akun, email, atau WhatsApp. Bayar perangkat langsung kepada penjual jika jadi membeli.
+  3. Putuskan setelah melihat hasil: Baca laporan lewat akun, email, atau WhatsApp. Jika setuju membeli saat COD, bayar harga perangkat kepada penjual luar. Transaksi barang itu di luar perlindungan Toko Cece.
 - Tanya Jawab:
   - **Apakah teknisi bisa datang ke kotaku?** Cari kota atau kabupaten di Wilayah. Agen hanya memeriksa laptop di titik temu yang disepakati dengan penjual. Untuk laptop, komponen PC, atau aksesori di toko, pilih Mitra.
   - **Kapan saya membayar jasa inspeksi?** Periksa rincian lalu bayar jasa saat checkout. Tugas dikirim ke Agen atau Mitra setelah pembayaran terverifikasi.
@@ -46,7 +46,7 @@
 - Tahapan:
   1. Pilih titik awal: Gunakan contoh sesuai kebutuhan atau tentukan komponen sendiri.
   2. Sesuaikan biaya: Bandingkan harga komponen dan cek perkiraan kebutuhan daya.
-  3. Konfirmasi rakitan: Tim memeriksa stok dan kecocokan. Perakitan dimulai setelah pembayaran terverifikasi.
+  3. Konfirmasi rakitan: Tim memeriksa stok dan kecocokan. Spesifikasi dikunci setelah pembayaran terverifikasi. Penggantian komponen memerlukan persetujuanmu.
 - Tanya Jawab:
   - **Apakah total yang muncul sudah final?** Estimasi mencakup komponen pilihan dan jasa rakit Rp 200.000 per PC. Tim akan mengonfirmasi stok dan harga akhir.
   - **Apakah semua komponen pasti cocok?** Pilihan di formulir belum menjamin kompatibilitas. Tim akan mengecek kembali soket, jenis memori, daya, dan ukuran komponen.
@@ -263,7 +263,7 @@
 - **[Cara pembayaran] Apa yang perlu dilakukan jika pembayaran tertunda?**
   Periksa status di aplikasi pembayaran sebelum mencoba lagi. Jika saldo sudah terpotong, catat nomor transaksi dan hubungi tim kami.
 - **[Cara pembayaran] Bagaimana menggunakan kartu hadiah?**
-  Masukkan kode kartu di checkout. Periksa potongan di ringkasan pesanan sebelum melanjutkan.
+  Gunakan sekali untuk produk di checkout. Sisa saldo hangus. Kode tersedia kembali jika pesanan dibatalkan.
 - **[Jangkauan COD] Apakah COD tersedia di semua kota?**
   Pengiriman nasional dan inspeksi saat COD berbeda. Jadwal inspeksi bergantung pada lokasi pertemuan dan ketersediaan teknisi.
 - **[Jangkauan COD] Apakah biaya inspeksi termasuk harga laptop?**
@@ -271,7 +271,7 @@
 - **[Garansi & klaim] Produk mana yang memiliki garansi toko?**
   Periksa label Garansi 7 hari pada stok Toko Cece dan rincian produk di pesananmu. Untuk barang dari penjual lain, cek ketentuan penjual tersebut.
 - **[Garansi & klaim] Apa yang perlu saya siapkan untuk klaim?**
-  Catat nomor pesanan, model perangkat, kapan masalah muncul, dan langkah yang sudah dicoba. Siapkan foto atau video jika diminta.
+  Siapkan nomor pesanan, video pembukaan paket dan bukti masalah. Ajukan dalam 7 hari sejak barang diterima. Klaim setelah batas waktu ditolak.
 - **[Retur, penukaran & pengembalian dana] Bagaimana jika barang yang diterima berbeda?**
   Simpan kemasan, dokumentasikan kondisi barang, lalu jelaskan perbedaannya. Tunggu petunjuk pengembalian sebelum mengirim barang.
 - **[Retur, penukaran & pengembalian dana] Kapan dana dikembalikan?**
@@ -307,9 +307,9 @@
 - URL: https://tokocece.com/policies/refunds.html
 - Ringkasan: Periksa barang saat diterima dan simpan kemasan beserta kelengkapannya sampai kondisi produk dipastikan.
   - Barang rusak atau tidak sesuai: Catat nomor pesanan, model, dan varian. Dokumentasikan kemasan, kondisi perangkat, dan bagian yang berbeda dari pesanan.
-  - Retur atau penukaran: Jelaskan kendala dan hasil yang kamu inginkan. Untuk penukaran, sebutkan varian pengganti. Tunggu konfirmasi stok, selisih harga, alamat retur, dan biaya pengiriman sebelum mengirim barang.
-  - Pengembalian dana: Jika pengajuan disetujui, periksa nominal dan metode pengembalian yang dikonfirmasi tim. Waktu dana masuk dapat berbeda menurut metode pembayaran.
-  - Garansi perangkat: Periksa cakupan garansi pada detail produk. Untuk kendala pemakaian, sertakan waktu munculnya masalah dan langkah yang sudah dicoba.
+  - Retur atau penukaran: Mitra memeriksa barang, Partner Wilayah memberi rekomendasi dan Administrator memutuskan. Tunggu petunjuk sebelum mengirim barang. Kamu dapat mengajukan satu banding dalam 7 hari sejak keputusan.
+  - Pengembalian dana: Dana dikembalikan ke sumber pembayaran semula secara proporsional untuk pesanan dengan beberapa metode. Waktu dana masuk dapat berbeda menurut metode pembayaran.
+  - Garansi perangkat: Garansi toko berlaku 7 hari sejak barang diterima. Simpan video pembukaan paket untuk klaim pengiriman. Klaim setelah batas waktu ditolak. Masa garansi dijeda selama sengketa dan dimulai ulang untuk unit pengganti.
 
 ### Pembatalan langganan
 - URL: https://tokocece.com/policies/subscriptions.html

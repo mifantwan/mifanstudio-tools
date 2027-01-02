@@ -18,8 +18,8 @@ export const services = [
         'Tentukan kebutuhan dan anggaran perangkat. Bayar jasa di checkout agar tim mulai mencari.',
       ],
       [
-        'Bandingkan pilihan',
-        'Tinjau kondisi dan harga perangkat yang ditemukan. Kamu yang memilih unitnya.',
+        'Periksa hasil pencarian',
+        'Tim mengajukan minimal satu barang terverifikasi. Periksa kondisi, harga aktual dan bukti sebelum memutuskan.',
       ],
       [
         'Cek sebelum dikirim',
@@ -33,7 +33,7 @@ export const services = [
       ],
       [
         'Apakah anggaran langsung ditagihkan?',
-        'Tidak. Kamu hanya membayar jasa pencarian di awal. Harga perangkat dibayar terpisah jika kamu memilih untuk membeli.',
+        'Tidak. Kamu hanya membayar jasa pencarian di awal. Jika kamu setuju membeli dari penjual luar, bayar harga perangkat langsung kepada penjual. Transaksi barang itu di luar perlindungan Toko Cece.',
       ],
       [
         'Apa yang dicek pada laptop bekas?',
@@ -59,7 +59,7 @@ export const services = [
       ],
       [
         'Putuskan setelah melihat hasil',
-        'Baca laporan lewat akun, email, atau WhatsApp. Bayar perangkat langsung kepada penjual jika jadi membeli.',
+        'Baca laporan lewat akun, email, atau WhatsApp. Jika setuju membeli saat COD, bayar harga perangkat kepada penjual luar. Transaksi barang itu di luar perlindungan Toko Cece.',
       ],
     ],
     faq: [
@@ -92,7 +92,7 @@ export const services = [
       ['Sesuaikan biaya', 'Bandingkan harga komponen dan cek perkiraan kebutuhan daya.'],
       [
         'Konfirmasi rakitan',
-        'Tim memeriksa stok dan kecocokan. Perakitan dimulai setelah pembayaran terverifikasi.',
+        'Tim memeriksa stok dan kecocokan. Spesifikasi dikunci setelah pembayaran terverifikasi. Penggantian komponen memerlukan persetujuanmu.',
       ],
     ],
     faq: [

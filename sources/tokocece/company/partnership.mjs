@@ -8,7 +8,7 @@ const [agent, shop, partner] = opportunities.partnership;
 function directory() {
   return `<section class="tc-company-panel tc-regions" aria-labelledby="wilayah">
   <h2 id="wilayah">Cari wilayah kerja</h2>
-  <p>Kuota dasar per kabupaten atau kota adalah 5 agen dan 1 mitra toko. Admin memeriksa ketersediaan saat meninjau pengajuan.</p>
+  <p>Kuota awal tiap kota atau kabupaten adalah 5 Agen dan 1 Mitra toko. Administrator dapat menambah Mitra sesuai luas wilayah. Kuota diperiksa sebelum pembayaran registrasi.</p>
   <div class="tc-company-pair">
   ${searchSelect({ id: 'work-province', label: 'Provinsi', placeholder: 'Semua provinsi', select: `<select id="work-province" class="tc-select" data-province><option value="">Semua provinsi</option>${provinces.map(name => `<option>${escapeHtml(name)}</option>`).join('')}</select>` })}
   <label>Kabupaten atau kota<input type="search" data-region-search placeholder="Cari nama wilayah"></label></div>
@@ -23,7 +23,7 @@ export function partnership(form, icon) {
     [
       'shield',
       agent[0],
-      'Periksa khusus laptop saat COD di lokasi penjual, dokumentasikan kondisi unit, dan jelaskan hasilnya kepada pembeli.',
+      'Tangani inspeksi COD dan Titip Cari khusus laptop. Dokumentasikan kondisi unit dan jelaskan hasilnya kepada pembeli.',
       '70% dari jasa inspeksi',
       agent[1] + ' biaya awal',
       '5 agen',
@@ -32,15 +32,15 @@ export function partnership(form, icon) {
       'box',
       shop[0],
       'Periksa laptop, komponen PC dan aksesori di toko. Layani titip beli sesuai persetujuan pelanggan.',
-      '70% dari jasa inspeksi dan 50% margin kotor konsinyasi',
+      '70% dari jasa inspeksi dan 70% margin kotor konsinyasi',
       shop[1] + ' biaya awal',
       '1 mitra toko',
     ],
     [
       'pin',
       'Partner Wilayah',
-      'Kelola infrastruktur dan titik layanan di beberapa kabupaten atau kota atas penugasan admin.',
-      '12% dari jasa inspeksi dan 15% dari margin kotor konsinyasi',
+      'Pantau tim dan tinjau pengajuan wilayah melalui dasbor. Administrator mengelola semua server dan mengaudit keputusan.',
+      '12% dari jasa inspeksi dan 10% dari margin kotor konsinyasi',
       partner[1] + ' registrasi dasar',
       'Tanpa kuota per kota',
     ],
@@ -63,8 +63,8 @@ export function partnership(form, icon) {
   <li>Jika disetujui, akses kemitraan diaktifkan. Jika ditolak, biaya awal dikembalikan penuh.</li></ol></section>
   <section class="tc-company-panel" id="ketentuan-peran"><h2>Ketentuan kemitraan</h2>
   <details><summary>Pembagian hasil inspeksi</summary><p>Agen atau mitra toko yang bertugas menerima 70% dari biaya inspeksi. Jika ada partner wilayah, partner menerima 12% dan platform 18%. Tanpa partner, platform menerima 30%.</p></details>
-  <details><summary>Margin konsinyasi dan biaya awal</summary><p>Dengan partner wilayah, margin kotor dibagi antara mitra toko (50%), partner (15%), dan platform (35%). Dasar perhitungan adalah margin setelah biaya barang, bukan omzet. Pembagian tanpa partner belum ditetapkan.</p><p>Biaya awal mitra toko tidak mencakup modal stok. Biaya dan kuota dasar dapat disesuaikan admin.</p></details>
-  <details id="partner-wilayah"><summary>Penugasan Partner Wilayah</summary><p>Pendaftaran Partner terbuka tanpa undangan. Admin meninjau pengajuan dan menetapkan wilayah kerja. Prioritas diberikan pada wilayah tanpa partner yang masih memiliki kuota agen. Wewenang partner terbatas pada infrastruktur layanan dan tidak mencakup seluruh stok atau transaksi toko.</p><p>Biaya wilayah dan belanja perangkat keras (CapEx) dihitung terpisah dari registrasi. Ketersediaan perangkat dan titik layanan perlu dikonfirmasi.</p></details>
+  <details><summary>Margin konsinyasi dan biaya awal</summary><p>Dengan partner wilayah, margin kotor dibagi antara mitra toko (70%), partner (10%), dan platform (20%). Dasar perhitungan adalah margin setelah biaya barang, bukan omzet. Tanpa Partner, Mitra menerima 70% dan platform 30%.</p><p>Biaya awal mitra toko tidak mencakup modal stok. Jika pengajuan ditolak, biaya registrasi dikembalikan penuh.</p></details>
+  <details id="partner-wilayah"><summary>Penugasan Partner Wilayah</summary><p>Pendaftaran Partner terbuka tanpa undangan. Admin meninjau pengajuan dan menetapkan wilayah kerja. Prioritas diberikan pada wilayah tanpa partner yang masih memiliki kuota agen. Akses Partner terbatas pada dasbor wilayah penugasannya. Wilayah tanpa Partner ditangani Administrator server utama.</p><p>Biaya wilayah dan belanja perangkat keras (CapEx) dihitung terpisah dari registrasi. Ketersediaan perangkat dan titik layanan perlu dikonfirmasi.</p></details>
   <small>Jumlah penugasan, penjualan, pendapatan, dan waktu balik modal tidak dijamin.</small>
   <a href="../pages/support/contact.html">Tanyakan ketentuan kemitraan →</a></section></div>
   <div class="tc-company-split tc-partner-application" id="pengajuan">${directory()}${form}</div>`;

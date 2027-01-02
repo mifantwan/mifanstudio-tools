@@ -19,7 +19,6 @@ import {
   setPrimaryDestination,
   twoStep,
   twoStepInfo,
-  updateSecurityAlerts,
   verifySecondFactor,
 } from '../components/agent-settings.js';
 import { assetIcon, resolveAssetsPrefix } from '../components/asset-icon.js';
@@ -548,6 +547,7 @@ function bindSecurityPage(page, role, signal) {
 
   mountTotpManager(root.querySelector('[data-totp-host]'), {
     signal,
+    required: true,
     onChange: renderPostureAndAudit,
   });
   if (directPartner()) {
@@ -591,8 +591,11 @@ function bindSecurityPage(page, role, signal) {
       sessionBadge.className = 'tc-badge ' + (revoked ? 'tc-badge--success' : 'tc-badge--info');
       sessionBadge.textContent = revoked ? '1 sesi aktif' : '2 sesi tercatat';
     }
-    if (loginCheck) loginCheck.checked = current.alerts.newLogin;
-    if (payoutCheck) payoutCheck.checked = current.alerts.payoutChange;
+    for (const check of [loginCheck, payoutCheck])
+      if (check) {
+        check.checked = true;
+        check.disabled = true;
+      }
     renderPostureAndAudit();
   }
 
@@ -653,22 +656,6 @@ function bindSecurityPage(page, role, signal) {
     },
     { signal },
   );
-
-  for (const [checkbox, key] of [
-    [loginCheck, 'newLogin'],
-    [payoutCheck, 'payoutChange'],
-  ]) {
-    checkbox?.addEventListener(
-      'change',
-      () => {
-        if (updateSecurityAlerts({ [key]: checkbox.checked }, email)) {
-          renderPostureAndAudit();
-          showFeedback('Preferensi notifikasi keamanan diperbarui.');
-        }
-      },
-      { signal },
-    );
-  }
 
   exportBtn?.addEventListener(
     'click',

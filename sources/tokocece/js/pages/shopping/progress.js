@@ -1,3 +1,4 @@
+import { regionalOrder } from '../../components/regional-work.js';
 import { fulfillment } from '../../components/review-targets.js';
 import { proofFor, proofLabels } from '../../components/payment-proof.js';
 import { sellerNotice } from '../../../services/seller-notice.mjs';
@@ -76,6 +77,23 @@ export function orderStatus(order) {
         ...(assembly ? ['Perakitan dan pengujian'] : ['Dalam proses']),
         ...(pickup ? ['Siap diambil', 'Sudah diambil'] : ['Dalam pengiriman', 'Paket diterima']),
       ]);
+  }
+  if (
+    !completed &&
+    paid &&
+    !order.demo &&
+    physical &&
+    service &&
+    order.id &&
+    regionalOrder(order).done
+  ) {
+    label = pickup
+      ? 'Layanan selesai · Menunggu pengambilan'
+      : 'Layanan selesai · Menunggu pengiriman';
+    for (const track of tracks) {
+      if (['Pengiriman', 'Pengambilan di toko'].includes(track.title)) continue;
+      track.current = track.events.length - 1;
+    }
   }
   if (completed) {
     label = completed.label;

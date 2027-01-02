@@ -3,6 +3,7 @@ import { bindTime } from '../components/time-field.js';
 import { bindSearchSelect } from '../components/search-select.js';
 import { cartStore, directStore } from '../components/cart-state.js';
 import { readOrders } from '../components/order-store.js';
+import { currentRole } from '../components/account-view.js';
 import { identity } from '../components/role-applications.js';
 import { hasRegionalPartner, routeFor } from '../components/regional-directory.js';
 import { guestContact } from '../components/guest.js';
@@ -14,6 +15,34 @@ import { bindValidation, feedback, focusInvalid } from '../components/feedback.j
 import bindBuilder from './builder.js';
 
 const mounted = new WeakSet();
+
+function coverageRequest(form, area) {
+  let link = form.querySelector('[data-coverage-request]');
+  const role = currentRole();
+  const path = {
+    user: 'accounts/user/index',
+    agen: 'administrator/index',
+    mitra: 'administrator/index',
+    partner: 'partner/index',
+  }[role];
+  if (!area || hasRegionalPartner(area) || !path) {
+    link?.remove();
+    form.querySelector('[data-request-error]').textContent = '';
+    return;
+  }
+  if (!link) {
+    link = document.createElement('a');
+    link.className = 'tc-button tc-button--outline';
+    link.dataset.coverageRequest = '';
+    link.textContent = 'Ajukan layanan ke Administrator';
+    form.querySelector('[data-request-error]').before(link);
+  }
+  link.href =
+    '../' +
+    path +
+    '.html?' +
+    new URLSearchParams({ coverage: area, service: form.dataset.service });
+}
 
 function bindInspection(form, signal) {
   const video = form.elements.video;
@@ -84,6 +113,7 @@ function bindInspection(form, signal) {
         label.append(choice, caption);
         choices.append(label);
       }
+    coverageRequest(form, area);
     const clusterReady = !area || hasRegionalPartner(area);
     const available = !clusterReady
       ? 0
@@ -96,7 +126,7 @@ function bindInspection(form, signal) {
       : !clusterReady
         ? 'Belum ada klaster Partner Wilayah aktif di ' +
           area +
-          '. Pilih wilayah berlayanan aktif seperti Kota Malang atau Kota Batu.'
+          '. Administrator server utama menangani wilayah ini. Ajukan layanan dari akun Anda.'
         : !available
           ? 'Belum ada ' +
             (store ? 'Mitra' : 'Agen') +
@@ -207,11 +237,16 @@ function bindInspection(form, signal) {
 
 function bindSourcing(form, signal) {
   const product = form.elements.product;
+  const checkArea = () => coverageRequest(form, form.elements.area.value);
+  form.elements.area.addEventListener('change', checkArea, { signal });
+  checkArea();
   for (const button of form.querySelectorAll('.tc-suggestions button')) {
     button.addEventListener(
       'click',
       () => {
         product.value = button.textContent;
+        form.elements.deviceKind.value = product.value.startsWith('Laptop') ? 'laptop' : 'other';
+        form.elements.deviceKind.dispatchEvent(new Event('change', { bubbles: true }));
         product.dispatchEvent(new Event('input', { bubbles: true }));
         product.focus();
       },
@@ -225,7 +260,7 @@ function bindSourcing(form, signal) {
         errorEl.textContent =
           'Belum ada klaster Partner Wilayah aktif di ' +
           (data.area || 'wilayah ini') +
-          '. Pilih wilayah aktif seperti Kota Malang atau Kota Batu.';
+          '. Administrator server utama menangani wilayah ini. Ajukan layanan dari akun Anda.';
       }
       form.querySelector('#request-area-query')?.focus();
       return null;
@@ -249,6 +284,7 @@ function bindSourcing(form, signal) {
     if (errorEl) errorEl.textContent = '';
     return {
       area: data.area,
+      category: data.deviceKind,
       rows: [
         ['Wilayah', data.area],
         ['Perangkat', data.product],

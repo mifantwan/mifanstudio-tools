@@ -343,7 +343,11 @@ function updateStore({ state, areas, store, storeCode, cluster, orders }, data) 
 }
 
 export function eligible(work, order) {
-  const mitraOnly = requiresMitraWorkshop(order);
+  const mitraOnly =
+    requiresMitraWorkshop(order) ||
+    order.items.some(
+      line => line.service === 'titip-cari' && line.category && line.category !== 'laptop',
+    );
   return work.team.filter(
     person =>
       person.area === order.area &&
@@ -352,6 +356,36 @@ export function eligible(work, order) {
       person.code !== order.worker &&
       (!person.email || person.email !== order.owner),
   );
+}
+
+// In dual mode the coordinator cannot pick their own store. Use the available
+// local workload and rotate equal candidates by order number.
+export function automaticWorker(work, order) {
+  const pool = eligible(work, order)
+    .map(person => person.code)
+    .sort();
+  if (canTakeOrder(work, order)) pool.unshift(work.cluster);
+  if (!pool.length) return '';
+  const candidates = pool.map(code => {
+    const assigned = work.orders.filter(
+      o =>
+        o.status === 'paid' &&
+        (o.worker === code || (code === work.cluster && o.worker === work.storeCode)),
+    );
+    return {
+      code,
+      busy: assigned.filter(o => !o.done).length,
+      total: assigned.length,
+      last: Math.max(0, ...assigned.map(o => o.created || 0)),
+    };
+  });
+  candidates.sort((a, b) => a.busy - b.busy || a.total - b.total || a.last - b.last);
+  const first = candidates[0];
+  const tied = candidates.filter(
+    c => c.busy === first.busy && c.total === first.total && c.last === first.last,
+  );
+  const number = Number(order.id.match(/\d+$/)?.[0]) || 1;
+  return tied[(number - 1) % tied.length].code;
 }
 
 function manageMember(work, action, data) {
@@ -469,6 +503,12 @@ function handleOrderMutation(work, action, data) {
   }
   if (action === 'assign' && !order.booking && !order.worker) {
     const worker = data.get('worker');
+    if (
+      work.state.profile.direct &&
+      work.state.profile.storeArea === order.area &&
+      worker !== automaticWorker(work, order)
+    )
+      throw Error('Penugasan otomatis berubah. Muat ulang daftar pesanan.');
     if (
       worker === cluster
         ? !canTakeOrder(work, order)

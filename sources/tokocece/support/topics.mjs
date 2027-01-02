@@ -141,7 +141,7 @@ export const questions = [
   [
     'payment',
     'Bagaimana menggunakan kartu hadiah?',
-    'Masukkan kode kartu di checkout. Periksa potongan di ringkasan pesanan sebelum melanjutkan.',
+    'Gunakan sekali untuk produk di checkout. Sisa saldo hangus. Kode tersedia kembali jika pesanan dibatalkan.',
   ],
   [
     'cod',
@@ -161,7 +161,7 @@ export const questions = [
   [
     'warranty',
     'Apa yang perlu saya siapkan untuk klaim?',
-    'Catat nomor pesanan, model perangkat, kapan masalah muncul, dan langkah yang sudah dicoba. Siapkan foto atau video jika diminta.',
+    'Siapkan nomor pesanan, video pembukaan paket dan bukti masalah. Ajukan dalam 7 hari sejak barang diterima. Klaim setelah batas waktu ditolak.',
   ],
   [
     'returns',

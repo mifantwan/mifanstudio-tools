@@ -188,7 +188,7 @@
  <small data-guest-hint>Checkout tanpa akun. Kamu bisa mendaftar setelah pesanan diterima.</small>
  <small role="status" data-notify>Pembaruan pesanan melalui email atau SMS sesuai kontak yang kamu isi.</small></section>
  <fieldset data-delivery><legend>Pengiriman</legend>
- <label class="tc-flow-option"><input type="radio" name="shipping" value="regular" checked><span><strong>Reguler</strong><small>Estimasi 3–5 hari kerja</small></span></label><label class="tc-flow-option"><input type="radio" name="shipping" value="express" ><span><strong>Ekspres</strong><small>Estimasi 1–2 hari kerja</small></span></label><label class="tc-flow-option"><input type="radio" name="shipping" value="pickup" ><span><strong>Ambil di Malang · Gratis</strong><small>Tunggu konfirmasi sebelum datang.</small></span></label>
+ <label class="tc-flow-option"><input type="radio" name="shipping" value="regular" checked><span><strong>Reguler</strong><small>Estimasi 3–5 hari kerja</small></span></label><label class="tc-flow-option"><input type="radio" name="shipping" value="express" ><span><strong>Ekspres</strong><small>Estimasi 1–2 hari kerja</small></span></label><label class="tc-flow-option"><input type="radio" name="shipping" value="pickup" ><span><strong>Ambil di Malang · Gratis</strong><small>Ambil dalam 72 jam setelah siap. Tunjukkan OTP atau kode QR saat serah terima.</small></span></label>
  <a class="tc-flow-link" href="./support/pickup.html">Cara mengambil pesanan →</a>
  <fieldset data-address><legend>Alamat penerima</legend>
  <div class="tc-flow-fields" data-address-choice hidden><div class="tc-search-select" data-choice-only>
@@ -233,7 +233,9 @@
 <label>Kode pos<input name="postal" inputmode="numeric" required maxlength="5" autocomplete="postal-code" placeholder="65141"></label>
 </div><label>Alamat lengkap<textarea name="street" rows="3" required maxlength="180" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW"></textarea></label><small role="status" data-quote>Lengkapi alamat untuk menghitung ongkir.</small>
  </fieldset></fieldset>
- <section class="tc-flow-box"><h2>Kartu hadiah</h2><label>Kode voucher <small>Opsional</small><input name="gift" placeholder="Contoh: CECE-250" maxlength="32"></label><small data-gift-note role="status"></small></section>
+ <fieldset data-external hidden disabled><legend>Pembelian dari penjual luar</legend>
+ <label class="tc-account-check"><input type="checkbox" name="external" required><span>Saya memahami bahwa pembayaran barang COD atau Titip Cari ke penjual luar tidak dilindungi Toko Cece. Saya hanya akan membayar barang setelah menyetujuinya. Semua biaya jasa dibayar melalui platform.</span></label></fieldset>
+ <section class="tc-flow-box"><h2>Kartu hadiah</h2><label>Kode voucher <small>Opsional</small><input name="gift" placeholder="Contoh: CECE-250" maxlength="32"></label><small>Sekali pakai untuk produk. Sisa saldo hangus. Jasa dan ongkir dibayar terpisah.</small><small data-gift-note role="status"></small></section>
  </form></div><aside class="tc-flow-summary tc-flow-box"><h2>Ringkasan pesanan</h2>
 <div data-lines></div><p data-destination hidden></p><dl data-totals></dl><small data-terms></small><p role="alert" data-error hidden></p>
 <button class="tc-button tc-button--primary" data-proceed type="submit" form="checkout">Lanjut ke pembayaran</button><a class="tc-flow-link" href="./cart.html">Ubah keranjang</a></aside></div>

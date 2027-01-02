@@ -29,8 +29,8 @@ export const serviceImage = order =>
     order.items.find(line => line.service || line.prepaidService || line.booking) || {},
   ) || 'shield';
 
-export const row = (title, note, action = '', media = '') =>
-  `<div class="tc-regional-row">${media}<div><strong>${esc(title)}</strong><p>${esc(note)}</p></div>${action}</div>`;
+export const row = (title, note, action = '', media = '', id = '') =>
+  `<div class="tc-regional-row"${id ? ' id="' + esc(id) + '"' : ''}>${media}<div><strong>${esc(title)}</strong><p>${esc(note)}</p></div>${action}</div>`;
 
 export const form = (action, body, extraAttrs = '') =>
   `<form data-action="${action}" class="tc-account-form"${extraAttrs ? ' ' + extraAttrs : ''}>${body}</form>`;

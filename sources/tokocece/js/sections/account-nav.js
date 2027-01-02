@@ -219,9 +219,16 @@ export default function initAccountNav(root = document) {
 
   syncLink();
   syncLayout();
+  const activity = new AbortController();
+  if (member && roleOnPage === 'user') {
+    import(/* webpackChunkName: "tc-activity" */ './activity.js').then(({ bindActivity }) =>
+      bindActivity(member, 'user', activity.signal),
+    );
+  }
   window.addEventListener('pageshow', syncLink);
   compact.addEventListener('change', syncLayout);
   return () => {
+    activity.abort();
     mounted.delete(root);
     for (const option of roleOptions) {
       option.hidden = false;

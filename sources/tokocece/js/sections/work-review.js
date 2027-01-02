@@ -31,7 +31,8 @@ export function renderReviewsSection(shell, role, signal, tab = 0) {
   main.querySelector('[data-review-banner]')?.remove();
   main.querySelector('#persetujuan')?.remove();
 
-  const records = reviews(role);
+  const records = role === 'administrator' ? reviews(role) : [];
+  if (role !== 'administrator' && (role === 'partner' || !home)) return;
   const incoming = records.filter(r => r.actor !== owner() && r.status === 'pending');
   if (!home) {
     if (incoming.length) {
@@ -52,15 +53,21 @@ export function renderReviewsSection(shell, role, signal, tab = 0) {
         ? r.actor === owner()
         : r.status === 'pending' || r.actor === owner(),
   );
-  const tasks = assignedServices();
+  const pending = role === 'administrator' ? [] : reviews(role).filter(r => r.status === 'pending');
+  const tasks = assignedServices().filter(
+    task =>
+      !pending.some(item =>
+        item.changes?.some(c => c.key === 'tokocece.admin.order.' + task.id + '.v1'),
+      ),
+  );
   if (!visible.length && !tab && !tasks.length) return;
 
   const panel = document.createElement('section');
   panel.className = 'tc-work-tile tc-work-reviews';
   panel.id = 'persetujuan';
   const ownView = tab === 2 || ['agen', 'mitra'].includes(role);
-  const heading = ownView ? 'Aktivitas saya' : 'Persetujuan';
-  panel.innerHTML = `<details ${incoming.length || tab || visible.length ? 'open' : ''}><summary>${heading} · ${ownView ? visible.length : incoming.length + ' perlu ditinjau'}</summary>
+  const heading = ownView ? 'Laporan tugas' : 'Persetujuan';
+  panel.innerHTML = `<details ${incoming.length || tab || visible.length ? 'open' : ''}><summary>${heading} · ${ownView ? tasks.length : incoming.length + ' perlu ditinjau'}</summary>
  <p role="status">${
    role === 'administrator'
      ? 'Tinjau pengajuan Partner Wilayah.'
@@ -69,7 +76,7 @@ export function renderReviewsSection(shell, role, signal, tab = 0) {
        : 'Perubahan berlaku setelah persetujuan Partner Wilayah.'
  }</p>${
    !visible.length
-     ? `<p>${ownView ? 'Belum ada pengajuan yang Anda kirim pada sesi ini.' : 'Belum ada pengajuan anggota tim yang menunggu keputusan.'}</p>`
+     ? `<p>${ownView ? 'Lihat status laporan di Pusat aktivitas.' : 'Belum ada pengajuan anggota tim yang menunggu keputusan.'}</p>`
      : ''
  }${
    regional && tab ? '<p><a href="index.html">← Kembali ke ringkasan wilayah</a></p>' : ''
@@ -109,6 +116,7 @@ export function renderReviewsSection(shell, role, signal, tab = 0) {
   for (const task of tasks) {
     const form = document.createElement('form');
     form.className = 'tc-account-form';
+    form.id = 'laporan-' + task.id;
     form.innerHTML =
       '<label>' +
       esc(task.id + ' · ' + task.serviceName + ' · ' + task.area) +
@@ -143,4 +151,10 @@ export function bindReviews(shell, role, signal, tab = 0) {
     location.replace(role === 'partner' ? '../partner/index.html?view=2' : './index.html');
   });
   renderReviewsSection(shell, role, signal, tab);
+  if (['agen', 'mitra', 'partner'].includes(role)) {
+    const initial = shell.querySelector('[data-regional="index"]') ? tab : 0;
+    import(/* webpackChunkName: "tc-activity" */ './activity.js').then(({ bindActivity }) =>
+      bindActivity(shell, role, signal, initial),
+    );
+  }
 }

@@ -32,7 +32,7 @@ function regionTransferTile(regionQueue) {
       regionQueue
         .map(item => {
           const itemRole = workRoles[item.role || 'agen'] || 'Agen';
-          return `<article class="tc-regional-record">
+          return `<article class="tc-regional-record" id="transfer-${esc(item.id)}">
             <div class="tc-member-heading">
               ${placeholder}<strong>${esc(item.email)} · ${esc(itemRole)}</strong>
               <span class="tc-badge tc-badge--warning">${esc(item.before?.city || '–')} → ${esc(item.proposed?.city || '–')}</span>

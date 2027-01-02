@@ -22,7 +22,7 @@ function recoveryTextFile(email, codes) {
   ].join('\n');
 }
 
-export function mountTotpManager(host, { signal, onChange } = {}) {
+export function mountTotpManager(host, { signal, onChange, required = false } = {}) {
   if (!host) return;
   const email = owner();
   let mode = 'idle';
@@ -151,7 +151,7 @@ export function mountTotpManager(host, { signal, onChange } = {}) {
                   : '<button type="button" class="tc-button tc-button--outline" data-totp-view-codes>Lihat kode pemulihan</button>'
               }
               <button type="button" class="tc-button tc-button--outline" data-totp-regen>Buat ulang kode</button>
-              <button type="button" class="tc-button tc-button--outline" data-totp-disable>Nonaktifkan 2FA</button>
+              ${required ? '<small>2FA wajib untuk akun kerja.</small>' : '<button type="button" class="tc-button tc-button--outline" data-totp-disable>Nonaktifkan 2FA</button>'}
             </div>`
       }`;
     }

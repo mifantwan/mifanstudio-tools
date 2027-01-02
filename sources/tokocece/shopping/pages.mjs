@@ -99,7 +99,11 @@ function checkout() {
  ${options('shipping', [
    ['regular', 'Reguler', 'Estimasi 3–5 hari kerja'],
    ['express', 'Ekspres', 'Estimasi 1–2 hari kerja'],
-   ['pickup', 'Ambil di Malang · Gratis', 'Tunggu konfirmasi sebelum datang.'],
+   [
+     'pickup',
+     'Ambil di Malang · Gratis',
+     'Ambil dalam 72 jam setelah siap. Tunjukkan OTP atau kode QR saat serah terima.',
+   ],
  ])}
  ${link('support/pickup', 'Cara mengambil pesanan →')}
  <fieldset data-address><legend>Alamat penerima</legend>
@@ -107,7 +111,9 @@ function checkout() {
  <label data-shipping-phone>Nomor penerima<input type="tel" name="shippingPhone" autocomplete="shipping tel" maxlength="24" placeholder="08…"></label></div>
  ${addressFields}<small role="status" data-quote>Lengkapi alamat untuk menghitung ongkir.</small>
  </fieldset></fieldset>
- ${box('Kartu hadiah', `<label>Kode voucher <small>Opsional</small><input name="gift" placeholder="Contoh: ${giftCode}" maxlength="32"></label><small data-gift-note role="status"></small>`)}
+ <fieldset data-external hidden disabled><legend>Pembelian dari penjual luar</legend>
+ <label class="tc-account-check"><input type="checkbox" name="external" required><span>Saya memahami bahwa pembayaran barang COD atau Titip Cari ke penjual luar tidak dilindungi Toko Cece. Saya hanya akan membayar barang setelah menyetujuinya. Semua biaya jasa dibayar melalui platform.</span></label></fieldset>
+ ${box('Kartu hadiah', `<label>Kode voucher <small>Opsional</small><input name="gift" placeholder="Contoh: ${giftCode}" maxlength="32"></label><small>Sekali pakai untuk produk. Sisa saldo hangus. Jasa dan ongkir dibayar terpisah.</small><small data-gift-note role="status"></small>`)}
  </form>`,
     summary(action('Lanjut ke pembayaran', 'checkout'), link('cart', 'Ubah keranjang')),
   );
@@ -197,7 +203,7 @@ function gift() {
     `<section class="tc-gift">${renderGiftBrand('../../assets/')}<small>Saldo kartu hadiah</small><strong>Rp 250.000</strong><code>${giftCode}</code></section>`,
     box(
       'Cara menggunakan',
-      `<p>Masukkan kode di bagian Kartu hadiah saat checkout. Potongan akan muncul di ringkasan pesanan.</p>
+      `<p>Masukkan kode di bagian Kartu hadiah saat checkout. Kode berlaku sekali untuk produk setelah diskon. Sisa saldo hangus. Pembatalan pesanan mengaktifkan kembali kode.</p>
  <label>Kode kartu<input readonly value="${giftCode}" data-code></label><button type="button" class="tc-button" data-copy>Salin kode</button><small role="status"></small>${link('cart', 'Buka keranjang →')}`,
     ),
   );

@@ -11,7 +11,11 @@ export function fulfillment(order) {
   if (!order || order.demo || ['cancelled', 'failed'].includes(order.status)) return null;
   const route = routeFor(order);
   const job = route && regionalStore(route.cluster).read().jobs[order.id];
-  if (job?.done && order.status === 'paid')
+  if (
+    job?.done &&
+    order.status === 'paid' &&
+    !order.items.some(line => !line.service || line.requiresShipping)
+  )
     return {
       label: 'Layanan selesai',
       name: order.items.map(item => item.name).join(', '),

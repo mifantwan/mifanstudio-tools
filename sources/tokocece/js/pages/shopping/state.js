@@ -14,6 +14,15 @@ export const checkoutDraft = createJsonStorage(
 export const GIFT_CARD_CODE = 'CECE-250';
 export const GIFT_CARD_AMOUNT = 250000;
 
+export const externalPurchase = items =>
+  items.some(
+    line =>
+      line.service === 'titip-cari' ||
+      (line.service === 'inspeksi' && line.booking?.venue !== 'store'),
+  );
+export const giftInUse = (orders, id) =>
+  orders.some(order => order.gift && order.id !== id && ['paid', 'pending'].includes(order.status));
+
 export const deliveryLabels = {
   regular: 'Reguler',
   express: 'Ekspres',

@@ -147,6 +147,7 @@ export function bindVerification(root, signal) {
  <button type="button" class="tc-button tc-button--outline">Minta bukti baru</button>
  <button type="button" class="tc-button tc-button--primary">Verifikasi pembayaran</button>
  <small role="alert"></small></div>`;
+    if (root.closest('[data-regional]')) row.id = 'proof-' + item.key;
     const identity =
       item.type === 'role'
         ? 'Pendaftaran ' + item.role + ' · ' + item.email

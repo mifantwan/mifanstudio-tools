@@ -93,15 +93,15 @@ export const policies = {
       ],
       [
         'Retur atau penukaran',
-        'Jelaskan kendala dan hasil yang kamu inginkan. Untuk penukaran, sebutkan varian pengganti. Tunggu konfirmasi stok, selisih harga, alamat retur, dan biaya pengiriman sebelum mengirim barang.',
+        'Mitra memeriksa barang, Partner Wilayah memberi rekomendasi dan Administrator memutuskan. Tunggu petunjuk sebelum mengirim barang. Kamu dapat mengajukan satu banding dalam 7 hari sejak keputusan.',
       ],
       [
         'Pengembalian dana',
-        'Jika pengajuan disetujui, periksa nominal dan metode pengembalian yang dikonfirmasi tim. Waktu dana masuk dapat berbeda menurut metode pembayaran.',
+        'Dana dikembalikan ke sumber pembayaran semula secara proporsional untuk pesanan dengan beberapa metode. Waktu dana masuk dapat berbeda menurut metode pembayaran.',
       ],
       [
         'Garansi perangkat',
-        'Periksa cakupan garansi pada detail produk. Untuk kendala pemakaian, sertakan waktu munculnya masalah dan langkah yang sudah dicoba.',
+        'Garansi toko berlaku 7 hari sejak barang diterima. Simpan video pembukaan paket untuk klaim pengiriman. Klaim setelah batas waktu ditolak. Masa garansi dijeda selama sengketa dan dimulai ulang untuk unit pengganti.',
       ],
     ],
     links: [

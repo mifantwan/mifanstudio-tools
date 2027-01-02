@@ -264,4 +264,4 @@ export function allocate(booking, orders, except) {
   );
 }
 export const shippingNote =
-  'Bantuan pengiriman bersifat opsional. Pendampingan atau antar paket dan biayanya disepakati langsung dengan petugas. Toko Cece tidak menanggung layanan ini dan tidak mengambil bagian dari biayanya.';
+  'Mitra dapat mengirim lewat kurir dengan rincian biaya kemasan dan ongkir. Pendampingan Agen Rp50.000 mencakup pemantauan pengemasan oleh pembeli, pengantaran ke kurir dan pencatatan resi. Setujui dan bayar biaya tambahan hanya melalui Toko Cece.';

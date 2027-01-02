@@ -121,6 +121,20 @@
     width: 100%;
     scroll-margin-top: calc(var(--tc-sticky-top) + var(--tc-md));
   }
+  .tc-flow [data-external] .tc-account-check {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--tc-sm);
+    cursor: pointer;
+    font-weight: var(--tc-weight-regular);
+  }
+  .tc-flow [data-external] input[type="checkbox"] {
+    flex: none;
+    width: var(--tc-md);
+    height: var(--tc-md);
+    margin: var(--tc-xs) 0 0;
+    accent-color: var(--tc-cta);
+  }
   .tc-flow .tc-flow-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

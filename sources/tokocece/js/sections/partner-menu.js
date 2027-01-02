@@ -45,19 +45,12 @@ export function bindPartnerMenu(shell, signal, key) {
   const base = modules.at(-1);
   const [contact, partnerSecurity, close] = base.sections;
   const extras = direct ? settings : [];
-  const connection = ['Server utama', 'desktop', 'Koneksi server utama'];
   const profile = {
     ...base,
     overview: false,
     sections: direct
-      ? [
-          contact,
-          ...extras.map(({ label, icon }) => [label, icon, label]),
-          partnerSecurity,
-          connection,
-          close,
-        ]
-      : [contact, partnerSecurity, connection, close],
+      ? [contact, ...extras.map(({ label, icon }) => [label, icon, label]), partnerSecurity, close]
+      : [contact, partnerSecurity, close],
   };
   const setting = extras.find(entry => entry.key === key);
   const selected = setting ? profile : [...list, profile].find(item => item.key === key);
@@ -85,12 +78,14 @@ export function bindPartnerMenu(shell, signal, key) {
       'beforebegin',
       [...list, profile].map(item => renderShortcuts(item, selected)).join(''),
     );
+  // Keep older outbox bookmarks (view=5) while removing server configuration from Partner.
+  for (const view of ['3', '4'])
+    host.querySelector('[data-section="notifications"] [data-view="' + view + '"]')?.remove();
   bindAdminSidebar(shell, signal);
   const current = shell.querySelector('.tc-admin-item[aria-pressed="true"]');
   const accountMenu = host.querySelector('[data-section="profile"]');
   // Preserve regional bookmarks: view=1 (Kontak & Mitra saya), view=3 (Keamanan & 2FA), view=2 (Penutupan akun).
   accountMenu.firstElementChild.dataset.view = '1';
-  accountMenu.lastElementChild.previousElementSibling.dataset.view = 'connect';
   accountMenu.lastElementChild.dataset.view = '2';
   accountMenu.lastElementChild.setAttribute('data-group-start', '');
   if (direct) {
@@ -137,8 +132,6 @@ export function bindPartnerMenu(shell, signal, key) {
 
   function navigate(item, option) {
     const view = option?.dataset.view || 0;
-    if (item.dataset.item === 'profile' && view === 'connect')
-      return location.assign('../accounts/client-connect.html');
     if (item.dataset.item === 'buyer') {
       const page =
         ['buyer', 'expenses', 'wishlist', 'compare', 'addresses'][Number(view)] || 'buyer';

@@ -6,6 +6,13 @@
   <div class="tc-field-group"><label>Barang yang dicari <b aria-hidden="true">*</b>
     <input name="product" data-error="error-product" aria-describedby="error-product" required maxlength="120" placeholder="Contoh: laptop untuk kuliah">
   </label><span class="tc-field-error" id="error-product" aria-live="polite"></span></div>
+  <label>Jenis perangkat <b aria-hidden="true">*</b>
+    <select class="tc-select" name="deviceKind" required>
+      <option value="">Pilih jenis perangkat</option>
+      <option value="laptop">Laptop · Agen atau Mitra</option>
+      <option value="other">Komponen dan perangkat lainnya · Mitra</option>
+    </select>
+  </label>
   {{area}}
   <div class="tc-suggestions" aria-label="Contoh kebutuhan" role="group">
     <button type="button">Laptop kuliah</button><button type="button">Laptop desain</button><button type="button">SSD 1 TB</button>
@@ -42,6 +49,7 @@
     <small>Penjual berada di luar platform Toko Cece. Tautan info agen dan jadwal pertemuan tersedia setelah pesanan layanan dibuat.</small>
   </details>
   <div class="tc-budget-note"><img class="tc-icon" src="../../assets/images/icons/shield.svg" alt=""><span>Untuk laptop bekas, tim memeriksa kondisi fisik, performa, baterai, dan port sebelum serah terima.</span></div>
+  <p data-request-error class="tc-field-error" role="alert"></p>
   <div class="tc-request-actions">
     <button type="submit" class="tc-button tc-button--primary">Ke keranjang <span aria-hidden="true">→</span></button>
     <small>Tim mulai mencari setelah pembayaran jasa terverifikasi. Anggaran perangkat tidak ditagihkan.</small>

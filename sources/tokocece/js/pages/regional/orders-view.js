@@ -2,7 +2,7 @@ import { escapeHtml as esc } from '../../../ssr/format.mjs';
 import { icon } from '../../../ssr/workspace.mjs';
 import { regionalShare, requiresMitraWorkshop } from '../../../regional/policy.mjs';
 import { formatRupiah } from '../../components/amount.js';
-import { canTakeOrder, eligible, servesOrder } from '../../components/regional-work.js';
+import { automaticWorker, eligible, servesOrder } from '../../components/regional-work.js';
 import { ORDER_STATUS_LABELS, button, form, hidden, row, serviceImage, tile } from './dom.js';
 
 function controls(work, order) {
@@ -26,19 +26,27 @@ function controls(work, order) {
     ? form(
         'finish',
         id +
-          '<label>Ringkasan hasil layanan<input name="note" required maxlength="200" placeholder="Contoh: 3 kandidat unit terverifikasi dikirim ke pelanggan"></label>' +
+          '<label>Ringkasan hasil layanan<input name="note" required maxlength="200" placeholder="Contoh: 1 unit terverifikasi beserta harga dan kondisi"></label>' +
           button('Selesaikan layanan'),
       )
     : '';
   if (finish) return finish;
+  if (work.state.profile.direct && work.state.profile.storeArea === order.area) {
+    const worker = automaticWorker(work, order);
+    if (!worker) return '<a href="team.html">Periksa ketersediaan tim wilayah →</a>';
+    return form(
+      'assign',
+      id +
+        hidden('worker', worker) +
+        '<strong>Penugasan otomatis · ' +
+        esc(worker === work.cluster ? work.storeCode : worker) +
+        '</strong><small>Sistem memeriksa wilayah, jenis layanan dan beban kerja, lalu menggilir petugas dengan beban setara.</small>' +
+        button('Konfirmasi penugasan', 'primary'),
+    );
+  }
   const options = eligible(work, order).map(
     p => `<option value="${esc(p.code)}">${esc(p.name)} · ${esc(p.role)} (${esc(p.code)})</option>`,
   );
-  if (canTakeOrder(work, order) && order.worker !== work.cluster) {
-    options.push(
-      `<option value="${esc(work.cluster)}">Saya sendiri · Mitra (${esc(work.storeCode)})</option>`,
-    );
-  }
   if (!options.length) {
     const workshopHint = requiresMitraWorkshop(order)
       ? '<small>Layanan perakitan PC memerlukan Mitra toko aktif di wilayah ini (Agen hanya melayani COD laptop).</small>'
@@ -111,7 +119,7 @@ export function renderOrderCards(work, matching, cleanQuery, assetsPrefix) {
           order.serviceName,
           [
             order.recipient ? 'Pelanggan ' + order.recipient : '',
-            feeSummary,
+            (order.settled ? '' : 'Estimasi · ') + feeSummary,
             order.booking?.slot ? 'Jadwal ' + order.booking.slot.replace('T', ' ') + ' WIB' : '',
             order.worker ? 'Petugas ' + order.worker : 'Belum ada petugas',
             order.completionNote,

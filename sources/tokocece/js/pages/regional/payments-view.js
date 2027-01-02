@@ -27,7 +27,7 @@ function ledgerTile(work, assetsPrefix) {
               o.method,
               ORDER_STATUS_LABELS[o.status] || o.status,
               'Tagihan ' + formatRupiah(o.due),
-              'Hak wilayah ' + formatRupiah(split.partner),
+              (o.settled ? 'Hak wilayah ' : 'Estimasi wilayah ') + formatRupiah(split.partner),
               o.settled ? 'Mutasi cocok · ' + o.settled : '',
               state.jobs[o.id]?.destination,
             ]
@@ -50,6 +50,7 @@ function ledgerTile(work, assetsPrefix) {
                     )
               : '',
             icon(serviceImage(o), assetsPrefix),
+            'ledger-' + o.id,
           );
         })
         .join('') || '<p>Belum ada transaksi layanan di klaster ini.</p>'),

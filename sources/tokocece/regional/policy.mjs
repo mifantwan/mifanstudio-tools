@@ -11,9 +11,9 @@ export const SERVICE_SHARES = Object.freeze({
 });
 
 export const CONSIGNMENT_SHARES = Object.freeze({
-  operator: 50,
-  partner: 15,
-  platform: 35,
+  operator: 70,
+  partner: 10,
+  platform: 20,
 });
 
 export const MAX_OUTBOX_ATTEMPTS = 4;
@@ -171,7 +171,16 @@ export function requiresMitraWorkshop(order) {
 export function serviceArea(order) {
   const lines = order?.items?.filter(isServiceLine) || [];
   const areas = new Set(
-    lines.map(line => line.booking?.area || line.area || order.address?.city).filter(Boolean),
+    lines
+      .map(
+        line =>
+          line.booking?.area ||
+          line.area ||
+          (line.prepaidService && order.shipping === 'pickup'
+            ? 'Kota Malang'
+            : order.address?.city),
+      )
+      .filter(Boolean),
   );
   return areas.size === 1 ? [...areas][0] || '' : '';
 }

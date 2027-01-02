@@ -22,6 +22,8 @@ import { readOrders, findBuyerOrder, canCancel } from '../../components/order-st
 import { renderSellerLinkCard, resolveVisitForSessionOrder } from '../../components/seller-link.js';
 import {
   GIFT_CARD_CODE,
+  externalPurchase,
+  giftInUse,
   checkoutDraft,
   demoOrder,
   resolveFlowRoute,
@@ -186,8 +188,14 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
         return 'Gunakan kontak pembeli yang berbeda dari nomor penjual.';
       if (field.name === 'contact') return contactError(field.value);
       if (addressKeys.includes(field.name)) return addressFieldError(field.name, field.value);
+      if (field.name === 'external' && !field.checked) return 'Konfirmasi ketentuan penjual luar.';
       if (field.name === 'gift') {
         const code = field.value.trim().toUpperCase();
+        if (code === GIFT_CARD_CODE) {
+          if (giftInUse(readOrders())) return 'Kode sudah digunakan pada pesanan lain.';
+          if (!source.read().some(line => !line.service && !line.prepaidService && line.price > 0))
+            return 'Kartu hadiah hanya berlaku untuk produk.';
+        }
         return code && code !== GIFT_CARD_CODE ? 'Periksa kode atau kosongkan kolom ini.' : '';
       }
       return '';
@@ -204,6 +212,7 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
     if (summaryBox) summaryBox.hidden = !items.length;
     for (const [selector, hide] of [
       ['[data-delivery]', !physical],
+      ['[data-external]', !externalPurchase(items)],
       ['[data-address]', !physical || fields.shipping.value === 'pickup'],
     ]) {
       const group = page.querySelector(selector);
@@ -232,7 +241,10 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
       ? 'Estimasi ongkir ke ' + address.city + ' · ' + money(rates[shipping])
       : 'Lengkapi alamat untuk menghitung ongkir.';
     const code = fields.gift.value.trim().toUpperCase();
-    const gift = code === GIFT_CARD_CODE;
+    const gift =
+      code === GIFT_CARD_CODE &&
+      !giftInUse(readOrders()) &&
+      items.some(line => !line.service && !line.prepaidService && line.price > 0);
     page.querySelector('[data-gift-note]').textContent = gift
       ? 'Potongan kartu hadiah diterapkan.'
       : '';
@@ -242,6 +254,7 @@ export function bindCheckoutFlow({ page, root, doc, progress, on, signal }) {
       shipping,
       address,
       gift,
+      externalConsent: externalPurchase(items) && fields.external.checked,
       recipient: fields.recipient.value.trim(),
       contact: notify?.value,
     };

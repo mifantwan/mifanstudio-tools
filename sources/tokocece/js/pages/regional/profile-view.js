@@ -8,7 +8,6 @@ import {
   securityMeta,
   securityPosture,
   twoStep,
-  updateSecurityAlerts,
 } from '../../components/agent-settings.js';
 import { storeBrand } from '../../components/store-brand.js';
 import { button, form, tile, totals } from './dom.js';
@@ -28,7 +27,7 @@ function partnerSecurityTile(work) {
     <div data-partner-totp></div>
     <div class="tc-regional-record" data-partner-sessions>
       <div class="tc-member-heading">
-        <strong>Kontrol sesi & peringatan keamanan</strong>
+        <strong>Kontrol sesi & peringatan wajib</strong>
         <span class="tc-badge tc-badge--info" data-partner-session-badge>Aktif</span>
       </div>
       <label><input type="checkbox" data-partner-alert-login> Beri tahu saat ada masuk dari perangkat baru</label>
@@ -48,19 +47,18 @@ function partnerSecurityTile(work) {
 }
 
 function governanceTile(work) {
-  const { cluster, stamp, areas, state, storeCode } = work;
+  const { cluster, areas, state, storeCode } = work;
   return tile(
     'Batas wewenang & isolasi klaster',
     `<dl class="tc-account-summary">
       <dt>Peran aktif</dt><dd>Partner Wilayah (${esc(cluster)})</dd>
-      <dt>Target basis data</dt><dd><code>${esc(stamp.db)}</code> · Rute v${stamp.version}</dd>
+      <dt>Pengelolaan server</dt><dd>Administrator · Akses Partner terbatas pada dasbor wilayah.</dd>
       <dt>Cakupan wilayah</dt><dd>${esc(areas.join(', ') || 'Belum ada wilayah aktif')} (${totals(areas)})</dd>
       <dt>Mode operasional</dt><dd>${state.profile.direct ? 'Koordinator wilayah + Mitra tunggal (' + esc(storeCode) + ')' : 'Terbatas pada manajemen operasional wilayah penugasan'}</dd>
       <dt>Batas eskalasi peran</dt><dd>Partner Wilayah tidak dapat ditingkatkan menjadi peran Administrator pusat.</dd>
     </dl>
     <div class="tc-regional-actions">
       <a class="tc-button tc-button--outline" href="profile.html?view=3">Keamanan &amp; 2FA</a>
-      <a class="tc-button tc-button--outline" href="../accounts/client-connect.html">Koneksi server utama</a>
       <a class="tc-button tc-button--outline" href="profile.html?view=2">Penutupan akun</a>
     </div>`,
   );
@@ -140,8 +138,11 @@ export function bindPartnerSecurity(view, work, signal) {
       sessionBadge.textContent = revoked ? '1 sesi aktif (tab ini)' : '2 sesi tercatat';
     }
     if (revokeBtn) revokeBtn.hidden = revoked;
-    if (loginCheck) loginCheck.checked = meta.alerts.newLogin;
-    if (payoutCheck) payoutCheck.checked = meta.alerts.payoutChange;
+    for (const check of [loginCheck, payoutCheck])
+      if (check) {
+        check.checked = true;
+        check.disabled = true;
+      }
     if (auditEl) {
       const logs = securityLogs(email);
       auditEl.innerHTML = logs.length
@@ -155,7 +156,7 @@ export function bindPartnerSecurity(view, work, signal) {
     }
   }
 
-  mountTotpManager(totpHost, { signal, onChange: syncSecurity });
+  mountTotpManager(totpHost, { signal, required: true, onChange: syncSecurity });
   syncSecurity();
 
   revokeBtn?.addEventListener(
@@ -169,22 +170,6 @@ export function bindPartnerSecurity(view, work, signal) {
     { signal },
   );
 
-  for (const [checkbox, alertKey] of [
-    [loginCheck, 'newLogin'],
-    [payoutCheck, 'payoutChange'],
-  ]) {
-    checkbox?.addEventListener(
-      'change',
-      () => {
-        if (updateSecurityAlerts({ [alertKey]: checkbox.checked }, email)) {
-          syncSecurity();
-          if (statusEl) statusEl.textContent = 'Preferensi peringatan keamanan diperbarui.';
-        }
-      },
-      { signal },
-    );
-  }
-
   exportBtn?.addEventListener(
     'click',
     () => {
@@ -193,8 +178,6 @@ export function bindPartnerSecurity(view, work, signal) {
         role: 'partner',
         nonUpgradeableToAdministrator: true,
         cluster: work.cluster,
-        databaseTarget: work.stamp.db,
-        routingVersion: work.stamp.version,
         areas: work.areas,
         profile: work.state.profile,
         twoFactorEnabled: twoStep(email),

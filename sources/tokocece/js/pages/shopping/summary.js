@@ -10,9 +10,11 @@ import { showDetails } from '../../components/details.js';
 import { guestContact, guestKey } from '../../components/guest.js';
 import { currentRole, lastOrder } from '../../components/account-view.js';
 import { owner } from '../../components/role-applications.js';
-import { saveOrder, findOrder } from '../../components/order-store.js';
+import { saveOrder, findOrder, readOrders } from '../../components/order-store.js';
 import {
   GIFT_CARD_AMOUNT,
+  giftInUse,
+  externalPurchase,
   checkoutDraft,
   deliveryLabels,
   resolveFlowRoute,
@@ -47,7 +49,7 @@ export function renderFlowTotals(
         )
       : '';
   }
-  const credit = gift ? Math.min(total + fee, GIFT_CARD_AMOUNT) : 0;
+  const credit = gift ? Math.min(Math.max(0, eligible - discount), GIFT_CARD_AMOUNT) : 0;
   const due = total + fee - credit;
   const lines = page.querySelector('[data-lines]');
   if (lines && key !== 'cart') {
@@ -156,6 +158,15 @@ export function placeOrder(page, root, progress, order, status) {
     location.reload();
     return;
   }
+  if (status !== 'cancelled' && order.gift && giftInUse(readOrders(), order.id))
+    return showFlowError(page, 'Kartu hadiah sudah digunakan. Kembali ke checkout.');
+  if (
+    !order.id &&
+    status !== 'cancelled' &&
+    externalPurchase(order.items) &&
+    !order.externalConsent
+  )
+    return showFlowError(page, 'Konfirmasi ketentuan penjual luar di checkout.');
   const inspection = order.items.find(line => line.service === 'inspeksi');
   const error = status === 'cancelled' ? '' : paymentError(order);
   if (error) return showFlowError(page, error);

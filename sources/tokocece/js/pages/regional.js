@@ -1,3 +1,4 @@
+import { focusActivityDestination } from '../components/activity-destination.js';
 import { icon } from '../../ssr/workspace.mjs';
 import { escapeHtml as esc } from '../../ssr/format.mjs';
 import { clearClientSession, serviceReady } from '../components/client-session.js';
@@ -160,6 +161,9 @@ export default function initRegional(root = document) {
   }
 
   if (key === 'buyer') {
+    import(/* webpackChunkName: "tc-activity" */ '../sections/activity.js').then(
+      ({ bindActivity }) => bindActivity(shell, 'partner', signal),
+    );
     if (directPartner()) {
       shell.dataset.inspectionRole = 'partner';
       bindInspectionSwitch(shell, 'mitra', signal);
@@ -178,7 +182,7 @@ export default function initRegional(root = document) {
 
   const view = page.querySelector('[data-regional-view]');
   const cluster = clusterId();
-  let orderQuery = '';
+  let orderQuery = key === 'orders' ? new URLSearchParams(location.search).get('order') || '' : '';
   let availabilityController = null;
   let searchSelectController = null;
 
@@ -277,9 +281,12 @@ export default function initRegional(root = document) {
     }
     bindPartnerSecurity(view, work, searchSelectController.signal);
     renderReviewsSection(shell, 'partner', searchSelectController.signal, tab);
+    if (key === 'index') view.dispatchEvent(new Event('tc-overview-render'));
   }
 
   render();
+  if (['payments', 'team'].includes(key))
+    focusActivityDestination(view, '[id^="ledger-"],[id^="proof-"],[id^="transfer-"]');
   bindReviews(shell, 'partner', signal, tab);
   syncAvailabilitySwitch();
   if (key === 'orders') shell.addEventListener('tc-inspection-availability', render, { signal });
@@ -359,6 +366,8 @@ export default function initRegional(root = document) {
       const status = page.querySelector('.tc-regional-status');
       try {
         if (!action) return;
+        if (action === 'connection' && (key !== 'payments' || data.get('kind') !== 'payment'))
+          throw Error('Konfigurasi server dikelola Administrator.');
         if (latestDeletionRequest(owner(), 'partner')?.status === 'pending') {
           throw Error('Penutupan akun sedang ditinjau oleh Administrator.');
         }

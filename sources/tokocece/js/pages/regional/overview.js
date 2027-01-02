@@ -6,13 +6,9 @@ import { owner } from '../../components/role-applications.js';
 import { link, serviceImage, tile, waitingProofs } from './dom.js';
 
 export function overviewView(work, assetsPrefix) {
-  const { areas, team, orders, state, regionQueue } = work;
+  const { areas, team, orders, state } = work;
   const pending = waitingProofs().length;
   const active = orders.filter(order => order.status === 'paid' && !order.done);
-  const outstanding = orders.filter(order => order.done && !order.settled);
-  const stalledOutbox = state.outbox.filter(
-    job => !job.closed && job.status === 'temporary',
-  ).length;
   const activeWorkers = new Set(team.filter(p => !p.paused).map(p => p.code)).size;
   const stats = [
     [
@@ -34,56 +30,12 @@ export function overviewView(work, assetsPrefix) {
   return (
     counterPanel('Ringkasan wilayah', stats, assetsPrefix) +
     tile(
-      state.profile.direct ? 'Tindakan klaster wilayah' : 'Perlu tindakan',
-      `<div class="tc-work-list" data-region-priorities>${
-        pending
-          ? link(
-              'payments.html?view=1',
-              'payment',
-              'Verifikasi bukti pembayaran',
-              pending + ' bukti pelanggan menunggu keputusan',
-              '<span class="tc-badge tc-badge--warning">Prioritas</span>',
-              assetsPrefix,
-            )
-          : ''
-      }${
-        outstanding.length
-          ? link(
-              'payments.html?view=2',
-              'payment',
-              'Rekonsiliasi mutasi',
-              outstanding.length + ' layanan selesai menunggu pencocokan dana',
-              '<span class="tc-badge tc-badge--info">Keuangan</span>',
-              assetsPrefix,
-            )
-          : ''
-      }${
-        regionQueue.length
-          ? link(
-              'team.html?view=1',
-              'pin',
-              'Usulan pindah wilayah',
-              regionQueue.length + ' pengajuan Agen/Mitra menunggu tinjauan',
-              '<span class="tc-badge tc-badge--warning">Tinjau</span>',
-              assetsPrefix,
-            )
-          : ''
-      }${
-        stalledOutbox
-          ? link(
-              'notifications.html?view=5',
-              'bell',
-              'Antrean notifikasi tertunda',
-              stalledOutbox + ' pengiriman mengalami gangguan sementara',
-              '<span class="tc-badge tc-badge--warning">Ulangi</span>',
-              assetsPrefix,
-            )
-          : ''
-      }${active
+      'Pesanan wilayah',
+      `<div class="tc-work-list" data-region-priorities>${active
         .slice(0, 4)
         .map(o =>
           link(
-            'orders.html?view=1',
+            'orders.html?view=1&order=' + encodeURIComponent(o.id),
             serviceImage(o),
             o.id + ' · ' + o.area,
             o.serviceName + ' · ' + (o.worker ? 'Petugas ' + o.worker : 'Pilih petugas'),
@@ -91,14 +43,10 @@ export function overviewView(work, assetsPrefix) {
             assetsPrefix,
           ),
         )
-        .join('')}${
-        !pending && !active.length && !outstanding.length && !regionQueue.length && !stalledOutbox
-          ? '<p>Semua antrean pesanan, bukti pembayaran, dan notifikasi wilayah sudah tertangani.</p>'
-          : ''
-      }${link(
+        .join('')}${!active.length ? '<p>Belum ada pesanan aktif.</p>' : ''}${link(
         'regions.html',
         'pin',
-        'Kelola portofolio wilayah',
+        'Kelola wilayah',
         areas.join(' · ') || 'Daftarkan wilayah pertama',
         '',
         assetsPrefix,
@@ -108,7 +56,7 @@ export function overviewView(work, assetsPrefix) {
     ) +
     tile(
       'Akses cepat',
-      `<nav class="tc-work-list" aria-label="Akses cepat">${link('index.html?view=1', 'shield', 'Persetujuan', 'Tinjau usulan tim', '', assetsPrefix)}${link('index.html?view=2', 'bell', 'Aktivitas saya', 'Pantau keputusan', '', assetsPrefix)}${link('payments.html', 'payment', 'Pembayaran', 'Rekonsiliasi wilayah', '', assetsPrefix)}${link('team.html', 'people', 'Tim', 'Agen dan Mitra', '', assetsPrefix)}</nav>`,
+      `<nav class="tc-work-list" aria-label="Akses cepat">${link('index.html?view=1', 'shield', 'Persetujuan', 'Tinjau usulan tim', '', assetsPrefix)}${link('index.html?view=2', 'bell', 'Pengajuan saya', 'Pantau keputusan', '', assetsPrefix)}${link('payments.html', 'payment', 'Pembayaran', 'Rekonsiliasi wilayah', '', assetsPrefix)}${link('team.html', 'people', 'Tim', 'Agen dan Mitra', '', assetsPrefix)}</nav>`,
       '',
       'tc-work-shortcuts',
     ) +
