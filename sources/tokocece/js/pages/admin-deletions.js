@@ -3,6 +3,7 @@ import {
   decideDeletionRequest,
   pendingDeletionRequests,
 } from '../components/account-deletion.js';
+import { notifyDashboard } from '../components/dashboard-popup.js';
 import { currentRole, workRoles } from '../components/account-view.js';
 
 export function bindDeletionReview(root, track, signal) {
@@ -93,14 +94,13 @@ export function bindDeletionReview(root, track, signal) {
         if (status === 'rejected') reasonInput.focus();
         return;
       }
-      const done = document.createElement('p');
-      done.setAttribute('role', 'status');
-      done.textContent =
+      const msg =
         `${item.email} · ` +
         (status === 'approved' ? 'Penghapusan akun disetujui' : 'Permintaan penghapusan ditolak');
-      row.replaceWith(done);
+      row.remove();
       remaining--;
       syncHeading();
+      notifyDashboard(msg, signal);
     }
 
     rejectBtn.addEventListener('click', () => decide('rejected'), { signal });

@@ -1,4 +1,5 @@
 import { focusActivityDestination } from '../components/activity-destination.js';
+import { showPopup } from '../components/dashboard-popup.js';
 import { icon } from '../../ssr/workspace.mjs';
 import { escapeHtml as esc } from '../../ssr/format.mjs';
 import { clearClientSession, serviceReady } from '../components/client-session.js';
@@ -52,6 +53,41 @@ const viewRegistry = Object.freeze({
 });
 
 const mounted = new WeakSet();
+
+const PARTNER_EXTRA_FILES = Object.freeze({
+  brand: '../administrator/mitra-store.html',
+  account: '../administrator/mitra-profile.html',
+  security: '../administrator/mitra-security.html',
+});
+
+function renderPartnerQuickTabs(shell, key) {
+  if (key === 'index') return '';
+  const section = shell.querySelector(`.tc-admin-shortcuts [data-section="${key}"]`);
+  if (!section || section.children.length < 2) return '';
+  const moduleLabel =
+    shell.querySelector(`.tc-admin-sidebar [data-item="${key}"]`)?.dataset.heading || 'Menu';
+  const links = Array.from(section.children)
+    .map(btn => {
+      const viewKey = btn.dataset.view || '0';
+      const current = btn.getAttribute('aria-pressed') === 'true';
+      const text = btn.querySelector('span')?.textContent || btn.title || '';
+      const imgSrc = btn.querySelector('img')?.getAttribute('src') || '';
+      const href =
+        key === 'buyer'
+          ? './' +
+            (['buyer', 'expenses', 'wishlist', 'compare', 'addresses'][Number(viewKey)] ||
+              'buyer') +
+            '.html'
+          : PARTNER_EXTRA_FILES[viewKey] ||
+            './' +
+              key +
+              '.html' +
+              (btn.hasAttribute('data-overview') || viewKey === '0' ? '' : '?view=' + viewKey);
+      return `<a href="${esc(href)}"${current ? ' aria-current="page"' : ''}>${imgSrc ? `<img class="tc-icon" width="18" height="18" alt="" src="${esc(imgSrc)}">` : ''}<span>${esc(text)}</span></a>`;
+    })
+    .join('');
+  return `<nav class="tc-agen-quicktabs" aria-label="${esc('Menu cepat ' + moduleLabel)}">${links}</nav>`;
+}
 
 function syncBreadcrumbs(page, key, tab, label) {
   const list = page.querySelector('.tc-crumbs ol');
@@ -161,6 +197,11 @@ export default function initRegional(root = document) {
   }
 
   if (key === 'buyer') {
+    const buyerHeader = page.querySelector('.tc-image-heading');
+    const buyerTabs = renderPartnerQuickTabs(shell, 'buyer');
+    if (buyerHeader && buyerTabs && !page.querySelector('.tc-agen-quicktabs')) {
+      buyerHeader.insertAdjacentHTML('afterend', buyerTabs);
+    }
     import(/* webpackChunkName: "tc-activity" */ '../sections/activity.js').then(
       ({ bindActivity }) => bindActivity(shell, 'partner', signal),
     );
@@ -185,6 +226,7 @@ export default function initRegional(root = document) {
   let orderQuery = key === 'orders' ? new URLSearchParams(location.search).get('order') || '' : '';
   let availabilityController = null;
   let searchSelectController = null;
+  let orderSearchSelectController = null;
 
   function syncAvailabilitySwitch() {
     availabilityController?.abort();
@@ -204,10 +246,15 @@ export default function initRegional(root = document) {
   function updateOrderSearchInPlace() {
     const resultsHost = view.querySelector('[data-regional-orders-results]');
     if (!resultsHost) return false;
+    orderSearchSelectController?.abort();
+    orderSearchSelectController = new AbortController();
     const work = workspace();
     work.tab = tab;
     const { scoped, matching, cleanQuery } = filterRegionalOrders(work, orderQuery);
     resultsHost.innerHTML = renderOrderCards(work, matching, cleanQuery, assetsPrefix);
+    for (const select of resultsHost.querySelectorAll('.tc-search-select > select')) {
+      bindSearchSelect(select, orderSearchSelectController.signal);
+    }
     const countEl = view.querySelector('[data-regional-orders-count]');
     if (countEl) {
       countEl.textContent = formatOrderCountStatus(matching.length, scoped.length, work.cluster);
@@ -228,9 +275,11 @@ export default function initRegional(root = document) {
 
     document.title = label + ' · Partner Wilayah · Toko Cece';
     const renderView = viewRegistry[key] || viewRegistry.index;
+    const quickTabs = renderPartnerQuickTabs(shell, key);
     view.className = 'tc-work-grid';
     view.innerHTML =
       `<header class="tc-image-heading"><span class="tc-work-identity">Toko Cece <span aria-hidden="true">/</span> <strong>Partner Wilayah</strong></span><h1>${key === 'index' && !tab ? (work.state.profile.direct ? 'Ringkasan Partner & Toko' : 'Ringkasan wilayah') : esc(label)}</h1><p>${esc(work.state.profile.name || 'Koordinator Wilayah')} · ${totals(work.areas)}</p>${key === 'index' && !tab ? '<a class="tc-button tc-button--primary" href="orders.html">Pesanan wilayah ' + icon('arrow', assetsPrefix) + '</a>' : ''}</header>` +
+      quickTabs +
       renderView(work, orderQuery, assetsPrefix);
 
     if (key === 'index' && !tab && work.state.profile.direct) {
@@ -280,6 +329,7 @@ export default function initRegional(root = document) {
       });
     }
     bindPartnerSecurity(view, work, searchSelectController.signal);
+    syncAvailabilitySwitch();
     renderReviewsSection(shell, 'partner', searchSelectController.signal, tab);
     if (key === 'index') view.dispatchEvent(new Event('tc-overview-render'));
   }
@@ -288,7 +338,6 @@ export default function initRegional(root = document) {
   if (['payments', 'team'].includes(key))
     focusActivityDestination(view, '[id^="ledger-"],[id^="proof-"],[id^="transfer-"]');
   bindReviews(shell, 'partner', signal, tab);
-  syncAvailabilitySwitch();
   if (key === 'orders') shell.addEventListener('tc-inspection-availability', render, { signal });
 
   view.addEventListener(
@@ -386,7 +435,7 @@ export default function initRegional(root = document) {
         }
         formEl.querySelector('[data-action-error]')?.remove();
         const previous = workspace().state.profile;
-        status.textContent = updateWorkspace(cluster, action, data);
+        const message = updateWorkspace(cluster, action, data);
         if (
           action === 'own-mitra' &&
           (previous.direct !== workspace().state.profile.direct ||
@@ -403,6 +452,10 @@ export default function initRegional(root = document) {
           history.replaceState(null, '', nextUrl);
         }
         render();
+        if (status && message) {
+          status.textContent = message;
+          showPopup(status, { signal, trigger: submitter });
+        }
       } catch (error) {
         let alert = formEl.querySelector('[data-action-error]');
         if (!alert) {
@@ -417,12 +470,12 @@ export default function initRegional(root = document) {
         alert.focus();
         return;
       }
-      status.focus();
     },
     { signal },
   );
 
   return () => {
+    orderSearchSelectController?.abort();
     searchSelectController?.abort();
     availabilityController?.abort();
     controller.abort();

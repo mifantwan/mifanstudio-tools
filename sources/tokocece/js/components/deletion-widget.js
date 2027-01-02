@@ -1,4 +1,7 @@
 import { escapeHtml } from '../../ssr/format.mjs';
+import { searchSelect } from '../../ssr/search-select.mjs';
+import { notifyDashboard } from './dashboard-popup.js';
+import { bindSearchSelect } from './search-select.js';
 import {
   activeOrdersForDeletion,
   activePersonalOrders,
@@ -57,7 +60,8 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
   let verifyChannel = 'email'; // 'email' | 'whatsapp' | 'totp'
   let linkSent = false;
   let errorMsg = '';
-  let statusMsg = '';
+  let reasonSelectController = null;
+  signal?.addEventListener('abort', () => reasonSelectController?.abort(), { once: true });
 
   function scopeText(scope) {
     return scope === 'with_buyer'
@@ -66,6 +70,8 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
   }
 
   function render() {
+    reasonSelectController?.abort();
+    reasonSelectController = null;
     const workBlocking = activeOrdersForDeletion(role, email, {
       inAdmin: true,
       includeBuyer: false,
@@ -163,12 +169,15 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
           </label>
         </fieldset>
         ${buyerBlocked ? renderOrderList(personalBlocking) : ''}
-        <div class="tc-field-stack">
-          <label for="delete-reason">Alasan penghapusan</label>
-          <select class="tc-select" id="delete-reason" required>
+        ${searchSelect({
+          id: 'delete-reason',
+          label: 'Alasan penghapusan',
+          placeholder: REASONS[0],
+          choiceOnly: true,
+          select: `<select class="tc-select" id="delete-reason" required>
             ${REASONS.map(reason => `<option value="${escapeHtml(reason)}"${reason === chosenReason ? ' selected' : ''}>${escapeHtml(reason)}</option>`).join('')}
-          </select>
-        </div>
+          </select>`,
+        })}
         <div class="tc-field-stack">
           <label for="delete-details">Catatan tambahan untuk administrator</label>
           <div class="tc-account-input">
@@ -266,9 +275,14 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
         </div>
         <span class="tc-badge ${badgeClass}" data-delete-badge>${escapeHtml(badgeText)}</span>
       </div>
-      ${statusMsg ? `<p class="tc-saved-banner" role="status" tabindex="-1">${escapeHtml(statusMsg)}</p>` : ''}
       ${content}
     </div>`;
+
+    const reasonSelect = host.querySelector('#delete-reason');
+    if (reasonSelect) {
+      reasonSelectController = new AbortController();
+      bindSearchSelect(reasonSelect, reasonSelectController.signal);
+    }
 
     const on = (sel, event, fn) =>
       host.querySelector(sel)?.addEventListener(event, fn, signal ? { signal } : undefined);
@@ -276,7 +290,6 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
     on('[data-open-delete-form]', 'click', () => {
       step = 'choose';
       errorMsg = '';
-      statusMsg = '';
       render();
       host.querySelector('input[name="delete-scope"]:checked')?.focus();
     });
@@ -358,9 +371,9 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
     on('[data-cancel-delete-request]', 'click', () => {
       if (cancelDeletionRequest(email, role)) {
         step = 'idle';
-        statusMsg = 'Permintaan penghapusan akun dibatalkan.';
         render();
         host.querySelector('[data-open-delete-form]')?.focus();
+        notifyDashboard('Permintaan penghapusan akun dibatalkan.', signal);
         onChange?.();
       }
     });
@@ -412,9 +425,12 @@ export function mountWorkDeletionPanel(host, { role = 'agen', signal, onChange }
       }
       step = 'idle';
       errorMsg = '';
-      statusMsg = 'Identitas terverifikasi. Permintaan penghapusan akun terkirim ke Administrator.';
       render();
-      host.querySelector('.tc-saved-banner, [data-cancel-delete-request]')?.focus();
+      host.querySelector('[data-cancel-delete-request]')?.focus();
+      notifyDashboard(
+        'Identitas terverifikasi. Permintaan penghapusan akun terkirim ke Administrator.',
+        signal,
+      );
       onChange?.();
     });
   }

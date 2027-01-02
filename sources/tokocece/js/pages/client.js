@@ -1,4 +1,5 @@
 import { installation, sampleKeys } from '../../regional/client.mjs';
+import { showPopup } from '../components/dashboard-popup.js';
 import {
   clearClientSession,
   disconnectPreview,
@@ -70,7 +71,7 @@ export default function initClient(root = document) {
   function showMessage(text) {
     if (!status) return;
     status.textContent = text;
-    status.focus();
+    showPopup(status, { signal });
   }
 
   if (preview) {

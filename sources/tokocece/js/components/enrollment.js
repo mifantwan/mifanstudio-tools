@@ -52,6 +52,7 @@ export function prepareAccess(root, signal) {
     lockNote.textContent =
       'Kunci darurat aktif · Semua sesi perangkat lain telah diakhiri dan penugasan baru dijeda.';
     root.querySelector('.tc-account-panel')?.prepend(lockNote);
+    if (lockNote.isConnected) showPopup(lockNote, { signal });
   }
   const role = roleChoice();
   const group = root.querySelector('.tc-role-choices');

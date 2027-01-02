@@ -42,7 +42,7 @@ export function buyerPages(lists) {
       tab: i + 2,
       content: shoppingPage(
         title,
-        `<div class="tc-store" data-product-route="../products/">${body}</div>`,
+        `<div class="tc-profile-card tc-store" data-product-route="../products/">${body}</div>`,
       ),
     });
   }
@@ -51,7 +51,7 @@ export function buyerPages(lists) {
     file: 'addresses.html',
     title,
     tab: 4,
-    content: shoppingPage(title, addressBook()),
+    content: shoppingPage(title, `<div class="tc-profile-card">${addressBook()}</div>`),
   });
   for (const slug of ['add-address', 'edit-address', 'remove-address']) {
     const [name, , content] = userPages['user/' + slug];
@@ -62,7 +62,7 @@ export function buyerPages(lists) {
       file: slug + '.html',
       title: name,
       tab: 4,
-      content: shoppingPage(name, `<div class="tc-account-panel">${body}</div>`),
+      content: shoppingPage(name, `<div class="tc-profile-card tc-account-panel">${body}</div>`),
     });
   }
   return pages;

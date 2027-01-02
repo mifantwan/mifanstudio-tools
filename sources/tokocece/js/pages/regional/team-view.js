@@ -1,4 +1,5 @@
 import { escapeHtml as esc } from '../../../ssr/format.mjs';
+import { searchSelect } from '../../../ssr/search-select.mjs';
 import { ID_MOBILE_PATTERN, tiers } from '../../../regional/policy.mjs';
 import { workRoles } from '../../components/account-view.js';
 import { locationText } from '../../components/agent-regions.js';
@@ -63,10 +64,24 @@ function addMemberTile(areas) {
       form(
         'create',
         '<div class="tc-regional-fields">' +
-          '<label>Wilayah penugasan<select class="tc-select" name="area">' +
-          areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('') +
-          '</select></label>' +
-          '<label>Peran operasional<select name="operator" class="tc-select" data-member-role><option value="agen">Agen pemeriksa (COD laptop)</option><option value="mitra">Mitra toko (8 kategori & titip beli)</option></select></label>' +
+          searchSelect({
+            id: 'team-member-area',
+            label: 'Wilayah penugasan',
+            placeholder: areas[0] || 'Pilih wilayah',
+            choiceOnly: true,
+            select:
+              '<select class="tc-select" id="team-member-area" name="area">' +
+              areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('') +
+              '</select>',
+          }) +
+          searchSelect({
+            id: 'team-member-role',
+            label: 'Peran operasional',
+            placeholder: 'Agen pemeriksa (COD laptop)',
+            choiceOnly: true,
+            select:
+              '<select id="team-member-role" name="operator" class="tc-select" data-member-role><option value="agen">Agen pemeriksa (COD laptop)</option><option value="mitra">Mitra toko (8 kategori & titip beli)</option></select>',
+          }) +
           contactFields({ operator: 'agen' }, true) +
           '</div>' +
           button('Daftarkan anggota', 'primary'),

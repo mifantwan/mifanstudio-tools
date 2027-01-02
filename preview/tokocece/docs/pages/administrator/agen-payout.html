@@ -34,7 +34,7 @@
 <body class="tc-page-admin tc-admin" data-expanded="false" data-connection-mode="preview">
   <a class="tc-skip-link" href="#main-content">Lewati ke konten utama</a>
   <button type="button" class="tc-floating-action tc-inspection-switch tc-availability-toggle" data-inspection-switch data-mode="paused" aria-pressed="false" aria-label="Penerimaan jasa inspeksi" hidden>
-    <svg class="tc-availability-graphic" viewBox="0 0 36 36" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="tc-availability-graphic" viewBox="0 0 36 36" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
   <defs><linearGradient id="tc-case" x2=".35" y2="1"><stop stop-color="#9eeaff"/><stop offset=".5" stop-color="#368aff"/><stop offset="1" stop-color="#2045c7"/></linearGradient></defs>
   <path d="M10 10V7q0-4 4-4h5q4 0 4 4v3" stroke="#2045a7" stroke-width="3.5" fill="none"/>
   <rect x="1" y="10" width="31" height="21" rx="5" fill="#163681"/>
@@ -317,15 +317,27 @@
   <div class="tc-payout-choices" data-payout-list>
    <article class="tc-payout-item"><div class="tc-account-between"><strong>Bank Contoh</strong><small class="tc-badge tc-badge--info">Utama</small></div><span>DEMO-0000-1234-5678</span></article><article class="tc-payout-item"><div class="tc-account-between"><strong>Bank Nusantara Demo</strong></div><span>DEMO-0000-7865-3201</span></article><article class="tc-payout-item"><div class="tc-account-between"><strong>DOKU Wallet</strong></div><span>DEMO-0812-0000-4102</span></article>
   </div>
-  <p data-payout-status role="status"></p>
+  <p data-payout-status role="status" hidden></p>
  </section>
  <form class="tc-account-form tc-agent-confirm" data-add-payout-form hidden>
   <h2>Tambah rekening atau dompet simulasi</h2>
-  <div class="tc-field-stack">
-   <label for="payout-provider">Penyedia simulasi</label>
-   <select class="tc-select" id="payout-provider">
+  <div class="tc-search-select" data-choice-only>
+    <label id="payout-provider-label" for="payout-provider">Penyedia simulasi</label>
+    <select class="tc-select" id="payout-provider">
     <option value="Bank Contoh">Bank Contoh</option><option value="Bank Nusantara Demo">Bank Nusantara Demo</option><option value="Bank Jatim Simulasi">Bank Jatim Simulasi</option><option value="DOKU Wallet">DOKU Wallet</option><option value="Dompet Nusantara Demo">Dompet Nusantara Demo</option>
    </select>
+    <div class="tc-search-select-control" hidden>
+      <div class="tc-search-field">
+
+        <input id="payout-provider-query" type="text" role="combobox" aria-autocomplete="none" readonly data-error="payout-provider-error" aria-expanded="false" aria-controls="payout-provider-options" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Bank Contoh">
+        <button type="button" aria-label="Hapus pilihan penyedia simulasi" hidden>×</button>
+      </div>
+      <div class="tc-search-select-popup" hidden>
+        <div id="payout-provider-options" role="listbox" aria-labelledby="payout-provider-label"></div>
+        <small role="status"></small>
+      </div>
+    </div>
+    <span id="payout-provider-error" class="tc-field-error" aria-live="polite"></span>
   </div>
   <div class="tc-field-stack">
     <label for="payout-holder">Nama pemilik rekening / dompet</label>

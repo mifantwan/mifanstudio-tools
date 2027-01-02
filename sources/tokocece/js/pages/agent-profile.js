@@ -404,7 +404,7 @@ function bindPayoutPage(page, role, signal) {
     }
     checkHolderMatch();
     addForm.querySelector('#payout-digits').value = '';
-    addForm.querySelector('#payout-provider')?.focus();
+    addForm.querySelector('#payout-provider-query, #payout-provider')?.focus();
   });
 
   on(find('[data-cancel-add-payout]'), 'click', () => {
@@ -484,7 +484,10 @@ function bindPayoutPage(page, role, signal) {
     showIdle();
     syncHeader();
     renderList();
-    if (statusNode) statusNode.textContent = msg;
+    if (statusNode) {
+      statusNode.textContent = msg;
+      showPopup(statusNode, { signal });
+    }
     addOpenBtn?.focus();
   });
 }
@@ -749,12 +752,14 @@ function bindStoreProfile(page, signal) {
       const name = field.value.trim();
       if (!name) {
         notice.textContent = 'Masukkan nama toko.';
+        showPopup(notice, { signal });
         field.focus();
         return;
       }
       notice.textContent = store.write({ ...store.read(), name })
         ? 'Nama toko disimpan.'
         : 'Nama toko belum tersimpan. Coba lagi.';
+      showPopup(notice, { signal });
       renderPhoto();
     },
     { signal },

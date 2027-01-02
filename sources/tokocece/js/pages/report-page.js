@@ -1,4 +1,5 @@
 import { canReport } from '../components/preview-staff.js';
+import { notifyDashboard } from '../components/dashboard-popup.js';
 import { inspectionReport } from '../../administrator/inspection-report.mjs';
 import { orderStore, now } from './admin-order-state.js';
 import { bindReport } from './inspection-report.js';
@@ -101,6 +102,7 @@ export function bindReportPage(page, signal) {
       }
       pending = null;
       refresh();
+      notifyDashboard(record.id + ' · Pengiriman laporan tercatat.', signal);
       find('[data-recipient]').scrollIntoView({ block: 'center' });
     },
     { signal },

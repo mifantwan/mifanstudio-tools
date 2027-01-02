@@ -1,4 +1,5 @@
 import { escapeHtml as esc } from '../../../ssr/format.mjs';
+import { searchSelect } from '../../../ssr/search-select.mjs';
 import { icon } from '../../../ssr/workspace.mjs';
 import { regionalShare, requiresMitraWorkshop } from '../../../regional/policy.mjs';
 import { formatRupiah } from '../../components/amount.js';
@@ -53,10 +54,21 @@ function controls(work, order) {
       : '';
     return workshopHint + '<a href="team.html">Periksa ketersediaan tim wilayah →</a>';
   }
+  const selectId =
+    'assign-worker-' +
+    String(order.id)
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, '-');
   return form(
     'assign',
     id +
-      `<label>Pilih petugas wilayah<select class="tc-select" name="worker" required><option value="">Pilih petugas</option>${options.join('')}</select></label>` +
+      searchSelect({
+        id: selectId,
+        label: 'Pilih petugas wilayah',
+        placeholder: 'Pilih petugas',
+        choiceOnly: true,
+        select: `<select class="tc-select" id="${selectId}" name="worker" required><option value="">Pilih petugas</option>${options.join('')}</select>`,
+      }) +
       button('Konfirmasi penugasan', 'primary'),
   );
 }

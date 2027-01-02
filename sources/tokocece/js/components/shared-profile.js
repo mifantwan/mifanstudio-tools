@@ -264,9 +264,13 @@ function drawBook(book, signal) {
           addresses: [a, ...rows.filter(row => row.id !== a.id)],
         });
         if (ok) drawBook(book, signal);
-        book.querySelector('[role=status]').textContent = ok
-          ? 'Alamat utama diperbarui.'
-          : 'Alamat belum tersimpan. Coba lagi.';
+        const statusNode = book.querySelector('[role=status]');
+        if (statusNode) {
+          statusNode.textContent = ok
+            ? 'Alamat utama diperbarui.'
+            : 'Alamat belum tersimpan. Coba lagi.';
+          showPopup(statusNode, { signal });
+        }
       },
       signal ? { signal } : undefined,
     );

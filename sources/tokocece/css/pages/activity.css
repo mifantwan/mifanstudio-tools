@@ -151,8 +151,11 @@
     min-height: var(--tc-touch-target);
     font-size: var(--tc-small);
     gap: var(--tc-space-5);
-    padding-inline: var(--tc-space-13);
+    padding-inline: var(--tc-lg);
     font-weight: var(--tc-weight-semibold);
+  }
+  .tc-activity-panel .tc-button--primary {
+    padding-inline: var(--tc-space-28);
   }
   :is(.tc-activity-panel, .tc-activity-bar) [data-new] {
     color: var(--tc-action);
@@ -329,7 +332,7 @@
   .tc-activity-panel [data-confirm] .tc-activity-tools {
     margin-top: var(--tc-space-13);
   }
-  .tc-activity-panel :is(textarea, select, input) {
+  .tc-activity-panel :is(textarea, select, input:not([role="combobox"])) {
     font: inherit;
     font-size: var(--tc-touch-field-min);
     min-width: 0;
@@ -340,6 +343,9 @@
     border-radius: var(--tc-radius);
     background: var(--tc-soft);
     color: var(--tc-ink);
+  }
+  .tc-activity-panel .tc-search-select input[role="combobox"] {
+    font-size: var(--tc-touch-field-min);
   }
   .tc-activity-panel p {
     white-space: pre-line;
@@ -383,12 +389,12 @@
       gap: var(--tc-sm);
     }
   }
-  @container activity (max-width: 21rem) {
+  @container activity (max-width: 18rem) {
     .tc-activity-top [data-inbox] {
       gap: var(--tc-sm);
     }
     .tc-activity-top .tc-button {
-      padding-inline: var(--tc-sm);
+      padding-inline: var(--tc-space-13);
     }
   }
   @media (max-width: 26.25rem) {
@@ -396,12 +402,14 @@
       gap: var(--tc-space-5);
       padding: var(--tc-sm);
     }
-    .tc-activity-panel [data-new] {
-      padding-inline: var(--tc-sm);
-    }
     .tc-activity-tabs button[data-filter] b {
       display: table;
       margin: var(--tc-space-3) auto;
+    }
+  }
+  @media (max-width: 22rem) {
+    .tc-activity-panel [data-new] {
+      padding-inline: var(--tc-space-13);
     }
   }
 }

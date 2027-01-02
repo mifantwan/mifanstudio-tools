@@ -1,5 +1,7 @@
 import { notifyDashboard } from '../components/dashboard-popup.js';
 import { closeButton } from '../../ssr/dialog.mjs';
+import { searchSelect } from '../../ssr/search-select.mjs';
+import { bindSearchSelect } from '../components/search-select.js';
 import { activityIcon, activityKind } from '../components/activity-icons.js';
 import {
   mountOverview,
@@ -103,7 +105,13 @@ export function bindActivity(shell, role, signal, initial = 0) {
  <div class="tc-activity-body">
  <p data-message role="status" tabindex="-1"></p>
  <section data-compose hidden><h3>Permintaan baru</h3>
- <form><label>Jenis permintaan<select name="choice"></select></label><div data-inputs></div>
+ <form>${searchSelect({
+   id: 'activity-request-choice',
+   label: 'Jenis permintaan',
+   placeholder: 'Pilih jenis permintaan',
+   choiceOnly: true,
+   select: '<select class="tc-select" id="activity-request-choice" name="choice"></select>',
+ })}<div data-inputs></div>
  <small>Simulasi di sesi ini. Permintaan untuk Administrator hanya dicatat di perangkat ini.</small>
  <div class="tc-activity-tools"><button class="tc-button tc-button--primary">Kirim permintaan</button><button type="button" data-cancel>Batal</button></div></form></section>
  <div data-browser><div class="tc-activity-tabs" role="group" aria-label="Filter aktivitas"></div>
@@ -139,6 +147,7 @@ export function bindActivity(shell, role, signal, initial = 0) {
     { signal },
   );
   let previewContent;
+  let choiceSelectController;
   let rows = [],
     options = [],
     filter = initial === 1 ? 'action' : initial === 2 ? 'sent' : 'fresh';
@@ -227,8 +236,9 @@ export function bindActivity(shell, role, signal, initial = 0) {
     compose.hidden = !create;
     get('[data-browser]').hidden = create;
     get('header [data-new]').hidden = create;
-    message.textContent = notice;
+    message.textContent = '';
     if (create) {
+      choiceSelectController?.abort();
       options = requestOptions();
       choice.innerHTML = options
         .map(
@@ -236,19 +246,24 @@ export function bindActivity(shell, role, signal, initial = 0) {
             `<option value="${i}">${esc([orderId, subjects[type]].filter(Boolean).join(' · '))}</option>`,
         )
         .join('');
+      choiceSelectController = new AbortController();
+      bindSearchSelect(choice, choiceSelectController.signal);
       fields();
     } else render();
     const alreadyOpen = panel.open;
     openDialog(panel, opener);
     panel.scrollTop = 0;
-    if (notice) message.focus();
-    else if (alreadyOpen) (create ? choice : get('h2')).focus({ preventScroll: true });
+    if (notice) notifyDashboard(notice, signal);
+    if (alreadyOpen)
+      (create ? compose.querySelector('[role=combobox]') || choice : get('h2')).focus({
+        preventScroll: true,
+      });
   }
   function mark(items) {
     if (!valid()) return;
     const read = new Set([...seen.read(), ...items.map(version)]);
     if (!seen.write([...read].slice(-1000))) {
-      message.textContent = 'Status baca gagal disimpan.';
+      notifyDashboard('Status baca gagal disimpan.', signal);
       return;
     }
     refreshCount();
@@ -405,6 +420,7 @@ export function bindActivity(shell, role, signal, initial = 0) {
   signal.addEventListener(
     'abort',
     () => {
+      choiceSelectController?.abort();
       panel.close();
       bell.remove();
       bar.remove();
@@ -418,7 +434,7 @@ export function bindActivity(shell, role, signal, initial = 0) {
   if (area && Object.hasOwn(tiers, area)) {
     show(true);
     choice.value = String(options.findIndex(o => o.type === 'coverage'));
-    fields();
+    choice.dispatchEvent(new Event('change'));
     const service = params.get('service') === 'inspeksi' ? 'Inspeksi' : 'Titip Cari';
     get('[name=detail]').value = service + ' · ' + area + '\n';
     get('[name=detail]').focus();

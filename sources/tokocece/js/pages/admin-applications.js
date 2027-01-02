@@ -1,4 +1,5 @@
 import { applications, states, receipt } from '../components/role-applications.js';
+import { notifyDashboard } from '../components/dashboard-popup.js';
 import { activeWorkOrders, latestDeletionRequest } from '../components/account-deletion.js';
 import { assignInitialPartnerRegion } from '../components/regional-directory.js';
 import { storeCode } from '../components/preview-staff.js';
@@ -156,12 +157,11 @@ export function bindApplicationReview(root, track, signal) {
         feedback.textContent = 'Gagal menyimpan. Coba lagi.';
         return;
       }
-      const done = document.createElement('p');
-      done.setAttribute('role', 'status');
-      done.textContent = entry.owner + ' · ' + states[status];
-      row.replaceWith(done);
+      const msg = entry.owner + ' · ' + states[status];
+      row.remove();
       count--;
       refresh();
+      notifyDashboard(msg, signal);
     }
     revise.addEventListener('click', () => decide('revise'), { signal });
     approve.addEventListener('click', () => decide('approved'), { signal });

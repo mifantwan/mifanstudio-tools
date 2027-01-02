@@ -1,5 +1,6 @@
 import { renderQrSvg } from '../../install/qr.mjs';
 import { escapeHtml } from '../../ssr/format.mjs';
+import { notifyDashboard } from './dashboard-popup.js';
 import {
   activateTwoStep,
   disableTwoStep,
@@ -28,7 +29,6 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
   let mode = 'idle';
   let freshCodes = null;
   let alertMsg = '';
-  let statusMsg = '';
 
   function notify() {
     onChange?.(twoStepInfo(email));
@@ -164,7 +164,6 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
         </div>
         <span class="tc-badge ${badgeClass}" data-two-step>${badgeLabel}</span>
       </div>
-      ${statusMsg ? `<p class="tc-saved-banner" role="status" tabindex="-1">${escapeHtml(statusMsg)}</p>` : ''}
       <span class="tc-sr-only" data-totp-live role="status"></span>
       ${panelHtml}
     </div>`;
@@ -175,7 +174,6 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
     on('[data-totp-start]', 'click', () => {
       mode = 'setup';
       alertMsg = '';
-      statusMsg = '';
       render();
       host.querySelector('#totp-setup-code')?.focus();
     });
@@ -191,9 +189,10 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
       const btn = e.currentTarget;
       const ok = await copyText(info.secret, host.querySelector('#totp-secret-code'));
       btn.textContent = ok ? '✓ Kunci disalin' : 'Pilih & salin';
+      const msg = ok ? 'Kunci autentikator disalin.' : 'Salin kunci secara manual.';
       const live = host.querySelector('[data-totp-live]');
-      if (live)
-        live.textContent = ok ? 'Kunci autentikator disalin.' : 'Salin kunci secara manual.';
+      if (live) live.textContent = msg;
+      notifyDashboard(msg, signal);
     });
 
     on('[data-totp-copy-codes]', 'click', async e => {
@@ -201,21 +200,21 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
       const list = freshCodes || info.recoveryCodes;
       const ok = await copyText(list.join('\n'));
       btn.textContent = ok ? '✓ 8 kode disalin' : 'Pilih & salin';
+      const msg = ok ? '8 kode pemulihan disalin.' : 'Salin kode secara manual.';
       const live = host.querySelector('[data-totp-live]');
-      if (live) live.textContent = ok ? '8 kode pemulihan disalin.' : 'Salin kode secara manual.';
+      if (live) live.textContent = msg;
+      notifyDashboard(msg, signal);
     });
 
     on('[data-totp-hide-codes]', 'click', () => {
       freshCodes = null;
       mode = 'idle';
-      statusMsg = '';
       render();
       host.querySelector('[data-totp-view-codes], [data-totp-regen]')?.focus();
     });
 
     on('[data-totp-view-codes]', 'click', () => {
       mode = 'codes';
-      statusMsg = '';
       render();
       host.querySelector('[data-totp-copy-codes]')?.focus();
     });
@@ -223,7 +222,6 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
     on('[data-totp-regen]', 'click', () => {
       mode = 'regenerate';
       alertMsg = '';
-      statusMsg = '';
       render();
       host.querySelector('#totp-stepup-code')?.focus();
     });
@@ -231,7 +229,6 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
     on('[data-totp-disable]', 'click', () => {
       mode = 'disable';
       alertMsg = '';
-      statusMsg = '';
       render();
       host.querySelector('#totp-stepup-code')?.focus();
     });
@@ -255,9 +252,12 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
       freshCodes = activated.recoveryCodes;
       mode = 'codes';
       alertMsg = '';
-      statusMsg = 'Verifikasi dua langkah (2FA TOTP) aktif. Simpan 8 kode pemulihan darurat Anda.';
       render();
       host.querySelector('[data-totp-copy-codes]')?.focus();
+      notifyDashboard(
+        'Verifikasi dua langkah (2FA TOTP) aktif. Simpan 8 kode pemulihan darurat Anda.',
+        signal,
+      );
       notify();
     });
 
@@ -284,9 +284,9 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
         freshCodes = null;
         mode = 'idle';
         alertMsg = '';
-        statusMsg = 'Verifikasi dua langkah dinonaktifkan untuk sesi ini.';
         render();
         host.querySelector('[data-totp-start]')?.focus();
+        notifyDashboard('Verifikasi dua langkah dinonaktifkan untuk sesi ini.', signal);
         notify();
       } else {
         const codes = regenerateRecoveryCodes(email);
@@ -298,9 +298,12 @@ export function mountTotpManager(host, { signal, onChange, required = false } = 
         freshCodes = codes;
         mode = 'codes';
         alertMsg = '';
-        statusMsg = '8 kode pemulihan baru telah dibuat. Kode lama tidak berlaku lagi.';
         render();
         host.querySelector('[data-totp-copy-codes]')?.focus();
+        notifyDashboard(
+          '8 kode pemulihan baru telah dibuat. Kode lama tidak berlaku lagi.',
+          signal,
+        );
         notify();
       }
     });
